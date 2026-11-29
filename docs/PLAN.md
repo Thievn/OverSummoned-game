@@ -1,0 +1,164 @@
+Written by: Claude (Opus)
+Date: 2026-11-28
+Status: master plan and handoff. Read this first in any new chat.
+
+# OverSummoned: the plan
+
+This page collects every decision, standing rule and open question from the long Smudge chat that
+ended on 28 Nov 2026, and points to the doc that holds the detail. If this page and a linked doc
+disagree, the linked doc is newer.
+
+---
+
+## 1. Dean's standing rules
+
+1. **Back up before big site changes.** Before any big change to the live site, push a backup to a
+   second GitHub repo so the old version can be restored.
+2. **Plain English in instructions.** Tutorials, card text and how-to copy use plain, everyday
+   words. Personality is fine elsewhere, not in instructions.
+3. **No shortcuts on art.** Never fake art with shapes drawn in code. Use real drawn assets and
+   proper tools, and say which paid tool or API would do it properly. Dean will pay.
+4. **No hero count anywhere on the site.**
+5. **DragonBones is the 2D rig.** Settled. Don't re-price Spine.
+6. **Don't touch live site CSS/JS without asking.** The card size fix (6b below) is waiting on his OK.
+7. **Say what something is before showing it.** Label everything as either a **finished piece** or
+   **raw material**, and point out the flaws yourself. Never say two things match when they don't.
+8. **Credits.** Check the price with Scenario's `dry_run` before any big spend. Starting a model
+   training can't be undone and needs a clear yes. Ask Dean for a per-task credit limit he's happy with.
+9. **If something is blocked, stop and say exactly what to allow.** Never spend credits to get around a
+   block. (On 28 Nov a blocked upload cost 72 credits of workaround that a settings change would have avoided.)
+10. **Stay consistent with Smudge.** Every image of Smudge must be the same otter. When AI redraws
+    his face or body it drifts every time, so start from his real drawings (section 4).
+
+## 2. Game direction (decided)
+
+Detail: `docs/direction-cards.md`, `docs/card-system.md`, `docs/economy-loot.md`.
+
+- **Heroes are still cards. Smudge is the only animated thing.** Cards are props in Smudge's
+  animations (he holds them, summons them).
+- **One card per character, up to two faces:** animal (default) and human. Human faces are the
+  top-rarity "anomalies". Not every card needs a human face. The player picks which face to show,
+  and cards that have both are marked.
+- **Double Entry**, as written in `card-system.md`.
+- **Scarcity:** fixed sets.
+- **Trading:** through the Steam Inventory Service. No cash market of our own.
+- **Selling:** cosmetics for Smudge.
+- **Junk loot** gets a second use: it grinds into ink (`economy-loot.md`).
+- **Card size:** must match a standard TCG card, ratio 5/7. Today `css/os.css` line 89 uses `5/7.2` and
+  `css/duel.css` lines 39 and 110 use `.72`. **Not shipped. Waiting on Dean's OK.**
+- **Foil:** a rainbow edge with a slight shimmer and no sheen when the mouse moves over it. The first demo
+  was rejected because it looked nothing like Grok's card. Notes are in `docs/ideas/foil-texture-and-scenario.md`.
+
+## 3. Lore and Grok (Poppy Rose)
+
+- Lore brief for whoever writes the story: `docs/lore-brief.md`. The wizard Tobias, the 300 years
+  and the time travel are in there as proposed, not decided.
+- Grok's bot is **Poppy Rose**. Her idea docs live in `docs/ideas/` (byline convention in
+  `docs/ideas/README.md`).
+- **Grok's card ability ("skill") design:** `docs/ideas/card-abilities.md` (the system, 316 lines)
+  and `docs/ideas/card-abilities-roster.md` (all 50 heroes with their abilities, 1,269 lines). This is
+  an idea, not a plan. Nothing in `data/rules.json` has changed, and Dean hasn't signed off. Open
+  point: ink having a second source (junk) may mean the Inky helper lane needs rebalancing.
+- **The 66-page Grok PDF:** it never reached this chat or the repo. No PDF was ever uploaded here.
+  If it is different from the two ability docs above, attach it in the new chat and save it to
+  `docs/ideas/`.
+- Discord: Smudge is the bot. Character sheet `docs/smudge.md`, preset answers `docs/smudge-faq.md`.
+  Profile picture: `art2/avatar/smudge_discord_night_eyesclosed.png`. Dean will set a usage cap.
+
+## 4. Smudge's art: what to use and what not to use
+
+**Source of truth: his turnarounds in Scenario.** Use these, don't redraw him.
+
+| What | Scenario asset |
+|---|---|
+| Dressed turnaround, 8 poses, full size (4960×2712) | `asset_fzJDuMohmwq6GTFXaXnznT4G` |
+| Bare turnaround (no cloak), full size | `asset_BiVB2MwQdp8PqxYc5r3niDzY` |
+| Dressed front pose, cut square (1024) | `asset_JAQVBo9nTcYwACEW29UbDVMX` |
+| Cloak alone, all 8 poses, no otter (also at `art2/smudge2d/cloak_only_sheet.png`) | `asset_o6NPNwFRbATpZXNC7fhJdr3s` |
+
+Cut a sheet into same-scale squares with `rules/cut_turnaround.py <sheet> <out_dir>`.
+
+**Trained model:** `model_Ew2acRuJ8U8zdTuGAs5iGR7H` ("Smudge base (no cloak)", trigger `smudgebase`).
+Run it through `model_z-image` with `loras:["model_Ew2acRuJ8U8zdTuGAs5iGR7H"]` and `lorasScale:[1]`. Below
+1 it looks soft and 3D; above 1.1 the outline gets heavy. It knows his body but does **not** fix his
+face in place (the face varies across the 8 training views). Fix: a second training pass on an expression sheet.
+
+**What happened when AI redrew him (28 Nov):**
+
+- Relaxed-arm pose (redraw of his body with his head protected): **failed.** Shorter body, different outfit.
+- Turned heads (redraw of the head only): **failed.** Rounder face, different brows, added whiskers.
+- Closed-eye blink (redraw of the eyes only, kept to a thin strip): **worked.** Matches his face.
+- Four cosmetics generated as separate otters: **failed.** Each one was a different Smudge.
+
+Rule that follows: only let AI repaint very small areas (eyes, a hat on top of him). For anything
+bigger, cut from his real drawings.
+
+## 5. Smudge animation: where it stands
+
+### 2D head turn (the direction Dean picked at the end)
+
+He wants Smudge to look around, left and right, while fishing and so on. That is **2D**: one body,
+his real front, three-quarter-left and three-quarter-right heads swapped smoothly, plus breathing
+and blinking.
+
+Pieces are saved in `art2/smudge2d/` (all from his real drawings except the blink):
+
+- `body.png` — dressed front pose, 1024 square, untouched
+- `head_left.png`, `head_right.png` — his real three-quarter heads from the turnaround, cut to lay
+  over `body.png`. In `body.png`'s coordinates the left head's box is (307, 36, 716, 292) and the
+  right's is (317, 36, 727, 292).
+- `head_blink.png` — closed eyes, box (421, 172, 604, 219)
+
+**Known flaws:** a few faint marks are left where the pack's feather was removed beside the hood,
+and the neck join is a little soft. Not built into an animation yet. Next step: load these into
+DragonBones as slots on a head bone, with breathing on the body and blinks on a timer, then fix the
+two flaws.
+
+His arms are drawn held out in the turnaround. A natural standing pose needs drawn arm pieces, or
+the arms cut out with only the gap behind them filled in, not a whole-body redraw.
+
+### Desktop pet and scenes
+
+Plan: `docs/smudge-rig-plan.md`. One front-facing rig, cut at the waist, and a scene for each
+activity (dock and water for fishing, a safe with a pop-up for lock-picking, digging), in three
+sizes (small: no scene; medium: the near layer; large: the full scene). Still open: which scene look
+(option A, B or C).
+
+### 3D (shelved)
+
+Tried on 28 Nov and shelved because it looked bad. What was made:
+
+- Body: Hunyuan 3D 3.6 Multiview, GLB `asset_r8XgfHu2JqrVdNrkvCuGxy8D`. Toon viewer artifact
+  `https://claude.ai/artifact/XcLjY5KCMGBhA3uZPiW6eo`.
+- Cloak alone in 3D: `asset_ra6b1SDA9WRv9KeMdyy94BgE`. Rigged moves (Meshy auto-rig): idle
+  `asset_BCCABF3EaizNfuFHMmiJJqmb`, wave `asset_jCJzmFnFHf6xm5giSLyYYnK3`, walk
+  `asset_YLosH6uYJhfun3umbmVqZGfD`. Test artifact `https://claude.ai/artifact/8bN9QHFKr9ELqY2VqzpRh2`.
+- Tools: `rules/glbtool.py`, `rules/fit_cloak.py` (fits the cloak and copies the body's bone
+  weights onto it), `rules/mask_body.py` (hides fur that shows through the cloak).
+- Why it failed: AI-built 3D smears his drawn art and can't keep clean lines; the cloak is a solid
+  lump; the skeleton is generic. If 3D comes back, hire a stylized 3D character artist to build him
+  in Blender from the turnaround.
+
+### Cosmetics
+
+Rule: generate the garment, cut **only the garment**, and lay it on the one standard base
+(`art2/train/smudge-base/01_front.png`). Never ship a whole new otter wearing it.
+
+## 6. Scenario and setup
+
+- Team `team_NS4koAZ38jd7DenfZkU1nrk7`, project `proj_oodboJovrTNBNdbv4797yrFJ`, Pro plan
+  (5,000 credits a month, renews 28 Dec).
+- Network allow-list now has the Scenario CDN and the upload host, so files go both ways without
+  Dean moving them.
+- Prices seen: GPT Image 2.5 edit about 12 credits each (18 at 3840 wide); Hunyuan 3D multiview 160;
+  Meshy rig + one move 32; Smudge LoRA image about 3.
+- Spent on 28 Nov: about 350 credits on the 3D tests, about 140 on the 2D head-turn tries.
+
+## 7. Open questions for Dean
+
+1. OK to ship the 5/7 card size fix?
+2. Which scene look for the desktop pet (A, B or C)?
+3. Per-task credit limit for spending without asking?
+4. Second training pass on an expression sheet to fix his face in place?
+5. Poppy's ability design: adopt, change or park? (And the Inky rebalance.)
+6. The 66-page Grok PDF: attach it so it can be filed.
