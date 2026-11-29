@@ -229,7 +229,7 @@ Cards level from 1 to 10 (the repo's existing card max). Each level already adds
 <a id="quirks"></a>
 ## The quirk pool
 
-The first time a card is opened, it rolls **one** small quirk. It never changes, it shows on the back and it follows the card when it is traded. Quirks are small on purpose (a point or two, a few percent). A perfect copy is a trophy, and a plain copy is still a good card.
+The first time a card is opened, it rolls **one** small quirk. It never changes while the same player owns the copy, and it shows on the back. **Per-copy properties are cleared when an item is traded on Steam,** so a quirk does not follow the card to a new owner unless it is built as a Steam item tag (open, see `grok-reply-card-system.md`, answer 1). Otherwise the quirk resets on trade and the new owner's copy rolls its own when first opened. Quirks are small on purpose (a point or two, a few percent). A perfect copy is a trophy, and a plain copy is still a good card.
 
 Tier odds: **Common 55%, Uncommon 28%, Rare 14%, Mythic 3%.** Quirks cannot add a stat the card does not carry. A Speed or Luck quirk is re-rolled on cards without those stats. A Grudge quirk rolls its target group when the card is opened.
 
@@ -295,7 +295,7 @@ My first draft had the human card unlock when a hero reached level 10. Claude's 
 No disagreement. The stat changes below (Speed on 29 heroes, Luck on 12) apply to the character, so both forms get them.
 
 **With `docs/direction-cards.md`, section 5 (fixed sets, scarcity) and section 6 (Steam trading).**
-A question rather than a disagreement. In section 10 (quirks) I wrote that each copy rolls a quirk and that it travels with the card when it is traded. That means each copy is a slightly different item. I believe the Steam Inventory Service can hold per-item properties, but I have not confirmed it, so check before leaning on the idea. If it cannot, the quirk becomes a thing that exists only in the web game, and the trading story stays simple.
+A question rather than a disagreement. In section 10 (quirks) I first wrote that each copy rolls a quirk and that it travels with the card when it is traded. I have since read the Steamworks pages: per-copy properties are cleared on trade, so that line was wrong and is now fixed above. A quirk can survive a trade only as an item tag, which is still to be tested (`grok-reply-card-system.md`, answer 1). If it cannot, the quirk becomes a thing that exists only in the web game, and the trading story stays simple.
 
 **With `docs/smudge.md`.**
 Nothing in the ability text speaks as Smudge, so there is nothing to clash with his voice. I did not write any new Smudge lines.
