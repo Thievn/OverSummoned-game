@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smudge — Layered Cosmetics</title>
+<style>
+  :root{
+    --ink:#1b1714; --paper:#f4efe6; --line:#d9cfbe;
+    --teal:#2e7d87; --teal-dark:#1d5a63; --accent:#b4772e;
+    --panel:#fffdf9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 26px 14px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:21px;letter-spacing:-.01em}
+  header p{margin:5px 0 0;color:#6b5f52;font-size:13.5px;max-width:62ch}
+  .wrap{display:grid;grid-template-columns:minmax(320px,1fr) 340px;gap:26px;
+        padding:22px 26px 60px;align-items:start}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}}
+
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+         position:relative;overflow:hidden;aspect-ratio:1/1;max-width:620px;margin:0 auto;width:100%}
+  .stage.grid{background-image:
+      linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%);
+      background-size:26px 26px;background-position:0 0,0 13px,13px -13px,-13px 0}
+  .fig{position:absolute;inset:0}
+  .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+           image-rendering:auto;will-change:transform}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px}
+  .panel + .panel{margin-top:16px}
+  h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#7a6c5d}
+  .row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;
+         color:var(--ink);border-radius:7px;padding:6px 11px;transition:.12s}
+  button:hover{border-color:#b9ab97}
+  button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .sw{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid #fff;
+      box-shadow:0 0 0 1px var(--line)}
+  .sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--teal)}
+  label.chk{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
+  label.chk input{width:16px;height:16px;accent-color:var(--teal)}
+  .note{font-size:12.5px;color:#6b5f52;margin:10px 0 0}
+  .stackList{font-size:12.5px;color:#6b5f52;margin:8px 0 0;padding-left:18px}
+  .stackList li{margin:2px 0}
+  code{background:#f0ebe1;padding:1px 5px;border-radius:4px;font-size:12px}
+
+  /* ---- rig motion: transforms on the real layers, the way bones drive slots ---- */
+  .anim-idle .fig{animation:breathe 3.4s ease-in-out infinite}
+  .anim-idle .l-cloak{animation:sway 4.1s ease-in-out infinite;transform-origin:50% 26%}
+  .anim-idle .l-satchel{animation:bob 3.4s ease-in-out infinite;transform-origin:50% 30%}
+
+  .anim-walk .fig{animation:stride .62s ease-in-out infinite}
+  .anim-walk .l-cloak{animation:flap .62s ease-in-out infinite;transform-origin:50% 24%}
+  .anim-walk .l-satchel{animation:jostle .62s ease-in-out infinite;transform-origin:50% 28%}
+
+  .anim-cast .fig{animation:rise 2.2s ease-in-out infinite}
+  .anim-cast .l-cloak{animation:billow 2.2s ease-in-out infinite;transform-origin:50% 22%}
+
+  @keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-.5%) scaleY(1.012)}}
+  @keyframes sway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.7%)}}
+  @keyframes stride{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-1.4%) rotate(.7deg)}}
+  @keyframes flap{0%,100%{transform:rotate(-3deg) skewX(2deg)}50%{transform:rotate(3deg) skewX(-2deg)}}
+  @keyframes jostle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-1.6%) rotate(1deg)}}
+  @keyframes rise{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2.4%) scale(1.02)}}
+  @keyframes billow{0%,100%{transform:rotate(-2deg) scaleY(1)}50%{transform:rotate(2deg) scaleY(1.05)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Smudge — layered cosmetics</h1>
+  <p>Every piece is its own transparent PNG on one shared 1024&times;1024 canvas, stacked in slot order.
+     Nothing here is a baked illustration: change a slot and only that layer swaps.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage">
+      <div class="fig" id="fig"></div>
+    </div>
+    <p class="note" id="stackNote"></p>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>View</h2>
+      <div class="row" id="viewRow"></div>
+      <h2>Fur</h2>
+      <div class="row" id="bodyRow"></div>
+      <h2>Cloak</h2>
+      <div class="row" id="cloakRow"></div>
+      <h2>Colour</h2>
+      <div class="row" id="colourRow"></div>
+      <h2>Gear</h2>
+      <label class="chk"><input type="checkbox" id="cbLoin" checked> Loincloth</label>
+      <label class="chk"><input type="checkbox" id="cbBelt" checked> Leather belt</label>
+      <label class="chk"><input type="checkbox" id="cbSatchel" checked> Satchel</label>
+      <label class="chk"><input type="checkbox" id="cbVest"> Leather vest</label>
+      <label class="chk"><input type="checkbox" id="cbGrid"> Show transparency</label>
+    </div>
+
+    <div class="panel">
+      <h2>Movement sample</h2>
+      <div class="row" id="animRow"></div>
+      <p class="note">Each clip moves the layers independently — the cloak swings from the
+      shoulders, the pack lags behind the body. That is exactly what a bone does to a slot in
+      DragonBones: the art never changes, only its transform.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Slot order</h2>
+      <ol class="stackList" id="orderList"></ol>
+      <p class="note">Back view reorders two slots: the pack rides <em>over</em> the cloak,
+      because from behind the bag sits on top of the fabric.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const M = {
+  bodies: ["original","snow","leopard","demon","gold","void"],
+  cloaks: [["cloak_hoodup","Hood up"],["cloak_hooddown","Hood down"],["cape","Cape, no hood"],["none","None"]],
+  colours: ["teal","crimson","royal","forest","midnight","ash","amber"],
+  swatchHex: {teal:"#2e7d87",crimson:"#9e2b3a",royal:"#5b3a9e",forest:"#2f7a3d",
+              midnight:"#2b3f8c",ash:"#6e767c",amber:"#b4772e"}
+};
+const state = {view:"front", body:"original", cloak:"cloak_hoodup", colour:"teal",
+               loin:true, belt:true, satchel:true, vest:false, anim:"none"};
+
+const fig=document.getElementById("fig"), stage=document.getElementById("stage");
+
+function src(slot){
+  const v=state.view;
+  if(slot==="body") return v==="front" ? `layers/bodies/${state.body}.png` : `layers/back/body.png`;
+  if(slot==="cloak"){
+    if(state.cloak==="none") return null;
+    if(v==="back"){ // only the hooded cloak exists for the back so far
+      return state.colour==="teal" ? "layers/back/cloak_hoodup.png"
+                                   : `layers/swatches/cloak_hoodup_${state.colour}.png`;
+    }
+    return state.colour==="teal" ? `layers/front/${state.cloak}.png`
+                                 : `layers/swatches/${state.cloak}_${state.colour}.png`;
+  }
+  if(slot==="loincloth"){
+    if(v==="back") return "layers/back/loincloth.png";
+    return state.colour==="teal" ? "layers/front/loincloth.png"
+                                 : `layers/swatches/loincloth_${state.colour}.png`;
+  }
+  return `layers/${v}/${slot}.png`;
+}
+
+function order(){
+  const back = state.view==="back";
+  const o=[["body",true]];
+  o.push(["loincloth",state.loin]);
+  if(!back) o.push(["vest",state.vest]);
+  o.push(["belt",state.belt]);
+  if(back){ o.push(["cloak",state.cloak!=="none"]); o.push(["satchel",state.satchel]); }
+  else    { o.push(["satchel",state.satchel]); o.push(["cloak",state.cloak!=="none"]); }
+  return o.filter(([,on])=>on).map(([s])=>s);
+}
+
+function render(){
+  const slots=order();
+  fig.innerHTML="";
+  slots.forEach(s=>{
+    const u=src(s); if(!u) return;
+    const img=new Image(); img.src=u; img.alt=s; img.className="l-"+s;
+    img.onerror=()=>{img.style.display="none"};
+    fig.appendChild(img);
+  });
+  stage.className = "stage" + (state.anim==="none" ? "" : " anim-"+state.anim)
+                            + (document.getElementById("cbGrid").checked ? " grid" : "");
+  document.getElementById("orderList").innerHTML =
+    slots.map((s,i)=>`<li>${i+1}. ${s}</li>`).join("");
+  document.getElementById("stackNote").textContent =
+    `${slots.length} layers drawn, bottom to top: ${slots.join(" → ")}`;
+}
+
+function mkRow(el, items, get, set){
+  el.innerHTML="";
+  items.forEach(([val,label,style])=>{
+    const b=document.createElement("button");
+    if(style){ b.className="sw"; b.style.background=style; b.title=label; }
+    else b.textContent=label;
+    b.setAttribute("aria-pressed", String(get()===val));
+    b.onclick=()=>{ set(val); refreshAll(); };
+    el.appendChild(b);
+  });
+}
+
+function refreshAll(){
+  mkRow(document.getElementById("viewRow"), [["front","Front"],["back","Back"]],
+        ()=>state.view, v=>state.view=v);
+  mkRow(document.getElementById("bodyRow"), M.bodies.map(b=>[b,b[0].toUpperCase()+b.slice(1)]),
+        ()=>state.body, v=>state.body=v);
+  mkRow(document.getElementById("cloakRow"), M.cloaks,
+        ()=>state.cloak, v=>state.cloak=v);
+  mkRow(document.getElementById("colourRow"), M.colours.map(c=>[c,c,M.swatchHex[c]]),
+        ()=>state.colour, v=>state.colour=v);
+  mkRow(document.getElementById("animRow"),
+        [["none","Still"],["idle","Idle"],["walk","Walk"],["cast","Summon"]],
+        ()=>state.anim, v=>state.anim=v);
+  render();
+}
+
+["cbLoin","cbBelt","cbSatchel","cbVest","cbGrid"].forEach(id=>{
+  document.getElementById(id).addEventListener("change",e=>{
+    const k={cbLoin:"loin",cbBelt:"belt",cbSatchel:"satchel",cbVest:"vest"}[id];
+    if(k) state[k]=e.target.checked;
+    render();
+  });
+});
+refreshAll();
+</script>
+</body>
+</html>

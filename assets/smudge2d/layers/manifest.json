@@ -1,0 +1,74 @@
+{
+  "canvas": 1024,
+  "slots": [
+    {
+      "id": "body",
+      "z": 0
+    },
+    {
+      "id": "loincloth",
+      "z": 10
+    },
+    {
+      "id": "vest",
+      "z": 20
+    },
+    {
+      "id": "belt",
+      "z": 30
+    },
+    {
+      "id": "satchel",
+      "z": 40
+    },
+    {
+      "id": "cloak",
+      "z": 50
+    }
+  ],
+  "backSlots": [
+    {
+      "id": "body",
+      "z": 0
+    },
+    {
+      "id": "loincloth",
+      "z": 10
+    },
+    {
+      "id": "belt",
+      "z": 20
+    },
+    {
+      "id": "cloak",
+      "z": 30
+    },
+    {
+      "id": "satchel",
+      "z": 40
+    }
+  ],
+  "bodies": [
+    "original",
+    "snow",
+    "leopard",
+    "demon",
+    "gold",
+    "void"
+  ],
+  "cloaks": [
+    "cloak_hoodup",
+    "cloak_hooddown",
+    "cape",
+    "none"
+  ],
+  "colours": [
+    "teal",
+    "crimson",
+    "royal",
+    "forest",
+    "midnight",
+    "ash",
+    "amber"
+  ]
+}
