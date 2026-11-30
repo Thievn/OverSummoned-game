@@ -23,7 +23,9 @@ desktop pet syncing with the web game is the whole point.** Nothing is sold that
 - **Static site, no build step.** Files at the root are the site. `index.html` is the landing page,
   `play.html` the game, `admin.html` Dean's admin panel, `js/` and `css/` the code.
 - **Hosting:** Vercel project **thievns-den** (team thievns-projects). Do not create another project.
-  Pushing to `main` deploys the live site. `vercel.json` holds the security headers. Any new outside
+  Pushing to `main` should deploy the live site, but since 28 Nov 2026 pushes have not triggered a
+  deploy (the GitHub link in Vercel may need reconnecting). Until that's fixed, deploy by hand from
+  `main` with the Vercel tools and check the deployment is READY. `vercel.json` holds the security headers. Any new outside
   domain (an API, a CDN) must be added to the Content-Security-Policy there or it will be blocked.
 - **Database:** Supabase project `eresamyqxarlrdgudgrw`. SQL lives in `supabase/`, and
   `SUPABASE.md` gives the order. **Dean approves every database change before it is applied.**
