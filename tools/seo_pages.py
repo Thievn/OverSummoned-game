@@ -18,7 +18,7 @@ PAGES = {
  "index.html": dict(
    path="/", index=True,
    title="OverSummoned: a free idle card game with heroes from all of history",
-   desc="Collect hero cards from all of history, send them to work while you are away, and fight bosses with your best team. Free in your browser on phone or computer. Closed beta: sign up and get your invite by email.",
+   desc="Collect hero cards from all of history, send them to work while you are away, and fight bosses with your best team. Free in your browser on phone or computer. Closed beta opening soon: save your spot and get your access by email.",
    ogtitle="OverSummoned: collect heroes from all the wrong centuries",
    ogdesc="A free idle card game. Collect heroes from history, put them to work while you are away, and fight bosses. Plays in your browser on phone or computer.",
    crumbs=[("Home","/")]),

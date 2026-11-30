@@ -16,7 +16,7 @@ FAQ=[
 ("What do I need?",
  "A browser. Works on phone and computer."),
 ("Is the beta open?",
- "It is invite-only, and everyone who signs up gets an invite right away."),
+ "Not yet. The closed beta opens soon. Save your spot and Smudge will email you your way in when the doors open."),
 ("Does the desktop pet read my typing?",
  "No. It only counts key presses."),
 ("Is my progress saved?",

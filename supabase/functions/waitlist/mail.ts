@@ -81,6 +81,31 @@ export function ownerMail(email: string): Letter {
   };
 }
 
+// The closed beta list: sent when someone saves a spot on the landing page. No way in yet, just a hello.
+export function listMail(to: string): Letter {
+  return {
+    subject: 'Your spot is saved',
+    text: "Your spot is saved.\n\nSmudge here. I'm the apprentice who keeps summoning the wrong heroes, and I've written your name on the closed beta list. In ink, so it is staying.\n\nThe doors aren't open yet. I'm still tidying up after the last summoning, which went about as well as the others. When it's your turn, I'll send your way in to this address (" + to + ").\n\nUntil then, you can meet the heroes I've accidentally summoned so far: https://oversummoned.com/heroes\n\nSmudge\nhttps://oversummoned.com\n\nWasn't you? Ignore this and you won't hear from me again.",
+    html: frame({
+      pre: 'Smudge wrote your name on the list. Your way in comes when the doors open.', title: 'Your spot is saved.',
+      lines: [
+        "Smudge here. I'm the apprentice who keeps summoning the wrong heroes, and I've written your name on the closed beta list. In ink, so it is staying.",
+        "The doors aren't open yet. I'm still tidying up after the last summoning, which went about as well as the others. When it's your turn, I'll send your way in to this address (<b>" + esc(to) + '</b>).',
+        "Until then, you can meet the heroes I've accidentally summoned so far."],
+      button: ['Meet the heroes', SITE + '/heroes'],
+      small: "Wasn't you? Ignore this and you won't hear from me again.",
+    }),
+  };
+}
+
+export function listOwnerMail(email: string): Letter {
+  return {
+    subject: 'New name on the list: ' + email,
+    text: email + ' saved a spot for the closed beta. They have no access yet. Invite them from the Beta tab when you are ready: https://oversummoned.com/admin',
+    html: frame({ pre: 'A new name on the list.', title: 'New name on the list', lines: ['<b>' + esc(email) + '</b> saved a spot for the closed beta. They have no access yet.', 'Invite them from the Beta tab when you are ready.'], button: ['Open the Beta tab', SITE + '/admin'] }),
+  };
+}
+
 // A missing key or a failed send never breaks the request: it is reported, not thrown.
 export async function sendMail(to: string, l: Letter): Promise<boolean> {
   const key = Deno.env.get('RESEND_API_KEY');
