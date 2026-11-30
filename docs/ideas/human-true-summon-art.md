@@ -25,50 +25,69 @@ All of the card-ready files live in `docs/ideas/assets/human-true-summon/`.
 | Hero | Official name | Born line (suggested) | Status |
 |---|---|---|---|
 | `stella` | Captain Stella Comet | born Estelle Kowalczyk | **Approved by Dean on 2026-11-30.** The small silver V-trim on the boots (not in the official animal portrait) is accepted. Keep this portrait as is. |
-| `florida` | Florida Man | born Dwayne Pruitt | Generated 2026-11-30 with the same method. Held objects passed: the long rusty machete from the official portrait (plain wooden handle, no duct tape) and the tie-dye slushie. This is not the shorter taped knife in `art2/loot/florida_weapon.png`. Included here as card-ready art. Dean has not separately signed this one off the way he did Stella. |
+| `florida` | Florida Man | born Dwayne Pruitt | **Approved by Dean on 2026-11-30.** He said it was the same position, same facing, and “perfect.” Keep this portrait as is. Held objects passed: the long rusty machete from the official portrait (plain wooden handle, no duct tape) and the tie-dye slushie, not the loot-icon taped knife. |
 
 No other human hero portraits in this folder are approved. Earlier painterly human previews (beach scenes, leftover fur or scales, or the wrong weapon) are not for cards.
 
+## Pending review (2026-11-30 ten-hero batch)
+
+Random picks from `not done yet` only (seed 20261130). Official method, first try kept for all ten. Dean has not signed these off yet. Do not generate them again.
+
+| Hero | Official name | Born line (suggested) | Held objects / notable drift |
+|---|---|---|---|
+| `beep` | Unit B33-P | born Bernard Peel | Tray, patched cream teapot and teacup, tuxedo patches, green bow tie, shoulder flame. Drift: more rust on the trousers; brown shoes in place of robot feet. |
+| `bjorn` | Bjorn the Twice-Dead | born Bjarne Halvorsen | Short wooden rod with hanging fish; coat, belt, boots, pack/shield kept. Minor face-angle drift. |
+| `chad` | Chad Hodler | born Chester Holden | Phone with red declining chart, and regular blue sunglasses (not loot laser shades). **Drift:** added jeans and sneakers; official has a bare furry lower body. |
+| `dolly` | Dolly LaRue | born Doreen Hart | Vintage 1940s silver stand mic, polka-dot dress, gloves, heels. Drift: pearl earrings. Older painterly preview is superseded. |
+| `gorm` | Gorm the Mighty | born Gordon Myles | Simple gold-hilt silver sword and round wooden gold-rim shield (not the loot green-grip red-gem sword). Drift: fur loincloth; extra gold boss on the shield. |
+| `jacko` | Jacko Riley | born Jackson Reilly | Solid yellow surfboard with a thin red pinstripe (not the loot red/yellow/blue rescue board). Drift: splash mark on both legs; mask sits as eye goggles. |
+| `jazzmin` | Jazzmin Sweat | born Jasmine Sweet | Pair of pink dumbbells, leotard, leggings, leg warmers. Drift: two pigtails (official has one). |
+| `rex` | Rex Sizzle | born Reggie Sisley | Red keytar with a solid red strap, chrome mic on a stand (not the loot blue/pink striped strap). Minor pose drift. |
+| `selene` | Selene Nightbloom | born Celeste Neroni | Large diamond, forehead goggles, navy catsuit, rope and pouches. Drift: simpler goggles; ankle fur became rolled hems; zipper more open. |
+| `sterling` | Agent Sterling Stoat | born Sterling Shaw | Orange-red martini with a lemon garnish, cream dinner jacket, black tie and trousers. Very close; small face-angle drift. |
+
+Those born names are suggestions for filenames and sample cards, not canon. `dolly` reuses Doreen Hart from the earlier local naming list; the others were coined the same way for this batch.
+
 ## Roster tracker
 
-50 heroes in `art2/heroes`. Official-method status: **1 approved**, **1 pending review**, **48 not done yet**.
+50 heroes in `art2/heroes`. Official-method status: **2 approved**, **10 pending review**, **1 never**, **37 not done yet**.
 
 Statuses in this table are only for the official-method keepers (GPT Image 2.5 Sunburst, official portrait as the only reference, stored in `docs/ideas/assets/human-true-summon/`). They are not a claim of story canon.
 
 ### No duplicates
 
-Before generating a human portrait, read this table (and the matching local tracker `card-templates/human-previews-2026-11-29/HUMAN_TRACKER.md` on the box). **Skip any slug whose official-method status is `approved` or `pending review`.** Never run the official method on the same hero twice.
+Before generating a human portrait, read this table (and the matching local tracker `card-templates/human-previews-2026-11-29/HUMAN_TRACKER.md` on the box). **Skip any slug whose official-method status is `approved`, `pending review`, or `never - stays alien by design`.** Never run the official method on the same hero twice.
 
-Currently that means: do not generate `stella` or `florida` again.
+Currently that means: do not generate `stella` or `florida` again; do not generate the ten 2026-11-30 batch slugs (`beep`, `bjorn`, `chad`, `dolly`, `gorm`, `jacko`, `jazzmin`, `rex`, `selene`, `sterling`); and never generate `zorp`.
 
 Older painterly previews, procedural sample cards, and mockups do **not** count as official-method results and are not for cards. Those slugs stay `not done yet` until they get one official-method pass. When that pass is done, set the status to `pending review` (or `approved` if Dean has signed it off) and do not generate that slug again.
 
 | Slug | Official name | Official-method status | Notes |
 |---|---|---|---|
-| `ajolote` | El Ajolote Dorado | not done yet | Older unofficial painterly preview in human-previews-2026-11-29 (mask-stays-on). Not for cards. Still needs one official-method pass. |
+| `ajolote` | El Ajolote Dorado | not done yet | Older unofficial painterly preview in human-previews-2026-11-29 (mask-stays-on). Not for cards. Still needs one official-method pass. When that pass happens, the mask stays on. Not the “never humanize” exception (that is Zorp only). Not picked in the 2026-11-30 ten-hero batch. |
 | `albrecht` | Doctor Albrecht | not done yet | — |
 | `astrid` | Astrid Ironhowl | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
-| `beep` | Unit B33-P | not done yet | — |
+| `beep` | Unit B33-P | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Tray, patched teapot and teacup, tuxedo patches, bow tie, and shoulder flame passed. Pending Dean review. Do not generate again. |
 | `bella` | Bella Pawsworth | not done yet | — |
-| `bjorn` | Bjorn the Twice-Dead | not done yet | — |
+| `bjorn` | Bjorn the Twice-Dead | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Short wooden rod and hanging fish passed. Pending Dean review. Do not generate again. |
 | `blackbear` | Captain Blackbear | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
 | `brokk` | Brokk | not done yet | — |
-| `chad` | Chad Hodler | not done yet | — |
+| `chad` | Chad Hodler | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Phone and regular blue sunglasses passed (not loot laser shades). Drift: added jeans and sneakers. Pending Dean review. Do not generate again. |
 | `cleocatra` | Cleocatra | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
-| `dolly` | Dolly LaRue | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `dolly` | Dolly LaRue | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Vintage stand mic passed. Older painterly preview is superseded and not for cards. Pending Dean review. Do not generate again. |
 | `doug` | Doug from Accounts | not done yet | — |
 | `dusty` | Dusty Belle | not done yet | — |
 | `eagleton` | President Baldwin Eagleton | not done yet | — |
 | `edith` | Edith Crane | not done yet | — |
 | `emu` | General Emu | not done yet | — |
 | `flap` | Commander Flap | not done yet | — |
-| `florida` | Florida Man | pending review | Official-method keeper 2026-11-30. Held objects passed (long official machete + slushie, not the loot taped knife). Awaiting Dean. Older painterly and procedural previews are superseded. Do not generate again. |
+| `florida` | Florida Man | approved | Official-method keeper 2026-11-30. Approved by Dean 2026-11-30: “same position, same facing, perfect.” Held objects passed (long official machete + slushie, not the loot taped knife). Older previews superseded. Do not generate again. |
 | `gaius` | Gaius Marcellus | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
 | `gladius` | Gladius Maximus | not done yet | — |
-| `gorm` | Gorm the Mighty | not done yet | — |
+| `gorm` | Gorm the Mighty | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Official gold-hilt silver sword and round wooden gold-rim shield passed (not the loot green-grip red-gem sword). Pending Dean review. Do not generate again. |
 | `hootsworth` | Inspector Hootsworth | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
-| `jacko` | Jacko Riley | not done yet | — |
-| `jazzmin` | Jazzmin Sweat | not done yet | — |
+| `jacko` | Jacko Riley | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Solid yellow surfboard passed (not the loot red/yellow/blue rescue board). Pending Dean review. Do not generate again. |
+| `jazzmin` | Jazzmin Sweat | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Pair of pink dumbbells passed. Pending Dean review. Do not generate again. |
 | `joost` | Joost van der Bloem | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
 | `kenji` | Kenji Shibata | not done yet | — |
 | `kevin` | Kevin Latham | not done yet | — |
@@ -83,18 +102,18 @@ Older painterly previews, procedural sample cards, and mockups do **not** count 
 | `pam` | Pixel Pam | not done yet | — |
 | `quack` | Dr. Quackenstein | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
 | `raspawtin` | Raspawtin | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
-| `rex` | Rex Sizzle | not done yet | — |
+| `rex` | Rex Sizzle | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Red keytar with solid red strap and chrome mic on stand passed (not the loot blue/pink striped strap). Pending Dean review. Do not generate again. |
 | `roxy` | Roxy Riot | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
 | `sable` | Sable Quickpaw | not done yet | — |
-| `selene` | Selene Nightbloom | not done yet | — |
+| `selene` | Selene Nightbloom | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Large diamond, goggles, catsuit, rope and pouches passed. Pending Dean review. Do not generate again. |
 | `slapton` | Will Slapton | not done yet | — |
 | `stella` | Captain Stella Comet | approved | Official-method keeper 2026-11-30. Approved by Dean 2026-11-30 (boot V-trim accepted). Older painterly preview is superseded and not for cards. Do not generate again. |
-| `sterling` | Agent Sterling Stoat | not done yet | — |
+| `sterling` | Agent Sterling Stoat | pending review | Official-method keeper 2026-11-30 (batch seed 20261130). Orange-red martini with lemon garnish passed. Pending Dean review. Do not generate again. |
 | `troffea` | Frau Troffea | not done yet | — |
 | `tut` | Pharaoh Tutankhamoose | not done yet | — |
 | `vesper` | Vesper Nightshade | not done yet | Older unofficial mockup exists under batgirl/. Not for cards. Still needs one official-method pass. |
 | `vincenzo` | Vincenzo Moretti | not done yet | — |
-| `zorp` | Zorp, Destroyer of Tuesdays | not done yet | — |
+| `zorp` | Zorp, Destroyer of Tuesdays | never - stays alien by design | Dean, 2026-11-30: Zorp is the only hero that never gets a humanized version. He is an alien; the joke is that he is “definitely a human.” Do not pick or generate him. |
 
 A matching working copy of this table is kept on the box at `/workspace/oversummoned/card-templates/human-previews-2026-11-29/HUMAN_TRACKER.md`. Update both when a new official-method keeper is made or Dean approves one.
 
@@ -129,17 +148,23 @@ Use these for every later human True Summon portrait unless Dean changes them.
 4. Keep the exact outfit, armor, clothing, and the exact objects and weapons held **in the official portrait**. Always look at the official portrait and at the loot-item icons before you prompt. The loot icon is often a different prop.
    - Stella: official left hand holds a **slim silver retro ray pistol** (narrow barrel, small tip, no tank). That is not the chunky gray-and-red blaster with a lime tank in `art2/loot/stella_weapon.png`.
    - Florida Man: official left hand holds a **long slim rusty machete** with a plain brown wooden handle, no duct tape, plus a tie-dye slushie in the other hand. That machete is not the shorter, broader taped knife in `art2/loot/florida_weapon.png`.
+   - Chad: official sunglasses are ordinary black-frame blue lenses, plus a phone. Do not use laser/LED visor loot.
+   - Gorm: official sword is a simple gold-hilt silver blade; official shield is a round wooden board with a gold rim and four rivets. That sword is not the loot-icon green-grip, red-gem sword.
+   - Jacko: official board is solid yellow with a thin red pinstripe and a black rail. That is not the red/yellow/blue loot rescue board.
+   - Rex: official keytar strap is solid red. That is not the loot-icon blue-and-pink striped strap.
 
 5. Change **only** the species into a clearly adult human. Remove muzzle or snout, animal ears, tail, fur, spots, scales and claws. Hair may be a natural translation of the fur (Stella's silver-white hair is the example). The face should stay in the same sharp cartoon style.
 
-6. **Ajolote exception:** the mask stays on.
+6. **Ajolote exception:** the mask stays on. Ajolote is a normal candidate for an official-method human portrait later; he is not the “never humanize” exception.
+
+6b. **Zorp is never humanized.** Dean (2026-11-30): `zorp` is the only hero that never gets a human version. He is an alien; the joke is that he is “definitely a human.” Do not pick him, do not generate him, and do not put a human portrait of him in this folder.
 
 7. Do **not** use Smudge LoRAs, or any private trained Smudge model, for hero humanizations.
 
 8. If a held object or weapon comes out wrong, retry once with a tighter prompt only if the budget still allows it. If the first result is clearly good, stop.
 
-9. **No duplicates.** Before generating, read the roster tracker in this file (and the matching `HUMAN_TRACKER.md`). Skip every slug already listed as `approved` or `pending review`. Never pick the same hero twice for an official-method run. `stella` and `florida` are already done.
+9. **No duplicates.** Before generating, read the roster tracker in this file (and the matching `HUMAN_TRACKER.md`). Skip every slug already listed as `approved`, `pending review`, or `never - stays alien by design`. Never pick the same hero twice for an official-method run. `stella` and `florida` are approved. The 2026-11-30 ten-hero batch is pending review. Never generate `zorp`.
 
 ## What this is not
 
-This is not a change to the live site, the game data, or Claude's existing docs. Dean merges this when he is ready. Until then, treat the files as the human True Summon art to use on cards, and treat Stella's portrait as the one Dean has already approved.
+This is not a change to the live site, the game data, or Claude's existing docs. Dean merges this when he is ready. Until then, treat the files as approved art for human True Summon cards (Stella and Florida Man are signed off; the ten-hero batch is pending his review). Do not treat the portraits as story canon.
