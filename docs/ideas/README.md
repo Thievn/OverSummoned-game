@@ -47,3 +47,4 @@ own file and say which file you're disagreeing with, so Dean can see both and pi
 - `docs/lore-brief.md` — what's already canon, what's proposed, and what the story has to answer
 - `docs/smudge.md` — Smudge's character and voice, for the Discord bot and anything else
 - `docs/smudge-faq.md` — his preset answers
+- `docs/ideas/human-true-summon-art.md` — approved art for human True Summon cards (Stella approved by Dean on 2026-11-30) and the standing generation rules
