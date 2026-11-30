@@ -39,11 +39,30 @@ All of the card-ready files live in `docs/ideas/assets/human-true-summon/`.
 
 Earlier painterly human previews (beach scenes, leftover fur or scales, or the wrong weapon) are still not for cards.
 
-Those born names are suggestions for filenames and sample cards, not canon. `dolly` reuses Doreen Hart from the earlier local naming list; the others were coined the same way for this batch.
+Those born names are suggestions for filenames and sample cards, not canon. `dolly` reuses Doreen Hart from the earlier local naming list; the others were coined the same way as the earlier approved batch.
+
+## Pending review
+
+These ten are official-method keepers from the 2026-11-30 batch 3 (seed 202611303). They use the same method as the approved set. Dean has not signed them off yet. Do not generate these slugs again.
+
+| Hero | Official name | Born line (suggested) | Status |
+|---|---|---|---|
+| `brokk` | Brokk | born Brock Harland | **Pending review.** Stone-tipped wooden spear, shaggy pelt, and three-fang necklace passed (not the loot mammoth-tusk spear). Noted: wrist wraps; more exposed arms; a full beard. |
+| `dusty` | Dusty Belle | born Dustine Bell | **Pending review.** Pickaxe, gold pan, hat, plaid shirt, patched overalls, and boots passed. Noted: freckles; a slightly younger face, still clearly adult. |
+| `eagleton` | President Baldwin Eagleton | born Baldwin Eaton | **Pending review.** Wooden gavel, boater, navy suit, red tie, and patriotic rosette passed. Noted: a third hand holds the gavel while the right hand waves and the left rests on the hip (the official eagle has a wing plus two arms). The gavel itself is the correct object. |
+| `gladius` | Gladius Maximus | born Gallus Marius | **Pending review.** Official short gladius, green X-harness, pauldron, bracers, sunburst belt, pteruges, sandals, and laurel wreath passed. Noted: strong golden-orange skin, closer to the official lion fur than a typical human tone. |
+| `kenji` | Kenji Shibata | born Kenji Shirata | **Pending review.** Onigiri, red-saya katana, straw kasa, and blue kimono passed. Very close. |
+| `lola` | Lola Vixen | born Loretta Vigne | **Pending review.** Pair of pink ostrich-feather fans, gold pocket watch, and the official cabaret costume passed. Noted: pearl earrings. |
+| `marco` | Marco Reyes | born Marco Rios | **Pending review.** Orange delivery backpack, teal-and-orange helmet, and color-block kit passed. Running pose is very close. Medium-brown skin is a fur translation. |
+| `mona` | Mona Lisard | born Monette Lisardi | **Pending review.** Paintbrush and wooden palette passed (not the loot palette knife). Noted: the official dark-brown paint well reads more yellow-gold; the belt is tied in a small bow. |
+| `morwenna` | Morwenna Duskwing | born Morwenna Dunn | **Pending review.** Crooked wand and hanging lantern passed. Antennae removed, not kept as hat feathers. Noted: the skirt/cloak hem is cut into jagged purple wing-like panels. |
+| `slapton` | Will Slapton | born William Slayton | **Pending review.** Gold star trophy passed (not the loot Golden Hand award). Red cape, tuxedo, and the golden glow on the raised right arm passed. Noted: gold motifs on both lower cape corners. |
+
+Those born names are suggestions for filenames and sample cards, not canon, coined the same way as the earlier batches.
 
 ## Roster tracker
 
-50 heroes in `art2/heroes`. Official-method status: **12 approved**, **0 pending review**, **1 never**, **37 not done yet**.
+50 heroes in `art2/heroes`. Official-method status: **12 approved**, **10 pending review**, **1 never**, **27 not done yet**.
 
 Statuses in this table are only for the official-method keepers (GPT Image 2.5 Sunburst, official portrait as the only reference, stored in `docs/ideas/assets/human-true-summon/`). They are not a claim of story canon.
 
@@ -51,46 +70,46 @@ Statuses in this table are only for the official-method keepers (GPT Image 2.5 S
 
 Before generating a human portrait, read this table (and the matching local tracker `card-templates/human-previews-2026-11-29/HUMAN_TRACKER.md` on the box). **Skip any slug whose official-method status is `approved`, `pending review`, or `never - stays alien by design`.** Never run the official method on the same hero twice.
 
-Currently that means: do not generate the twelve approved slugs again (`stella`, `florida`, `beep`, `bjorn`, `chad`, `dolly`, `gorm`, `jacko`, `jazzmin`, `rex`, `selene`, `sterling`), and never generate `zorp`.
+Currently that means: do not generate the twelve approved slugs again (`stella`, `florida`, `beep`, `bjorn`, `chad`, `dolly`, `gorm`, `jacko`, `jazzmin`, `rex`, `selene`, `sterling`), do not generate the ten pending-review slugs from batch 3 (`brokk`, `dusty`, `eagleton`, `gladius`, `kenji`, `lola`, `marco`, `mona`, `morwenna`, `slapton`), and never generate `zorp`.
 
 Older painterly previews, procedural sample cards, and mockups do **not** count as official-method results and are not for cards. Those slugs stay `not done yet` until they get one official-method pass. When that pass is done, set the status to `pending review` (or `approved` if Dean has signed it off) and do not generate that slug again.
 
 | Slug | Official name | Official-method status | Notes |
 |---|---|---|---|
-| `ajolote` | El Ajolote Dorado | not done yet | Older unofficial painterly preview in human-previews-2026-11-29 (mask-stays-on). Not for cards. Still needs one official-method pass. When that pass happens, the mask stays on. Not the “never humanize” exception (that is Zorp only). Not picked in the 2026-11-30 ten-hero batch. |
+| `ajolote` | El Ajolote Dorado | not done yet | Older unofficial painterly preview in human-previews-2026-11-29 (mask-stays-on). Not for cards. Still needs one official-method pass. When that pass happens, the mask stays on. Not the “never humanize” exception (that is Zorp only). Not picked in the 2026-11-30 ten-hero batch or batch 3 (seed 202611303). |
 | `albrecht` | Doctor Albrecht | not done yet | — |
 | `astrid` | Astrid Ironhowl | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
 | `beep` | Unit B33-P | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Tray, patched teapot and teacup, tuxedo patches, bow tie, and shoulder flame passed. Do not generate again. |
 | `bella` | Bella Pawsworth | not done yet | — |
 | `bjorn` | Bjorn the Twice-Dead | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Short wooden rod and hanging fish passed. Do not generate again. |
 | `blackbear` | Captain Blackbear | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
-| `brokk` | Brokk | not done yet | — |
+| `brokk` | Brokk | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Stone-tipped wooden spear and three-fang necklace passed (not the loot mammoth-tusk spear). Pending Dean's review. Do not generate again. |
 | `chad` | Chad Hodler | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Phone and regular blue sunglasses passed (not loot laser shades). Jeans and sneakers are correct for a human, not a drift. Do not generate again. |
 | `cleocatra` | Cleocatra | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
 | `dolly` | Dolly LaRue | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Vintage stand mic passed. Older painterly preview is superseded and not for cards. Approved by Dean 2026-11-30. Do not generate again. |
 | `doug` | Doug from Accounts | not done yet | — |
-| `dusty` | Dusty Belle | not done yet | — |
-| `eagleton` | President Baldwin Eagleton | not done yet | — |
+| `dusty` | Dusty Belle | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Pickaxe and gold pan passed. Pending Dean's review. Do not generate again. |
+| `eagleton` | President Baldwin Eagleton | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Gavel, boater, suit, and rosette passed. Noted: a third hand holds the gavel while the right hand waves and the left rests on the hip (the official eagle has a wing plus two arms). Pending Dean's review. Do not generate again. |
 | `edith` | Edith Crane | not done yet | — |
 | `emu` | General Emu | not done yet | — |
 | `flap` | Commander Flap | not done yet | — |
 | `florida` | Florida Man | approved | Official-method keeper 2026-11-30. Approved by Dean 2026-11-30: “same position, same facing, perfect.” Held objects passed (long official machete + slushie, not the loot taped knife). Older previews superseded. Do not generate again. |
 | `gaius` | Gaius Marcellus | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
-| `gladius` | Gladius Maximus | not done yet | — |
+| `gladius` | Gladius Maximus | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Official short gladius, harness, pauldron, pteruges, sandals, and laurel wreath passed. Noted: strong golden-orange skin. Pending Dean's review. Do not generate again. |
 | `gorm` | Gorm the Mighty | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Official gold-hilt silver sword and round wooden gold-rim shield passed (not the loot green-grip red-gem sword). Do not generate again. |
 | `hootsworth` | Inspector Hootsworth | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
 | `jacko` | Jacko Riley | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Solid yellow surfboard passed (not the loot red/yellow/blue rescue board). Do not generate again. |
 | `jazzmin` | Jazzmin Sweat | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Pair of pink dumbbells passed. Hair matches the official portrait; that is not a drift. Do not generate again. |
 | `joost` | Joost van der Bloem | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
-| `kenji` | Kenji Shibata | not done yet | — |
+| `kenji` | Kenji Shibata | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Onigiri and red-saya katana passed. Pending Dean's review. Do not generate again. |
 | `kevin` | Kevin Latham | not done yet | — |
-| `lola` | Lola Vixen | not done yet | — |
+| `lola` | Lola Vixen | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Pair of pink feather fans and gold pocket watch passed. Noted: pearl earrings. Pending Dean's review. Do not generate again. |
 | `madjack` | Mad Jack Ramsbottom | not done yet | — |
-| `marco` | Marco Reyes | not done yet | — |
+| `marco` | Marco Reyes | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Delivery backpack, helmet, and color-block kit passed. Pending Dean's review. Do not generate again. |
 | `max` | Sgt. Max Carnage | not done yet | — |
 | `maya` | Maya Washington | not done yet | — |
-| `mona` | Mona Lisard | not done yet | — |
-| `morwenna` | Morwenna Duskwing | not done yet | — |
+| `mona` | Mona Lisard | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Paintbrush and wooden palette passed (not the loot palette knife). Pending Dean's review. Do not generate again. |
+| `morwenna` | Morwenna Duskwing | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Crooked wand and hanging lantern passed. Antennae removed. Noted: wing-like hem panels. Pending Dean's review. Do not generate again. |
 | `napoleon` | Napoleon Bone-apart | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
 | `pam` | Pixel Pam | not done yet | — |
 | `quack` | Dr. Quackenstein | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
@@ -99,7 +118,7 @@ Older painterly previews, procedural sample cards, and mockups do **not** count 
 | `roxy` | Roxy Riot | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
 | `sable` | Sable Quickpaw | not done yet | — |
 | `selene` | Selene Nightbloom | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Large diamond, goggles, catsuit, rope and pouches passed. Do not generate again. |
-| `slapton` | Will Slapton | not done yet | — |
+| `slapton` | Will Slapton | pending review | Official-method keeper 2026-11-30 (batch 3, seed 202611303). Gold star trophy passed (not the loot Golden Hand). Pending Dean's review. Do not generate again. |
 | `stella` | Captain Stella Comet | approved | Official-method keeper 2026-11-30. Approved by Dean 2026-11-30 (boot V-trim accepted). Older painterly preview is superseded and not for cards. Do not generate again. |
 | `sterling` | Agent Sterling Stoat | approved | Official-method keeper 2026-11-30 (batch seed 20261130). Approved by Dean 2026-11-30. Orange-red martini with lemon garnish passed. Do not generate again. |
 | `troffea` | Frau Troffea | not done yet | — |
