@@ -29,6 +29,75 @@ All of the card-ready files live in `docs/ideas/assets/human-true-summon/`.
 
 No other human hero portraits in this folder are approved. Earlier painterly human previews (beach scenes, leftover fur or scales, or the wrong weapon) are not for cards.
 
+## Roster tracker
+
+50 heroes in `art2/heroes`. Official-method status: **1 approved**, **1 pending review**, **48 not done yet**.
+
+Statuses in this table are only for the official-method keepers (GPT Image 2.5 Sunburst, official portrait as the only reference, stored in `docs/ideas/assets/human-true-summon/`). They are not a claim of story canon.
+
+### No duplicates
+
+Before generating a human portrait, read this table (and the matching local tracker `card-templates/human-previews-2026-11-29/HUMAN_TRACKER.md` on the box). **Skip any slug whose official-method status is `approved` or `pending review`.** Never run the official method on the same hero twice.
+
+Currently that means: do not generate `stella` or `florida` again.
+
+Older painterly previews, procedural sample cards, and mockups do **not** count as official-method results and are not for cards. Those slugs stay `not done yet` until they get one official-method pass. When that pass is done, set the status to `pending review` (or `approved` if Dean has signed it off) and do not generate that slug again.
+
+| Slug | Official name | Official-method status | Notes |
+|---|---|---|---|
+| `ajolote` | El Ajolote Dorado | not done yet | Older unofficial painterly preview in human-previews-2026-11-29 (mask-stays-on). Not for cards. Still needs one official-method pass. |
+| `albrecht` | Doctor Albrecht | not done yet | — |
+| `astrid` | Astrid Ironhowl | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `beep` | Unit B33-P | not done yet | — |
+| `bella` | Bella Pawsworth | not done yet | — |
+| `bjorn` | Bjorn the Twice-Dead | not done yet | — |
+| `blackbear` | Captain Blackbear | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
+| `brokk` | Brokk | not done yet | — |
+| `chad` | Chad Hodler | not done yet | — |
+| `cleocatra` | Cleocatra | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
+| `dolly` | Dolly LaRue | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `doug` | Doug from Accounts | not done yet | — |
+| `dusty` | Dusty Belle | not done yet | — |
+| `eagleton` | President Baldwin Eagleton | not done yet | — |
+| `edith` | Edith Crane | not done yet | — |
+| `emu` | General Emu | not done yet | — |
+| `flap` | Commander Flap | not done yet | — |
+| `florida` | Florida Man | pending review | Official-method keeper 2026-11-30. Held objects passed (long official machete + slushie, not the loot taped knife). Awaiting Dean. Older painterly and procedural previews are superseded. Do not generate again. |
+| `gaius` | Gaius Marcellus | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `gladius` | Gladius Maximus | not done yet | — |
+| `gorm` | Gorm the Mighty | not done yet | — |
+| `hootsworth` | Inspector Hootsworth | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `jacko` | Jacko Riley | not done yet | — |
+| `jazzmin` | Jazzmin Sweat | not done yet | — |
+| `joost` | Joost van der Bloem | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `kenji` | Kenji Shibata | not done yet | — |
+| `kevin` | Kevin Latham | not done yet | — |
+| `lola` | Lola Vixen | not done yet | — |
+| `madjack` | Mad Jack Ramsbottom | not done yet | — |
+| `marco` | Marco Reyes | not done yet | — |
+| `max` | Sgt. Max Carnage | not done yet | — |
+| `maya` | Maya Washington | not done yet | — |
+| `mona` | Mona Lisard | not done yet | — |
+| `morwenna` | Morwenna Duskwing | not done yet | — |
+| `napoleon` | Napoleon Bone-apart | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `pam` | Pixel Pam | not done yet | — |
+| `quack` | Dr. Quackenstein | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
+| `raspawtin` | Raspawtin | not done yet | Older unofficial painterly preview in human-previews-2026-11-29. Not for cards. Still needs one official-method pass. |
+| `rex` | Rex Sizzle | not done yet | — |
+| `roxy` | Roxy Riot | not done yet | Older unofficial procedural sample card exists. Not for cards. Still needs one official-method pass. |
+| `sable` | Sable Quickpaw | not done yet | — |
+| `selene` | Selene Nightbloom | not done yet | — |
+| `slapton` | Will Slapton | not done yet | — |
+| `stella` | Captain Stella Comet | approved | Official-method keeper 2026-11-30. Approved by Dean 2026-11-30 (boot V-trim accepted). Older painterly preview is superseded and not for cards. Do not generate again. |
+| `sterling` | Agent Sterling Stoat | not done yet | — |
+| `troffea` | Frau Troffea | not done yet | — |
+| `tut` | Pharaoh Tutankhamoose | not done yet | — |
+| `vesper` | Vesper Nightshade | not done yet | Older unofficial mockup exists under batgirl/. Not for cards. Still needs one official-method pass. |
+| `vincenzo` | Vincenzo Moretti | not done yet | — |
+| `zorp` | Zorp, Destroyer of Tuesdays | not done yet | — |
+
+A matching working copy of this table is kept on the box at `/workspace/oversummoned/card-templates/human-previews-2026-11-29/HUMAN_TRACKER.md`. Update both when a new official-method keeper is made or Dean approves one.
+
 ## How to use them on cards
 
 Card canvas is **1500 x 2100 px**, 5:7, standard TCG size (2.5 x 3.5 in at 600 dpi). Dean decided that size on 28 Nov; it is also what Claude pinned in `docs/card-system.md`.
@@ -68,6 +137,8 @@ Use these for every later human True Summon portrait unless Dean changes them.
 7. Do **not** use Smudge LoRAs, or any private trained Smudge model, for hero humanizations.
 
 8. If a held object or weapon comes out wrong, retry once with a tighter prompt only if the budget still allows it. If the first result is clearly good, stop.
+
+9. **No duplicates.** Before generating, read the roster tracker in this file (and the matching `HUMAN_TRACKER.md`). Skip every slug already listed as `approved` or `pending review`. Never pick the same hero twice for an official-method run. `stella` and `florida` are already done.
 
 ## What this is not
 
