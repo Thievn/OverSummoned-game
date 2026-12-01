@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>The Fortune Engine · OverSummoned (design mockup)</title>
+<meta name="description" content="The Fortune Engine: Smudge's cursed slot machine. A gold sink mockup for OverSummoned. No real money.">
+<meta name="theme-color" content="#0b0f10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/coin.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="shake">
+  <canvas id="fx"></canvas>
+  <div id="app">
+    <header id="top">
+      <div class="pill jackpot"><span class="lbl">Engine Pot</span><span id="pot" class="val">25,000</span></div>
+      <h1 class="title"><small>The</small> Fortune Engine</h1>
+      <div class="topbtns">
+        <button id="bagBtn" class="icon" aria-label="Loot bag">🎒<span id="bagCount" class="badge">0</span></button>
+        <button id="muteBtn" class="icon" aria-label="Sound on or off">🔊</button>
+        <button id="infoBtn" class="icon" aria-label="Odds and paytable">i</button>
+      </div>
+    </header>
+
+    <aside id="left">
+      <div id="lootPanel" class="panel">
+        <h3>Loot bag</h3>
+        <ul id="lootList"><li class="empty">Empty. Smudge checked twice.</li></ul>
+      </div>
+    </aside>
+
+    <main id="mid">
+      <div id="cabinetAnchor"><div id="winLabel"></div></div>
+    </main>
+
+    <section id="crew">
+      <div id="smudgeAnchor"></div>
+      <div id="bubble" class="bubble">Pull the lever! I'd do it myself, but my paws are too short.</div>
+      <div id="leverAnchor"></div>
+    </section>
+
+    <footer id="bar">
+      <div class="stat"><span class="lbl">Gold</span><span id="balance" class="val">5,000</span></div>
+      <div class="betbox">
+        <button id="betDown" class="step" aria-label="Less gold">−</button>
+        <div class="betread"><span class="lbl">Bet</span><span id="betVal" class="val">200</span><span id="linesVal" class="sub">20 lines</span></div>
+        <button id="betUp" class="step" aria-label="More gold">+</button>
+      </div>
+      <input id="betSlider" type="range" min="0" max="8" step="1" value="5" aria-label="Bet slider">
+      <button id="spinBtn" aria-label="Spin"><span class="ring"></span><span class="txt">SPIN</span></button>
+      <div class="side">
+        <button id="maxBtn" class="small">Max<br>bet</button>
+        <button id="autoBtn" class="small">Auto</button>
+      </div>
+      <div class="stat win"><span class="lbl">Win</span><span id="winVal" class="val">0</span></div>
+    </footer>
+  </div>
+
+  <div id="banner" class="banner"><div class="b1"></div><div class="b2"></div></div>
+  <div id="toast" class="toast"></div>
+  <button id="leverHit" aria-label="Pull the lever"></button>
+  <div class="tag">Design mockup</div>
+</div>
+
+<!-- Bonus: pick a chest -->
+<div id="bonus" class="modal" hidden>
+  <div class="sheet bonus-sheet">
+    <h2>Smudge found <em>Rift Crates</em></h2>
+    <p class="hint">Pick one crate. The other two will taunt you.</p>
+    <div class="chests">
+      <button class="chest" data-i="0"><img src="assets/loot/x_crate.webp" alt="Rift Crate 1"><span class="prize"></span></button>
+      <button class="chest" data-i="1"><img src="assets/loot/x_crate.webp" alt="Rift Crate 2"><span class="prize"></span></button>
+      <button class="chest" data-i="2"><img src="assets/loot/x_crate.webp" alt="Rift Crate 3"><span class="prize"></span></button>
+    </div>
+    <button id="bonusDone" class="gold-btn" hidden>Stuff it in the bag</button>
+  </div>
+</div>
+
+<!-- Info / odds / paytable -->
+<div id="info" class="modal" hidden>
+  <div class="sheet info-sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2>How the Fortune Engine works</h2>
+    <p>Smudge dragged this cursed contraption out of the junk pile. Feed it <b>gold you earned in the game</b> and it spits out loot. <b>No real money ever goes in.</b> Prizes are gold and the same loot you already find in the game, never hero cards.</p>
+    <ul class="rules">
+      <li><b>More gold lights more lines.</b> 10 gold lights 1 line. 200 gold lights all 20, including the V, zigzag, cross and diagonal lines. Bigger bets after that raise the gold per line.</li>
+      <li>Wins pay left to right on a lit line, 3 or more in a row. Each win also drops that symbol's loot item.</li>
+      <li><b>Smudge is wild.</b> He stands in for every symbol except Rift Crates. Five Smudges pays the most of all.</li>
+      <li><b>3 or more Rift Crates anywhere</b> start the bonus: pick one of three crates.</li>
+      <li><b>5 Golden Otters on a lit line</b> win the Engine Pot. All 20 lines lit wins the whole pot; fewer lines win a share.</li>
+    </ul>
+    <h3>Odds (from 2 million test spins)</h3>
+    <table class="odds">
+      <tr><th></th><th>1 line (10 gold)</th><th>20 lines (200 gold)</th></tr>
+      <tr><td>Any win</td><td id="o1w">1 in 22</td><td id="o20w">2 in 5</td></tr>
+      <tr><td>Rift Crate bonus</td><td colspan="2">about 1 in 67 spins</td></tr>
+      <tr><td>Engine Pot</td><td>about 1 in 670,000</td><td>about 1 in 48,000</td></tr>
+      <tr><td>Gold back</td><td colspan="2">about 87 of every 100 gold comes back. The Engine eats the rest. It's a gold sink.</td></tr>
+    </table>
+    <h3>Paytable <small>(times the gold per line)</small></h3>
+    <div id="paytable" class="paytable"></div>
+    <h3>The 20 lines</h3>
+    <div id="lineGrid" class="linegrid"></div>
+    <h3>Rift Crate bonus prizes</h3>
+    <div id="bonusTable" class="bonustable"></div>
+    <div class="demo">
+      <h3>Mockup preview buttons</h3>
+      <p>Rig the next spin so you can see every animation. Not in the real game.</p>
+      <button class="gold-btn sm" data-force="big">Big win</button>
+      <button class="gold-btn sm" data-force="bonus">Crate bonus</button>
+      <button class="gold-btn sm" data-force="jackpot">Jackpot</button>
+      <button class="gold-btn sm" data-force="lose">A loss</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile loot bag -->
+<div id="bag" class="modal" hidden>
+  <div class="sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2>Loot bag</h2>
+    <ul id="lootList2"></ul>
+  </div>
+</div>
+
+<script src="vendor/pixi.min.js"></script>
+<script src="vendor/dragonBones.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
