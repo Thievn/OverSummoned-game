@@ -1,0 +1,92 @@
+{
+ "name": "FortuneEngine",
+ "imagePath": "FortuneEngine_tex.png",
+ "width": 2048,
+ "height": 1024,
+ "SubTexture": [
+  {
+   "name": "coin_burst",
+   "x": 0,
+   "y": 0,
+   "width": 400,
+   "height": 426
+  },
+  {
+   "name": "rune_circle",
+   "x": 402,
+   "y": 0,
+   "width": 420,
+   "height": 413
+  },
+  {
+   "name": "lever_plate",
+   "x": 824,
+   "y": 0,
+   "width": 156,
+   "height": 394
+  },
+  {
+   "name": "smudge_cheer",
+   "x": 982,
+   "y": 0,
+   "width": 370,
+   "height": 350
+  },
+  {
+   "name": "smudge_grumpy",
+   "x": 1354,
+   "y": 0,
+   "width": 290,
+   "height": 335
+  },
+  {
+   "name": "lever_arm",
+   "x": 1646,
+   "y": 0,
+   "width": 131,
+   "height": 334
+  },
+  {
+   "name": "smudge_idle",
+   "x": 1779,
+   "y": 0,
+   "width": 241,
+   "height": 330
+  },
+  {
+   "name": "glow_teal",
+   "x": 0,
+   "y": 428,
+   "width": 256,
+   "height": 256
+  },
+  {
+   "name": "glow_gold",
+   "x": 258,
+   "y": 428,
+   "width": 256,
+   "height": 256
+  },
+  {
+   "name": "lever_hub",
+   "x": 516,
+   "y": 428,
+   "width": 97,
+   "height": 109
+  },
+  {
+   "name": "sparkle",
+   "x": 615,
+   "y": 428,
+   "width": 96,
+   "height": 96
+  },
+  {
+   "name": "coin",
+   "x": 713,
+   "y": 428,
+   "width": 64,
+   "height": 64
+  }
+ ]
+}

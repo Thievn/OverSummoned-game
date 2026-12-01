@@ -13,3 +13,6 @@ desktop
 desktop-fable
 art2
 rules/*.py
+
+# Prototypes are previewed on their own Vercel projects, never on the live site.
+prototypes
