@@ -1,0 +1,162 @@
+{
+ "name": "smudge_sit",
+ "imagePath": "smudge_sit_tex.png",
+ "width": 4096,
+ "height": 2048,
+ "SubTexture": [
+  {
+   "name": "tail",
+   "x": 943,
+   "y": 926,
+   "width": 423,
+   "height": 243
+  },
+  {
+   "name": "legs",
+   "x": 0,
+   "y": 926,
+   "width": 647,
+   "height": 381
+  },
+  {
+   "name": "head_neutral",
+   "x": 1047,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "head_blink",
+   "x": 1371,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "head_focus",
+   "x": 1695,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "head_tongue",
+   "x": 2019,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "head_happy",
+   "x": 2343,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "head_surprised",
+   "x": 2667,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "head_sleepy",
+   "x": 2991,
+   "y": 0,
+   "width": 322,
+   "height": 438
+  },
+  {
+   "name": "torso",
+   "x": 0,
+   "y": 0,
+   "width": 794,
+   "height": 924
+  },
+  {
+   "name": "book",
+   "x": 1474,
+   "y": 926,
+   "width": 430,
+   "height": 163
+  },
+  {
+   "name": "arm_raised",
+   "x": 649,
+   "y": 926,
+   "width": 292,
+   "height": 350
+  },
+  {
+   "name": "stamp_raised",
+   "x": 1368,
+   "y": 926,
+   "width": 104,
+   "height": 206
+  },
+  {
+   "name": "arm_mid",
+   "x": 3315,
+   "y": 0,
+   "width": 315,
+   "height": 388
+  },
+  {
+   "name": "arm_lean",
+   "x": 796,
+   "y": 0,
+   "width": 249,
+   "height": 745
+  },
+  {
+   "name": "cloak_over",
+   "x": 2808,
+   "y": 926,
+   "width": 145,
+   "height": 114
+  },
+  {
+   "name": "mark_moon",
+   "x": 2205,
+   "y": 926,
+   "width": 150,
+   "height": 148
+  },
+  {
+   "name": "mark_otter",
+   "x": 2357,
+   "y": 926,
+   "width": 148,
+   "height": 148
+  },
+  {
+   "name": "mark_paw",
+   "x": 1906,
+   "y": 926,
+   "width": 149,
+   "height": 149
+  },
+  {
+   "name": "mark_star",
+   "x": 2507,
+   "y": 926,
+   "width": 148,
+   "height": 148
+  },
+  {
+   "name": "mark_sun",
+   "x": 2657,
+   "y": 926,
+   "width": 149,
+   "height": 148
+  },
+  {
+   "name": "mark_swirl",
+   "x": 2057,
+   "y": 926,
+   "width": 146,
+   "height": 149
+  }
+ ]
+}

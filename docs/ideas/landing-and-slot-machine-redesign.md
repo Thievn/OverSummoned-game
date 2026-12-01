@@ -4,7 +4,7 @@ Status: discussed with Dean (he asked for this brief so Poppy can rebuild both)
 
 # Brief for Poppy: landing page and slot machine in the new dark look
 
-Dean approves before anything goes live. The DragonBones rig files below are on Dean's PC, not in this repo yet; ask him for them or for them to be added to `art2/`.
+Dean approves before anything goes live. The DragonBones rig files below are also in this repo at `art2/smudge-sit-rig/` (DragonBones files, stamp marks, the working preview and its README).
 
 ## Update: the sitting Smudge rig is done
 
