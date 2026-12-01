@@ -64,15 +64,20 @@ def build(hid, frame, plate, panel, wtop):
     hero = hero.resize((int(hero.width * sc), int(hero.height * sc)), Image.LANCZOS)
     x = (W - hero.width) // 2
     y = py0 - 6 - hero.height
+    pad = 60  # transparent margin so the glow can fade out instead of stopping at a hard box
+    padded = Image.new('RGBA', (hero.width + 2 * pad, hero.height + 2 * pad), (0, 0, 0, 0))
+    padded.alpha_composite(hero, (pad, pad))
     # soft contact shadow on the floor of the window
     sh = Image.new('RGBA', card.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).ellipse([W / 2 - hero.width * 0.38, py0 - 26, W / 2 + hero.width * 0.38, py0 + 4], fill=(0, 0, 0, 170))
     card.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
     # faint rim glow in the rarity colour behind the hero
-    a = hero.getchannel('A').filter(ImageFilter.GaussianBlur(14))
-    glow = Image.new('RGBA', hero.size, rc)
+    a = padded.getchannel('A').filter(ImageFilter.GaussianBlur(14))
+    glow = Image.new('RGBA', padded.size, rc)
     glow.putalpha(a.point(lambda v: int(v * 0.55)))
-    card.alpha_composite(glow, (x, y))
+    gl = Image.new('RGBA', card.size, (0, 0, 0, 0))
+    gl.paste(glow, (x - pad, y - pad), glow)
+    card.alpha_composite(gl)
     card.alpha_composite(hero, (x, y))
 
     d = ImageDraw.Draw(card)
