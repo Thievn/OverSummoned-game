@@ -124,7 +124,26 @@ activity (dock and water for fishing, a safe with a pop-up for lock-picking, dig
 sizes (small: no scene; medium: the near layer; large: the full scene). Still open: which scene look
 (option A, B or C).
 
-### 3D (shelved)
+### 3D: back on (2 Dec)
+
+Dean wants a 3D Smudge and is looking at Unity for the Steam/PC game (web site stays, same Supabase
+account). No paid 3D artist. Approach: **one bare Smudge, rigged once; cloak, hats and every
+cosmetic are separate meshes on the same skeleton.**
+
+- Done 2 Dec: the bare Hunyuan body (`asset_r8XgfHu2JqrVdNrkvCuGxy8D`) cleaned (seams merged,
+  300k to 60k triangles, centred), given a 26-bone skeleton with Unity humanoid names plus a
+  5-bone tail, and bound with automatic weights. File: `art2/3d/smudge_bare_rigged.glb`
+  (2048 texture). Pose tests: `art2/3d/smudge_bare_poses.png`. Scripts: `rules/rig_bare.py`,
+  `rules/pose_test.py`, `rules/render_glb.py` (Blender runs here as the `bpy` pip package,
+  Cycles on CPU).
+- Known flaws: sitting stretches the hip and belly; no finger, ear or face bones yet (the face is
+  painted on the texture, so no blinking or mouth); texture fur is soft, not drawn-looking.
+- Next: toon shader test, his cloak as a separate fitted mesh, then a Unity test scene. Dean also has
+  Holopix AI (holopixai.art, a game-art site, used before through Claude in Chrome; it needs his
+  browser login, so cloud sessions cannot drive it). Open: getting Dean's PC folder usable from cloud sessions (Remote Control says
+  "Desktop Companion Project" is not available, likely app version or folder location).
+
+### 3D, first try (28 Nov, shelved then)
 
 Tried on 28 Nov and shelved because it looked bad. What was made:
 
