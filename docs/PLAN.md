@@ -138,8 +138,9 @@ cosmetic are separate meshes on the same skeleton.**
   Cycles on CPU).
 - Known flaws: sitting stretches the hip and belly; no finger, ear or face bones yet (the face is
   painted on the texture, so no blinking or mouth); texture fur is soft, not drawn-looking.
-- Next: toon shader test, his cloak as a separate fitted mesh, then a Unity test scene. Open:
-  what "HoloPix" is; getting Dean's PC folder usable from cloud sessions (Remote Control says
+- Next: toon shader test, his cloak as a separate fitted mesh, then a Unity test scene. Dean also has
+  Holopix AI (holopixai.art, a game-art site, used before through Claude in Chrome; it needs his
+  browser login, so cloud sessions cannot drive it). Open: getting Dean's PC folder usable from cloud sessions (Remote Control says
   "Desktop Companion Project" is not available, likely app version or folder location).
 
 ### 3D, first try (28 Nov, shelved then)
