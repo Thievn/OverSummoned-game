@@ -1,0 +1,286 @@
+<!doctype html><html lang=en><head>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Summon Test</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- Test page: Smudge pulls a card out of the summoning circle. Uses his real desktop-pet2 art (core, hood, paws, desk)
+     and the real hero art. Paths are relative so the page works at the site root and as a shared test link. -->
+<style>
+@font-face{font-family:"Lilita One";src:url(assets/fonts/lilita-one.woff) format("woff");font-display:swap}
+@font-face{font-family:"Nunito";src:url(assets/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}
+:root{--bg:#0b1020;--ink:#e8edfb;--mut:#aab6d6;--teal:#3fe0c5;--rc:#3fe0c5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+body{padding:18px 16px 40px;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+h1{font:400 1.7rem/1.1 "Lilita One",sans-serif;margin:0 0 .25em;text-align:center}
+p.lead{color:var(--mut);text-align:center;margin:0 auto 14px;max-width:520px;line-height:1.45;font-size:.95rem}
+
+/* the stage: everything inside .world is laid out on the pet's own 1024 page, then scaled to fit */
+.stage{position:relative;width:min(560px,100%);aspect-ratio:1024/960;border-radius:22px;overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 42%,#1d2a55 0%,#121a38 55%,#0b1020 100%);box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 0 0 1px #243058}
+.world{position:absolute;left:0;top:0;width:1024px;height:960px;transform-origin:0 0}
+.world img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.body{position:absolute;inset:0;transform-origin:512px 830px;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:1 1}50%{scale:1.006 1.014}}
+.lean{position:absolute;inset:0;transform-origin:512px 830px}
+.aura{position:absolute;left:512px;top:430px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 55%,transparent),transparent 70%);opacity:0;pointer-events:none}
+
+/* the summoning circle on the desk */
+.ring{position:absolute;left:512px;top:826px;width:330px;height:74px;margin:-37px 0 0 -165px;border-radius:50%;opacity:0;
+  border:5px solid var(--rc);box-shadow:0 0 24px var(--rc),inset 0 0 22px var(--rc);background:radial-gradient(closest-side,color-mix(in srgb,var(--rc) 45%,transparent),transparent)}
+.ring.in2{width:230px;height:50px;margin:-25px 0 0 -115px;border-width:3px}
+.shade{position:absolute;left:600px;top:738px;width:200px;height:110px;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,rgba(28,16,9,.97) 55%,rgba(28,16,9,0));pointer-events:none}
+.beam{position:absolute;left:512px;top:826px;width:220px;height:560px;margin:-560px 0 0 -110px;opacity:0;transform-origin:50% 100%;
+  background:linear-gradient(0deg,color-mix(in srgb,var(--rc) 80%,#fff),color-mix(in srgb,var(--rc) 40%,transparent) 45%,transparent);filter:blur(6px);border-radius:50% 50% 0 0}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 512px 800px,#fff,color-mix(in srgb,var(--rc) 70%,transparent) 30%,transparent 65%);opacity:0;pointer-events:none}
+
+/* the hand: the right paw and whatever it holds move together */
+.hand{position:absolute;left:592px;top:757px;width:156px;height:125px;transform-origin:78px 60px}
+.hand>img{left:0;top:0}
+.held{position:absolute;left:-12px;top:-212px;width:180px;aspect-ratio:5/7;transform-origin:50% 100%;opacity:0;cursor:pointer;pointer-events:none}
+.held.ready{pointer-events:auto}
+
+/* the small card: picture and rarity border only, nothing else until it is opened */
+.mc{position:absolute;inset:0;border-radius:14px;padding:7px;background:var(--fg);background-size:300% 300%;
+  box-shadow:0 0 0 2px #0b1020,0 0 34px color-mix(in srgb,var(--rc) 70%,transparent),0 10px 24px rgba(0,0,0,.6)}
+.mc .w{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:#0d1430;box-shadow:inset 0 0 0 2px #0b1020}
+.mc .w .bgi{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.8)}
+.mc .w img{position:absolute;left:4%;right:4%;bottom:0;width:92%;height:94%;object-fit:contain;object-position:50% 100%}
+.mc .w::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,transparent 40%,rgba(6,9,22,.5));pointer-events:none}
+.r-common{--rc:#9aa3b8;--fg:linear-gradient(160deg,#c9cfdd,#6f7890 40%,#aab2c6 60%,#59617a)}
+.r-uncommon{--rc:#3ecf6b;--fg:linear-gradient(160deg,#9af0b4,#1f9a49 45%,#6fe394 60%,#157a38)}
+.r-rare{--rc:#4a8dff;--fg:linear-gradient(160deg,#a9cdff,#2a62d8 40%,#7fb2ff 60%,#1c46a6)}
+.r-epic{--rc:#b06bff;--fg:linear-gradient(135deg,#e2c4ff,#7a35d6 30%,#c58bff 50%,#5a1fb0 70%,#e2c4ff)}
+.r-legendary{--rc:#ff9a2e;--fg:linear-gradient(135deg,#fff1b8,#f2a516 20%,#fff6d0 40%,#c9730a 60%,#ffd35c 80%,#fff1b8)}
+.r-absurd{--rc:#ff4fb4;--fg:linear-gradient(135deg,#ff4fb4,#ffd35c,#3fe0c5,#b06bff,#ff4fb4,#ffd35c)}
+.r-unhinged{--rc:#ff3b30;--fg:linear-gradient(135deg,#ff3b30,#1a0204 18%,#ff3b30 30%,#ffb199 42%,#1a0204 55%,#ff3b30 70%,#1a0204)}
+.r-epic .mc{animation:fr 6s linear infinite}.r-legendary .mc{animation:fr 4s linear infinite}
+.r-absurd .mc{animation:fr 2.5s linear infinite}.r-unhinged .mc{animation:fr 1.4s linear infinite}
+@keyframes fr{to{background-position:300% 300%}}
+.held.r-unhinged.ready .mc{animation:fr 1.4s linear infinite,jit 2.4s infinite}
+@keyframes jit{0%,88%,100%{translate:0}90%{translate:-3px 2px}93%{translate:3px -2px}96%{translate:-2px -1px}}
+
+.spark{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--rc) 45%,transparent 70%);pointer-events:none}
+.tip{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:800 .95rem Nunito,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .4s;pointer-events:none}
+.tip.on{opacity:1}
+
+/* controls */
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:16px 0 6px;width:min(560px,100%)}
+button,select{font:800 1rem Nunito,sans-serif;border:0;border-radius:999px;padding:.7em 1.4em;cursor:pointer}
+button.go{background:linear-gradient(180deg,#5ff2d8,#21b79c);color:#06231d;box-shadow:0 4px 0 #137a68,0 8px 18px rgba(63,224,197,.35);font-size:1.1rem}
+button.go:disabled{filter:grayscale(.8) brightness(.7);cursor:default}
+select{background:#1a2347;color:var(--ink);padding:.65em 1em;box-shadow:inset 0 0 0 1px #2c3a6e}
+label.snd{color:var(--mut);font-size:.9rem;display:flex;gap:.4em;align-items:center}
+.notes{max-width:560px;color:var(--mut);font-size:.88rem;line-height:1.5;margin-top:14px}
+.notes b{color:var(--ink)}
+
+/* opened card */
+.veil{position:fixed;inset:0;background:rgba(5,8,18,.82);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;z-index:20}
+.veil.on{display:flex}
+.big{position:relative;width:min(300px,78vw);aspect-ratio:5/7;perspective:1200px}
+.big .in{position:absolute;inset:0;transform-style:preserve-3d}
+.big .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.big .front{transform:rotateY(180deg);border-radius:16px;background:var(--fg);background-size:300% 300%;padding:5px;
+  box-shadow:0 0 40px color-mix(in srgb,var(--rc) 55%,transparent),0 14px 30px rgba(0,0,0,.6)}
+.big .front .i{position:relative;width:100%;height:100%;border-radius:12px;background:#10162c;container-type:inline-size}
+.big .front .i>*{position:absolute;left:5%;right:5%}
+.pb{background:linear-gradient(180deg,#f3ead2,#dccba3);box-shadow:inset 0 0 0 1.5px #0b1020;border-radius:2.4cqw;color:#221708}
+.nb{top:3.4%;height:9%;display:flex;align-items:center;padding:0 3cqw;font:400 7cqw/1 "Lilita One",sans-serif;white-space:nowrap;overflow:hidden}
+.win{top:14%;bottom:34%;border-radius:2cqw;overflow:hidden;background:#0d1430;box-shadow:inset 0 0 0 2px #0b1020,0 0 0 2px color-mix(in srgb,var(--rc) 75%,#0b1020)}
+.win .bgi{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.82)}
+.win img{position:absolute;left:3%;width:94%;bottom:0;height:95%;object-fit:contain;object-position:50% 100%}
+.tl{bottom:26.5%;height:6%;display:flex;align-items:center;justify-content:space-between;padding:0 3cqw;font:800 3.8cqw/1 Nunito,sans-serif;color:#3a2a14;white-space:nowrap}
+.gem{flex:none;width:3.6cqw;height:3.6cqw;rotate:45deg;background:var(--rc);box-shadow:0 0 0 1.5px #0b1020,inset 2px 2px 0 rgba(255,255,255,.45)}
+.nums{bottom:4%;height:19%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.6cqw}
+.nums div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
+.nums b{font:400 7.5cqw/1 "Lilita One",sans-serif}.nums span{font:800 2.8cqw/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a5a2a}
+.rlab{font:400 1.25rem "Lilita One",sans-serif;color:var(--rc);text-shadow:0 0 14px var(--rc);letter-spacing:.03em}
+.say{max-width:340px;text-align:center;color:var(--ink);line-height:1.45}
+.say b{color:var(--teal)}
+.veil button{background:#1a2347;color:var(--ink);box-shadow:inset 0 0 0 1px #2c3a6e}
+@media (prefers-reduced-motion:reduce){.body{animation:none}}
+</style></head><body>
+<h1>Summon test</h1>
+<p class="lead">Smudge reaches into the circle and pulls out a card. You only see the picture and its rarity border. Tap the card to open it.</p>
+
+<div class="stage" id="stage"><div class="world" id="world">
+  <div class="aura" id="aura"></div>
+  <div class="lean" id="lean"><div class="body">
+    <img src="desktop-pet2/art/core.png" style="left:188px;top:99px" alt="">
+    <img src="desktop-pet2/art/hood.png" style="left:264px;top:60px" alt="">
+  </div></div>
+  <div class="shade" id="shade"></div>
+  <img src="desktop-pet2/art/desk.png" style="left:80px;top:803px" alt="">
+  <div class="beam" id="beam"></div>
+  <div class="ring" id="ring"></div>
+  <div class="ring in2" id="ring2"></div>
+  <img src="desktop-pet2/art/paw_l.png" id="pawL" style="left:297px;top:757px" alt="">
+  <div class="hand" id="hand">
+    <div class="held" id="held"><div class="mc"><div class="w"><div class="bgi" id="hbg"></div><img id="himg" alt=""></div></div></div>
+    <img src="desktop-pet2/art/paw_r.png" alt="">
+  </div>
+  <div class="flash" id="flash"></div>
+</div><div class="tip" id="tip">Tap the card to open it</div></div>
+
+<div class="ctl">
+  <button class="go" id="go" disabled>Loading…</button>
+  <select id="pick" aria-label="Which rarity">
+    <option value="">Real odds</option>
+  </select>
+  <label class="snd"><input type="checkbox" id="snd" checked> Sound</label>
+</div>
+<div class="notes"><b>Test page, not in the game yet.</b> Smudge is his real desktop pet art. Hero pictures are the real cards. The circle, the light and the sparkles are effects made in the browser. The rarity box is for trying each rarity on purpose.</div>
+
+<div class="veil" id="veil">
+  <div class="rlab" id="rlab"></div>
+  <div class="big" id="big"><div class="in" id="bigIn">
+    <div class="side back mc" id="bigBack"><div class="w"><div class="bgi" id="bbg"></div><img id="bimg" alt=""></div></div>
+    <div class="side front" id="bigFront"><div class="i">
+      <div class="nb pb" id="bnm"></div>
+      <div class="win"><div class="bgi" id="fbg"></div><img id="fimg" alt=""></div>
+      <div class="tl pb"><span id="btl"></span><b class="gem"></b></div>
+      <div class="nums" id="bnums"></div>
+    </div></div>
+  </div></div>
+  <p class="say" id="say"></p>
+  <button id="again">Summon another</button>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'absurd', 'unhinged'];
+  const WORD = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  let R = null, busy = false, cur = null, anims = [];
+
+  // scale the 1024 page to the stage
+  const fit = () => { $('world').style.transform = `scale(${$('stage').clientWidth / 1024})`; };
+  addEventListener('resize', fit); fit();
+
+  const sounds = {}; ['summon', 'rare', 'flip', 'stamp'].forEach(n => { const a = new Audio(`assets/v2/sfx/${n}.mp3`); a.preload = 'auto'; sounds[n] = a; });
+  const play = n => { if (!$('snd').checked || !sounds[n]) return; const a = sounds[n].cloneNode(); a.volume = .7; a.play().catch(() => {}); };
+
+  fetch('data/rules.json').then(r => r.json()).then(j => {
+    R = j; RAR.forEach(r => { if (R.heroes.some(h => h.rarity === r)) $('pick').appendChild(new Option(cap(r), r)); });
+    $('go').disabled = false; $('go').textContent = 'Summon!';
+    [...document.querySelectorAll('img')].forEach(() => {});
+  }).catch(() => { $('go').textContent = 'Could not load the heroes'; });
+
+  // same roll as the game: pick a rarity by the published odds, then anybody of that rarity
+  function roll() {
+    let rar = $('pick').value;
+    if (!rar) { const w = R.summon.weights; let t = Math.random() * RAR.reduce((a, k) => a + w[k], 0); rar = 'common'; for (const k of RAR) { t -= w[k]; if (t <= 0) { rar = k; break; } } }
+    let pool = R.heroes.filter(h => h.rarity === rar); if (!pool.length) pool = R.heroes.filter(h => h.rarity === 'common');
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  const img = h => `assets/v2/heroes/${h.id}.webp`, bg = h => `assets/v2/bg/${h.bg}.webp`;
+  const preload = src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
+
+  const A = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'forwards', easing: 'ease-in-out' }, o)); anims.push(a); return a; };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function setRc(c) { document.querySelector('.stage').style.setProperty('--rc', c); }
+
+  function sparks(n, x, y, spread, up, life) {
+    const w = $('world');
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i'); s.className = 'spark'; s.style.left = x + (Math.random() - .5) * spread + 'px'; s.style.top = y + (Math.random() - .5) * 20 + 'px';
+      const sc = .6 + Math.random() * 1.4; w.appendChild(s);
+      s.animate([{ opacity: 0, transform: `translate(0,0) scale(${sc})` }, { opacity: 1, offset: .15 }, { opacity: 0, transform: `translate(${(Math.random() - .5) * spread * .8}px,${-up * (.5 + Math.random())}px) scale(${sc * .4})` }],
+        { duration: life * (.6 + Math.random() * .8), delay: Math.random() * 300, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
+    }
+  }
+
+  function reset() {
+    anims.forEach(a => a.cancel()); anims = [];
+    A($('shade'), [{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+    const held = $('held'); held.className = 'held'; held.style.opacity = 0; $('tip').classList.remove('on');
+  }
+
+  async function summon() {
+    if (busy || !R) return; busy = true; $('go').disabled = true; reset();
+    const h = roll(), r = RAR.indexOf(h.rarity), col = R.rarity_color[h.rarity]; cur = h;
+    await Promise.all([preload(img(h)), preload(bg(h))]);
+    $('himg').src = img(h); $('hbg').style.backgroundImage = `url(${bg(h)})`;
+    setRc('#3fe0c5'); play('summon');
+
+    // 1. the circle wakes up on the desk, Smudge leans in
+    const ring = $('ring'), ring2 = $('ring2'), hand = $('hand'), lean = $('lean'), beam = $('beam');
+    A(ring, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+    A(ring2, [{ opacity: 0, transform: 'scale(.3) rotate(0)' }, { opacity: .9, transform: 'scale(1) rotate(0)' }], { duration: 600, delay: 120 });
+    A(lean, [{ transform: 'none' }, { transform: 'translate(-6px,6px) rotate(-1.2deg)' }], { duration: 600 });
+    sparks(10, 512, 826, 280, 160, 1100);
+
+    // 2. the right paw reaches over the circle and dips in
+    A($('shade'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300 });
+    A(hand, [
+      { transform: 'translate(0,0) rotate(0)' },
+      { transform: 'translate(-60px,-40px) rotate(-6deg)', offset: .45 },
+      { transform: 'translate(-110px,-6px) rotate(-4deg)', offset: .8 },
+      { transform: 'translate(-110px,14px) rotate(-2deg)' }], { duration: 900, delay: 250 });
+    await wait(900);
+
+    // 3. the build-up: everything starts teal, then floods with the rarity's colour. Rarer = longer tease.
+    const pulses = r >= 5 ? 4 : r >= 3 ? 3 : r >= 2 ? 2 : 1;
+    for (let i = 0; i < pulses; i++) {
+      if (i === pulses - 1 || (r >= 2 && i >= 1)) setRc(col);
+      A(ring, [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.18)', filter: 'brightness(1.8)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 320 });
+      A(hand, [{ transform: 'translate(-110px,14px) rotate(-2deg)' }, { transform: 'translate(-110px,22px) rotate(-1deg)' }, { transform: 'translate(-110px,14px) rotate(-2deg)' }], { duration: 320 });
+      sparks(6 + r * 2, 512, 826, 240, 200, 900);
+      if (r >= 3 && i === pulses - 2) play('rare');
+      await wait(r >= 4 ? 420 : 340);
+    }
+    setRc(col);
+    if (r >= 4) A($('stage'), [{ transform: 'translate(0,0)' }, { transform: 'translate(-5px,3px)' }, { transform: 'translate(5px,-3px)' }, { transform: 'translate(-3px,-2px)' }, { transform: 'translate(0,0)' }], { duration: 380, fill: 'none', iterations: r >= 6 ? 3 : 1 });
+
+    // 4. the pull: a burst of light, the paw comes up out of the circle with the card in it
+    A($('flash'), [{ opacity: 0 }, { opacity: r >= 4 ? 1 : .75, offset: .2 }, { opacity: 0 }], { duration: 700, fill: 'none' });
+    A(beam, [{ opacity: 0, transform: 'scaleY(.2)' }, { opacity: .9, transform: 'scaleY(1)', offset: .35 }, { opacity: 0, transform: 'scaleY(1.1)' }], { duration: 1200, fill: 'none' });
+    A($('aura'), [{ opacity: 0 }, { opacity: r >= 2 ? .55 : .3 }], { duration: 900 });
+    const held = $('held'); held.className = 'held r-' + h.rarity;
+    A(held, [{ opacity: 0, transform: 'scale(.25,.1)' }, { opacity: 1, transform: 'scale(.7,1.15)', offset: .45 }, { opacity: 1, transform: 'scale(1.05,.95)', offset: .75 }, { opacity: 1, transform: 'scale(1)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    A(hand, [
+      { transform: 'translate(-110px,14px) rotate(-2deg)' },
+      { transform: 'translate(-40px,-140px) rotate(-10deg)', offset: .55 },
+      { transform: 'translate(20px,-150px) rotate(-7deg)', offset: .8 },
+      { transform: 'translate(14px,-140px) rotate(-6deg)' }], { duration: 900, easing: 'cubic-bezier(.25,.9,.3,1)' });
+    A(lean, [{ transform: 'translate(-6px,6px) rotate(-1.2deg)' }, { transform: 'translate(4px,-4px) rotate(.8deg)' }], { duration: 700 });
+    A(ring, [{ opacity: 1 }, { opacity: 0, transform: 'scale(1.4)' }], { duration: 900, delay: 300 });
+    A(ring2, [{ opacity: .9 }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 900, delay: 200 });
+    sparks(14 + r * 6, 512, 790, 300, 420, 1400);
+    await wait(650);
+    sparks(10 + r * 5, 620, 560, 200, 260, 1300);
+    await wait(350);
+
+    // 5. he holds it up. It bobs, glows, and waits to be opened
+    A(hand, [{ transform: 'translate(14px,-140px) rotate(-6deg)' }, { transform: 'translate(14px,-150px) rotate(-5deg)' }, { transform: 'translate(14px,-140px) rotate(-6deg)' }], { duration: 2200, iterations: Infinity, fill: 'none' });
+    held.classList.add('ready'); $('tip').classList.add('on');
+    if (r >= 3) { const t = setInterval(() => { if (!held.classList.contains('ready')) return clearInterval(t); sparks(2 + r, 620, 520, 170, 140, 1000); }, 500); }
+    busy = false; $('go').disabled = false; $('go').textContent = 'Summon again';
+  }
+
+  // opening: the small card flies to the middle, grows, flips over, and now you see who it is
+  function open() {
+    const h = cur; if (!h || !$('held').classList.contains('ready')) return;
+    play('flip'); $('tip').classList.remove('on');
+    const big = $('big'), cls = 'r-' + h.rarity; big.className = 'big ' + cls; $('rlab').className = 'rlab ' + cls; $('rlab').textContent = cap(h.rarity);
+    $('bimg').src = $('fimg').src = img(h); $('bbg').style.backgroundImage = $('fbg').style.backgroundImage = `url(${bg(h)})`;
+    $('bnm').textContent = h.name; $('btl').textContent = h.species + ' · ' + h.title;
+    $('bnums').innerHTML = R.stats.map(k => `<div class="pb"><b>${h.stats[k]}</b><span>${WORD[k]}</span></div>`).join('');
+    $('say').innerHTML = `<b>Smudge:</b> “${h.lines[0]}”`;
+    const from = $('held').getBoundingClientRect(); $('held').style.opacity = 0;
+    $('veil').classList.add('on'); const to = big.getBoundingClientRect();
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2), s = from.width / to.width;
+    big.animate([{ transform: `translate(${dx}px,${dy}px) scale(${s})` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    $('bigIn').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(0)', offset: .45 }, { transform: 'rotateY(180deg)' }], { duration: 1100, fill: 'forwards', easing: 'ease-in-out' });
+    [$('rlab'), $('say'), $('again')].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 900 + i * 120, fill: 'both' }));
+  }
+
+  $('go').addEventListener('click', summon);
+  $('held').addEventListener('click', open);
+  $('again').addEventListener('click', () => { $('veil').classList.remove('on'); summon(); });
+  $('veil').addEventListener('click', e => { if (e.target === $('veil')) { $('veil').classList.remove('on'); reset(); } });
+})();
+</script>
+</body></html>
