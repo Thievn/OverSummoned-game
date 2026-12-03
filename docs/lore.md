@@ -1,6 +1,6 @@
 # OverSummoned: The Book of the Smudge
 
-*The story, the world and the rules. Draft 2, written 3 December 2026 for Dean.*
+*The story, the world and the rules. Draft 3, written 3 December 2026 for Dean.*
 
 **Status: a draft for Dean to approve. Nothing in the game has changed.**
 
@@ -15,94 +15,79 @@ Archive in Aldermere, the rift, ink, the hood, and every line Smudge already spe
 
 # Part One: The Story
 
-## 1. The scholar
+## 1. Tobias and the ledger
 
-Tobias Wren was a scholar in the town of Aldermere, and he had one idea his whole life.
+Long ago there was a man called Tobias. He was powerful in the old way: he knew things, and
+people were careful around him.
 
-He wanted to write down everyone.
+He was the keeper of a ledger. It was older than he was, handed down from keeper to keeper,
+and each one had added to it. The ledger was a list of everyone. Not only kings. Everyone
+who was ever written down, sung about, drawn, gossiped about or believed in by enough
+people. Soldiers, queens, fishermen, the hero of a story that people only told out loud.
+One line each: a name, a place, a time.
 
-Other men of his time were listing plants, or stars, or the kings of France. Tobias thought
-those lists were all missing the point. A king gets written down anyway. Who writes down the
-man who rowed the king's boat? Who writes down the woman a song was about, or the soldier in
-the third row, or the hero of a story that people only told out loud?
+Tobias took it further than anyone before him, and somewhere along the way something
+changed. A list that complete stops being a list. The ledger was no longer describing
+people. It was holding them. Names appeared in it that he had not written, of people who
+had not been born yet, and of people nobody had invented yet.
 
-So he started a ledger. One line for each person. A name, a place, a time, a few words on
-what they were known for. He took names from histories, parish books, ships' lists, court
-papers, songs, gravestones, rumours and jokes. He did not care if the person was important.
-He did not even care much whether they were real, as long as somebody, somewhere, had kept a
-record of them. A person in a story has been written down too.
+Tobias understood what that meant, and it frightened him. A book that holds everyone must
+never be opened carelessly. So he did the only safe thing. He locked it away.
 
-He worked in the cellar of his house on the hill, which he called the Archive, because he
-was the kind of man who names his cellar. He wrote small. He never stopped. When the ledger
-was full he sewed in more pages, and it always took them.
+Under the hills near the town of Aldermere there was an old delve, cut deep into the rock.
+Tobias carried the ledger down to the lowest chamber and sealed it in. Seven doors, each
+with a lock he made himself. He called the place the Archive. He left the ledger shut on a
+stone desk, with its inkwell and its rack of five stamps, and he told nobody where it was.
 
-He had learned the craft from his own master, and she from hers. The ledger was older than
-Tobias. He was only the one who got furthest.
-
-Somewhere past the ten thousandth page, something changed. A list that complete stops being
-a list. Tobias noticed that when he wrote a line, the ink dried warm. He noticed that names
-he had not written yet were sometimes already there, in handwriting very like his own. Some
-were of people who had not been born. Some were of people nobody had invented yet.
-
-The ledger was no longer describing people. It was holding them.
-
-Tobias understood what that meant, and it frightened him. He made himself three rules.
-
-1. Never write in it angry.
-2. Never leave it open.
-3. Never, ever use the stamps.
-
-There were five stamps on his desk, in a wooden rack. They had come down from his master
-with the book. He had only ever dared to read what they said.
+It stayed there, safe, for a very long time.
 
 ## 2. The thief
 
-Down in Aldermere there was a thief. He was not a great thief. He was a cheap one, and that
-is why he got the job.
+In Aldermere there was a thief. He was not a great thief. He was a cheap one, and that is
+why he got the job.
 
-Nobody knows much about him now, least of all him. He was young. He was quick on a roof and
-good with a lock. He was unlucky in the way that people are when they do not plan ahead. He
-owed money to people who had stopped being polite about it.
+Nobody knows much about him now, least of all him. He was young. He was quick and good
+with a lock. He was unlucky in the way people are when they do not plan ahead, and he owed
+money to people who had stopped being polite about it.
 
 So when a stranger offered him a year's money for one night's work, he did not ask
-questions. The work was simple. Go up the hill to the scholar's house. Bring back the
-ledger. The stranger would meet him at the bridge before dawn.
+questions. Go down into the old delve. Get past the doors. Bring back the ledger. The
+stranger would meet him at the bridge before dawn.
 
 The thief heard "ledger" and thought of accounts. He heard "accounts" and thought of money.
 He was already spending it.
 
 ## 3. The night
 
-He went in through the roof, an hour after the last lamp went out.
+Seven doors. It took him most of the night, and it was the best work he ever did. He still
+talks about the fourth lock.
 
-In the hall there was a row of pegs, and on one peg there was a teal hood. It was old even
-then, three hundred years old, and it smelled like it. But a thief likes his face covered,
-and it was right there. He put it on. It is the only thing he took that night that he got to
-keep.
+Past the first door there was a row of pegs, and on one peg there was a teal hood. It was
+old even then, three hundred years old, and it smelled like it. But a thief likes his face
+covered, and it was right there. He put it on. It is the only thing he took that night that
+he got to keep.
 
-The cellar door had a good lock. It took him a while and he was proud of it. Inside were
-shelves of books nobody had read, a desk, a lamp he lit low, a rack of stamps, an inkwell
-and one enormous ledger, lying shut.
+Behind the seventh door was a small stone room. Shelves of books nobody had read. A desk.
+An inkwell, still full. A rack of stamps. And one enormous ledger, lying shut.
 
-It was too heavy to carry far without knowing it was the right one. So he opened it.
+It was too heavy to carry out without knowing it was the right one. So he opened it.
 
 It was not accounts. It was names. Thousands to a page, in tiny writing, and the page was
-warm under his hand. He turned a few leaves. He recognised nobody. He did not see what
-anyone would pay for.
+warm under his hand. He did not see what anyone would pay for.
 
 He leaned in to read closer, and his elbow found the inkwell.
 
 That is the whole cause of everything that came after. There was no ritual and no prophecy.
 There was an elbow.
 
-A full well of ink went across the open pages and ran down the gutter of the book. The thief
-did what anyone would do. He grabbed his sleeve and wiped. That made it much worse. Wet names
-slid into each other. Letters moved. Half of one word joined the half of another. A queen of
-the Nile picked up three letters from the entry beside her.
+A full well of ink went across the open pages. The thief did what anyone would do. He
+grabbed his sleeve and wiped. That made it much worse. Wet names slid into each other.
+Letters moved. Half of one name joined half of another. A queen of the Nile picked up three
+letters from the line beside her.
 
 Now he panicked. He could not take it like this. He could not leave it like this. He looked
 at the rack of stamps and had the worst idea of his life: a stamp might make the mess look
-official. As if a clerk had meant it.
+official.
 
 He took the biggest one and brought it down hard in the middle of the blot.
 
@@ -115,18 +100,19 @@ The ledger held everyone, and it had just been told that this page had arrived.
 So they did. Everyone on the page, all at once. Then everyone on the page below, where the
 ink had soaked through. Then the next page, and the next, as far as the stain went.
 
-The roof of the house stayed on. The sky above it did not. It tore open, slowly, the way wet
-paper tears, and history began to fall out of the hole.
+Far above the delve, the sky over the hills tore open, slowly, the way wet cloth tears, and
+history began to fall out of the hole.
 
 People fell. Not hard. They came down like things sinking through water, and most of them
 landed on their feet, in the middle of whatever they had been doing. A legionary still
 holding his dinner. A singer in the middle of a note. A man from an office with a coffee in
 his hand, still hot.
 
-Places fell too, in pieces. A stretch of Roman dock came down along the river and joined
-itself to the bank. Most of a frozen fjord settled into the hills to the north. A supply
-closet from an office that would not be built for three hundred years appeared in the wall
-of the corn exchange, with its light on.
+Places fell too, and not small ones. A Roman port came down on the coast. A frozen fjord
+settled into the north. A desert, a jungle, a city of canals, a street of offices that would
+not be built for three hundred years. They landed wherever there was room and joined on at
+the edges. By morning the world was a different shape. It was every era at once, stitched
+together.
 
 And every person came through exactly as the ledger now read.
 
@@ -136,10 +122,10 @@ It did not read "Cleopatra" any more. It read "Cleocatra". So that is who landed
 Aldermere: a queen of the Nile, entirely herself, and a cat.
 
 That is why so many of them are animals with names that are almost right. Nobody cursed
-them. They are spelling mistakes that can talk.
+them. A mistake was made, and they are what it made.
 
-The thief was standing closest to the book, and his own name was on that page. Tobias had
-written him down years before, like everyone else in Aldermere. It sat right under the stamp, in
+The thief was standing closest to the book, and his own name was on that page. He was in
+the ledger like everyone else. It sat right under the stamp, in
 the thickest part of the blot, where nothing can be read at all.
 
 He came out of that night three and a half feet tall, whiskered, damp, and an otter. Nobody
@@ -147,9 +133,10 @@ knows what he was called before. Where his name was, the page just has a smudge.
 
 ## 5. Tobias comes home
 
-Tobias had been away two days, buying paper. He came up the hill at dawn and found a hole in
-the sky above his house, a Viking in his garden asking where the sea was, and an otter in
-his cellar, holding his stamp, saying it was like that when he got here.
+Tobias felt it happen. He was a long way off, and it took him until dawn to get there. He
+found a hole in the sky, a Viking on the hillside asking where the sea was, seven open
+doors, and at the bottom an otter holding his stamp, saying it was like that when he got
+here.
 
 Tobias did not shout. People who knew him said he never did. He sat down at the desk and
 looked at the ruined pages for a long time.
@@ -168,7 +155,7 @@ there, torn loose from their own time and not yet anywhere, and somebody had to 
 how bad it was. He said the otter was to mind the book, keep it shut, and touch nothing. He
 said he would be back shortly.
 
-Then he went up to the roof, and walked into the tear.
+Then he climbed out of the delve, went up the hill, and walked into the tear.
 
 That was three hundred years ago. He left no instructions.
 
@@ -187,7 +174,7 @@ than anyone expected.
 And at night you could hear the ones who had not landed. Not words. A sound from the tear
 like a crowd on the far side of a wall.
 
-The otter stood it for one winter. Then he went down to the cellar, opened the ledger, and
+The otter stood it for one winter. Then he went down to the last chamber, opened the ledger, and
 read the damage properly for the first time. He found he could tell the names that had
 landed from the ones that had not. The landed ones were dry. The others were still wet,
 after months. They were still up there.
@@ -210,15 +197,15 @@ People asked the otter in the hood what to call him. He looked at his page. He s
 
 Three hundred years is a long time, even for a town where time has stopped behaving.
 
-Aldermere is still on the old maps. Nobody calls it that. The town under the tear is called
-**Chronoshade**, because the shadow of every era falls on it at once. One street is Roman.
-The next has a speakeasy on it. There is a beach where there used to be a turnip field. The
-clocks do not agree, and people have stopped arguing about it.
+The world has a new name now. People call it **Chronoshade**, because the shadow of every
+era falls on it at once. It is the world that night made: Rome an afternoon's walk from
+Chicago, a beach beside a pine forest from a fairy tale, and Aldermere in the middle of it
+all, under the tear. The clocks do not agree, and people have stopped arguing about it.
 
 The tear has never closed. Crates fall out of it, and gear, and weather from the wrong
 century. So do people, whenever Smudge has the ink.
 
-He is still there, in the cellar on the hill, with the ledger and the stamp. He still says
+He is still there, in the Archive under the hill, with the ledger and the stamp. He still says
 sorry to every stranger he lands. He is still waiting for Tobias, and he has a great deal
 to say to him.
 
@@ -259,17 +246,17 @@ one. He was named after it, not the other way round.
 Where the ink touched a line, the line changed. The ledger makes what it reads, so the
 person changed with it. Three things can happen to an entry.
 
-- **Clean.** The ink missed it. The person arrives as they were: human, with their own name.
-- **Smeared.** The ink ran across it. The name bent and the person came out as an animal.
-  The pun in the name is the smear. Inside they are untouched: same memories, same skills,
+- **Untouched.** The ink missed it. The person arrives as they were: human, with their own name.
+- **Mixed up.** The ink ran across it. The name bent and the person came out as an animal.
+  The nearly-right name is the mix-up. Inside they are untouched: same memories, same skills,
   same pride.
-- **Run together.** Two or more lines bled into one. This does not make a person. It makes a
-  Misprint (see Part Five).
+- **Joined.** Two or more lines ran into one. This does not make a person. It makes one of
+  the big things teams fight in raids (see Part Five).
 
 The spill covered most of the open pages. That is why most arrivals are animals, and why a
 plain human is the rarest thing to land.
 
-Smeared people are not "really" their human selves underneath. A smeared entry is that
+Mixed-up people are not "really" their human selves underneath. A mixed-up name is that
 person now. Cleocatra is not a woman in a cat costume, and she would have you thrown in the
 river for suggesting it.
 
@@ -296,7 +283,7 @@ There are five stamps in the rack. Smudge uses one.
 | **ARRIVED** | Lands a loose name in Chronoshade. The only one Smudge will touch. |
 | **RETURNED** | Probably sends someone home. Has never taken ink. It may need a mended page first. |
 | **VOID** | Smudge keeps this one in a locked box and the box in a different room. |
-| **AMENDED** | Unknown. Possibly fixes a smeared line. Possibly does something much worse. |
+| **AMENDED** | Unknown. Possibly fixes a mixed-up name. Possibly does something much worse. |
 | The fifth | Worn smooth. Nobody can read it. |
 
 A stamp does not choose who lands. The ledger opens where it opens, and the wet names on
@@ -350,7 +337,7 @@ Clean human entries sit above all of this. They are rare because the ink missed 
 Nobody can go home while the page is torn. A name that left its own time has nothing to go
 back to yet. The line it came from is still wet.
 
-But the page mends. Every name stamped in dries a little more of it. Every Misprint taken
+But the page mends. Every name stamped in dries a little more of it. Every joined thing taken
 apart frees the lines inside it. Every lost page brought back is a piece of the book made
 whole.
 
@@ -366,19 +353,24 @@ more names under the ink.
 
 # Part Three: Chronoshade
 
-## The town
+## The world
 
-Chronoshade is old Aldermere with three hundred years of other places stuck to it. The
-middle is still an English market town: crooked roofs, chimneys, gaslight that somebody from
-1880 put in and everyone else kept. Around it and through it are the **scraps**, the pieces
-of elsewhere that fell with the people.
+Chronoshade is the whole world, as that night left it. Every era the ink touched came down
+somewhere and stuck. The pieces are called **scraps**, and they can be any size: a single
+room, a street, a city, a desert, a sea.
 
-Walking from one scrap to the next is called **jumping centuries**. You do it on foot. You
-turn a corner and the cobbles become Roman flagstones, the air warms up ten degrees, and
-someone tries to sell you fish sauce.
+This is the most useful fact about the world. **Anything that was ever recorded can be a
+place in it.** A pirate harbour, a moon base from a 1950s comic, a medieval fair, a
+shopping mall in 1983. If the game wants a new scene, a new raid or a new place to work, it
+is a scrap, and it was always there over the next hill.
 
-Above everything is the tear. At night it glows a little, teal at the edges. Children who
-were born in Chronoshade think all skies have one.
+Walking from one scrap into the next is called **jumping centuries**. The road turns to
+Roman flagstones, the air warms up ten degrees, and someone tries to sell you fish sauce.
+
+**Aldermere** is the town in the middle, under the tear. It is where arrivals land and where
+most of them live. It still looks like an old market town: crooked roofs, chimneys, and
+gaslight that somebody from 1880 put in and everyone else kept. At night the tear glows a
+little above it, teal at the edges. Children who were born here think all skies have one.
 
 ## How life works
 
@@ -401,19 +393,20 @@ were born in Chronoshade think all skies have one.
 
 ## The scraps
 
-Each of these is a place in the game already. This is where they sit in the town.
+Each of these is a place in the game already. They are the scraps nearest Aldermere.
 
-**The Archive (Aldermere, home).** Tobias's house on the hill, with the cellar of unread
-books and the one that reads back. The tear is directly over the roof. Smudge lives here.
-The roof is where he goes to think, and to shout at the sky.
+**The Archive (Aldermere, home).** The sealed chamber at the bottom of the old delve, under
+the hill at the edge of town. Unread books and one that reads back. The tear is in the sky
+directly above. Smudge lives down here. When he needs to think, or to shout at the sky, he
+climbs onto the rooftops of Aldermere.
 
-**The Roman Dock (Ostia, 79 AD).** Came down along the river and took over the old wharf.
+**The Roman Dock (Ostia, 79 AD).** The edge of a whole Roman port, down the river.
 A quiet pier where everything Rome ever dropped drifts past sooner or later. The legionaries
 and the gladiator live around here. Good fishing. Something large lives under it, and nobody
 has seen all of it.
 
-**Bondi Rock Pool (Sydney, today).** A slice of beach and a sea pool where the turnip field
-was. It has its own sun. The tide keeps handing back things the tourists lost, and there
+**Bondi Rock Pool (Sydney, today).** A beach and a sea pool where a turnip field used
+to be. It has its own sun. The tide keeps handing back things the tourists lost, and there
 are no tourists, so nobody is sure whose things they are. The lifeguard runs it and has
 saved half the town from drowning at least once.
 
@@ -421,31 +414,31 @@ saved half the town from drowning at least once.
 the ice, huge cod, and a cold that gets into your teeth. The Norse live up here by choice.
 Something down there has antlers.
 
-**The Speakeasy (Chicago, 1927).** A basement bar under the corn exchange. Jazz upstairs,
+**The Speakeasy (Chicago, 1927).** A basement bar on the first street of a much bigger Chicago. Jazz upstairs,
 a safe downstairs with five pins, and four gentlemen who would like a word with anyone seen
 near it. The best drinks in town and the worst people to owe.
 
-**The Doge's Vault (Venice, 1610).** A corner of Venice, canal included, behind the church.
+**The Doge's Vault (Venice, 1610).** The near corner of Venice, canals and all.
 The richest strongbox in the city. The lock was made by a genius. The guard was hired by a
 nephew. The thieves, painters and jewel-lifters of the town all ended up living within two
 streets of it, which they say is a coincidence.
 
-**The Supply Closet (an open-plan office, today).** A door in the corn exchange wall. Inside,
+**The Supply Closet (an open-plan office, today).** A door in a wall in Aldermere. Inside,
 strip lights and shelves of stationery. It has the hardest lock in history. Only Brenda from
-Facilities has the key, and Brenda is on leave. Nobody in Chronoshade has ever met Brenda.
+Facilities has the key, and Brenda is on leave. Nobody has ever met Brenda.
 The office workers speak of her quietly.
 
-**The Emu War Trench (Western Australia, 1932).** Red dirt and an abandoned army trench on
-the east side of town. The soldiers left in a hurry. The emus did not leave. They have
+**The Emu War Trench (Western Australia, 1932).** Red dirt and an abandoned army trench east
+of town, where the outback starts. The soldiers left in a hurry. The emus did not leave. They have
 ranks. Good digging, if you ask permission first.
 
 **The Witch's Clearing (the Black Forest, 1600s).** The woods to the south turned into
 older, darker woods. Things are buried here that should stay buried, and Smudge has a
 shovel. The hedge witch and the duck doctor are neighbours and do not get on.
 
-More scraps fall over time. Hollywood has a back lot somewhere past the trench. Parts of
-London from four different centuries have landed on top of each other and formed a district
-that argues with itself.
+Beyond these the world keeps going. Hollywood is out past the trench. London landed four
+times, from four different centuries, on top of itself. Most of Chronoshade has not been
+visited yet by anyone from Aldermere, and more comes down from the tear every year.
 
 ---
 
@@ -466,7 +459,7 @@ two thoughts. Most are simply glad to be somewhere.
 
 ## The animals
 
-Most take it well, which surprises everyone, including them. The smear changed the body and
+Most take it well, which surprises everyone, including them. The mix-up changed the body and
 bent the name, and left the person alone. A general is still a general. He is also a corgi.
 Those two facts make peace quicker than you would think.
 
@@ -503,7 +496,7 @@ is braced for it.
 make. Was on his way to a meeting. Still intends to go.
 
 **General Emu** (Australia, 1932). Not a general who became an emu. An emu who won a war,
-recorded as such by an embarrassed army. The entry was barely smeared at all.
+recorded as such by an embarrassed army. The ink barely touched it.
 
 **Florida Man** (Florida, today). A thousand headlines with one name, so the ledger made one
 man. He is an alligator. He remembers doing all of it.
@@ -529,33 +522,37 @@ it up when she wants something.
 
 # Part Five: Trouble
 
-## Misprints
+## The big ones
 
-Some of what the ink ran together was never one person. Two entries bled into each other.
-A name soaked through onto a page about a storm, or a siege, or a tax. The ledger made
-those too.
+This is what raid bosses are, in plain words.
 
-They are called **Misprints**. They are the worst things that fall out of the tear.
+When the ink ran, some names did not just bend. They ran into each other. Two or three
+lines became one line, or a person's name ran into a line about a storm, or an army, or a
+river. The ledger made what it read, so what arrived was one creature made out of several
+things that were never meant to be together.
 
-A Misprint is not evil. It is wrong. It is several things that should never have been one
-thing, it knows it, and it is loud about it. They wreck whichever scrap they land in,
-because they cannot settle anywhere.
+They have no special name. People call each one by its own name, and call them all "the big
+ones". They are not evil. They are a mistake, they are in pain about it, and they are huge.
+They wreck whatever scrap they land in because they cannot settle anywhere.
 
 Some that have been seen:
 
 - **The Tiber Thing.** Lives under the Roman dock. Part river, part everything that ever
   sank in it. Nobody has seen all of it. The part with the teeth is enough.
-- **The Tithe.** A tax collector's entry run together with a plague of locusts. Takes one
-  tenth of everything. Everything.
-- **The Understudy.** Forty actors from the same playbill in one body. All of them think
-  they have the lead.
-- **Last Winter.** A weather report from 1709 that soaked into a list of wolves.
+- **The Tithe.** A tax collector joined with a plague of locusts. Takes one tenth of
+  everything. Everything.
+- **The Understudy.** Forty actors from one night at one theatre, in one body. All of them
+  think they have the lead.
+- **Last Winter.** The winter of 1709, joined with a pack of wolves.
 
-When a team beats a Misprint, it comes apart. The lines inside it separate. Sometimes the
-people who were caught in it land safely afterwards, blinking, with no idea why they are
-holding a locust. And the page mends a little.
+When a team beats one, it comes apart. The things inside it separate. Sometimes the people
+who were caught in it land safely afterwards, blinking, with no idea why they are holding a
+locust. And the ledger mends a little.
 
-## Not everything is a Misprint
+This is also a tool for making content. Any two things from any two eras can be joined to
+make a new boss, and beating it is always the same kind of win: you untangle it.
+
+## Ordinary trouble
 
 Some trouble is just people. The scraps came down with their own locals, and not all of
 them are friendly. The four gentlemen at the speakeasy are ordinary gangsters with ordinary
@@ -566,7 +563,7 @@ enough.
 ## Raids
 
 A raid is a walk through one scrap to deal with whatever is wrecking it. The team goes in
-on foot, fights through what is in the way, and meets the cause at the end. Smudge cannot
+on foot, fights through what is in the way, and meets the cause at the end, a big one or a local with a grudge. Smudge cannot
 go. He plans the route, packs the potions, and waits at the Archive doing a bad job of
 looking calm.
 
@@ -619,16 +616,16 @@ keeps him too.
 
 ## What he is like
 
-- **Still a rogue.** His first idea is always the sneaky one. He comes in through windows in
-  his own house. He keeps snacks in his hood because old habits say keep your hands free.
+- **Still a rogue.** His first idea is always the sneaky one. He picks his own front door
+  rather than use the key. He keeps snacks in his hood because old habits say keep your hands free.
 - **Guilty, and bad at hiding it.** He complains about Tobias, the ledger, history and the
   job, all day. He never complains about the people he lands. He says sorry to each of them
   and he means it.
 - **Proud of the wrong things.** Ask about three hundred years of bringing people home and he
-  shrugs. Ask about the cellar lock he picked that night and he will talk for an hour.
+  shrugs. Ask about the seven doors he opened that night and he will talk for an hour.
 - **Lonely, and not saying so.** Everyone in Chronoshade landed. He is the only one who was
   here before, apart from the townsfolk, and they are long gone. He has been the same otter
-  in the same cellar while the town changed around him four times over.
+  in the same stone room while the town changed around him four times over.
 - **Loyal to anyone who helps.** The player types, the ink comes in, the names come down.
   Smudge would not say thank you out loud. He would steal you something nice.
 
@@ -676,14 +673,14 @@ There are no dates in Chronoshade that everyone agrees on, so the town counts fr
 | When | What happened |
 |---|---|
 | **Long before** | The ledger is begun. It passes from master to apprentice. The hood goes with it. |
-| **Before the night** | Tobias takes it further than anyone. The entries start to hold. He makes his three rules. |
+| **Before the night** | Tobias takes it further than anyone. The entries start to hold. He seals the ledger in the delve behind seven doors. |
 | **The night** | The thief, the inkwell, the sleeve, the stamp. The Oversummoning. The sky tears. |
-| **The morning after** | Tobias comes home, writes *apprentice*, and walks into the tear. |
-| **The first winter** | Aldermere fills with strangers. The first Welcome is given, by a baker, to a Viking. |
+| **The morning after** | Tobias arrives, writes *apprentice*, and walks into the tear. |
+| **The first winter** | Aldermere fills with strangers. The first Welcome is given, by a baker, to a Viking. The world outside town is already a different shape. |
 | **The first stamp** | Smudge opens the book again and lands his first name on purpose: an ice fisherman, in the mill pond. |
-| **The first years** | Smudge learns the ink rule. The first Misprint comes down. The first council meets. |
-| **About year 50** | The last of the original townsfolk dies. The town is now all arrivals and their children. People start saying "Chronoshade". |
-| **About year 100** | The first lost page is found, in a wall at the dock. The first heist is planned to fetch the second. |
+| **The first years** | Smudge learns the ink rule. The first of the big ones comes down. The first council meets. |
+| **About year 50** | The last of the original townsfolk dies. The town is now all arrivals and their children. People start calling the world "Chronoshade". |
+| **About year 100** | The first lost page is found, in a wall at the Roman dock. The first heist is planned to fetch the second. |
 | **About year 150** | Gaslight goes in. The old town takes the look it still has. |
 | **About year 200** | A quiet century. Smudge has ink for a few names a year. The crates keep coming. |
 | **Lately** | The ink is coming faster than it ever has. Somebody new is helping. That is the player. |
@@ -715,27 +712,27 @@ card text and things characters say. None of them needs to be true.
 
 | Word | Meaning |
 |---|---|
-| **Aldermere** | The old name of the town. Still the Archive's address. |
+| **Aldermere** | The town under the tear, in the middle of Chronoshade. Home. |
 | **Apprentice** | The one word in Smudge's entry. Written by Tobias so the ledger would obey him. |
-| **The Archive** | Tobias's house on the hill, and its cellar. Home of the ledger and of Smudge. |
+| **The Archive** | The sealed chamber at the bottom of the delve under the hill. Home of the ledger and of Smudge. |
 | **Arrival** | Anyone who has landed. |
 | **Beyond** | The margins and blank pages of the ledger. Where a few stranger arrivals are from. |
-| **Chronoshade** | The town under the tear, and the land around it. |
-| **Clean** | An entry the ink missed. Lands as a human. |
+| **Chronoshade** | The whole world, as the Oversummoning left it: every era joined together. |
+| **The big ones** | Several people or things that arrived joined into one. Raid bosses. |
+| **Untouched** | A name the ink missed. Lands as a human. |
 | **Crate** | A sealed box of gear that falls from the rift. |
 | **Ink** | What stamping costs. Has to be earned. |
 | **Jumping centuries** | Walking from one scrap to another. |
 | **The ledger** | The book that holds everyone ever recorded. Small l. |
 | **Lost pages** | Leaves torn out of the ledger that night. Scattered. Worth a heist. |
-| **Misprint** | Two or more entries run together into one wrong thing. |
 | **The Oversummoning** | The night everyone arrived at once. |
 | **The rift, the tear** | The hole in the sky above the Archive. |
-| **Scrap** | A piece of another time and place that fell and stuck to the town. |
-| **Smeared** | An entry the ink ran across. Lands as an animal with a bent name. |
+| **Scrap** | A piece of another time and place that fell and joined the world. Any size. |
+| **Mixed up** | A name the ink ran across. Lands as an animal with a name that is nearly right. |
 | **The smudge** | The ink spill. Small s. |
 | **Smudge** | The otter. Big S. |
 | **Stamping** | Landing a loose name with the ARRIVED stamp. What the game calls summoning. |
-| **Tobias Wren** | The scholar who took the ledger furthest. Walked into the tear. |
+| **Tobias** | The powerful keeper who locked the ledger away. Walked into the tear. |
 | **The Welcome** | The town's custom for new arrivals: a blanket, something hot, four facts. |
 
 ---
@@ -749,7 +746,7 @@ None of this should appear in the game until Dean decides to use it.
 He found that he could not come back out without a stamp to land him, and he had told his
 apprentice to touch nothing. So for three hundred years he has done what he can from
 inside: he catches loose things and pushes them out towards the town. **The crates are from
-Tobias.** He is a scholar, not a packer, which is why they are badly labelled. Smudge has
+Tobias.** He is a keeper of books, not a packer, which is why they are badly labelled. Smudge has
 spent three centuries cursing the man for abandoning him while opening his parcels every
 day.
 
@@ -763,8 +760,8 @@ him, who was sent away. That person knew what the book was, wanted their own ent
 it, and could not get past Tobias. So they paid a cheap thief. They are the "someone who
 shouldn't be in the book" rumour, turned around: they are in it and do not want to be. They
 did not go to the bridge that night because they were on the page too. They landed with
-everyone else. They have been living in Chronoshade ever since, under another name, and
-smeared. This is the long villain, if the game ever wants one.
+everyone else. They have been living in Chronoshade ever since, under another name, as an
+animal. This is the long villain, if the game ever wants one.
 
 **3. The hood.**
 It is the apprentice's hood. It has gone from master to apprentice with the ledger for six
@@ -789,44 +786,80 @@ fits him exactly, and nobody designed it. That is the joke.
 
 ---
 
-# Appendix B: What changed, and what Dean decides
+# Appendix B: Decisions, card ideas, and what changed
+
+## Decided by Dean (3 Dec 2026)
+- **Chronoshade is the whole world**: the world this mistake made, every era joined together.
+- **Tobias has no surname.** He was a powerful keeper who locked the ledger away deep in a
+  delve. Smudge broke in.
+- **Thievn's Den has no place in this story.**
+- **No jokes about books.** The cause is simple: a mistake was made. The joined-up bosses
+  have no special name. They are called by their own names, or "the big ones".
+
+## Card ideas: animals, humans and variants
+
+Cards are a big part of the game, so here are four ways the human side could work. They
+can be mixed.
+
+**Idea 1: the "as they were" variant.**
+Every mixed-up character can have a second card: the human they were before the ink ran.
+Cleocatra the cat has a variant that shows the queen. Same character, same stats, different
+picture and a different short text. In the story, this is what you see when that
+character's line in the ledger has fully dried: the name underneath shows through. The
+character stays an animal in the world. The variant is a portrait of who is under the ink.
+
+**Idea 2: the flip card.**
+The same thing, as one card with two faces. The animal is the front. Turn it over and the
+human is on the other side, once you have earned it. This fits Dean's idea of flipping
+cards over.
+
+**Idea 3: the lucky pull.**
+The human variant is a very rare drop, like a "shiny". Simple, and exciting to pull, but
+it depends on luck only.
+
+**Idea 4: separate humans.**
+A few people the ink missed completely, who are only ever human. They sit alongside the
+variants as their own rare cards. Good for characters that have no animal joke in them.
+
+**What I would do:** ideas 1 and 2 together, earned by playing, not by luck. You collect
+the animal, you use them, you mend their line (levels, copies, or a lost page from a
+heist), and the card gains its human side. Stats stay the same, so it is something to show
+off, not power. Then add a small number of separate humans (idea 4) later. Start with only
+the famous names, because every variant needs a second painting: Cleocatra, Napoleon
+Bone-apart, Raspawtin, Pharaoh Tutankhamoose.
+
+**One rule to keep:** the human is never a real famous person by name. Cleocatra's variant
+is "a queen of the Nile", not Cleopatra, the same as the animal names are nearly right and
+never exact.
 
 ## Kept from the old lore
 The ledger, Tobias, three hundred years, the Archive, Aldermere, the rift, crates, ink, the
 hood, "only Smudge summons", "summoning goes wrong", the seven rarities, all nine places,
-the existing bosses, and every existing voice line. The idea that the ledger pulls from the
-record and not from history is kept whole.
+the existing bosses, and every existing voice line.
 
 ## Changed
 | Before | Now |
 |---|---|
-| Smudge was Tobias's apprentice from the start | Smudge was a thief who broke in. Tobias wrote "apprentice" afterwards so the book would obey him |
-| Animals were just how the ledger remembered people | The ink spill made them. The pun names are the smears |
-| Each character might have an animal form and a human form | Humans are separate people with clean entries. No human "alts" needed |
+| Smudge was Tobias's apprentice from the start | Smudge was a thief who broke in. Tobias wrote "apprentice" afterwards so the ledger would obey him |
+| The Archive was a place Smudge had always worked | The Archive is the sealed chamber he broke into |
+| Animals were just how the ledger remembered people | The spilled ink made them. The nearly-right names are the mix-up |
 | Summoning pulls people out of history | The Oversummoning already tore them loose. Stamping lands them safely |
-| The Archive travels between eras | The eras came to the town. Smudge "jumps centuries" on foot |
-| The town had no name in use | Chronoshade (Aldermere on old maps) |
-| Bosses had no shared reason | Misprints, plus ordinary local trouble |
+| The Archive travels between eras | The eras came here. The world is all of them joined together |
+| The world had no name | Chronoshade |
+| Bosses had no shared reason | Several things that arrived joined into one, plus ordinary local trouble |
 
-## For Dean to decide
-1. **Is this the story?** Yes, no, or which parts to change.
-2. **Humans as separate people** (as written), or can a few animals also get a human card
-   later? Both work. The AMENDED stamp is there if he wants that door.
-3. **Chronoshade:** the town and the land around it (as written), or the name of the whole
-   world?
-4. **Tobias's surname.** "Wren" is new. Keep, change or drop.
-5. **Thievn's Den.** Options: the name of the crew's hideout for heists in Chronoshade, the
-   name of the thieves' gang the young thief ran with, or kept out of this game.
-6. **"Misprints"** as the word for the fused bosses. Other options: Blots, Smears, Typos.
-7. **The new Misprints** (the Tithe, the Understudy, Last Winter) are examples only.
-8. **How much players know at the start.** Suggested: Smudge's version ("there was an
+## Still for Dean to decide
+1. **Is this the story now?** Or which parts still need to change.
+2. **Which card idea** (above).
+3. **The example bosses** (the Tithe, the Understudy, Last Winter) are only examples.
+4. **How much players know at the start.** Suggested: Smudge's version ("there was an
    incident"), with the truth found out over time.
-9. **The secrets in Appendix A.** Any he wants changed before more is built on them.
+5. **The secrets in Appendix A.** Any he wants changed before more is built on them.
 
 ## If Dean says yes, what would change in the game later (each with his OK)
 - A short intro told by Smudge, and a lore page on the site.
 - A handful of new voice lines. No old lines need to go.
 - `docs/smudge.md` (the Discord bot sheet): how he got the job, and what he will not admit.
 - `CLAUDE.md`: the one-paragraph description of the game.
-- The summoning scene and card backs can use the stamp and the blot as the main picture.
-- The landing picture: Smudge on the Archive roof under the tear, the town below.
+- The summoning scene and card backs can use the stamp and the ink blot as the main picture.
+- The landing picture: Smudge on the rooftops of Aldermere under the tear.
