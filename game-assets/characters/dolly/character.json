@@ -172,7 +172,7 @@
     }
   },
   "pixellab": {
-    "raid_character_id": null
+    "raid_character_id": "66224f01-f88d-4450-b9ec-2d98782ca405"
   },
   "raid_sprites": "pending (placeholder on card back only)",
   "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"

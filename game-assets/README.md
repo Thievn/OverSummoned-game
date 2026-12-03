@@ -1,6 +1,6 @@
 # Game assets kit (for Claude to pull from, NOT wired in yet)
 
-This folder is an **asset kit**: pixel art, card faces, raid sprites, attack VFX and demo videos for all 50 cards (12 still need chibi raid sprites, see `TRACKER.md`). Nothing here is referenced by the live site. Pull pieces into the game when Dean approves. Borders are placeholders and on hold: this is a decision, frames will be redone later.
+This folder is an **asset kit**: pixel art, card faces, raid sprites, attack VFX and demo videos for all 50 cards (8 have no chibi raid sprites by decision, see `TRACKER.md`). Nothing here is referenced by the live site. Pull pieces into the game when Dean approves. Borders are placeholders and on hold: this is a decision, frames will be redone later.
 
 Status of every card: see `TRACKER.md`. Per-card data and file names: `characters/<slug>/character.json`.
 

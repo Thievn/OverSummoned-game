@@ -44,17 +44,17 @@ Columns: cutout = 192px pixel cutout, front/back = 750x1050 card faces, raid = 6
 | El Ajolote Dorado | `ajolote` | legendary | DONE | yes | yes | yes | yes | yes |
 | Doug from Accounts | `doug` | common | DONE | yes | yes | yes | yes | yes |
 | Bjorn the Twice-Dead | `bjorn` | common | DONE | yes | yes | yes | yes | yes |
-| Mona Lisard | `mona` | uncommon | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Dusty Belle | `dusty` | uncommon | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Inspector Hootsworth | `hootsworth` | rare | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Agent Sterling Stoat | `sterling` | rare | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Dolly LaRue | `dolly` | rare | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Gladius Maximus | `gladius` | rare | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Dr. Quackenstein | `quack` | epic | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Selene Nightbloom | `selene` | epic | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Unit B33-P | `beep` | epic | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Pharaoh Tutankhamoose | `tut` | legendary | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| President Baldwin Eagleton | `eagleton` | absurd | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
-| Zorp, Destroyer of Tuesdays | `zorp` | unhinged | PARTIAL (chibi sprite pending) | yes | yes | yes | pending | yes |
+| Mona Lisard | `mona` | uncommon | DONE | yes | yes | yes | yes | yes |
+| Dusty Belle | `dusty` | uncommon | DONE | yes | yes | yes | yes | yes |
+| Inspector Hootsworth | `hootsworth` | rare | DONE | yes | yes | yes | yes | yes |
+| Agent Sterling Stoat | `sterling` | rare | DONE | yes | yes | yes | yes | yes |
+| Dolly LaRue | `dolly` | rare | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| Gladius Maximus | `gladius` | rare | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| Dr. Quackenstein | `quack` | epic | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| Selene Nightbloom | `selene` | epic | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| Unit B33-P | `beep` | epic | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| Pharaoh Tutankhamoose | `tut` | legendary | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| President Baldwin Eagleton | `eagleton` | absurd | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
+| Zorp, Destroyer of Tuesdays | `zorp` | unhinged | SKIPPED raid sprites (card, back, VFX done) | yes | yes | yes | skipped | yes |
 
-38 of 50 fully done. 12 have cutout, front, back and VFX but the chibi raid sprite (walk, idle, attack) is still to generate: `beep`, `dolly`, `dusty`, `eagleton`, `gladius`, `hootsworth`, `mona`, `quack`, `selene`, `sterling`, `tut`, `zorp`. Their card back shows a temporary static stand-in made from the cutout, and their raid/ folder is not included yet.
+42 of 50 fully done. 8 cards have cutout, front, back and VFX, but chibi raid sprites were skipped by decision: `dolly`, `gladius`, `quack`, `selene`, `beep`, `tut`, `eagleton`, `zorp`. Their card back shows a temporary static stand-in made from the cutout and they have no raid/ folder.
