@@ -432,3 +432,7 @@ preview. Going live means pushing to `main`, with a backup branch first. Waiting
   for absurd or unhinged finds. Everything that happens in the background goes into a "Smudge's notes" list in
   the bell sheet instead, with a dot on the bell. Several of the same kind are grouped into one line. Fix the two
   lines that break the voice rule. Opus builds it on the branch, about 80 to 120 lines.
+
+**Update, same evening:** Dean said yes to both. The raid test is live at oversummoned.com/raid-test.html (backup
+of the old `main` is `backup-raidtest-2026-12-03` in Thievn/oversummoned). The bubble fix is built on the branch
+(build 1203a, version 0.5.15) and on the preview, waiting for Dean to try it before it goes live.
