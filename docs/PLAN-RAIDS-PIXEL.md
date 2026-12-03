@@ -407,3 +407,28 @@ a fight log that is more fun to read and look at (not bigger text).
   flash at the eye that is brighter than intended. Some death clips change small details (Cleocatra's is muddy
   once she is on the ground). The boss face in the log is small and hard to read.
 - Pixel Lab cost for this round: 24 generations (boss picture 10, five boss clips 5, nine death clips 9).
+
+## Evening of 3 December: all chibi cards in the test, and the white bubbles
+
+**Built (raw material, on the preview only):**
+
+- The raid test picker now shows every card that has a chibi in Poppy's kit (42). Ten have their own ability,
+  idle, hurt and death clips. The other 32 fight with a plain attack, have no ability yet, and tip over flat when
+  they go down because they have no death clip. Poppy's guide (`docs/RAID-BUILD-GUIDE-POPPY.md`) covers making
+  those clips.
+- Seven boss and death sounds made with ElevenLabs (`assets/v2/sfx/raid_*.mp3`). Nobody has listened to them yet.
+
+**Open: is the raid test going on the live site?** Dean asked to "update the site" so he can try it. It is on the
+preview. Going live means pushing to `main`, with a backup branch first. Waiting on his answer.
+
+**Open: the white notification bubbles (toasts).** Dean finds them annoying. Opus looked, nothing changed yet.
+
+- What they are: the toast in `play.html`, styled in `css/os.css`, fired from `toast(` in `js/game.js` (56 places)
+  and `js/duel.js` (3). It shows on every screen, up to 6 in a queue, 2.2 seconds each with a sound.
+- Why it is too much: it fires for things the player did not just do (crates every 30 minutes, auto-summon,
+  workshop, level-ups, perks) and repeats what the bell already says. There is no way to quiet it.
+- Two toasts have the book and the ledger doing things, which breaks the "only Smudge talks" rule.
+- Proposed fix, waiting on Dean's OK: keep the bubble only as a reply to something the player just tapped, and
+  for absurd or unhinged finds. Everything that happens in the background goes into a "Smudge's notes" list in
+  the bell sheet instead, with a dot on the bell. Several of the same kind are grouped into one line. Fix the two
+  lines that break the voice rule. Opus builds it on the branch, about 80 to 120 lines.
