@@ -8,7 +8,7 @@
 (function (root) {
   'use strict';
   const W = 480, H = 280, FEET = 246, GROUND_Y = FEET - 22, FAR_OFF = 50, GAP = 36, LEAD = 196;
-  const ROOM0 = 620, ROOM_STEP = 500, ARENA_AFTER = 520, BOSS_DX = 196;
+  const ROOM0 = 620, ROOM_STEP = 500, ARENA_AFTER = 520, BOSS_DX = 192;
   const RAR = { common: '#b9c0cc', uncommon: '#5fd08a', rare: '#58a6ff', epic: '#c084fc', legendary: '#ffb648', absurd: '#ff6b9d', unhinged: '#5ff5e0' };
 
   function loadImg(src) { return new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('missing ' + src)); i.src = src; }); }
@@ -18,7 +18,7 @@
     const M = await fetch(base + 'manifest.json' + (opts.ver || '')).then(r => r.json());
     const imgs = {}, need = new Set();
     opts.team.forEach(id => { const h = M.heroes[id]; Object.values(h.anims).forEach(a => need.add(a.src)); need.add(h.vfx.src); });
-    Object.values(M.fx).forEach(f => need.add(f.src)); need.add(M.boss.idle.src); need.add(M.boss.rake.src);
+    Object.values(M.fx).forEach(f => need.add(f.src)); Object.values(M.boss).forEach(c => { if (c.src) need.add(c.src); });
     need.add(M.stage.far.src); need.add(M.stage.ground.src); Object.values(M.stage.props).forEach(p => need.add(p.src));
     await Promise.all([...need].map(s => loadImg(base + s + (opts.ver || '')).then(i => imgs[s] = i)));
 
@@ -69,16 +69,17 @@
       if (v.place === 'line') { ax = 12; px = x + 10; }
       if (v.place === 'front') px = x + 22;
       if (v.place === 'between') px = (x + tx) / 2;
-      if (v.place === 'enemy') { px = tx; py = FEET - 60; }
+      if (v.place === 'enemy') { px = tx; py = FEET - 110; }
       if (v.place === 'arc') { ax = 20; px = x + 8; py = y - 30; }
-      const f = { def: { src: v.src, w: v.w, h: v.h, n: v.n, fps: v.fps, cols: v.cols, ax, ay }, img: imgs[v.src], x: px, y: py, at: 0, scale: 1, front: true }; S.fx.push(f); return f;
+      const f = { def: { src: v.src, w: v.w, h: v.h, n: v.n, fps: v.fps, cols: v.cols, ax, ay }, img: imgs[v.src], x: px, y: py, at: 0, scale: 1.3, front: true }; S.fx.push(f); return f;
     }
     function num(x, y, text, color, big) { S.nums.push({ x: x + (Math.random() * 10 - 5), y, text: String(text), color, big, at: 0, life: big ? 1100 : 850 }); }
     function banner(text, sub, color, life) { S.banner = { text, sub, color: color || '#ffe9a8', at: 0, life: life || 1500 }; }
     function shake(n) { if (!S.calm) S.shake = Math.max(S.shake, n); }
     async function hitStop(ms) { if (S.calm) return; const s = S.slow; S.slow = 0.05; await new Promise(r => setTimeout(r, ms / S.speed)); S.slow = s; }
     const bossAt = () => ({ x: S.boss.x + S.boss.ox, y: S.boss.y + S.boss.oy });
-    const bossPoint = () => { const b = bossAt(); return { x: b.x - 30 + Math.random() * 50, y: b.y - 40 - Math.random() * 50 }; };
+    const bossPoint = () => { const b = bossAt(); return { x: b.x - 75 + Math.random() * 85, y: b.y - 105 - Math.random() * 85 }; };
+    const bossAnim = n => { const b = S.boss; if (b && M.boss[n]) { b.anim = n; b.at = 0; } };
 
     // ---------------------------------------------------------------- one event at a time
     const P = {
@@ -95,61 +96,61 @@
         else { snd('hit'); shake(5); e.hurt.forEach(u => { const h = hero(u.who); h.hp = u.hp; h.flash = 260; setAnim(h, 'hurt'); num(hx(h), hy(h) - 58, '-' + u.dmg, '#ff8a80'); });
           addFx('splash', S.partyX + 60, FEET + 2); await wait(700); heroes.forEach(h => setAnim(h, 'idle')); await wait(500); } },
       async ability(e) { const h = hero(e.who); if (!h) return; snd('rare'); banner(h.def.name.split(' ').slice(-1)[0] === h.def.name ? h.def.name : h.def.name, e.move, RAR[h.def.rarity], 1500);
-        setAnim(h, 'attack'); const tx = S.boss ? bossAt().x - 40 : hx(h) + 110; heroFx(h, tx);
+        setAnim(h, 'attack'); const tx = S.boss ? bossAt().x - 70 : hx(h) + 110; heroFx(h, tx);
         if (e.hurt) e.hurt.forEach(u => { const x = hero(u.who); x.hp = u.hp; x.flash = 260; num(hx(x), hy(x) - 58, '-' + u.dmg, '#ff8a80'); });
         await wait(Math.max(900, animMs(h, 'attack'))); setAnim(h, 'idle'); await wait(350); },
       async boss_enter(e) {
-        const ax = arenaX(nRooms); S.boss = { x: ax + BOSS_DX, y: FEET - 4, ox: 0, oy: 150, anim: 'idle', at: 0, flash: 0, hp: e.bossHp, max: e.bossHp, shown: e.bossHp, fast: 1 };
-        snd('splash'); shake(7); for (let i = 0; i < 3; i++) addFx('splash', S.boss.x - 50 + i * 50, GROUND_Y + 10, { front: false, scale: 1 });
-        await wait(350); snd('summon'); await tween(S.boss, 'oy', 0, 1500, x => 1 - Math.pow(1 - x, 3)); shake(9);
-        for (let i = 0; i < 3; i++) addFx('splash', S.boss.x - 60 + i * 60, GROUND_Y + 10, { front: false });
-        S.bossBar = true; banner(opts.bossName || 'The Boss', opts.bossSub || '', '#7ff5e6', 2200); await wait(1900); },
+        const ax = arenaX(nRooms); S.boss = { x: ax + BOSS_DX, y: FEET + 14, ox: 0, oy: 250, anim: 'idle', at: 0, flash: 0, hp: e.bossHp, max: e.bossHp, shown: e.bossHp, fast: 1 };
+        snd('splash'); shake(7); for (let i = 0; i < 4; i++) addFx('splash', S.boss.x - 100 + i * 60, GROUND_Y + 6, { front: false, scale: 1.7 });
+        await wait(350); snd('summon'); await tween(S.boss, 'oy', 0, 1700, x => 1 - Math.pow(1 - x, 3)); shake(12); bossAnim('roar');
+        for (let i = 0; i < 4; i++) addFx('splash', S.boss.x - 110 + i * 70, GROUND_Y + 4, { front: false, scale: 2 });
+        S.bossBar = true; banner(opts.bossName || 'The Boss', opts.bossSub || '', '#7ff5e6', 2200); await wait(1900); bossAnim('idle'); },
       async round(e) { S.roundN = e.n; await wait(120); },
       async attack(e) {
         const h = hero(e.who), b = S.boss, a = h.def.anims.attack, total = animMs(h, 'attack'), quick = e.second ? 0.6 : 1;
         if (e.sig) banner(h.def.name, h.def.move, RAR[h.def.rarity], 1200);
         setAnim(h, 'attack'); tween(h, 'ox', 14, total * 0.45 * quick);
-        if (e.sig) heroFx(h, bossAt().x - 40);
+        if (e.sig) heroFx(h, bossAt().x - 70);
         await wait(total * 0.62 * quick);
         const p = bossPoint(), last = e.bossHp <= 0;
-        addFx(e.crit || last ? 'crit' : 'hit', p.x, p.y, { scale: e.crit || last ? 1.4 : 1 }); b.flash = 150; b.hp = e.bossHp; b.ox = 5; tween(b, 'ox', 0, 220);
+        addFx(e.crit || last ? 'crit' : 'hit', p.x, p.y, { scale: e.crit || last ? 2.4 : 1.6 }); b.flash = 150; b.hp = e.bossHp; b.ox = 5; tween(b, 'ox', 0, 220);
         num(p.x, p.y - 12, e.dmg, e.crit ? '#ffd24a' : e.fury ? '#ff9d5c' : '#ffffff', e.crit); snd('hit', { vol: e.crit ? 1 : 0.7 });
         if (last) { shake(10); if (!S.calm) { S.slow = 0.25; S.zoom = 1.12; S.zx = p.x - S.cam; S.zy = p.y; } await new Promise(r => setTimeout(r, 900)); S.slow = 1; }
         else if (e.crit) { shake(6); await hitStop(110); } else await hitStop(45);
         await wait(total * 0.38 * quick); tween(h, 'ox', 0, 160); setAnim(h, 'idle'); await wait(e.second ? 80 : 160); },
       async boss_windup() { const b = S.boss; snd('deny'); banner('RAMMING SPEED', 'It is winding up. Shield now!', '#ff6b6b', 1900);
-        if (!S.calm) { S.zx = b.x - S.cam - 40; S.zy = FEET - 70; tween(S, 'zoom', 1.1, 500); }
-        addFx('charge', b.x - 52, b.y - 52, { scale: 1.3 }); tween(b, 'ox', 26, 900); b.tremble = true; await wait(1100); addFx('charge', b.x - 26, b.y - 52, { scale: 1.3 }); await wait(700);
+        if (!S.calm) { S.zx = b.x - S.cam - 70; S.zy = FEET - 110; tween(S, 'zoom', 1.1, 500); }
+        bossAnim('roar'); addFx('charge', b.x - 80, b.y - 185, { scale: 2.4 }); tween(b, 'ox', 30, 900); b.tremble = true; shake(5); await wait(1100); addFx('charge', b.x - 50, b.y - 185, { scale: 2.8 }); await wait(700);
         if (!S.calm) tween(S, 'zoom', 1, 300); },
       async boss_attack(e) {
-        const b = S.boss; b.tremble = false; b.anim = 'rake'; b.at = 0;
+        const b = S.boss; b.tremble = false; bossAnim(e.big ? 'bite' : e.move === 'volley' ? 'roar' : 'rake');
         const targets = e.hits.map(u => ({ u, h: hero(u.who) }));
-        if (e.big) { snd('summon'); await tween(b, 'ox', -150, 260, x => x * x); shake(14); addFx('slam', S.partyX - 60, FEET + 4, { scale: 1.2 }); addFx('splash', S.partyX + 30, FEET, {}); }
-        else if (e.move === 'volley') { await wait(350); const mx = targets.reduce((s, t) => s + hx(t.h), 0) / targets.length; addFx('volley', mx + 10, FEET + 2, {}); await wait(700); }
-        else { await tween(b, 'ox', -34, 300, x => x * x); }
-        snd('hit', { vol: 1 }); if (!e.big) shake(e.move === 'rake' ? 5 : 3);
+        if (e.big) { snd('summon'); await tween(b, 'ox', -150, 260, x => x * x); shake(18); addFx('slam', S.partyX - 60, FEET + 6, { scale: 2.2 }); addFx('splash', S.partyX + 30, FEET, { scale: 1.8 }); addFx('splash', S.partyX - 90, FEET, { scale: 1.8 }); }
+        else if (e.move === 'volley') { await wait(350); const mx = targets.reduce((s, t) => s + hx(t.h), 0) / targets.length; addFx('volley', mx + 20, FEET + 2, { scale: 1.6 }); await wait(700); }
+        else { await wait(330); await tween(b, 'ox', -62, 180, x => x * x); }
+        snd('hit', { vol: 1 }); if (!e.big) shake(e.move === 'rake' ? 8 : 5);
         targets.forEach(({ u, h }) => {
           if (u.miss) { num(hx(h), hy(h) - 60, 'MISS', '#c9d3ff'); const l = hero('lola'); if (l) heroFx(l, hx(h)); return; }
-          h.hp = u.hp; h.flash = 280; setAnim(h, 'hurt'); if (!e.big && e.move === 'rake') addFx('claw', hx(h) + 4, hy(h) - 30, { flip: true, scale: 1.3 });
-          if (e.shielded) addFx('shield', hx(h), hy(h) - 26, { scale: 1.1 });
+          h.hp = u.hp; h.flash = 280; setAnim(h, 'hurt'); if (e.big || e.move === 'rake') addFx('claw', hx(h) + 6, hy(h) - 30, { flip: true, scale: e.big ? 2.6 : 2.2 });
+          if (e.shielded) addFx('shield', hx(h), hy(h) - 26, { scale: 1.5 });
           num(hx(h), hy(h) - 60, '-' + u.dmg, '#ff8a80', e.big); });
         if (e.brace && hero('kevin') && !hero('kevin').down) heroFx(hero('kevin'), 0);
         await hitStop(e.big ? 160 : 70); await wait(450);
-        targets.forEach(({ u, h }) => { if (u.miss) return; if (u.ko) { h.down = true; setAnim(h, 'ko', true); addFx('stars', hx(h), hy(h) - 46, {}); snd('deny'); } else setAnim(h, 'idle'); });
-        await tween(b, 'ox', 0, e.big ? 700 : 320); b.anim = 'idle'; b.at = 0; await wait(300); },
+        targets.forEach(({ u, h }) => { if (u.miss) return; if (u.ko) { h.down = true; setAnim(h, 'ko', true); addFx('crit', hx(h), hy(h) - 30, { scale: 1.6 }); shake(6); snd('deny'); } else setAnim(h, 'idle'); });
+        await tween(b, 'ox', 0, e.big ? 700 : 320); bossAnim('idle'); await wait(300); },
       async revive(e) { const by = hero(e.by); snd('levelup'); banner(by.def.name, e.move, RAR[by.def.rarity], 1900); setAnim(by, 'attack'); heroFx(by, 0); await wait(700);
         e.who.forEach(w => { const h = hero(w.id); h.down = false; h.hp = w.hp; setAnim(h, 'idle'); h.hop = 1; addFx('heal', hx(h), hy(h) - 8); num(hx(h), hy(h) - 60, '+' + w.hp, '#9df0b4'); });
         await wait(1300); setAnim(by, by.down ? 'ko' : 'idle', by.down); },
-      async boss_phase() { const b = S.boss; snd('rare'); shake(8); b.flash = 400; b.fast = 1.7; b.angry = true; addFx('charge', b.x - 20, b.y - 100, { scale: 1.5 }); banner('The eagle is glowing', 'It hits harder now', '#7ff5e6', 1800); await wait(1500); },
+      async boss_phase() { const b = S.boss; snd('rare'); shake(8); b.flash = 400; b.fast = 1.7; b.angry = true; bossAnim('roar'); addFx('charge', b.x - 70, b.y - 180, { scale: 3 }); addFx('charge', b.x + 10, b.y - 120, { scale: 2 }); banner('The eagle is glowing', 'It hits harder now', '#7ff5e6', 1800); await wait(1500); bossAnim('idle'); },
       async potion(e) { snd('confirm'); if (e.id === 'heal') e.heals.forEach(u => { const h = hero(u.who); h.hp = u.hp; h.hop = 1; addFx('heal', hx(h), hy(h) - 8); if (u.amount) num(hx(h), hy(h) - 60, '+' + u.amount, '#9df0b4'); });
-        if (e.id === 'shield') heroes.filter(h => !h.down).forEach(h => addFx('shield', hx(h), hy(h) - 26, { scale: 1.1 }));
+        if (e.id === 'shield') heroes.filter(h => !h.down).forEach(h => addFx('shield', hx(h), hy(h) - 26, { scale: 1.5 }));
         if (e.id === 'fury') heroes.filter(h => !h.down).forEach(h => { h.hop = 1; addFx('crit', hx(h), hy(h) - 40, { scale: 0.7 }); });
         banner({ heal: 'Healing Draught', shield: 'Ironskin Draught', fury: 'Fury Draught' }[e.id], '', '#9df0b4', 1000); await wait(800); },
       async end(e) {
         const b = S.boss;
         if (e.win) { S.won = true; tween(S, 'zoom', 1, 500); b.tremble = true; shake(8); snd('splash');
-          for (let i = 0; i < 4; i++) { addFx('splash', b.x - 60 + i * 40, GROUND_Y + 10, { front: false }); addFx('hit', b.x - 50 + i * 30, b.y - 40 - i * 14, {}); await wait(260); }
-          S.bossBar = false; await tween(b, 'oy', 170, 2200, x => x * x); S.boss = null; snd('win');
+          bossAnim('die'); for (let i = 0; i < 6; i++) { addFx('splash', b.x - 100 + i * 40, GROUND_Y + 6, { front: false, scale: 1.8 }); addFx(i % 2 ? 'crit' : 'hit', b.x - 80 + (i * 37 % 100), b.y - 80 - (i * 53 % 110), { scale: 2.2 }); shake(6); await wait(260); } b.tremble = false; await wait(500);
+          S.bossBar = false; await tween(b, 'oy', 260, 2400, x => x * x); S.boss = null; snd('win');
           heroes.forEach(h => { if (!h.down) h.cheer = true; }); banner('RAID CLEAR', opts.bossName + ' is back under the river', '#ffe9a8', 4000); await wait(2600); }
         else { S.lost = true; tween(S, 'dark', 0.45, 900); banner(e.timeout ? 'OUT OF TIME' : 'WASHED OUT', 'The team is back up the dock, coughing', '#ff8a80', 4000); await wait(2400); } }
     };

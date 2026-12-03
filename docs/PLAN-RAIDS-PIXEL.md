@@ -389,3 +389,21 @@ potions, the round cap, a full wipe, Cleocatra's and Raspawtin's revives.
 
 Fable keeps: each new boss and its clips and effects, each new stage, and the stage choreography in
 `js/raidstage.js`.
+
+### Later on 3 December: Dean's notes after trying it
+
+Dean asked for a bigger, more monster-like boss with bigger effects, real deaths instead of the sleepy stars, and
+a fight log that is more fun to read and look at (not bigger text).
+
+- **New boss picture.** The Drowned Ninth is now a 256 px monster: a fanged prow for a head, oar claws, the
+  legion's skulls in its chest. About four and a half heroes tall. Five clips: idle, claw swipe, roar, bite, death.
+  The old ship picture is no longer used.
+- **Bigger effects.** The hit, claw, slam, splash, charge and shield effects are drawn 1.5 to 3 times larger.
+  They are the same effect sheets scaled up, not new drawings, so they look a little blocky up close.
+- **Deaths.** Every one of the ten heroes has a death clip (staggers, falls, lies still). The stars are gone.
+- **The log.** Each line has the face of who it is about, names in their rarity colour, damage as coloured chips,
+  a tag for the ability used, a divider per round, and each hero now hits in their own way in the text.
+- Flaws: the bite clip barely moves, so the ram is still mostly the picture lunging. The roar clip has a white
+  flash at the eye that is brighter than intended. Some death clips change small details (Cleocatra's is muddy
+  once she is on the ground). The boss face in the log is small and hard to read.
+- Pixel Lab cost for this round: 24 generations (boss picture 10, five boss clips 5, nine death clips 9).

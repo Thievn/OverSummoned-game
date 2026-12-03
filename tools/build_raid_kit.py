@@ -45,7 +45,7 @@ for h in HEROES:
     east = Image.open(os.path.join(base, 'rotations', 'east.png')).convert('RGBA')
     foot = east.getbbox()[3]                       # the row under the feet on the 64 px canvas
     anims = {}
-    src = {'idle': 'idle-east/east', 'walk': 'walking/east', 'attack': 'attack/east', 'hurt': 'hurt-east/east'}
+    src = {'idle': 'idle-east/east', 'walk': 'walking/east', 'attack': 'attack/east', 'hurt': 'hurt-east/east', 'ko': 'ko2-east/east'}
     for name, sub in src.items():
         fr = load(os.path.join(base, 'animations', sub))
         if not fr:
@@ -79,12 +79,16 @@ for f in sorted(glob.glob(os.path.join(WORK, 'fx', '*.json'))):
     man['fx'][n] = {'src': f'fx/{n}.png', 'w': fw, 'h': fh, 'n': len(fr), 'cols': im.width // fw, 'fps': round(1000 / fr[0]['duration']),
                     'ax': round(fr[0]['pivot']['x'] * fw), 'ay': round(fr[0]['pivot']['y'] * fh)}
 
-# the boss: one strip per clip, anchored at the middle of its waterline
-bb = Image.open(os.path.join(WORK, 'boss', 'boss.png')).convert('RGBA').getbbox()
-for clip, fps in (('idle', 7), ('rake', 10)):
-    fr = load(os.path.join(WORK, 'boss', clip))
+# the boss: one strip per clip, anchored at the middle of the bottom of its picture (the waterline)
+bb = Image.open(os.path.join(WORK, 'boss2', 'b0.png')).convert('RGBA').getbbox()
+for clip, fps in (('idle', 7), ('rake', 11), ('roar', 9), ('bite', 12), ('die', 8)):
+    fr = sorted(glob.glob(os.path.join(WORK, 'boss2', clip, 'f*.png')))
+    fr = [Image.open(f).convert('RGBA') for f in fr]
+    if not fr:
+        continue
     w, hh = strip(fr, os.path.join(OUT, 'boss', 'ninth_' + clip + '.png'))
     man['boss'][clip] = {'src': f'boss/ninth_{clip}.png', 'w': w, 'h': hh, 'n': len(fr), 'fps': fps, 'ax': (bb[0] + bb[2]) // 2, 'ay': bb[3]}
+Image.open(os.path.join(WORK, 'boss2', 'b0.png')).convert('RGBA').crop((18, 12, 114, 108)).save(os.path.join(OUT, 'boss', 'ninth_face.png'))
 man['boss']['box'] = {'x0': bb[0], 'y0': bb[1], 'x1': bb[2], 'y1': bb[3]}
 
 # the stage: far backdrop, a ground tile (flagstone top over stone), props

@@ -49,6 +49,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 63
+    },
+    "ko": {
+     "src": "heroes/kevin/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 75
     }
    },
    "cutout": "heroes/kevin/cutout.png",
@@ -112,6 +121,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 64
+    },
+    "ko": {
+     "src": "heroes/brokk/ko.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 10,
+     "ax": 46,
+     "ay": 78
     }
    },
    "cutout": "heroes/brokk/cutout.png",
@@ -175,6 +193,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 63
+    },
+    "ko": {
+     "src": "heroes/blackbear/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 75
     }
    },
    "cutout": "heroes/blackbear/cutout.png",
@@ -238,6 +265,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 62
+    },
+    "ko": {
+     "src": "heroes/roxy/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 74
     }
    },
    "cutout": "heroes/roxy/cutout.png",
@@ -303,6 +339,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 62
+    },
+    "ko": {
+     "src": "heroes/cleocatra/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/cleocatra/cutout.png",
@@ -368,6 +413,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 62
+    },
+    "ko": {
+     "src": "heroes/raspawtin/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/raspawtin/cutout.png",
@@ -432,6 +486,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 62
+    },
+    "ko": {
+     "src": "heroes/florida/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/florida/cutout.png",
@@ -497,6 +560,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 62
+    },
+    "ko": {
+     "src": "heroes/lola/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/lola/cutout.png",
@@ -561,6 +633,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 62
+    },
+    "ko": {
+     "src": "heroes/jazzmin/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/jazzmin/cutout.png",
@@ -625,6 +706,15 @@
      "fps": 12,
      "ax": 32,
      "ay": 61
+    },
+    "ko": {
+     "src": "heroes/pam/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 71
     }
    },
    "cutout": "heroes/pam/cutout.png",
@@ -861,27 +951,54 @@
  "boss": {
   "idle": {
    "src": "boss/ninth_idle.png",
-   "w": 160,
-   "h": 160,
+   "w": 256,
+   "h": 256,
    "n": 9,
    "fps": 7,
-   "ax": 79,
-   "ay": 141
+   "ax": 129,
+   "ay": 248
   },
   "rake": {
    "src": "boss/ninth_rake.png",
-   "w": 160,
-   "h": 160,
+   "w": 256,
+   "h": 256,
    "n": 9,
-   "fps": 10,
-   "ax": 79,
-   "ay": 141
+   "fps": 11,
+   "ax": 129,
+   "ay": 248
+  },
+  "roar": {
+   "src": "boss/ninth_roar.png",
+   "w": 256,
+   "h": 256,
+   "n": 9,
+   "fps": 9,
+   "ax": 129,
+   "ay": 248
+  },
+  "bite": {
+   "src": "boss/ninth_bite.png",
+   "w": 256,
+   "h": 256,
+   "n": 9,
+   "fps": 12,
+   "ax": 129,
+   "ay": 248
+  },
+  "die": {
+   "src": "boss/ninth_die.png",
+   "w": 256,
+   "h": 256,
+   "n": 9,
+   "fps": 8,
+   "ax": 129,
+   "ay": 248
   },
   "box": {
-   "x0": 10,
-   "y0": 13,
-   "x1": 149,
-   "y1": 141
+   "x0": 16,
+   "y0": 11,
+   "x1": 243,
+   "y1": 248
   }
  }
 }
