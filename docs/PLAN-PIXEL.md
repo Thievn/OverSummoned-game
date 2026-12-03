@@ -87,6 +87,21 @@ teal circle, motes circling Smudge, twinkles, and on each stamp a flare, a ring 
 across the floor and a sparkle on the book. Free. Saved in My effects as "Smudge summoning circle
 v2 (teal)" and "Smudge stamp pop v2 (teal)". The face drift and missing shadow flaws above still apply.
 
+## 3d. Grok's Pixel Lab Smudge (3 Dec 2026, raw material)
+
+Grok (Poppy) made a Smudge directly in Pixel Lab: "Smudge Mascot Test", 256 px, 4 directions
+(character id `fc8e18cc-91d0-42c1-a0ba-8bfa27eebbc0`). Dean asked to see him animated. Files in
+`art2/pixel/smudge-grok/`: the four views, `idle_preview.gif` and `walk_preview.gif` with their sheets.
+Cost: 2 generations (1 each).
+
+How he differs from the real drawings: this is a new otter drawn by the AI from a text
+description, not a conversion of Dean's drawings. Longer body, different face, no quill
+backpack, no scrolls. What he has that the converted one does not: all four sides, so he can
+walk and turn, and a proper standing pose.
+
+The lore book (`docs/lore.md`, draft 3) is waiting for Dean. New summoning circles made by
+Claude in Chrome with HoloPix have **not** reached this session or the repo yet.
+
 ## 3c. Sizes: recommendation (3 Dec 2026)
 
 Dean asked: 128, 96 or 48, and pixel cards or painted cards?
