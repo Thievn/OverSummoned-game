@@ -142,19 +142,18 @@
     "walk_sheet": {
       "file": "raid/dolly_walk_east_sheet.png",
       "frames": 6,
-      "frame_w": 64,
-      "frame_h": 64,
+      "frame_w": 30,
+      "frame_h": 54,
       "fps": 9,
       "direction": "east"
     },
     "attack_sheet": {
       "file": "raid/dolly_attack_east_sheet.png",
       "frames": 9,
-      "frame_w": 84,
-      "frame_h": 84,
+      "frame_w": 88,
+      "frame_h": 88,
       "fps": 12,
-      "direction": "east",
-      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+      "direction": "east"
     },
     "vfx": {
       "sheet": "vfx/dolly_vfx_sheet.png",
@@ -187,17 +186,16 @@
     "ko_east_sheet": {
       "file": "raid/dolly_ko_east_sheet.png",
       "frames": 9,
-      "frame_w": 84,
-      "frame_h": 84,
+      "frame_w": 88,
+      "frame_h": 88,
       "fps": 10,
-      "direction": "east",
-      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+      "direction": "east"
     }
   },
   "pixellab": {
-    "raid_character_id": "66224f01-f88d-4450-b9ec-2d98782ca405"
+    "raid_character_id": "bc4b8aba-9b76-48ad-be81-58ce35ac3ddc"
   },
   "raid_sprites": "done",
   "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
-  "pixellab_id": "66224f01-f88d-4450-b9ec-2d98782ca405"
+  "pixellab_id": "bc4b8aba-9b76-48ad-be81-58ce35ac3ddc"
 }

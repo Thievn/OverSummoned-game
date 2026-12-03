@@ -141,21 +141,18 @@
     "walk_sheet": {
       "file": "raid/cleocatra_walk_east_sheet.png",
       "frames": 6,
-      "fps": 8,
+      "frame_w": 34,
+      "frame_h": 54,
+      "fps": 9,
       "direction": "east"
     },
     "attack_sheet": {
       "file": "raid/cleocatra_attack_east_sheet.png",
       "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
       "fps": 12,
-      "direction": "east",
-      "note": "frame 0 is the rest pose"
-    },
-    "idle_sheet": {
-      "file": "raid/cleocatra_idle_south_sheet.png",
-      "frames": 4,
-      "fps": 5,
-      "direction": "south"
+      "direction": "east"
     },
     "vfx": {
       "sheet": "vfx/cleocatra_vfx_sheet.png",
@@ -188,17 +185,16 @@
     "ko_east_sheet": {
       "file": "raid/cleocatra_ko_east_sheet.png",
       "frames": 9,
-      "frame_w": 84,
-      "frame_h": 84,
+      "frame_w": 88,
+      "frame_h": 88,
       "fps": 10,
-      "direction": "east",
-      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+      "direction": "east"
     }
   },
   "pixellab": {
-    "raid_character_id": "656acd42-bd42-4c9e-b2ec-bb7da40012b9"
+    "raid_character_id": "502c5321-9e24-4d42-9a3b-144fb359535b"
   },
   "raid_sprites": "done",
   "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
-  "pixellab_id": "656acd42-bd42-4c9e-b2ec-bb7da40012b9"
+  "pixellab_id": "502c5321-9e24-4d42-9a3b-144fb359535b"
 }

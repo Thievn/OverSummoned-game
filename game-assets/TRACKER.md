@@ -58,3 +58,11 @@ Columns: cutout = 192px pixel cutout, front/back = 750x1050 card faces, raid = 6
 | Zorp, Destroyer of Tuesdays | `zorp` | unhinged | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
 
 50 of 50 have the full raid clip set.
+
+## Notes (raid sprites, 3 Dec 2026)
+- Dolly LaRue: the first raid sprite was a four-legged deer in a dress. Redone as an upright deer girl (two legs, deer ears, small tail, her red dress and mic stand) with all five clips and new stills. Card back re-rendered with the new sprite.
+- Cleocatra: the first raid sprite had a garbled muzzle. Redone as a clean chibi cat queen with all five clips and new stills. Card back re-rendered with the new sprite. Her Pixel Lab id changed (see `character.json` `pixellab_id`).
+- Figure heights (idle frame 1) used to run 51 to 62 px. Fixed without regenerating, using nearest-neighbor scaling anchored at the feet, applied to every clip and still: Maya, Vesper, Gaius, Emu and Dolly scaled down to 57 px; Edith, Albrecht and Chad scaled up. The three could not all reach 57 without clipping: Edith 56 px (x1.1), Albrecht 54 px (x1.0625, closest clean size), Chad 57 px (x1.125). Heights now run 53 to 59 px.
+- Dolly's and Cleocatra's card backs use their idle (east) clip for the idle loop because no south-facing idle was made for them (the other 48 use south).
+- Card fronts use the 192 px card art, not the raid sprite, so the fronts did not change.
+- Pixel Lab ids for the replaced raid characters: Dolly `bc4b8aba-9b76-48ad-be81-58ce35ac3ddc`, Cleocatra `502c5321-9e24-4d42-9a3b-144fb359535b`.
