@@ -127,4 +127,4 @@ without his OK.
 3. Hero sprite size? (Recommended 64 px, see 3c.)
 4. The desktop pet: keep it and switch it to pixel Smudge? (The old plan called the pet
    syncing with the web game "the whole point".)
-5. Does the Chronoshade story replace the current story or sit on top of it?
+5. Does the Chronoshade story replace the current story or sit on top of it? (Draft written: `docs/lore.md`. Waiting for Dean.)
