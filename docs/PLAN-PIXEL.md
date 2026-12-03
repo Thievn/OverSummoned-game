@@ -81,6 +81,12 @@ Flaws, honestly:
 - Smudge sits on the circle rather than in it; there's no shadow under him yet.
 - The pop is a ready-made effect, a bit "item pickup". A custom ink splash would fit the stamp better.
 
+**Update, same day:** Dean meant the circle from the effects tool, not the drawn one. New version
+`summon_scene_v2_preview.gif` (+ `_sheet.png`, `_1x.png`) uses only effects-tool pieces: a calmer
+teal circle, motes circling Smudge, twinkles, and on each stamp a flare, a ring of light rippling
+across the floor and a sparkle on the book. Free. Saved in My effects as "Smudge summoning circle
+v2 (teal)" and "Smudge stamp pop v2 (teal)". The face drift and missing shadow flaws above still apply.
+
 ## 3c. Sizes: recommendation (3 Dec 2026)
 
 Dean asked: 128, 96 or 48, and pixel cards or painted cards?
