@@ -1,0 +1,174 @@
+{
+  "id": "bjorn",
+  "name": "Bjorn the Twice-Dead",
+  "title": "Ice Fisherman",
+  "species": "Walrus",
+  "gender": "male",
+  "rarity": "common",
+  "archetype": "tank",
+  "traits": [
+    "Pirate",
+    "Frost"
+  ],
+  "energy_cost": 2,
+  "stats": {
+    "attack": 11,
+    "defense": 17,
+    "health": 21
+  },
+  "power": 49,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "B",
+    "farm": "A",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Declared Dead",
+      "type": "Triggered",
+      "keywords": [
+        "Surge"
+      ],
+      "duel": "Surge 6 (Health). +6 points when the turn calls Health.",
+      "raid": "Died Twice. The first time he falls, he returns at full health in the next room.",
+      "farm": "Ice Fishing. Fishing expeditions bring back 12% more fish.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Patient Catch. 6% chance of a second item.",
+        "l3": "Patient Catch. 9% chance of a second item.",
+        "template": "Patient Catch. {6}% chance of a second item."
+      }
+    },
+    "level7": {
+      "name": "Third Time Lucky",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: Surge 3 more on a Health turn."
+    },
+    "awakened": {
+      "name": "Thrice-Dead Fisher",
+      "text": "Surge 10 (Health). Once a duel he returns to your hand when played."
+    }
+  },
+  "gear": [
+    {
+      "id": "bjorn_weapon",
+      "name": "Whalebone Ice Spear",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 5,
+        "speed": 2
+      }
+    },
+    {
+      "id": "bjorn_armor",
+      "name": "Sealskin Coat, Still Damp",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 5,
+        "health": 2
+      }
+    },
+    {
+      "id": "bjorn_trinket",
+      "name": "His Own Funeral Coin",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 4,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "His Own Funeral Coin",
+      "id": "bjorn_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Surge gets +2. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "fjord",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_fjord_7",
+        "name": "Whale Song (Bottled)",
+        "rarity": "rare"
+      },
+      {
+        "id": "fjord_3",
+        "name": "Hack-Silver",
+        "rarity": "common"
+      },
+      {
+        "id": "fjord_8",
+        "name": "Kraken Sucker",
+        "rarity": "epic"
+      },
+      {
+        "id": "j_fjord_3",
+        "name": "Arctic Char",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "He died twice and still caught more than anyone on the lake.",
+  "backdrop": "norway",
+  "files": {
+    "cutout": "bjorn_cutout.png",
+    "card_front": "bjorn_card_front.png",
+    "card_back": "bjorn_card_back.png",
+    "card_back_anim": "bjorn_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/bjorn_raid_east.png",
+      "west": "raid/bjorn_raid_west.png",
+      "south": "raid/bjorn_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/bjorn_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/bjorn_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/bjorn_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/bjorn_vfx_sheet.png",
+      "gif": "vfx/bjorn_vfx.gif",
+      "meta": "vfx/bjorn_vfx.json",
+      "frames": 12,
+      "fps": 12,
+      "frame_w": 80,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "heal_pillar",
+      "what": "Declared Dead: a cold revive pillar"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "fd062239-6597-4441-b1ad-f1ecb5287cc1"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

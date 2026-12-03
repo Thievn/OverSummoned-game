@@ -1,0 +1,177 @@
+{
+  "id": "madjack",
+  "name": "Mad Jack Ramsbottom",
+  "title": "Officer and Lunatic",
+  "species": "Ram",
+  "gender": "male",
+  "rarity": "unhinged",
+  "archetype": "bruiser",
+  "traits": [
+    "Soldier"
+  ],
+  "energy_cost": 8,
+  "stats": {
+    "attack": 65,
+    "defense": 22,
+    "health": 51,
+    "speed": 26
+  },
+  "power": 164,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "D",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Longbow, 1944",
+      "type": "Triggered",
+      "keywords": [
+        "Surge"
+      ],
+      "duel": "Surge 12 (Attack). +12 points when the turn calls Attack.",
+      "raid": "Death or Glory. Breach 20% for the first three rounds, then he is down 10% health.",
+      "farm": "Over the Top. Expeditions to the Outback pay 10% more gold.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Bagpipes at Dawn. 4% chance of a second item.",
+        "l3": "Bagpipes at Dawn. 6% chance of a second item.",
+        "template": "Bagpipes at Dawn. {4}% chance of a second item."
+      }
+    },
+    "level7": {
+      "name": "Longbow, Fully Drawn",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Surge 8 more, but this card scores 0 on the next turn."
+    },
+    "awakened": {
+      "name": "Officer and Lunatic",
+      "text": "Surge 24 (Attack). He may go first no matter what, and cannot be Locked."
+    }
+  },
+  "gear": [
+    {
+      "id": "madjack_weapon",
+      "name": "Basket-Hilted Broadsword",
+      "slot": "weapon",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 37,
+        "health": 10,
+        "speed": 14
+      }
+    },
+    {
+      "id": "madjack_armor",
+      "name": "Battle Bagpipes",
+      "slot": "armor",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 1,
+        "defense": 19,
+        "health": 35
+      }
+    },
+    {
+      "id": "madjack_trinket",
+      "name": "War Longbow",
+      "slot": "trinket",
+      "rarity": "unhinged",
+      "stats": {
+        "speed": 15,
+        "luck": 36
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "War Longbow",
+      "id": "madjack_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Surge gets +3."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "outback",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "outback_5",
+        "name": "Army Field Report",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_outback_1",
+        "name": "Bottle Cap",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_2",
+        "name": "Emu Feather",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_6",
+        "name": "Boomerang That Did Not Come Back",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Fix bayonets and long live the longbow!",
+  "backdrop": "normandy",
+  "files": {
+    "cutout": "madjack_cutout.png",
+    "card_front": "madjack_card_front.png",
+    "card_back": "madjack_card_back.png",
+    "card_back_anim": "madjack_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/madjack_raid_east.png",
+      "west": "raid/madjack_raid_west.png",
+      "south": "raid/madjack_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/madjack_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/madjack_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/madjack_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/madjack_vfx_sheet.png",
+      "gif": "vfx/madjack_vfx.gif",
+      "meta": "vfx/madjack_vfx.json",
+      "frames": 12,
+      "fps": 14,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "explosion",
+      "what": "Death or Glory: a cannon blast"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "77492472-a9dd-4dc9-b602-0d1d96fb797a"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

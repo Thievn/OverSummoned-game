@@ -178,5 +178,6 @@
   "pixellab": {
     "raid_character_id": "d1a39f99-77db-4a34-beb6-0ae61f78bc90"
   },
+  "raid_sprites": "done",
   "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
 }

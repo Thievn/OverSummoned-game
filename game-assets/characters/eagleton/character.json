@@ -1,0 +1,180 @@
+{
+  "id": "eagleton",
+  "name": "President Baldwin Eagleton",
+  "title": "Candidate for Everything",
+  "species": "Bald Eagle",
+  "gender": "male",
+  "rarity": "absurd",
+  "archetype": "lucky",
+  "traits": [
+    "Royal",
+    "Hustler"
+  ],
+  "energy_cost": 7,
+  "stats": {
+    "attack": 11,
+    "defense": 10,
+    "health": 32,
+    "speed": 18,
+    "luck": 64
+  },
+  "power": 135,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "D",
+    "raid": "D",
+    "farm": "S",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Recount",
+      "type": "Passive",
+      "keywords": [
+        "Gamble"
+      ],
+      "duel": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+      "raid": "Recount. Once per raid, redo a failed room choice with a bonus.",
+      "farm": "Campaign Trail. Expeditions pay out 12% more of everything.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Pocket Votes. Smudge finds 9% better loot.",
+        "l3": "Pocket Votes. Smudge finds 14% better loot.",
+        "template": "Pocket Votes. Smudge finds {9}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Concession Speech",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When Eagleton's Gamble fails, he returns to your hand."
+    },
+    "awakened": {
+      "name": "President of Everything",
+      "text": "Gamble. Chance is doubled while you are ahead."
+    }
+  },
+  "gear": [
+    {
+      "id": "eagleton_weapon",
+      "name": "Gavel of Order",
+      "slot": "weapon",
+      "rarity": "absurd",
+      "stats": {
+        "attack": 24,
+        "health": 7,
+        "speed": 12
+      }
+    },
+    {
+      "id": "eagleton_armor",
+      "name": "Navy Campaign Suit",
+      "slot": "armor",
+      "rarity": "absurd",
+      "stats": {
+        "defense": 22,
+        "health": 19
+      }
+    },
+    {
+      "id": "eagleton_trinket",
+      "name": "'I Voted For Me' Button",
+      "slot": "trinket",
+      "rarity": "absurd",
+      "stats": {
+        "health": 8,
+        "speed": 16,
+        "luck": 19
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "'I Voted For Me' Button",
+      "id": "eagleton_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Gamble chance gets +10%."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "speakeasy",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "easy_watch",
+        "name": "Gold Pocket Watch",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_speakeasy_2",
+        "name": "Cigar Stub",
+        "rarity": "common"
+      },
+      {
+        "id": "j_speakeasy_1",
+        "name": "Bent Hairpin",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_bills",
+        "name": "Banded Bills",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Vote for me! I have no policies but I have a great smile.",
+  "backdrop": "stage",
+  "files": {
+    "cutout": "eagleton_cutout.png",
+    "card_front": "eagleton_card_front.png",
+    "card_back": "eagleton_card_back.png",
+    "card_back_anim": "eagleton_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/eagleton_raid_east.png",
+      "west": "raid/eagleton_raid_west.png",
+      "south": "raid/eagleton_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/eagleton_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/eagleton_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/eagleton_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/eagleton_vfx_sheet.png",
+      "gif": "vfx/eagleton_vfx.gif",
+      "meta": "vfx/eagleton_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Recount: a gavel shockwave"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": null
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

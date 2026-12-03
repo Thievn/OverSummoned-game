@@ -1,0 +1,182 @@
+{
+  "id": "zorp",
+  "name": "Zorp, Destroyer of Tuesdays",
+  "title": "Definitely a Human",
+  "species": "Alien",
+  "gender": "male",
+  "rarity": "unhinged",
+  "archetype": "lucky",
+  "traits": [
+    "Beyond",
+    "Mad Science"
+  ],
+  "energy_cost": 8,
+  "stats": {
+    "attack": 13,
+    "defense": 20,
+    "health": 30,
+    "speed": 39,
+    "luck": 47
+  },
+  "power": 149,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Definitely a Human",
+      "type": "Passive",
+      "keywords": [
+        "Twist"
+      ],
+      "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+      "raid": "Weird Science. Each round the team gets a random buff of 10%.",
+      "farm": "Strange Cargo. Expeditions bring back a random item from another place.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Probe. Smudge works 10% faster.",
+        "l3": "Probe. Smudge works 15% faster.",
+        "template": "Probe. Smudge works {10}% faster."
+      }
+    },
+    "level7": {
+      "name": "Universal Translator",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Zorp always plays as if the turn is calling his best stat."
+    },
+    "awakened": {
+      "name": "Destroyer of Tuesdays",
+      "text": "Twist. If this card scores under 20, it scores 20 instead."
+    }
+  },
+  "gear": [
+    {
+      "id": "zorp_weapon",
+      "name": "Ray Gun Disguised as an Umbrella",
+      "slot": "weapon",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 35,
+        "defense": 7,
+        "speed": 10
+      }
+    },
+    {
+      "id": "zorp_armor",
+      "name": "Human Trench Coat, Adult Size",
+      "slot": "armor",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 1,
+        "defense": 20,
+        "health": 24,
+        "luck": 7
+      }
+    },
+    {
+      "id": "zorp_trinket",
+      "name": "Earth Calendar, Tuesdays Removed",
+      "slot": "trinket",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 6,
+        "speed": 24,
+        "luck": 27
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Earth Calendar, Tuesdays Removed",
+      "id": "zorp_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Twist gets +3."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_closet_5",
+        "name": "Someone's Labelled Lunch",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_6",
+        "name": "Label Maker",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "closet_5",
+        "name": "Ergonomic Mouse",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "closet_3",
+        "name": "Toner Cartridge",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Greetings, fellow Earth person. I am a normal human. Tuesday is a fine day.",
+  "backdrop": "beyond",
+  "files": {
+    "cutout": "zorp_cutout.png",
+    "card_front": "zorp_card_front.png",
+    "card_back": "zorp_card_back.png",
+    "card_back_anim": "zorp_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/zorp_raid_east.png",
+      "west": "raid/zorp_raid_west.png",
+      "south": "raid/zorp_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/zorp_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/zorp_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/zorp_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/zorp_vfx_sheet.png",
+      "gif": "vfx/zorp_vfx.gif",
+      "meta": "vfx/zorp_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "Weird Science: a weird green aura"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": null
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

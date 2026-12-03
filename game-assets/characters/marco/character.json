@@ -1,0 +1,176 @@
+{
+  "id": "marco",
+  "name": "Marco Reyes",
+  "title": "Delivery Rider",
+  "species": "Greyhound",
+  "gender": "male",
+  "rarity": "common",
+  "archetype": "fast",
+  "traits": [
+    "Day Job"
+  ],
+  "energy_cost": 2,
+  "stats": {
+    "attack": 13,
+    "defense": 4,
+    "health": 9,
+    "speed": 25
+  },
+  "power": 51,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "D",
+    "farm": "A",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Out for Delivery",
+      "type": "Triggered",
+      "keywords": [
+        "Spark"
+      ],
+      "duel": "Spark 1. Gain 1 extra energy next turn.",
+      "raid": "Express Lane. The first room is skipped and counts as cleared. Once per raid.",
+      "farm": "Out for Delivery. Expeditions with Marco come back 8% sooner.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Rush Hour. Smudge works 6% faster.",
+        "l3": "Rush Hour. Smudge works 9% faster.",
+        "template": "Rush Hour. Smudge works {6}% faster."
+      }
+    },
+    "level7": {
+      "name": "Five Stars",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Marco gains Spark 1 when he is drawn, so he pays for himself."
+    },
+    "awakened": {
+      "name": "Rider of the Year",
+      "text": "Spark 3. When you play Marco, your next card this turn costs 1 less energy."
+    }
+  },
+  "gear": [
+    {
+      "id": "marco_weapon",
+      "name": "Bike Lock of Reckoning",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 6,
+        "speed": 2,
+        "luck": 1
+      }
+    },
+    {
+      "id": "marco_armor",
+      "name": "Thermal Delivery Bag",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 3,
+        "health": 5
+      }
+    },
+    {
+      "id": "marco_trinket",
+      "name": "Five-Star Rating",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 4,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Thermal Delivery Bag",
+      "id": "marco_armor",
+      "slot": "armor",
+      "effect": "Armor. Spark gets +1 energy."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_closet_5",
+        "name": "Someone's Labelled Lunch",
+        "rarity": "common"
+      },
+      {
+        "id": "j_closet_1",
+        "name": "Dried-Up Highlighter",
+        "rarity": "common"
+      },
+      {
+        "id": "j_closet_4",
+        "name": "Lanyard From a 2014 Conference",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_8",
+        "name": "Brenda's Key",
+        "rarity": "epic"
+      }
+    ]
+  },
+  "flavor": "Hot food, cold drinks, and a bike that has never once stopped.",
+  "backdrop": "city",
+  "files": {
+    "cutout": "marco_cutout.png",
+    "card_front": "marco_card_front.png",
+    "card_back": "marco_card_back.png",
+    "card_back_anim": "marco_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/marco_raid_east.png",
+      "west": "raid/marco_raid_west.png",
+      "south": "raid/marco_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/marco_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/marco_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/marco_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/marco_vfx_sheet.png",
+      "gif": "vfx/marco_vfx.gif",
+      "meta": "vfx/marco_vfx.json",
+      "frames": 31,
+      "fps": 30,
+      "frame_w": 246,
+      "frame_h": 116,
+      "cols": 8,
+      "effect": "tracer_bolt",
+      "what": "Express Lane: a cyan dash streak"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "79a49fe7-f752-43cc-b132-a18018b9a46d"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

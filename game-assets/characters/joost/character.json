@@ -1,0 +1,176 @@
+{
+  "id": "joost",
+  "name": "Joost van der Bloem",
+  "title": "Tulip Speculator",
+  "species": "Hamster",
+  "gender": "male",
+  "rarity": "uncommon",
+  "archetype": "lucky",
+  "traits": [
+    "Hustler"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 4,
+    "defense": 5,
+    "health": 16,
+    "luck": 37
+  },
+  "power": 62,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "D",
+    "raid": "D",
+    "farm": "S",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "One More Bulb",
+      "type": "Passive",
+      "keywords": [
+        "Gamble"
+      ],
+      "duel": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+      "raid": "All In. Plunder 15%, but the team starts the fight with 10% less health.",
+      "farm": "Tulip Fever. Expeditions have a 10% chance to pay out double gold.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Speculation. Smudge finds 10% better loot.",
+        "l3": "Speculation. Smudge finds 15% better loot.",
+        "template": "Speculation. Smudge finds {10}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Hold the Bulb",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When Joost is drawn, you may keep him in hand. Gamble gets +10% chance."
+    },
+    "awakened": {
+      "name": "The Bubble Is Not Real",
+      "text": "Gamble. Chance of 2x instead of 1.5x. If it fails, he scores nothing."
+    }
+  },
+  "gear": [
+    {
+      "id": "joost_weapon",
+      "name": "Pruning Knife",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 5,
+        "speed": 3
+      }
+    },
+    {
+      "id": "joost_armor",
+      "name": "Merchant's Ruff",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 4,
+        "health": 3,
+        "speed": 1
+      }
+    },
+    {
+      "id": "joost_trinket",
+      "name": "Semper Augustus Bulb",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 4,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Semper Augustus Bulb",
+      "id": "joost_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Gamble chance gets +10%. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "vault_8",
+        "name": "Golden Carnival Mask",
+        "rarity": "epic"
+      },
+      {
+        "id": "vault_1",
+        "name": "Gold Ducat",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_2",
+        "name": "Glass Bead",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_5",
+        "name": "Spice Pouch",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "flavor": "One bulb. Just one bulb. Tell no one how much it cost.",
+  "backdrop": "amsterdam",
+  "files": {
+    "cutout": "joost_cutout.png",
+    "card_front": "joost_card_front.png",
+    "card_back": "joost_card_back.png",
+    "card_back_anim": "joost_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/joost_raid_east.png",
+      "west": "raid/joost_raid_west.png",
+      "south": "raid/joost_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/joost_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/joost_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/joost_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/joost_vfx_sheet.png",
+      "gif": "vfx/joost_vfx.gif",
+      "meta": "vfx/joost_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "All In: a gold glint burst"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "fe2d9662-3dae-4e44-8dfd-699303eb8f12"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

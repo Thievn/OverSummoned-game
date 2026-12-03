@@ -1,0 +1,177 @@
+{
+  "id": "max",
+  "name": "Sgt. Max Carnage",
+  "title": "One-Rhino Army",
+  "species": "Rhino",
+  "gender": "male",
+  "rarity": "epic",
+  "archetype": "bruiser",
+  "traits": [
+    "Soldier",
+    "Pulp"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 42,
+    "defense": 13,
+    "health": 14,
+    "speed": 18
+  },
+  "power": 87,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "C",
+    "farm": "C",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Out of Retirement",
+      "type": "Passive",
+      "keywords": [
+        "Crescendo"
+      ],
+      "duel": "Crescendo 4. +4 points for each time you have already played this card in this duel.",
+      "raid": "One-Rhino Army. Breach 15%. If Max is the only fighter, double it.",
+      "farm": "Jungle Run. Expeditions to wild places bring back 8% more gear.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Muscle. 5% chance of a second item.",
+        "l3": "Muscle. 8% chance of a second item.",
+        "template": "Muscle. {5}% chance of a second item."
+      }
+    },
+    "level7": {
+      "name": "Reservist Call-Up",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Max a second time in a duel, draw a card."
+    },
+    "awakened": {
+      "name": "Rambo Rhino",
+      "text": "Crescendo 8. Never takes more than 8 points from Sap."
+    }
+  },
+  "gear": [
+    {
+      "id": "max_weapon",
+      "name": "Rocket Launcher (Never Reloads)",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 18,
+        "speed": 6
+      }
+    },
+    {
+      "id": "max_armor",
+      "name": "Red Headband",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 13,
+        "health": 11
+      }
+    },
+    {
+      "id": "max_trinket",
+      "name": "Dog Tags of a Fallen Buddy",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "health": 3,
+        "speed": 8,
+        "luck": 11
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Red Headband",
+      "id": "max_armor",
+      "slot": "armor",
+      "effect": "Armor. Crescendo gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "outback",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_outback_3",
+        "name": "Spent Cartridge",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_2",
+        "name": "Emu Feather",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_5",
+        "name": "Boot With a Spider In",
+        "rarity": "common"
+      },
+      {
+        "id": "outback_7",
+        "name": "Opal Chunk",
+        "rarity": "rare"
+      }
+    ]
+  },
+  "flavor": "One rhino. One headband. One very bad day for the bad guys.",
+  "backdrop": "jungle",
+  "files": {
+    "cutout": "max_cutout.png",
+    "card_front": "max_card_front.png",
+    "card_back": "max_card_back.png",
+    "card_back_anim": "max_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/max_raid_east.png",
+      "west": "raid/max_raid_west.png",
+      "south": "raid/max_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/max_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/max_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/max_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/max_vfx_sheet.png",
+      "gif": "vfx/max_vfx.gif",
+      "meta": "vfx/max_vfx.json",
+      "frames": 12,
+      "fps": 14,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "explosion",
+      "what": "One-Rhino Army: a bazooka blast"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "97f0ed05-a2cf-4673-8933-695c6fcf745d"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

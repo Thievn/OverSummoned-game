@@ -1,0 +1,179 @@
+{
+  "id": "dusty",
+  "name": "Dusty Belle",
+  "title": "Gold Prospector",
+  "species": "Echidna",
+  "gender": "female",
+  "rarity": "uncommon",
+  "archetype": "bruiser",
+  "traits": [
+    "Aussie"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 32,
+    "defense": 8,
+    "health": 20
+  },
+  "power": 60,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Eleven Years of Opinions",
+      "type": "Triggered",
+      "keywords": [
+        "Burn"
+      ],
+      "duel": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
+      "raid": "Digging In. Brace 8% after the third round.",
+      "farm": "Strike Gold. Digging expeditions bring back 15% more.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Prospector's Nose. 7% chance of a second item.",
+        "l3": "Prospector's Nose. 11% chance of a second item.",
+        "template": "Prospector's Nose. {7}% chance of a second item."
+      }
+    },
+    "level7": {
+      "name": "The One Nugget",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Dusty, gain 5 gold."
+    },
+    "awakened": {
+      "name": "Queen of the Outback",
+      "text": "Burn 6. Digging expeditions also find nuggets worth 2x gold."
+    }
+  },
+  "gear": [
+    {
+      "id": "dusty_weapon",
+      "name": "Old Faithful",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 6,
+        "speed": 2
+      }
+    },
+    {
+      "id": "dusty_armor",
+      "name": "Canvas Dungarees, Patched",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 3,
+        "health": 4
+      }
+    },
+    {
+      "id": "dusty_trinket",
+      "name": "The One Nugget",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 2,
+        "luck": 6
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Old Faithful",
+      "id": "dusty_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Burn gets +1."
+    },
+    {
+      "item": "The One Nugget",
+      "id": "dusty_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "outback",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_outback_3",
+        "name": "Spent Cartridge",
+        "rarity": "common"
+      },
+      {
+        "id": "outback_5",
+        "name": "Army Field Report",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_outback_4",
+        "name": "Tin of Bully Beef",
+        "rarity": "common"
+      },
+      {
+        "id": "outback_4",
+        "name": "Billy Can",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Eleven years on the claim. Eleven years of opinions about it.",
+  "backdrop": "outback",
+  "files": {
+    "cutout": "dusty_cutout.png",
+    "card_front": "dusty_card_front.png",
+    "card_back": "dusty_card_back.png",
+    "card_back_anim": "dusty_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/dusty_raid_east.png",
+      "west": "raid/dusty_raid_west.png",
+      "south": "raid/dusty_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/dusty_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/dusty_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/dusty_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/dusty_vfx_sheet.png",
+      "gif": "vfx/dusty_vfx.gif",
+      "meta": "vfx/dusty_vfx.json",
+      "frames": 8,
+      "fps": 10,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "shield_bubble",
+      "what": "Digging In: a dusty shield bubble"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "4077f796-3947-44a2-87a7-009a88b72545"
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

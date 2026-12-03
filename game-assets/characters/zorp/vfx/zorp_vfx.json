@@ -1,0 +1,10 @@
+{
+ "name": "zorp",
+ "effect": "aura",
+ "desc": "Weird Science: a weird green aura",
+ "frames": 8,
+ "w": 96,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}

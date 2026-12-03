@@ -1,0 +1,10 @@
+{
+ "name": "bjorn",
+ "effect": "heal_pillar",
+ "desc": "Declared Dead: a cold revive pillar",
+ "frames": 12,
+ "w": 80,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}

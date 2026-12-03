@@ -1,0 +1,10 @@
+{
+ "name": "chad",
+ "effect": "tracer_bolt",
+ "desc": "To the Moon: a rocket streak",
+ "frames": 31,
+ "w": 246,
+ "h": 116,
+ "fps": 30,
+ "sheet_cols": 8
+}

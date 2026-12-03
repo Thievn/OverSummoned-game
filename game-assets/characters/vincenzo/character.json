@@ -1,0 +1,178 @@
+{
+  "id": "vincenzo",
+  "name": "Vincenzo Moretti",
+  "title": "Gangster",
+  "species": "Weasel",
+  "gender": "male",
+  "rarity": "epic",
+  "archetype": "rogue",
+  "traits": [
+    "Thief",
+    "Hustler"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 24,
+    "defense": 9,
+    "health": 15,
+    "speed": 25,
+    "luck": 26
+  },
+  "power": 99,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "A Friendly Word",
+      "type": "Triggered",
+      "keywords": [
+        "Tax"
+      ],
+      "duel": "Tax 2. The other player's most expensive card costs 2 more energy next turn.",
+      "raid": "Protection Racket. Plunder 12%: a boss pays out an extra loot roll.",
+      "farm": "Collecting. Expeditions bring back 10% more gold.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Skim Off the Top. Smudge finds 7% better loot.",
+        "l3": "Skim Off the Top. Smudge finds 11% better loot.",
+        "template": "Skim Off the Top. Smudge finds {7}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Make an Offer",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: pick a card in their hand. It costs 2 more next turn."
+    },
+    "awakened": {
+      "name": "The Godfather's Favor",
+      "text": "Tax 3. Their dearest card also scores 3 less this round."
+    }
+  },
+  "gear": [
+    {
+      "id": "vincenzo_weapon",
+      "name": "Violin Case",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 14,
+        "speed": 8
+      }
+    },
+    {
+      "id": "vincenzo_armor",
+      "name": "Pinstripe Suit",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 11,
+        "health": 10
+      }
+    },
+    {
+      "id": "vincenzo_trinket",
+      "name": "Lucky Silver Dollar",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "speed": 7,
+        "luck": 17
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Lucky Silver Dollar",
+      "id": "vincenzo_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Tax gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "speakeasy",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_speakeasy_4",
+        "name": "Empty Hip Flask",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_envelope",
+        "name": "Sealed Envelope",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_moonshine",
+        "name": "Moonshine",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_chips",
+        "name": "Poker Chips",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "A friendly word. Just one. You will remember it.",
+  "backdrop": "chicago",
+  "files": {
+    "cutout": "vincenzo_cutout.png",
+    "card_front": "vincenzo_card_front.png",
+    "card_back": "vincenzo_card_back.png",
+    "card_back_anim": "vincenzo_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/vincenzo_raid_east.png",
+      "west": "raid/vincenzo_raid_west.png",
+      "south": "raid/vincenzo_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/vincenzo_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/vincenzo_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/vincenzo_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/vincenzo_vfx_sheet.png",
+      "gif": "vfx/vincenzo_vfx.gif",
+      "meta": "vfx/vincenzo_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Protection Racket: gold coin glints"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "d644bb2d-e064-483a-9274-99ff15779626"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

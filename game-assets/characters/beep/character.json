@@ -1,0 +1,178 @@
+{
+  "id": "beep",
+  "name": "Unit B33-P",
+  "title": "Butler, Slightly On Fire",
+  "species": "Robot",
+  "gender": "male",
+  "rarity": "epic",
+  "archetype": "support",
+  "traits": [
+    "Beyond",
+    "Mad Science"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 8,
+    "defense": 35,
+    "health": 19,
+    "speed": 27
+  },
+  "power": 89,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "B",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Slightly On Fire",
+      "type": "Passive",
+      "keywords": [
+        "Twist"
+      ],
+      "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+      "raid": "Always Ready. Once per room, one team member's worst stat counts as their best.",
+      "farm": "Perfectly Served. Expeditions bring back 10% more food.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Household Duties. Smudge earns 7% more skill xp.",
+        "l3": "Household Duties. Smudge earns 11% more skill xp.",
+        "template": "Household Duties. Smudge earns {7}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Silver Service",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: your next card this turn is Twist."
+    },
+    "awakened": {
+      "name": "At Your Service",
+      "text": "Twist. All other Beyond cards you play get Twist too."
+    }
+  },
+  "gear": [
+    {
+      "id": "beep_weapon",
+      "name": "Silver Serving Tray",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 13,
+        "health": 3,
+        "speed": 6
+      }
+    },
+    {
+      "id": "beep_armor",
+      "name": "Riveted Tailcoat Chassis",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 9,
+        "health": 15
+      }
+    },
+    {
+      "id": "beep_trinket",
+      "name": "Small Persistent Flame",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "attack": 3,
+        "speed": 6,
+        "luck": 11
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Small Persistent Flame",
+      "id": "beep_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Twist gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_closet_1",
+        "name": "Dried-Up Highlighter",
+        "rarity": "common"
+      },
+      {
+        "id": "j_closet_3",
+        "name": "Toner Cartridge (Empty)",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_2",
+        "name": "Sticky Notes",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_4",
+        "name": "Stress Ball",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Dinner is served. Please ignore the smoke. It is part of the experience.",
+  "backdrop": "beyond",
+  "files": {
+    "cutout": "beep_cutout.png",
+    "card_front": "beep_card_front.png",
+    "card_back": "beep_card_back.png",
+    "card_back_anim": "beep_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/beep_raid_east.png",
+      "west": "raid/beep_raid_west.png",
+      "south": "raid/beep_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/beep_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/beep_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/beep_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/beep_vfx_sheet.png",
+      "gif": "vfx/beep_vfx.gif",
+      "meta": "vfx/beep_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Always Ready: sparks and a tiny flame"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": null
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

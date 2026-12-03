@@ -1,6 +1,6 @@
 # Game assets kit (for Claude to pull from, NOT wired in yet)
 
-This folder is an **asset kit**: pixel art, card faces, raid sprites, attack VFX and demo videos for the first 10 cards. Nothing here is referenced by the live site. Pull pieces into the game when Dean approves. Borders are placeholders (Dean will redo them).
+This folder is an **asset kit**: pixel art, card faces, raid sprites, attack VFX and demo videos for all 50 cards (12 still need chibi raid sprites, see `TRACKER.md`). Nothing here is referenced by the live site. Pull pieces into the game when Dean approves. Borders are placeholders and on hold: this is a decision, frames will be redone later.
 
 Status of every card: see `TRACKER.md`. Per-card data and file names: `characters/<slug>/character.json`.
 
@@ -24,7 +24,7 @@ All coordinates are pixels, origin top-left. Inner safe area: x 62 to 688, y 62 
 | stat row | 62,889 to 688,937 | one tile per carried stat (ATK DEF HP SPD LCK, only the ones the card has) + POW tile in gold |
 | footer | 62,942 to 688,986 | rarity name, mode ratings (Duel, Raid, Farm, Helper letter grades), energy cost |
 
-Rules: Epic and higher may **break out** of the art box: the character's feet and tail overlap the box frame and type line (about 14 to 40 px). Lower rarities are clipped to the art box. Stats and text come from `character.json` (from `abilities.json` / the Card Abilities PDF). Fonts: Pixelify Sans (headings), Press Start 2P (numbers), VT323 (body), all OFL Google fonts. Render text without anti-aliasing.
+Rules: every character is scaled to fit fully inside the art box (nothing overlaps the type line or text). Only the backdrop of Epic and higher moves. Stats and text come from `character.json` (from `abilities.json` / the Card Abilities PDF). Fonts: Pixelify Sans (headings), Press Start 2P (numbers), VT323 (body), all OFL Google fonts. Render text without anti-aliasing.
 
 ### Back zones
 | zone | box | contents |
@@ -36,6 +36,9 @@ Rules: Epic and higher may **break out** of the art box: the character's feet an
 | found loot | below | 4 example finds from the card's place loot table (`rules.json` items), with rarity and sell value. These are examples, not a fixed drop list |
 | lore | below, to y 948 | flavor quote + bio |
 | footer | 62,952 to 686,986 | serial number, helper lane |
+
+## Loot art (decision)
+Card backs use the **original painted loot icons**; Epic and higher loot gets a subtle animated glow. The pixel loot icons made in Pixel Lab are **not used** for now (kept out of the cards on purpose). Gear grid: 3 signature slots plus 5 general slots (weapon, head, body, feet, charm; charm locked until LV 5).
 
 ## Per-character folder: `characters/<slug>/`
 - `<slug>_cutout.png`: 192px-tall transparent pixel art (reference / card art)
@@ -71,3 +74,8 @@ Each `vfx/<slug>_vfx.json` gives frames, fps and frame size. Effects were made w
 ## Raid view notes
 - View is 480x270 native, shown at 3x. Party sprites stand on one ground line with a small stagger. Backdrop = the place's pixel backdrop split into a slow sky layer (0.35x) and a fast ground strip (1x), mirror-tiled so it loops.
 - Raid teams are 3 in the rules; the demo shows 5 so more effects are visible.
+
+## Raid VFX for the 40 added cards
+Every card has `vfx/<slug>_vfx.*` (sheet, gif, json); the json `effect` and `what` fields describe the effect. Made with the VFX workbench, recoloured per card.
+
+Demos (`attacks_all10.mp4`, `raid_scroll_demo.mp4`, `card_flip_demo.mp4`) still cover the first 10 cards only.

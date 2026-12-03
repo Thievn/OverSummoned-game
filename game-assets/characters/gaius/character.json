@@ -1,0 +1,181 @@
+{
+  "id": "gaius",
+  "name": "Gaius Marcellus",
+  "title": "Legionary",
+  "species": "Bulldog",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "tank",
+  "traits": [
+    "Warrior"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 9,
+    "defense": 30,
+    "health": 35
+  },
+  "power": 74,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "D",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Hold the Line",
+      "type": "Triggered",
+      "keywords": [
+        "Guard"
+      ],
+      "duel": "Guard. Your side ignores the other player's Sap and Burn this turn.",
+      "raid": "Shield Wall. Brace 12% for the whole fight if two Warriors stand on the team.",
+      "farm": "Marching Orders. Expeditions are 5% more likely to bring back gear.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Quick March. Smudge works 4% faster.",
+        "l3": "Quick March. Smudge works 6% faster.",
+        "template": "Quick March. Smudge works {4}% faster."
+      }
+    },
+    "level7": {
+      "name": "Tortoise Formation",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: a Warrior you play this turn gets Guard too."
+    },
+    "awakened": {
+      "name": "Legion Eagle",
+      "text": "Guard. Your side also gains +4 points on any Defense turn."
+    }
+  },
+  "gear": [
+    {
+      "id": "gaius_weapon",
+      "name": "Gladius of the Ninth",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 7,
+        "health": 2,
+        "speed": 5
+      }
+    },
+    {
+      "id": "gaius_armor",
+      "name": "Scutum Shield",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 8,
+        "health": 5,
+        "luck": 3
+      }
+    },
+    {
+      "id": "gaius_trinket",
+      "name": "Legion Eagle Pin",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 4,
+        "luck": 9
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Scutum Shield",
+      "id": "gaius_armor",
+      "slot": "armor",
+      "effect": "Armor. Guard lasts one extra turn."
+    },
+    {
+      "item": "Legion Eagle Pin",
+      "id": "gaius_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "dock",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "bath_strigil",
+        "name": "Bronze Strigil",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_dock_1",
+        "name": "Sprat",
+        "rarity": "common"
+      },
+      {
+        "id": "j_dock_7",
+        "name": "Senator's Lost Toga Pin",
+        "rarity": "rare"
+      },
+      {
+        "id": "bath_scroll",
+        "name": "Soggy Scroll",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Hold the line, friends. The line is us.",
+  "backdrop": "rome",
+  "files": {
+    "cutout": "gaius_cutout.png",
+    "card_front": "gaius_card_front.png",
+    "card_back": "gaius_card_back.png",
+    "card_back_anim": "gaius_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/gaius_raid_east.png",
+      "west": "raid/gaius_raid_west.png",
+      "south": "raid/gaius_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/gaius_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/gaius_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/gaius_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/gaius_vfx_sheet.png",
+      "gif": "vfx/gaius_vfx.gif",
+      "meta": "vfx/gaius_vfx.json",
+      "frames": 8,
+      "fps": 10,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "shield_bubble",
+      "what": "Shield Wall: a gold brace bubble"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "f9e8eab9-dda6-4273-a45d-6df9a169152f"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

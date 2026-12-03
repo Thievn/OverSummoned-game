@@ -1,0 +1,180 @@
+{
+  "id": "selene",
+  "name": "Selene Nightbloom",
+  "title": "Jewel Thief",
+  "species": "Black Panther",
+  "gender": "female",
+  "rarity": "epic",
+  "archetype": "rogue",
+  "traits": [
+    "Thief",
+    "Night"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 30,
+    "defense": 6,
+    "health": 9,
+    "speed": 19,
+    "luck": 26
+  },
+  "power": 90,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "B",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Invited Back",
+      "type": "Triggered",
+      "keywords": [
+        "Lock"
+      ],
+      "duel": "Lock 2. The other player cannot play 2 of their cards next turn.",
+      "raid": "Quiet Entry. The first room cannot hurt the team.",
+      "farm": "Midnight Heist. Night expeditions have a 10% chance of a rare find.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Shadow Hands. Smudge finds 8% better loot.",
+        "l3": "Shadow Hands. Smudge finds 12% better loot.",
+        "template": "Shadow Hands. Smudge finds {8}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Hidden Exit",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Selene, you may keep one locked card out of the lock."
+    },
+    "awakened": {
+      "name": "Jewel of the Night",
+      "text": "Lock 3. Locked cards cost 2 more to play when they return."
+    }
+  },
+  "gear": [
+    {
+      "id": "selene_weapon",
+      "name": "Silk Grappling Line",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 11,
+        "speed": 7,
+        "luck": 3
+      }
+    },
+    {
+      "id": "selene_armor",
+      "name": "Midnight Velvet Catsuit",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 11,
+        "health": 8,
+        "speed": 4
+      }
+    },
+    {
+      "id": "selene_trinket",
+      "name": "The Doge's Signet",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "speed": 13,
+        "luck": 11
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "The Doge's Signet",
+      "id": "selene_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Lock gets +1 on a Speed turn."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "vault_8",
+        "name": "Golden Carnival Mask",
+        "rarity": "epic"
+      },
+      {
+        "id": "j_vault_7",
+        "name": "Deed to a Bridge",
+        "rarity": "rare"
+      },
+      {
+        "id": "vault_4",
+        "name": "Lace Handkerchief",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_6",
+        "name": "Counterfeit Ducat",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "The jewels were always hers. She was merely late collecting.",
+  "backdrop": "venice",
+  "files": {
+    "cutout": "selene_cutout.png",
+    "card_front": "selene_card_front.png",
+    "card_back": "selene_card_back.png",
+    "card_back_anim": "selene_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/selene_raid_east.png",
+      "west": "raid/selene_raid_west.png",
+      "south": "raid/selene_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/selene_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/selene_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/selene_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/selene_vfx_sheet.png",
+      "gif": "vfx/selene_vfx.gif",
+      "meta": "vfx/selene_vfx.json",
+      "frames": 8,
+      "fps": 10,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "shield_bubble",
+      "what": "Quiet Entry: a violet shield bubble"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": null
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

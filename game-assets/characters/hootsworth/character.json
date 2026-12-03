@@ -1,0 +1,184 @@
+{
+  "id": "hootsworth",
+  "name": "Inspector Hootsworth",
+  "title": "Consulting Detective",
+  "species": "Tawny Owl",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "mystic",
+  "traits": [
+    "Sleuth",
+    "Night"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 42,
+    "defense": 8,
+    "health": 29
+  },
+  "power": 79,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "B",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "The Stare",
+      "type": "Triggered",
+      "keywords": [
+        "Peek",
+        "Lift"
+      ],
+      "duel": "Peek. See 2 cards in the other player's hand. Lift 3: your other cards this turn get +3.",
+      "raid": "Elementary. Scout: you see the boss's weak stat and weakest room choice before you pick.",
+      "farm": "Case File. Expeditions never return empty-handed.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Detective Notes. Smudge earns 8% more skill xp.",
+        "l3": "Detective Notes. Smudge earns 12% more skill xp.",
+        "template": "Detective Notes. Smudge earns {8}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Second Glance",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Hootsworth, Peek again after the first card flips."
+    },
+    "awakened": {
+      "name": "The Great Detective",
+      "text": "Lift 6. See their hand and lock the card that matters most."
+    }
+  },
+  "gear": [
+    {
+      "id": "hootsworth_weapon",
+      "name": "Magnifying Glass, Large",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 10,
+        "speed": 2,
+        "luck": 3
+      }
+    },
+    {
+      "id": "hootsworth_armor",
+      "name": "Inverness Cape",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 8,
+        "health": 5,
+        "luck": 2
+      }
+    },
+    {
+      "id": "hootsworth_trinket",
+      "name": "Notebook of Things You Said",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "defense": 2,
+        "speed": 6,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Magnifying Glass, Large",
+      "id": "hootsworth_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Lift gets +1."
+    },
+    {
+      "item": "Notebook of Things You Said",
+      "id": "hootsworth_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_vault_4",
+        "name": "Wax Seal (Somebody Else's)",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_3",
+        "name": "Sealing Wax",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_7",
+        "name": "Deed to a Bridge",
+        "rarity": "rare"
+      },
+      {
+        "id": "vault_4",
+        "name": "Lace Handkerchief",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "The answer was in the room all along. So was the butler.",
+  "backdrop": "london",
+  "files": {
+    "cutout": "hootsworth_cutout.png",
+    "card_front": "hootsworth_card_front.png",
+    "card_back": "hootsworth_card_back.png",
+    "card_back_anim": "hootsworth_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/hootsworth_raid_east.png",
+      "west": "raid/hootsworth_raid_west.png",
+      "south": "raid/hootsworth_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/hootsworth_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/hootsworth_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/hootsworth_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/hootsworth_vfx_sheet.png",
+      "gif": "vfx/hootsworth_vfx.gif",
+      "meta": "vfx/hootsworth_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Elementary: scouting glints"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "2eade2fc-360c-4d67-b9ea-14184de161de"
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

@@ -1,0 +1,176 @@
+{
+  "id": "gladius",
+  "name": "Gladius Maximus",
+  "title": "People's Champion",
+  "species": "Lion",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "bruiser",
+  "traits": [
+    "Warrior",
+    "Showbiz"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 33,
+    "defense": 18,
+    "health": 14,
+    "speed": 15
+  },
+  "power": 80,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "C",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "No Shirt Required",
+      "type": "Triggered",
+      "keywords": [
+        "Rally"
+      ],
+      "duel": "Rally 4 (Ancient). Your other Ancient cards this turn get +4.",
+      "raid": "Crowd Favorite. Breach 10% after every round the team survives.",
+      "farm": "Prize Money. Expeditions bring back 10% more gold.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Gladiator's Fame. Smudge earns 8% more ink.",
+        "l3": "Gladiator's Fame. Smudge earns 12% more ink.",
+        "template": "Gladiator's Fame. Smudge earns {8}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Thumbs Up",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: Rally goes up by 3 and affects Showbiz cards too."
+    },
+    "awakened": {
+      "name": "People's Champion",
+      "text": "Rally 8 (Ancient). Showbiz and Warrior cards in play get Guard."
+    }
+  },
+  "gear": [
+    {
+      "id": "gladius_weapon",
+      "name": "Ceremonial Gladius",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 11,
+        "speed": 4
+      }
+    },
+    {
+      "id": "gladius_armor",
+      "name": "Single Shoulder Guard",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 7,
+        "health": 8
+      }
+    },
+    {
+      "id": "gladius_trinket",
+      "name": "Flask of Mane Oil",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 6,
+        "luck": 9
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Flask of Mane Oil",
+      "id": "gladius_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Rally gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "dock",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "bath_eel",
+        "name": "Rift Eel",
+        "rarity": "common"
+      },
+      {
+        "id": "j_dock_1",
+        "name": "Sprat",
+        "rarity": "common"
+      },
+      {
+        "id": "bath_lamp",
+        "name": "Oil Lamp",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "bath_wreath",
+        "name": "Laurel Wreath",
+        "rarity": "rare"
+      }
+    ]
+  },
+  "flavor": "The crowd on its feet! The mane at its best!",
+  "backdrop": "rome",
+  "files": {
+    "cutout": "gladius_cutout.png",
+    "card_front": "gladius_card_front.png",
+    "card_back": "gladius_card_back.png",
+    "card_back_anim": "gladius_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/gladius_raid_east.png",
+      "west": "raid/gladius_raid_west.png",
+      "south": "raid/gladius_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/gladius_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/gladius_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/gladius_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/gladius_vfx_sheet.png",
+      "gif": "vfx/gladius_vfx.gif",
+      "meta": "vfx/gladius_vfx.json",
+      "frames": 7,
+      "fps": 16,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 7,
+      "effect": "slash_arc",
+      "what": "Crowd Favorite: a gold slash arc"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": null
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

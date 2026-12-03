@@ -1,0 +1,176 @@
+{
+  "id": "mona",
+  "name": "Mona Lisard",
+  "title": "Portrait Painter",
+  "species": "Chameleon",
+  "gender": "female",
+  "rarity": "uncommon",
+  "archetype": "rogue",
+  "traits": [
+    "Thief",
+    "Sleuth"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 25,
+    "defense": 3,
+    "health": 5,
+    "speed": 29
+  },
+  "power": 62,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Whatever You See",
+      "type": "Passive",
+      "keywords": [
+        "Twist"
+      ],
+      "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+      "raid": "Portrait Eyes. Once per raid, copy the best team member's stat for one room.",
+      "farm": "Studio Visit. Expeditions have a 10% chance of a rare find.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Art Class. Smudge earns 8% more skill xp.",
+        "l3": "Art Class. Smudge earns 12% more skill xp.",
+        "template": "Art Class. Smudge earns {8}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Unfinished Smile",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Mona, copy a Twist card's effect from your hand."
+    },
+    "awakened": {
+      "name": "The Masterpiece",
+      "text": "Twist. Her best stat is also doubled when it is under 10."
+    }
+  },
+  "gear": [
+    {
+      "id": "mona_weapon",
+      "name": "Palette Knife, Sharpened",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 7,
+        "speed": 1
+      }
+    },
+    {
+      "id": "mona_armor",
+      "name": "Paint-Stained Smock",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 4,
+        "health": 5
+      }
+    },
+    {
+      "id": "mona_trinket",
+      "name": "The Unfinished Smile",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 3,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "The Unfinished Smile",
+      "id": "mona_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Twist gets +3."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_vault_1",
+        "name": "Carnival Confetti",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_4",
+        "name": "Lace Handkerchief",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_2",
+        "name": "Murano Glass Bead",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_6",
+        "name": "Counterfeit Ducat",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "A little more blue here. Now smile. No, not that one. The other one.",
+  "backdrop": "venice",
+  "files": {
+    "cutout": "mona_cutout.png",
+    "card_front": "mona_card_front.png",
+    "card_back": "mona_card_back.png",
+    "card_back_anim": "mona_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/mona_raid_east.png",
+      "west": "raid/mona_raid_west.png",
+      "south": "raid/mona_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/mona_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/mona_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/mona_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/mona_vfx_sheet.png",
+      "gif": "vfx/mona_vfx.gif",
+      "meta": "vfx/mona_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "Portrait Eyes: a copycat teal aura"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "b60a409b-786e-409c-94bf-dd2a9e681ff0"
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

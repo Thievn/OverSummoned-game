@@ -1,0 +1,177 @@
+{
+  "id": "troffea",
+  "name": "Frau Troffea",
+  "title": "The Dancing Plague",
+  "species": "Hare",
+  "gender": "female",
+  "rarity": "uncommon",
+  "archetype": "fast",
+  "traits": [
+    "Showbiz",
+    "Hex"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 24,
+    "defense": 8,
+    "health": 7,
+    "speed": 21
+  },
+  "power": 60,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Catching",
+      "type": "Triggered",
+      "keywords": [
+        "Lift"
+      ],
+      "duel": "Lift 2. Your other cards this turn get +2.",
+      "raid": "Dancing Fever. Foes lose 5% damage each round they fail to hit the same target twice.",
+      "farm": "Never Tired. Expeditions take 8% less time.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Whirl. Smudge works 8% faster.",
+        "l3": "Whirl. Smudge works 12% faster.",
+        "template": "Whirl. Smudge works {8}% faster."
+      }
+    },
+    "level7": {
+      "name": "Contagious Rhythm",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Troffea's Lift now also reaches cards you play next turn."
+    },
+    "awakened": {
+      "name": "The Great Dance",
+      "text": "Lift 4. Every card in your hand scores 1 more until the round ends."
+    }
+  },
+  "gear": [
+    {
+      "id": "troffea_weapon",
+      "name": "Worn-Through Dancing Shoes",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 6,
+        "speed": 3
+      }
+    },
+    {
+      "id": "troffea_armor",
+      "name": "Whirling Skirt",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 2,
+        "defense": 3,
+        "health": 5
+      }
+    },
+    {
+      "id": "troffea_trinket",
+      "name": "Unstoppable Tambourine",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 3,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Unstoppable Tambourine",
+      "id": "troffea_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Lift gets +1 for each Hex or Showbiz card in play."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "blackforest",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "blackforest_2",
+        "name": "Crow's Foot Charm",
+        "rarity": "common"
+      },
+      {
+        "id": "j_blackforest_4",
+        "name": "Crooked Spoon",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_8",
+        "name": "Wolfsbane Bloom",
+        "rarity": "epic"
+      },
+      {
+        "id": "blackforest_5",
+        "name": "Mandrake Root",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "flavor": "She started dancing and could not stop. The whole street joined in.",
+  "backdrop": "medieval",
+  "files": {
+    "cutout": "troffea_cutout.png",
+    "card_front": "troffea_card_front.png",
+    "card_back": "troffea_card_back.png",
+    "card_back_anim": "troffea_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/troffea_raid_east.png",
+      "west": "raid/troffea_raid_west.png",
+      "south": "raid/troffea_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/troffea_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/troffea_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/troffea_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/troffea_vfx_sheet.png",
+      "gif": "vfx/troffea_vfx.gif",
+      "meta": "vfx/troffea_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "Dancing Fever: a pink dance aura"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "14d7dae0-e9c1-4878-93c7-b07a27e0e79a"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

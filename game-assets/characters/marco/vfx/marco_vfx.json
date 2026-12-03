@@ -1,0 +1,10 @@
+{
+ "name": "marco",
+ "effect": "tracer_bolt",
+ "desc": "Express Lane: a cyan dash streak",
+ "frames": 31,
+ "w": 246,
+ "h": 116,
+ "fps": 30,
+ "sheet_cols": 8
+}

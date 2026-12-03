@@ -1,0 +1,10 @@
+{
+ "name": "max",
+ "effect": "explosion",
+ "desc": "One-Rhino Army: a bazooka blast",
+ "frames": 12,
+ "w": 96,
+ "h": 96,
+ "fps": 14,
+ "sheet_cols": 8
+}

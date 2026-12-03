@@ -1,0 +1,10 @@
+{
+ "name": "emu",
+ "effect": "shockwave",
+ "desc": "Rout: a dusty charge shockwave",
+ "frames": 8,
+ "w": 112,
+ "h": 64,
+ "fps": 14,
+ "sheet_cols": 8
+}

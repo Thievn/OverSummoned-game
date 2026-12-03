@@ -1,0 +1,178 @@
+{
+  "id": "edith",
+  "name": "Edith Crane",
+  "title": "Engineer",
+  "species": "Beaver",
+  "gender": "female",
+  "rarity": "rare",
+  "archetype": "support",
+  "traits": [
+    "Mad Science",
+    "Day Job"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 10,
+    "defense": 17,
+    "health": 29,
+    "speed": 22
+  },
+  "power": 78,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "B",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Before Breakfast",
+      "type": "Triggered",
+      "keywords": [
+        "Lift"
+      ],
+      "duel": "Lift 2. Your other cards this turn get +2.",
+      "raid": "Quick Fix. Second Look: once per raid, retry a failed room choice.",
+      "farm": "Spare Parts. Expeditions bring back 12% more parts for gear upgrades.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Steam Press. Smudge earns 5% more ink.",
+        "l3": "Steam Press. Smudge earns 8% more ink.",
+        "template": "Steam Press. Smudge earns {5}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Rigged Up",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Edith, the next gear piece you equip costs 10% less gold to upgrade."
+    },
+    "awakened": {
+      "name": "Master Engineer",
+      "text": "Lift 5. Every Mad Science card you play with her this turn gets Guard."
+    }
+  },
+  "gear": [
+    {
+      "id": "edith_weapon",
+      "name": "Brass Spanner",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 9,
+        "speed": 5
+      }
+    },
+    {
+      "id": "edith_armor",
+      "name": "Riveted Work Apron",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 6,
+        "health": 8,
+        "luck": 2
+      }
+    },
+    {
+      "id": "edith_trinket",
+      "name": "Pocket Blueprint",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "defense": 2,
+        "speed": 6,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Pocket Blueprint",
+      "id": "edith_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Lift gets +1 for each gear piece Edith wears."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "outback",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "outback_1",
+        "name": "Spent Casing",
+        "rarity": "common"
+      },
+      {
+        "id": "outback_8",
+        "name": "Gold Nugget",
+        "rarity": "epic"
+      },
+      {
+        "id": "j_outback_2",
+        "name": "Emu Feather",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_3",
+        "name": "Spent Cartridge",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "It will work if you stop poking it. Stop poking it.",
+  "backdrop": "london",
+  "files": {
+    "cutout": "edith_cutout.png",
+    "card_front": "edith_card_front.png",
+    "card_back": "edith_card_back.png",
+    "card_back_anim": "edith_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/edith_raid_east.png",
+      "west": "raid/edith_raid_west.png",
+      "south": "raid/edith_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/edith_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/edith_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/edith_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/edith_vfx_sheet.png",
+      "gif": "vfx/edith_vfx.gif",
+      "meta": "vfx/edith_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Quick Fix: warm wrench sparks"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "26eadbf9-a3db-41b0-a751-a0d4398dc7b2"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

@@ -1,0 +1,176 @@
+{
+  "id": "tut",
+  "name": "Pharaoh Tutankhamoose",
+  "title": "Boy King, Wrong Continent",
+  "species": "Moose",
+  "gender": "male",
+  "rarity": "legendary",
+  "archetype": "tank",
+  "traits": [
+    "Royal",
+    "Swamp"
+  ],
+  "energy_cost": 6,
+  "stats": {
+    "attack": 15,
+    "defense": 61,
+    "health": 40
+  },
+  "power": 116,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "C",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Wrong Continent",
+      "type": "Triggered",
+      "keywords": [
+        "Burn"
+      ],
+      "duel": "Burn 4. The other player loses 4 points at the start of each of the next 2 turns.",
+      "raid": "Curse of the Pharaoh. The boss loses 5% of its health each round.",
+      "farm": "Tomb Raider. Expeditions have a 12% chance of a rare treasure.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Gold Collar. Smudge earns 8% more ink.",
+        "l3": "Gold Collar. Smudge earns 12% more ink.",
+        "template": "Gold Collar. Smudge earns {8}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Crook and Flail",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Burn 2 more for 2 more turns."
+    },
+    "awakened": {
+      "name": "Boy King of the Wrong Continent",
+      "text": "Burn 8. Royals you play get Guard."
+    }
+  },
+  "gear": [
+    {
+      "id": "tut_weapon",
+      "name": "Crook and Flail, Chewed",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "stats": {
+        "attack": 20,
+        "defense": 5,
+        "speed": 7
+      }
+    },
+    {
+      "id": "tut_armor",
+      "name": "Gold Broad Collar",
+      "slot": "armor",
+      "rarity": "legendary",
+      "stats": {
+        "defense": 16,
+        "health": 15
+      }
+    },
+    {
+      "id": "tut_trinket",
+      "name": "Scarab of the Wrong Continent",
+      "slot": "trinket",
+      "rarity": "legendary",
+      "stats": {
+        "defense": 5,
+        "speed": 10,
+        "luck": 15
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Scarab of the Wrong Continent",
+      "id": "tut_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Burn lasts 1 extra turn. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "dock",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "bath_coin",
+        "name": "Silver Denarius",
+        "rarity": "common"
+      },
+      {
+        "id": "j_dock_6",
+        "name": "Fish Sauce (Aged 1,900 Years)",
+        "rarity": "common"
+      },
+      {
+        "id": "j_dock_1",
+        "name": "Sprat",
+        "rarity": "common"
+      },
+      {
+        "id": "bath_eel",
+        "name": "Rift Eel",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "He is a boy king, and he is bored. Wrong continent, wrong century, wrong crown.",
+  "backdrop": "egypt",
+  "files": {
+    "cutout": "tut_cutout.png",
+    "card_front": "tut_card_front.png",
+    "card_back": "tut_card_back.png",
+    "card_back_anim": "tut_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/tut_raid_east.png",
+      "west": "raid/tut_raid_west.png",
+      "south": "raid/tut_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/tut_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/tut_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/tut_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/tut_vfx_sheet.png",
+      "gif": "vfx/tut_vfx.gif",
+      "meta": "vfx/tut_vfx.json",
+      "frames": 32,
+      "fps": 9,
+      "frame_w": 216,
+      "frame_h": 204,
+      "cols": 8,
+      "effect": "slam_pillar",
+      "what": "Curse of the Pharaoh: a sand pillar"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": null
+  },
+  "raid_sprites": "pending (placeholder on card back only)",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

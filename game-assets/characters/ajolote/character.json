@@ -1,0 +1,180 @@
+{
+  "id": "ajolote",
+  "name": "El Ajolote Dorado",
+  "title": "The Golden One",
+  "species": "Axolotl",
+  "gender": "male",
+  "rarity": "legendary",
+  "archetype": "tank",
+  "traits": [
+    "Showbiz",
+    "Swamp"
+  ],
+  "energy_cost": 6,
+  "stats": {
+    "attack": 17,
+    "defense": 35,
+    "health": 58
+  },
+  "power": 110,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "B",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Grows Back",
+      "type": "Triggered",
+      "keywords": [
+        "Mend"
+      ],
+      "duel": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
+      "raid": "Grows Back. After every room, he heals 10% of the team's lost health.",
+      "farm": "Regrowth. Expeditions never leave anyone resting.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Champion's Wisdom. Smudge earns 8% more skill xp.",
+        "l3": "Champion's Wisdom. Smudge earns 12% more skill xp.",
+        "template": "Champion's Wisdom. Smudge earns {8}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Cape of Entrances",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Ajolote, remove Burn from your side and give a Showbiz card +3."
+    },
+    "awakened": {
+      "name": "Golden Champion",
+      "text": "Mend 6. Your side also gains +3 points on every Health turn."
+    }
+  },
+  "gear": [
+    {
+      "id": "ajolote_armor",
+      "name": "The Golden Mask",
+      "slot": "armor",
+      "rarity": "legendary",
+      "stats": {
+        "defense": 14,
+        "health": 22
+      }
+    },
+    {
+      "id": "ajolote_weapon",
+      "name": "Championship Belt",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "stats": {
+        "attack": 21,
+        "speed": 12
+      }
+    },
+    {
+      "id": "ajolote_trinket",
+      "name": "Cape of Entrances",
+      "slot": "trinket",
+      "rarity": "legendary",
+      "stats": {
+        "speed": 11,
+        "luck": 19
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Championship Belt",
+      "id": "ajolote_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Mend gets +1."
+    },
+    {
+      "item": "Cape of Entrances",
+      "id": "ajolote_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "dock",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_dock_7",
+        "name": "Senator's Lost Toga Pin",
+        "rarity": "rare"
+      },
+      {
+        "id": "bath_strigil",
+        "name": "Bronze Strigil",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "bath_vial",
+        "name": "Perfume Vial",
+        "rarity": "rare"
+      },
+      {
+        "id": "bath_coin",
+        "name": "Silver Denarius",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "The mask never comes off. The belt never leaves his side.",
+  "backdrop": "ring",
+  "files": {
+    "cutout": "ajolote_cutout.png",
+    "card_front": "ajolote_card_front.png",
+    "card_back": "ajolote_card_back.png",
+    "card_back_anim": "ajolote_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/ajolote_raid_east.png",
+      "west": "raid/ajolote_raid_west.png",
+      "south": "raid/ajolote_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/ajolote_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/ajolote_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/ajolote_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/ajolote_vfx_sheet.png",
+      "gif": "vfx/ajolote_vfx.gif",
+      "meta": "vfx/ajolote_vfx.json",
+      "frames": 12,
+      "fps": 12,
+      "frame_w": 80,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "heal_pillar",
+      "what": "Grows Back: a gold regrowth pillar"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "a08ecdb7-61e1-4f7f-8a31-05015206e3d0"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

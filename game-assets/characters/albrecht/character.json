@@ -1,0 +1,183 @@
+{
+  "id": "albrecht",
+  "name": "Doctor Albrecht",
+  "title": "Plague Doctor",
+  "species": "Crow",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "mystic",
+  "traits": [
+    "Hex",
+    "Medic"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 25,
+    "defense": 7,
+    "health": 13,
+    "luck": 32
+  },
+  "power": 77,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "More Leeches",
+      "type": "Triggered",
+      "keywords": [
+        "Burn"
+      ],
+      "duel": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
+      "raid": "More Leeches. The boss loses 3% of its health every round.",
+      "farm": "Herb Pouch. Expeditions have a 8% chance to bring back a potion ingredient.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Reading the Signs. Smudge finds 6% better loot.",
+        "l3": "Reading the Signs. Smudge finds 9% better loot.",
+        "template": "Reading the Signs. Smudge finds {6}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Plague Mask",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: the other player loses 2 more points from Burn this turn."
+    },
+    "awakened": {
+      "name": "The Great Cleanse",
+      "text": "Burn 6. Burn now lasts 3 turns and cannot be removed."
+    }
+  },
+  "gear": [
+    {
+      "id": "albrecht_weapon",
+      "name": "Leech Jar",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 8,
+        "health": 3,
+        "speed": 4
+      }
+    },
+    {
+      "id": "albrecht_armor",
+      "name": "Waxed Long Coat",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 6,
+        "health": 8
+      }
+    },
+    {
+      "id": "albrecht_trinket",
+      "name": "Herb Pomander",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 7,
+        "luck": 8
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Leech Jar",
+      "id": "albrecht_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Burn gets +1."
+    },
+    {
+      "item": "Herb Pomander",
+      "id": "albrecht_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "blackforest",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "blackforest_2",
+        "name": "Crow's Foot Charm",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_1",
+        "name": "Toadstool",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_4",
+        "name": "Candle Stub",
+        "rarity": "common"
+      },
+      {
+        "id": "j_blackforest_7",
+        "name": "Wolf's Dentures",
+        "rarity": "rare"
+      }
+    ]
+  },
+  "flavor": "Hold still. The leeches know exactly what to do.",
+  "backdrop": "medieval",
+  "files": {
+    "cutout": "albrecht_cutout.png",
+    "card_front": "albrecht_card_front.png",
+    "card_back": "albrecht_card_back.png",
+    "card_back_anim": "albrecht_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/albrecht_raid_east.png",
+      "west": "raid/albrecht_raid_west.png",
+      "south": "raid/albrecht_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/albrecht_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/albrecht_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/albrecht_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/albrecht_vfx_sheet.png",
+      "gif": "vfx/albrecht_vfx.gif",
+      "meta": "vfx/albrecht_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "More Leeches: a sickly green aura"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "7964c256-ec68-4f5a-ae96-9e82181809bc"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}
