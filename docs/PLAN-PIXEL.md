@@ -108,6 +108,24 @@ on the 8-frame walk (one direction). Flaw: on the walk the pack was redrawn slim
 scroll instead of three and a smaller quill, so it does not match the standing views. Putting a
 cosmetic on every animation costs about 3 generations a frame, which adds up fast.
 
+**Fishing sample (same day).** Dean asked for a fully animated fishing sample with the pole and
+full face expressions. Made a "Fishing" state of Grok's Smudge (character id
+`831ec080-0344-4d1f-a712-b3075f9ab249`): holding a pole with line and float, Quill Pack built in
+so it keeps its shape. Six side-on moves in `art2/pixel/smudge-grok/fishing/`: cast (16 frames),
+wait with a yawn (8), bite (8), reel (16), catch (16), got away (8), plus
+`fishing_full_preview.gif` with all of them in order. Cost: 25 for the state, 9 for the six moves.
+What works: the face changes properly (yawn, gasp, gritted teeth, big grin) and the pack holds.
+Flaws: the cast has a few messy middle frames (pole doubles, odd eye); in the catch he shrinks
+and turns partly toward the camera, and one frame has star eyes; "got away" is too subtle; the
+moves do not all end on the same pose, so joins between them jump a little. Each move would be
+re-rolled or hand-cleaned before going in the game.
+
+**Godot question (same day).** Dean asked if the whole game could be made in Godot and still have
+a web version. Answer given: yes, one Godot project exports to web, Windows, Mac, Linux, Android
+and iPhone. Costs: a full rewrite of the current HTML game, a bigger first load on the web
+(tens of MB), weaker on older phones and iPhone Safari, and the landing, hero and place pages
+must stay normal HTML for search. Not decided.
+
 The lore book (`docs/lore.md`, draft 3) is waiting for Dean. New summoning circles made by
 Claude in Chrome with HoloPix have **not** reached this session or the repo yet.
 
