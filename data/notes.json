@@ -1,5 +1,18 @@
 [
  {
+  "v": "0.5.15",
+  "build": "1203a",
+  "date": "2026-12-03",
+  "title": "Fewer pop-ups",
+  "added": [
+    "Smudge's notes: crates, level-ups, finds and workshop jobs now go in a list under the bell instead of popping up over the screen. A gold dot on the bell means there is something new."
+  ],
+  "fixed": [
+    "Pop-ups now only show when you tap something, or when Smudge finds something absurd or unhinged.",
+    "Friend requests and gifts ring the bell instead of popping up as well."
+  ]
+ },
+ {
   "v": "0.5.14",
   "build": "1127s",
   "date": "2026-11-27",

@@ -88,7 +88,7 @@
   }
   let fullSaid = 0;
   function bagFull(it) { if (now() - fullSaid < 20000) return; fullSaid = now();
-    toast(`The bag is full, so Smudge left the ${(it.name || 'junk').toLowerCase()} where it was. Sell something, or buy more room in the bag.`); }
+    note(`The bag is full, so Smudge left the ${(it.name || 'junk').toLowerCase()} where it was. Sell something, or buy more room in the bag.`, 'bagfull'); }
   // ---- the cabinet: one of each treasure on display. Every piece makes all ink worth a little more, for good;
   //      finish a place's set and everybody works faster there.
   const CAB = R.cabinet || { ink_per: 0.005, set_speed: 0.1 };
@@ -103,7 +103,7 @@
     if (!confirm(`Rebirth ${sk}? It goes back to level 1 and its places lock again until you re-earn them. In return: +${RB.xp_per * 100}% ${sk} xp and +${RB.ink_per * 100}% ink, for good.`)) return;
     S.rebirth[sk] = rebirths(sk) + 1; S.xp[sk] = 0;
     S.jobs.forEach((j, i) => { if (j && places[j.place] && !unlocked(places[j.place])) { const o = openPlaces().find(p => p.skill === sk) || openPlaces()[0]; if (o) j.place = o.id; else S.jobs[i] = null; } });
-    Cloud.log('rebirth', sk); save(true); render(); toast(`${sk} reborn. That is rebirth ${S.rebirth[sk]}. The book pretends not to be impressed.`);
+    Cloud.log('rebirth', sk); save(true); render(); toast(`${sk} reborn. That is rebirth ${S.rebirth[sk]}. Smudge pretends not to be impressed.`);
   }
   const week = () => { const d = new Date(); const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); return Math.floor((t / 86400000 + 3) / 7); };
   function contracts() {
@@ -135,7 +135,7 @@
   function gainXP(sk, n, quiet) {
     const b = level(sk); S.xp[sk] = (S.xp[sk] || 0) + Math.round(n * (1 + rebirths(sk) * RB.xp_per)); const a = level(sk);
     if (a >= 99 && b < 99 && !quiet && rebirths(sk) < RB.max) toast(`${sk} has hit 99. Rebirth is open in your account.`);
-    if (a > b && !quiet) { SND('levelup'); toast(`${sk} is now level ${a}`); R.perks.forEach(p => { if (p.level > b && p.level <= a) toast(`New perk: ${p.name}. ${p.text}.`); }); R.places.forEach(p => { if (p.skill === sk && p.level > b && p.level <= a) toast(`New place open: ${p.name}`); }); }
+    if (a > b && !quiet) { SND('levelup'); note(`${sk} is now level ${a}.`, 'lv:' + sk); R.perks.forEach(p => { if (p.level > b && p.level <= a) note(`New perk: ${p.name}. ${p.text}.`); }); R.places.forEach(p => { if (p.skill === sk && p.level > b && p.level <= a) note(`New place open: ${p.name}.`); }); }
   }
   // one finished action of one job
   function doAction(j, quiet) {
@@ -164,7 +164,7 @@
     if (!quiet && current === 'summon') { summon(); return; }
     if (autoBusy || now() < autoWait) return; autoBusy = true;
     drawSummons(25, true).then(res => { autoBusy = false; if (!res.length) { autoWait = now() + 30000; return; } save(true);
-      toast(`Smudge went home and summoned ${res.slice(0, 6).map(r => r.h.name + (r.had ? '' : ' (new)')).join(', ')}${res.length > 6 ? ' and ' + (res.length - 6) + ' more' : ''}.`); render(); }, () => { autoBusy = false; autoWait = now() + 30000; });
+      note(`Smudge went home and summoned ${res.slice(0, 6).map(r => r.h.name + (r.had ? '' : ' (new)')).join(', ')}${res.length > 6 ? ' and ' + (res.length - 6) + ' more' : ''}.`); render(); }, () => { autoBusy = false; autoWait = now() + 30000; });
   }
   function tickMeters() {
     const e = R.energy.regen_seconds * 1000; while (S.energy < R.energy.max && now() - S.energyT >= e) { S.energy++; S.energyT += e; } if (S.energy >= R.energy.max) S.energyT = now();
@@ -177,7 +177,7 @@
       if (j.order && j.order !== 'stay') { j.since = (j.since || 0) + dt; let hops = 0; while (j.since >= WANDER && hops++ < 400) { j.since -= WANDER; const to = j.order === 'wander' ? nextPlace(j) : huntPlace(j); if (to && to !== j.place) { j.place = to; jobsMoved = true; } } }
       const t = jobTime(j); j.prog = (j.prog || 0) + wdt; let g = 0; while (j.prog >= t && g++ < 20000) { j.prog -= t; doAction(j, quiet).forEach(id => found.push([i, id])); } });
     tickMake(dt, quiet);
-    S.crateT += dt; const every = R.crate.minutes * 60; while (S.crateT >= every) { S.crateT -= every; give('x_crate'); if (S.autoCrate && !quiet) openCrate(true); if (!quiet) toast(line('crate')); }
+    S.crateT += dt; const every = R.crate.minutes * 60; while (S.crateT >= every) { S.crateT -= every; give('x_crate'); if (S.autoCrate && !quiet) openCrate(true); if (!quiet) note(line('crate'), 'crate', true); }
     if (S.autoSummon) autoSummon(quiet);
     tickMeters(); return found;
   }
@@ -185,6 +185,15 @@
   // ------------------------------------------------------------------ small UI helpers
   const toasts = []; let toasting = false;
   function toast(msg) { if (toasts.length < 6) toasts.push(msg); if (OS.Sound) OS.Sound.play('toast'); if (!toasting) nextToast(); }
+  // ---- Smudge's notes: news from things running in the background (crates, level-ups, finds, the workshop) goes
+  // here instead of a bubble. A gold dot on the bell says there is something new; the bell sheet lists them. The
+  // bubble is kept for replies to a tap and for the really big finds.
+  let notes = [], notesNew = 0; try { notes = JSON.parse(localStorage.getItem('os2_notes') || '[]'); notesNew = +localStorage.getItem('os2_notes_new') || 0; } catch (e) { }
+  function keepNotes() { notes = notes.slice(0, 40); try { localStorage.setItem('os2_notes', JSON.stringify(notes)); localStorage.setItem('os2_notes_new', notesNew); } catch (e) { } const b = $('go-bell'); if (b) b.classList.toggle('note', notesNew > 0); }
+  // same key within ten minutes joins the last one: stack counts them up (×3), otherwise the newest words win
+  function note(msg, key, stack) { const t = now(), o = key && notes.find(n => n.k === key && t - n.at < 600000);
+    if (o) { notes.splice(notes.indexOf(o), 1); o.t = msg; o.at = t; if (stack) o.n = (o.n || 1) + 1; notes.unshift(o); } else notes.unshift({ t: msg, k: key || '', n: 1, at: t });
+    notesNew = Math.min(99, notesNew + 1); keepNotes(); }
   function nextToast() { const m = toasts.shift(); if (!m) { toasting = false; return; } toasting = true; const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => { t.classList.remove('on'); setTimeout(nextToast, 260); }, 2200); }
   // a sheet is a step in history too, so Back closes it
   const sheetEl = () => document.querySelector('#modal .sheet');
@@ -200,7 +209,7 @@
   let busy = false;
   async function save(force) { S.last = now(); dirty = true; if (!force || saving || busy) return; saving = true; dirty = false; let r = null; try { r = await Cloud.save(S, summary()); } catch (e) { } saving = false; if (!r) dirty = true; else if (r.ok === false) refused(r); }
   function refused(r) { if (r.why === 'size') return; S = Object.assign(fresh(), r.data || {}); S.v = 3; S.mode = MODES.includes(S.mode) ? S.mode : 'salty'; S.last = now(); dirty = false;
-    toast(r.why === 'stale' ? 'Smudge kept working on your other device. Caught up to the newest page.' : 'The ledger did not balance, so the last checked page was loaded.'); render(); }
+    toast(r.why === 'stale' ? 'Smudge kept working on your other device. Caught up to the newest page.' : 'Smudge’s sums did not add up, so he went back to the last checked page.'); render(); }
   // Two devices, one ledger. Whenever this page comes back into view, and every 25 seconds while it is open, ask the
   // server which page it is on. If another device has played since, load its page quietly, so a phone never shows
   // crates the desktop already opened.
@@ -237,7 +246,7 @@
     if (r.err === 'down') { take.forEach(x => PEND.push(x)); rollWait = 15; return; } if (r.err) return;
     bump('finds', r.total); Object.keys(r.add).forEach(id => { const it = OS.items[id]; if (!it) return; bump('finds_' + it.rarity, r.add[id]); if (it.kind === 'gear') bump('gear_found', r.add[id]); });
     r.ids.slice(0, 6).forEach((id, k) => setTimeout(() => dropPop(id), k * 160));
-    Object.keys(r.add).filter(id => OS.items[id] && rr(OS.items[id].rarity) >= 2 && !OS.items[id].junk).slice(0, 4).forEach(id => toast(`Smudge found: ${OS.items[id].name}${r.add[id] > 1 ? ' ×' + r.add[id] : ''}`));
+    Object.keys(r.add).filter(id => OS.items[id] && rr(OS.items[id].rarity) >= 2 && !OS.items[id].junk).slice(0, 4).forEach(id => { const msg = `Smudge found: ${OS.items[id].name}${r.add[id] > 1 ? ' ×' + r.add[id] : ''}`; if (rr(OS.items[id].rarity) >= RAR.length - 2) toast(msg); else note(msg, 'find:' + id, true); });
     if (current === 'bag' || current === 'home') render();
   }
   const SND = (n, o) => { if (OS.Sound) OS.Sound.play(n, o); };
@@ -733,7 +742,7 @@
     const r = await roll(list, { item: 'x_crate', qty: 1 }); crating = false; if (r.err) { if (!quiet) { if (r.err === 'down') noLedger(); else toast(r.err); } return; }
     const got = flat(r.add).filter(id => OS.items[id]);
     const gold = R.crate.gold[0] + Math.floor(Math.random() * (R.crate.gold[1] - R.crate.gold[0] + 1)); S.gold += gold; S.ink += R.crate.ink; bump('crates'); bump('gold', gold); bump('ink', R.crate.ink); Cloud.log('crate'); save(true);
-    if (quiet) { toast(`Crate opened: ${gold} gold, ${got.map(x => OS.items[x].name).join(', ')}`); return; }
+    if (quiet) { note(`Crate opened: ${gold} gold, ${got.map(x => OS.items[x].name).join(', ')}`); return; }
     const d = el('div', 'reveal', `<img src="${OS.img('loot', 'x_crate_open')}" alt="" style="width:150px" class="popin"><h3 style="font-size:1.6rem">Something fell out of time</h3><p class="mut">${gold} gold, ${R.crate.ink} ink, and these.</p>`);
     const g = el('div', 'row'); g.style.justifyContent = 'center'; got.forEach(x => g.appendChild(OS.slot(x))); d.appendChild(g); d.appendChild(el('p', '', `<b>Smudge:</b> “${line('crate')}”`));
     const row = el('div', 'row'); if (S.bag.x_crate > 0) row.appendChild(btn('', `Open another (${S.bag.x_crate} left)`, () => openCrate())); row.appendChild(btn('ghost', 'Into the bag', modal.close)); d.appendChild(row); modal.open(d); render();
@@ -763,7 +772,7 @@
     if (r.gives.parts) { S.parts += r.gives.parts; msg = `+${r.gives.parts} spare ${r.gives.parts > 1 ? 'parts' : 'part'}.`; }
     if (r.gives.shard) { give('x_shard', r.gives.shard); msg = 'One card shard, pieced together.'; }
     if (r.gives.cabinet) { const miss = treasures.filter(i => !S.cabinet[i.id]); if (miss.length) { const it = miss[Math.floor(Math.random() * miss.length)]; S.cabinet[it.id] = 1; msg = `Restored: ${it.name}. It is in the cabinet.`; } }
-    if (!quiet) { toast(msg); if (current === 'workshop') render(); }
+    if (!quiet) { note(msg, 'make:' + r.id, true); if (current === 'workshop') render(); }
   }
   function tickMake(dt, quiet) { if (!S.make) return; S.make.t += dt; if (S.make.t >= S.make.need) finishMake(quiet); }
   const NEEDW = { fish: 'fish', junk: 'junk', treasure: 'spare treasure', gold: 'gold' };
@@ -1308,19 +1317,27 @@
     $('bell-n').hidden = !n; $('bell-n').textContent = n > 9 ? '9+' : n; $('go-bell').classList.toggle('has', !!n);
     try { if (n && navigator.setAppBadge) navigator.setAppBadge(n); else if (!n && navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) { }
     const fresh = $('modal').classList.contains('on') && !force2 ? [] : L.filter(a => !seenAl.includes(a.k));   // never talk over an open sheet; the next check says it
-    if (fresh.length) { fresh.forEach(a => seenAl.push(a.k)); const say = fresh.length === 1 ? fresh[0].t : `${fresh.length} new alerts. Tap the bell.`; toast(say); sysAlert(say); seenAl = seenAl.slice(-200); try { localStorage.setItem('os2_alseen', JSON.stringify(seenAl)); } catch (e) { }
+    if (fresh.length) { fresh.forEach(a => seenAl.push(a.k)); const say = fresh.length === 1 ? fresh[0].t : `${fresh.length} new alerts. Tap the bell.`; sysAlert(say); seenAl = seenAl.slice(-200); try { localStorage.setItem('os2_alseen', JSON.stringify(seenAl)); } catch (e) { }
       const b = $('go-bell'); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); if (OS.Sound) OS.Sound.play('toast'); }
     return L;
   }
+  const ago = t => { const m = Math.floor((now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.floor(m / 60) + 'h ago' : Math.floor(m / 1440) + 'd ago'; };
   async function bellSheet() {
     const L = await checkAlerts(true, true), d = el('div', 'bellsheet'); d.innerHTML = `<h3 style="font-size:1.4rem;margin-bottom:.6rem">Alerts</h3>`;
-    if (!L.length) d.appendChild(el('p', 'mut', 'Nothing new. Smudge rings this bell when a friend request or a gift turns up.'));
+    if (!L.length) d.appendChild(el('p', 'mut', 'No friend requests or gifts. Smudge rings this bell when one turns up.'));
     L.forEach(a => { const row = el('div', 'frow'), acts = el('div', 'facts');
       if (a.f) { row.innerHTML = `<div><i class="face sm" style="${faceStyle(a.f.avatar)}"></i>${nameTag(a.f.username, a.f.title, a.f.flair)}<span class="mut">wants to be friends</span></div>`;
         acts.appendChild(btn('small', 'Accept', async () => { try { toast(await Cloud.friendAdd(a.f.username)); } catch (e) { toast('That did not go through. Try again.'); } socAt = 0; bellSheet(); if (current === 'board') render(); }));
         acts.appendChild(btn('small ghost', 'No thanks', async () => { try { await Cloud.friendDrop(a.f.username); } catch (e) { } socAt = 0; bellSheet(); if (current === 'board') render(); })); }
       else { row.innerHTML = `<div><b>${esc(a.m.from || 'Someone')}</b><span class="mut">sent you something</span></div>`; acts.appendChild(btn('small', 'Open mailbox', () => { modal.close(); cityTab = 'mail'; show('board'); })); }
       row.appendChild(acts); d.appendChild(row); });
+    // Smudge's notes: what happened in the background. Opening the bell counts as reading them.
+    const nh = el('div', 'nhead'); nh.innerHTML = `<h3>Smudge’s notes</h3>`; d.appendChild(nh);
+    if (!notes.length) d.appendChild(el('p', 'mut', 'Crates, level-ups and finds land here while you play.'));
+    else { nh.appendChild(btn('small ghost', 'Clear', () => { notes = []; notesNew = 0; keepNotes(); bellSheet(); }));
+      const ul = el('div', 'nlist'); notes.forEach((n, i) => { const r = el('div', 'nrow' + (i < notesNew ? ' new' : ''));
+        r.appendChild(el('span', 'nt', n.t)); if (n.n > 1) r.appendChild(el('b', 'nx', '×' + n.n)); r.appendChild(el('span', 'nago', ago(n.at))); ul.appendChild(r); }); d.appendChild(ul); }
+    notesNew = 0; keepNotes();
     if ('Notification' in window && navigator.serviceWorker) { const p = el('div', 'bellperm'), st = Notification.permission;
       if (st === 'granted') p.innerHTML = '<span class="mut">Alerts are on for this device. They reach you while the game is open, even in another tab or minimised.</span>';
       else if (st === 'denied') p.innerHTML = '<span class="mut">Alerts are blocked for this site in your browser settings.</span>';
@@ -1328,7 +1345,7 @@
       d.appendChild(p); }
     modal.open(d);
   }
-  $('go-bell').onclick = bellSheet;
+  $('go-bell').onclick = bellSheet; keepNotes();
   setTimeout(() => checkAlerts(true).catch(() => { }), 2500); setInterval(() => checkAlerts(true).catch(() => { }), 60000);
 
   // ---- updates: a bar when a newer build is out (it waits five minutes, then saves and reloads by itself),

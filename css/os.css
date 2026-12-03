@@ -827,6 +827,11 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .notes b{display:block;margin:.6rem 0 .15rem;color:var(--teal);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.notes ul{margin:0;padding-left:1.1rem;color:#dfe6f8;line-height:1.5}
 @media(max-width:600px){.avatar{width:40px;height:40px}.bell{width:34px;height:34px}.gbar .res{gap:.4rem}.gbar .res img{width:18px;height:18px}.gbar .res{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.bell.ring svg{animation:none}}
+.bell.note:not(.has)::after{content:'';position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid #080c1a}
+.bellsheet .nhead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:1.1rem 0 .3rem}.bellsheet .nhead h3{font-size:1.15rem;margin:0}
+.bellsheet .nrow{display:flex;align-items:baseline;gap:.5rem;padding:.5rem .2rem;border-top:1px solid var(--line);text-align:left;font-size:.92rem}.bellsheet .nrow:first-child{border-top:0}
+.bellsheet .nrow .nt{flex:1;min-width:0}.bellsheet .nrow .nx{color:var(--gold);font-weight:800}.bellsheet .nrow .nago{color:var(--mut,#8a93b8);font-size:.75rem;white-space:nowrap}
+.bellsheet .nrow.new{border-left:3px solid var(--gold);padding-left:.5rem}
 
 /* ---------------------------------------------------------------- scrollbars, in the ledger's colours */
 *{scrollbar-width:thin;scrollbar-color:#2f3d6e transparent}
