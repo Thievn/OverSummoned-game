@@ -1,0 +1,887 @@
+{
+ "heroes": {
+  "kevin": {
+   "id": "kevin",
+   "name": "Kevin Latham",
+   "title": "Office Worker",
+   "species": "Sloth",
+   "rarity": "common",
+   "stats": {
+    "attack": 8,
+    "defense": 16,
+    "health": 24
+   },
+   "move": "Slow and Steady",
+   "move_text": "Slow and Steady. Brace 8%: the boss hits 8% softer while Kevin is still standing.",
+   "anims": {
+    "idle": {
+     "src": "heroes/kevin/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/kevin/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 63
+    },
+    "attack": {
+     "src": "heroes/kevin/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/kevin/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 63
+    }
+   },
+   "cutout": "heroes/kevin/cutout.png",
+   "vfx": {
+    "src": "heroes/kevin/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 8,
+    "fps": 10,
+    "cols": 8,
+    "place": "self",
+    "anchor": "center"
+   }
+  },
+  "brokk": {
+   "id": "brokk",
+   "name": "Brokk",
+   "title": "Ice Age Hunter",
+   "species": "Badger",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 21,
+    "defense": 7,
+    "health": 28
+   },
+   "move": "Spear Throw",
+   "move_text": "Spear Throw. Breach 10% on the first round of a boss fight.",
+   "anims": {
+    "idle": {
+     "src": "heroes/brokk/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 64
+    },
+    "walk": {
+     "src": "heroes/brokk/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/brokk/attack.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 12,
+     "ax": 46,
+     "ay": 78
+    },
+    "hurt": {
+     "src": "heroes/brokk/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 64
+    }
+   },
+   "cutout": "heroes/brokk/cutout.png",
+   "vfx": {
+    "src": "heroes/brokk/vfx.png",
+    "w": 272,
+    "h": 104,
+    "n": 32,
+    "fps": 9,
+    "cols": 8,
+    "place": "line",
+    "anchor": "feet"
+   }
+  },
+  "blackbear": {
+   "id": "blackbear",
+   "name": "Captain Blackbear",
+   "title": "Pirate Captain",
+   "species": "Black Bear",
+   "rarity": "epic",
+   "stats": {
+    "attack": 45,
+    "defense": 10,
+    "health": 37
+   },
+   "move": "Boarding Party",
+   "move_text": "Boarding Party. Breach 12% on the first two rounds.",
+   "anims": {
+    "idle": {
+     "src": "heroes/blackbear/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/blackbear/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 63
+    },
+    "attack": {
+     "src": "heroes/blackbear/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/blackbear/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 63
+    }
+   },
+   "cutout": "heroes/blackbear/cutout.png",
+   "vfx": {
+    "src": "heroes/blackbear/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 12,
+    "fps": 14,
+    "cols": 8,
+    "place": "enemy",
+    "anchor": "center"
+   }
+  },
+  "roxy": {
+   "id": "roxy",
+   "name": "Roxy Riot",
+   "title": "Three Chords and a Grudge",
+   "species": "Skunk",
+   "rarity": "rare",
+   "stats": {
+    "attack": 34,
+    "defense": 10,
+    "health": 29
+   },
+   "move": "Feedback",
+   "move_text": "Feedback. The boss loses 8% of its attack each round Roxy is alive.",
+   "anims": {
+    "idle": {
+     "src": "heroes/roxy/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/roxy/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/roxy/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/roxy/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    }
+   },
+   "cutout": "heroes/roxy/cutout.png",
+   "vfx": {
+    "src": "heroes/roxy/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "feet"
+   }
+  },
+  "cleocatra": {
+   "id": "cleocatra",
+   "name": "Cleocatra",
+   "title": "Queen of the Nile",
+   "species": "Egyptian Cat",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 22,
+    "defense": 18,
+    "health": 26,
+    "speed": 25,
+    "luck": 20
+   },
+   "move": "Nine Lives",
+   "move_text": "Nine Lives. Once per raid, if the team would be wiped out, everyone is back up at 30% health.",
+   "anims": {
+    "idle": {
+     "src": "heroes/cleocatra/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/cleocatra/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/cleocatra/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/cleocatra/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    }
+   },
+   "cutout": "heroes/cleocatra/cutout.png",
+   "vfx": {
+    "src": "heroes/cleocatra/vfx.png",
+    "w": 216,
+    "h": 204,
+    "n": 32,
+    "fps": 9,
+    "cols": 8,
+    "place": "self",
+    "anchor": "feet"
+   }
+  },
+  "raspawtin": {
+   "id": "raspawtin",
+   "name": "Raspawtin",
+   "title": "Unkillable Mystic",
+   "species": "Borzoi",
+   "rarity": "unhinged",
+   "stats": {
+    "attack": 45,
+    "defense": 18,
+    "health": 21,
+    "speed": 33,
+    "luck": 42
+   },
+   "move": "Cannot Be Killed",
+   "move_text": "Cannot Be Killed. The first time a team member falls each room, they get back up at 25% health.",
+   "anims": {
+    "idle": {
+     "src": "heroes/raspawtin/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/raspawtin/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/raspawtin/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/raspawtin/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    }
+   },
+   "cutout": "heroes/raspawtin/cutout.png",
+   "vfx": {
+    "src": "heroes/raspawtin/vfx.png",
+    "w": 80,
+    "h": 112,
+    "n": 12,
+    "fps": 12,
+    "cols": 8,
+    "place": "self",
+    "anchor": "feet"
+   }
+  },
+  "florida": {
+   "id": "florida",
+   "name": "Florida Man",
+   "title": "Local Legend",
+   "species": "Alligator",
+   "rarity": "absurd",
+   "stats": {
+    "attack": 41,
+    "defense": 24,
+    "health": 45,
+    "speed": 14
+   },
+   "move": "Wild Card",
+   "move_text": "Wild Card. At the start of each room, a random wild thing happens. It is usually good. Breach 10% on a good one.",
+   "anims": {
+    "idle": {
+     "src": "heroes/florida/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/florida/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/florida/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/florida/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    }
+   },
+   "cutout": "heroes/florida/cutout.png",
+   "vfx": {
+    "src": "heroes/florida/vfx.png",
+    "w": 240,
+    "h": 112,
+    "n": 26,
+    "fps": 16,
+    "cols": 8,
+    "place": "arc",
+    "anchor": "center"
+   }
+  },
+  "lola": {
+   "id": "lola",
+   "name": "Lola Vixen",
+   "title": "Cabaret Star",
+   "species": "Fox",
+   "rarity": "epic",
+   "stats": {
+    "attack": 21,
+    "defense": 6,
+    "health": 20,
+    "speed": 23,
+    "luck": 26
+   },
+   "move": "Distraction",
+   "move_text": "Distraction. The boss misses 10% of its attacks while Lola is on the team.",
+   "anims": {
+    "idle": {
+     "src": "heroes/lola/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/lola/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/lola/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/lola/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    }
+   },
+   "cutout": "heroes/lola/cutout.png",
+   "vfx": {
+    "src": "heroes/lola/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 7,
+    "fps": 16,
+    "cols": 7,
+    "place": "front",
+    "anchor": "center"
+   }
+  },
+  "jazzmin": {
+   "id": "jazzmin",
+   "name": "Jazzmin Sweat",
+   "title": "Feel the Burn",
+   "species": "Poodle",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 16,
+    "defense": 8,
+    "health": 6,
+    "speed": 31
+   },
+   "move": "Cardio",
+   "move_text": "Cardio. After every room, the team's Speed counts 8% more.",
+   "anims": {
+    "idle": {
+     "src": "heroes/jazzmin/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/jazzmin/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/jazzmin/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/jazzmin/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    }
+   },
+   "cutout": "heroes/jazzmin/cutout.png",
+   "vfx": {
+    "src": "heroes/jazzmin/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
+    "cols": 8,
+    "place": "self",
+    "anchor": "feet"
+   }
+  },
+  "pam": {
+   "id": "pam",
+   "name": "Pixel Pam",
+   "title": "Three Letters, Top of Every Board",
+   "species": "Red Panda",
+   "rarity": "common",
+   "stats": {
+    "attack": 5,
+    "defense": 7,
+    "health": 14,
+    "luck": 25
+   },
+   "move": "Extra Life",
+   "move_text": "Extra Life. Once per raid, a failed room choice is retried.",
+   "anims": {
+    "idle": {
+     "src": "heroes/pam/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/pam/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 61
+    },
+    "attack": {
+     "src": "heroes/pam/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/pam/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 61
+    }
+   },
+   "cutout": "heroes/pam/cutout.png",
+   "vfx": {
+    "src": "heroes/pam/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "self",
+    "anchor": "feet"
+   }
+  }
+ },
+ "fx": {
+  "charge": {
+   "src": "fx/charge.png",
+   "w": 104,
+   "h": 103,
+   "n": 12,
+   "cols": 4,
+   "fps": 12,
+   "ax": 51,
+   "ay": 51
+  },
+  "claw": {
+   "src": "fx/claw.png",
+   "w": 48,
+   "h": 49,
+   "n": 8,
+   "cols": 3,
+   "fps": 16,
+   "ax": 27,
+   "ay": 20
+  },
+  "crit": {
+   "src": "fx/crit.png",
+   "w": 66,
+   "h": 69,
+   "n": 8,
+   "cols": 3,
+   "fps": 16,
+   "ax": 35,
+   "ay": 30
+  },
+  "heal": {
+   "src": "fx/heal.png",
+   "w": 36,
+   "h": 60,
+   "n": 14,
+   "cols": 4,
+   "fps": 14,
+   "ax": 18,
+   "ay": 42
+  },
+  "hit": {
+   "src": "fx/hit.png",
+   "w": 45,
+   "h": 43,
+   "n": 6,
+   "cols": 3,
+   "fps": 16,
+   "ax": 21,
+   "ay": 22
+  },
+  "shield": {
+   "src": "fx/shield.png",
+   "w": 61,
+   "h": 61,
+   "n": 12,
+   "cols": 4,
+   "fps": 10,
+   "ax": 30,
+   "ay": 30
+  },
+  "slam": {
+   "src": "fx/slam.png",
+   "w": 202,
+   "h": 85,
+   "n": 10,
+   "cols": 4,
+   "fps": 14,
+   "ax": 101,
+   "ay": 44
+  },
+  "splash": {
+   "src": "fx/splash.png",
+   "w": 134,
+   "h": 103,
+   "n": 10,
+   "cols": 4,
+   "fps": 14,
+   "ax": 69,
+   "ay": 52
+  },
+  "stars": {
+   "src": "fx/stars.png",
+   "w": 65,
+   "h": 79,
+   "n": 12,
+   "cols": 4,
+   "fps": 15,
+   "ax": 32,
+   "ay": 30
+  },
+  "volley": {
+   "src": "fx/volley.png",
+   "w": 158,
+   "h": 109,
+   "n": 34,
+   "cols": 6,
+   "fps": 24,
+   "ax": 111,
+   "ay": 83
+  }
+ },
+ "stage": {
+  "far": {
+   "src": "stage/dock_far.png",
+   "w": 688,
+   "h": 340,
+   "horizon": 255
+  },
+  "ground": {
+   "src": "stage/dock_ground.png",
+   "w": 32,
+   "h": 64,
+   "top": 16
+  },
+  "props": {
+   "nets": {
+    "src": "stage/prop_nets.png",
+    "w": 122,
+    "h": 46
+   },
+   "neptune": {
+    "src": "stage/prop_neptune.png",
+    "w": 94,
+    "h": 118
+   },
+   "garum": {
+    "src": "stage/prop_garum.png",
+    "w": 96,
+    "h": 119
+   },
+   "crane": {
+    "src": "stage/prop_crane.png",
+    "w": 107,
+    "h": 114
+   },
+   "post": {
+    "src": "stage/prop_post.png",
+    "w": 61,
+    "h": 58
+   },
+   "crates": {
+    "src": "stage/prop_crates.png",
+    "w": 60,
+    "h": 57
+   },
+   "barrel": {
+    "src": "stage/prop_barrel.png",
+    "w": 44,
+    "h": 58
+   },
+   "brazier": {
+    "src": "stage/prop_brazier.png",
+    "w": 46,
+    "h": 61
+   },
+   "column": {
+    "src": "stage/prop_column.png",
+    "w": 44,
+    "h": 59
+   },
+   "jars": {
+    "src": "stage/prop_jars.png",
+    "w": 53,
+    "h": 55
+   },
+   "sacks": {
+    "src": "stage/prop_sacks.png",
+    "w": 60,
+    "h": 56
+   },
+   "lamp": {
+    "src": "stage/prop_lamp.png",
+    "w": 32,
+    "h": 61
+   },
+   "anchor": {
+    "src": "stage/prop_anchor.png",
+    "w": 60,
+    "h": 58
+   },
+   "cart": {
+    "src": "stage/prop_cart.png",
+    "w": 62,
+    "h": 49
+   },
+   "lion": {
+    "src": "stage/prop_lion.png",
+    "w": 47,
+    "h": 61
+   },
+   "stall": {
+    "src": "stage/prop_stall.png",
+    "w": 60,
+    "h": 61
+   },
+   "ladder": {
+    "src": "stage/prop_ladder.png",
+    "w": 58,
+    "h": 60
+   },
+   "shields": {
+    "src": "stage/prop_shields.png",
+    "w": 61,
+    "h": 60
+   },
+   "boat": {
+    "src": "stage/prop_boat.png",
+    "w": 61,
+    "h": 27
+   },
+   "bollard": {
+    "src": "stage/prop_bollard.png",
+    "w": 60,
+    "h": 56
+   }
+  }
+ },
+ "boss": {
+  "idle": {
+   "src": "boss/ninth_idle.png",
+   "w": 160,
+   "h": 160,
+   "n": 9,
+   "fps": 7,
+   "ax": 79,
+   "ay": 141
+  },
+  "rake": {
+   "src": "boss/ninth_rake.png",
+   "w": 160,
+   "h": 160,
+   "n": 9,
+   "fps": 10,
+   "ax": 79,
+   "ay": 141
+  },
+  "box": {
+   "x0": 10,
+   "y0": 13,
+   "x1": 149,
+   "y1": 141
+  }
+ }
+}

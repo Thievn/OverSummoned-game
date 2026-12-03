@@ -272,3 +272,120 @@ clear spec goes to Opus, each as its own written brief so it can be started with
 5. **Smudge on the stage** watching from the back: yes, later, or no?
 6. **Who makes the stages and bosses:** Poppy in Pixel Lab from Fable's briefs, or Fable directly?
 7. **Sprite size:** Poppy's raid sprites are 64 px, which matches what I recommended. Bosses 128. OK?
+
+---
+
+## 10. Update, 3 December 2026: Dean's answers and the first test raid
+
+### What Dean decided
+
+- Every hero has their own health bar.
+- Poppy's card abilities are the real ones (`docs/ideas/card-abilities.md` and `card-abilities-roster.md`).
+- Try a team of five, so it looks like a raid.
+- Bosses get new names. No ink. Funny, serious or horrific is fine, as long as it fits the ChronoShade lore.
+- Smudge is not on the raid stage. He still writes the log.
+- Fable makes each boss in Pixel Lab, with its rules, its effects and its animations.
+- Build the dock test raid first, somewhere Dean can try it. Stop when it is Opus's turn.
+
+### What was built (raw material, a test build)
+
+Open `raid-test.html`. It is not linked from the game and nothing in it saves, costs tickets or pays out.
+
+| File | What it is |
+|---|---|
+| `js/raidsim.js` | The fight rules. Same raid number and same choices always give the same raid. No drawing in it. |
+| `js/raidtext.js` | Smudge's log lines, written from the same fight events the stage plays. |
+| `js/raidstage.js` | The side-on stage: walk-in, rooms, attacks, effects, health bars, damage numbers, the boss. |
+| `raid-test.html` | The test page: pick five, three potions, speed, less motion, sound. |
+| `tools/build_raid_kit.py` | Packs the Pixel Lab downloads into `assets/v2/pixel/raid/` and writes its `manifest.json`. |
+| `assets/v2/pixel/raid/` | The packed art, about 1.7 MB. |
+
+The boss is **The Drowned Ninth**: the lost Ninth Legion and its galley, pulled through as one thing. It replaces
+"the Tiber Thing" on the dock.
+
+How the fight works right now:
+
+- Five heroes, each with health = card health x 8. First tapped stands at the front and takes the most hits.
+- Three rooms first (nets, Neptune's shrine, the garum jars). A good choice takes 8% off the boss. A bad one costs
+  each hero 12%.
+- Each round every hero attacks, then the boss does. Luck gives crits, speed gives second strikes.
+- Every fourth round the boss winds up for one round, then rams everybody. That is the moment for the Ironskin
+  Draught. At 40% health it gets angrier and hits 25% harder.
+- Ten of Poppy's raid abilities work: Brokk, Blackbear, Roxy, Lola, Kevin, Cleocatra, Raspawtin, Pam, Jazzmin and
+  Florida Man.
+- Boss numbers on the test page: health 900, attack 78. Fights run about 7 rounds.
+
+### Flaws, said plainly
+
+- **Balance is rough.** The suggested team wins almost every time. A team of weak commons almost never wins.
+- **The boss reads as a haunted ship more than a monster**, and it is only about twice a hero's height. It has two
+  real clips (idle, oar swipe). The wind-up, the ram and the sinking are the sprite being moved, plus effects.
+  Three other boss clips were made and thrown out (grey blobs, or barely moving).
+- **No knock-out clips.** A fallen hero stays in the hurt pose with stars and an empty bar. The one Pixel Lab
+  knock-out tried (Brokk) lost his cloak and spear.
+- **The hurt clips are a stock "taking a punch" motion.** Some heroes' held items shift during it.
+- **The ground is one small tile repeated**, and the back picture loses part of the sky tear where it is cropped.
+- **The garum jar stack is too big** next to the heroes.
+- Only ten heroes can be picked. Level 7 and awakened abilities, Nerve and trait combos are not in.
+- Sound uses the existing game sounds. Nothing new was made for raids.
+- Tested in the headless browser at computer and phone size with no errors. Not tested on a real phone.
+
+### Pixel Lab cost so far
+
+About 125 generations: the boss picture and five clips, the back picture, the ground tiles, the room props and
+dock clutter, and side idle and hurt clips for the ten heroes. The ten effects were free.
+
+### Other boss names (ideas only, Dean picks)
+
+| Now | Idea | What it is |
+|---|---|---|
+| Tony's lot (speakeasy) | **The Quiet Partners** | Four gentlemen who came through as one long shadow in four good suits |
+| The emu line (wheat field) | **The Unbeaten Line** | The emus that won the war, still in formation, still winning |
+| Gary (Bondi) | **Old Mate** | The fin that has done slow circles since before the flags went up |
+| The Doge's nephew (Venice) | **The Heir Apparent** | Eleven years of fencing lessons and nobody has ever said no to him |
+| The well (witch's clearing) | **What the Well Kept** | Everything ever dropped down it, now coming back up together |
+| The antlers (fjord) | **The Thaw** | Something that went under the ice whole and has had a long time to think |
+| Brenda (office) | **Brenda, Back From Leave** | Leave this one alone. It is already right |
+
+### What to ask Poppy for
+
+- A proper knock-out clip per hero, facing east, that keeps the outfit and held items.
+- A hurt clip per hero that keeps the held item where it was.
+- A raid idle per hero in their fighting stance (the current one is plain breathing).
+- The same set for the other 40 heroes as their chibis arrive.
+
+### Opus's turn: the briefs
+
+Each brief stands on its own. Read `CLAUDE.md` and `docs/PLAN.md` first. Work on a branch, never `main`. No
+database change without Dean's OK. In-game text is in Smudge's voice and objects never talk.
+
+**Brief A. The other heroes' abilities.** In `js/raidsim.js`, ten heroes' raid abilities are written as small
+hooks (search for `Spear Throw` to see the pattern). Add the raid ability of every other hero from
+`docs/ideas/card-abilities-roster.md`, using the same hooks: `breach` (team hits harder), `brace` (team takes
+less), boss attack down, miss chance, revive, room retry, speed up. Keep the caps (breach 50%, brace 30%). Add a
+log line for each in `js/raidtext.js` under `L.ab`. Done when a node script can run 2,000 seeded raids with random
+teams with no errors, and the same seed gives the same events twice.
+
+**Brief B. Balance.** Write `rules/raid_balance.js` that runs seeded raids in node for many teams and prints win
+rate and average rounds by team rarity mix, with and without potions. Tune boss health, attack and the room
+numbers so a sensible mixed team wins roughly 55 to 65% without potions and 75 to 85% with them, in 6 to 8
+rounds, and a team of commons still has a real chance. Put the final numbers in `data/raids.json`, not in the page.
+
+**Brief C. The other raids' words.** For each boss in `data/raids.json`, write its `BOSS` block in
+`js/raidtext.js` the way `ninth` is written: intro, enter, each move, wind-up, big move, phase 2, win, lose, out
+of time. Use the names Dean approves from the table above. Never mention ink. Never state a hero count.
+
+**Brief D. The real raid screen.** Put the stage into the game's raid flow in `play.html` behind a flag that is off
+by default: team picker from the player's own cards (stats with gear), the three potions from their bag, the log
+beside the stage on wide screens and under it on phones, a skip button, and the result screen. Keep the old
+text-only raid working when the flag is off.
+
+**Brief E. Server check (plan only until Dean OKs the database part).** Write the plan for an edge function that
+takes raid number, team and the list of choices and potion uses, re-runs `js/raidsim.js` and pays out only if the
+result matches. Do not apply anything to Supabase. Dean approves every database change.
+
+**Brief F. Tests.** Add node tests for `js/raidsim.js`: same seed same result, each ability fires when it should,
+potions, the round cap, a full wipe, Cleocatra's and Raspawtin's revives.
+
+Fable keeps: each new boss and its clips and effects, each new stage, and the stage choreography in
+`js/raidstage.js`.

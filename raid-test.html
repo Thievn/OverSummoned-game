@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pixel raid test | OverSummoned</title>
+<style>
+@font-face{font-family:"Lilita One";src:url(/assets/fonts/LilitaOne.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#0d0f1e;color:#e8ecff;font:500 15px/1.45 Nunito,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:10px 10px 40px}
+h1{font:400 1.35rem "Lilita One",sans-serif;margin:.3rem 0 .1rem;color:#fff}
+.note{color:#9aa4c7;font-size:.86rem;margin:0 0 .6rem}
+[hidden]{display:none!important}
+.stage{position:relative;width:100%;aspect-ratio:480/280;background:#05060d;border:2px solid #252a44;border-radius:8px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{image-rendering:auto;pointer-events:none}
+.bar{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+button{font:700 .9rem Nunito,sans-serif;color:#fff;background:#2b3157;border:1px solid #454d80;border-radius:8px;padding:.5rem .8rem;cursor:pointer;min-height:40px}
+button:hover{background:#353c6b}button:disabled{opacity:.4;cursor:default}
+button.go{background:#17a08f;border-color:#35d6c2;font-size:1rem}
+button.on{background:#5a4bd1;border-color:#8f83ff}
+.pot{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.pot small{font-weight:600;color:#c9d0f0;font-size:.72rem}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin:.5rem 0}
+.choices button{background:#3a2f12;border-color:#c79a36;text-align:left}.choices button span{display:block;font-weight:600;color:#ffd98a;font-size:.8rem}
+.log{background:#12152a;border:1px solid #252a44;border-radius:8px;height:170px;overflow-y:auto;padding:.5rem .7rem;font-size:.92rem}
+.log p{margin:.18rem 0}.log .tag{color:#7f89b3;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.5rem}
+.log .scene{color:#d5dbf7;font-style:italic}.log .mut{color:#7f89b3}.log .you{color:#ffd98a}.log .good{color:#8ff0ad}.log .bad{color:#ff9a90}
+.log .crit{color:#ffd24a;font-weight:800}.log .foe{color:#ffaba3}.log .ability{color:#b9a6ff;font-weight:700}.log .warn{color:#ff6b6b;font-weight:800}.log .boss{color:#7ff5e6;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.5rem 0}
+.hero{position:relative;background:#171b33;border:2px solid #2b3157;border-radius:8px;padding:.3rem .3rem .4rem;text-align:center;cursor:pointer;font-size:.78rem}
+.hero img{width:100%;height:72px;object-fit:contain;image-rendering:pixelated}
+.hero b{display:block;color:#fff;font-size:.8rem;line-height:1.1}.hero i{display:block;font-style:normal;color:#b9a6ff;font-size:.7rem}.hero em{display:block;font-style:normal;color:#8f99c2;font-size:.66rem}
+.hero.in{border-color:#35d6c2;background:#12302f}.hero .n{position:absolute;top:3px;left:5px;background:#35d6c2;color:#04201d;font-weight:900;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:.72rem;display:none}
+.hero.in .n{display:block}
+.setup h2{font:400 1.05rem "Lilita One",sans-serif;margin:.8rem 0 .2rem}
+.seed{color:#7f89b3;font-size:.8rem;margin-left:auto}
+@media(max-width:560px){.pick{grid-template-columns:repeat(5,1fr)}.hero em{display:none}.hero img{height:52px}.log{height:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pixel raid test: the Roman Dock</h1>
+  <p class="note">Test build. Not part of the live game. Nothing here saves, costs tickets or pays out.</p>
+  <div class="stage" id="stagebox" hidden><canvas id="cv"></canvas><canvas id="hud"></canvas></div>
+  <div class="bar" id="controls" hidden>
+    <button id="p-heal" class="pot">Healing Draught<small>heals everyone standing</small></button>
+    <button id="p-shield" class="pot">Ironskin Draught<small>next 3 hits land half as hard</small></button>
+    <button id="p-fury" class="pot">Fury Draught<small>next 3 blows hit harder</small></button>
+    <button id="spd">Speed 1x</button><button id="calm">Less motion: off</button><button id="snd">Sound: on</button>
+    <span class="seed" id="seed"></span>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="log" id="log" aria-live="polite" hidden></div>
+  <div class="bar" id="after" hidden><button class="go" id="again">Same raid again</button><button id="new">New raid, same team</button><button id="team">Change team</button></div>
+  <div class="setup" id="setup">
+    <h2>Pick five. The order you tap is the order they stand: first is at the front and takes the most hits.</h2>
+    <div class="pick" id="pick"></div>
+    <div class="bar"><button class="go" id="start" disabled>Start the raid</button><button id="suggest">Pick a good five for me</button></div>
+  </div>
+</div>
+<script src="/js/sound.js"></script>
+<script src="/js/raidsim.js"></script>
+<script src="/js/raidtext.js"></script>
+<script src="/js/raidstage.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const VER = '?v=rt1', $ = id => document.getElementById(id), base = '/assets/v2/pixel/raid/';
+  // The dock boss. Rules and numbers live here for the test; they move into data/rules.json when the raid is wired in.
+  const BOSS = { id: 'ninth', name: 'The Drowned Ninth', sub: 'A lost legion and its ship, now one thing', hp: 900, attack: 78, defense: 10, weak: 'speed', resist: null,
+    phase2: { at: 0.4, attack: 1.25 }, big: { id: 'ram', power: 1.3, every: 4 }, moves: { rake: { power: 1 }, volley: { power: 0.65 } } };
+  const ROOM_IDS = ['nets', 'neptune', 'garum'];
+  const M = await fetch(base + 'manifest.json' + VER).then(r => r.json());
+  const raids = await fetch('/data/raids.json' + VER).then(r => r.json());
+  const ROOMS = ROOM_IDS.map(id => raids.bosses.tiber.rooms.find(r => r.id === id));
+  let team = [], seed = 0, stage = null, raid = null, running = false, soundOn = true, speed = 1, calm = false;
+
+  // ---- team picker
+  const pick = $('pick');
+  Object.values(M.heroes).forEach(h => {
+    const d = document.createElement('div'); d.className = 'hero'; d.dataset.id = h.id;
+    const s = h.stats, st = ['attack', 'defense', 'health', 'speed', 'luck'].filter(k => s[k]).map(k => k.slice(0, 3).toUpperCase() + ' ' + s[k]).join(' · ');
+    d.innerHTML = `<span class="n"></span><img src="${base + h.cutout + VER}" alt=""><b>${h.name}</b><i>${h.move}</i><em>${st}</em>`; d.title = h.move_text;
+    d.onclick = () => { const i = team.indexOf(h.id); if (i >= 0) team.splice(i, 1); else if (team.length < 5) team.push(h.id); drawPick(); };
+    pick.appendChild(d);
+  });
+  function drawPick() { [...pick.children].forEach(d => { const i = team.indexOf(d.dataset.id); d.classList.toggle('in', i >= 0); d.querySelector('.n').textContent = i + 1; }); $('start').disabled = team.length !== 5; }
+  $('suggest').onclick = () => { team = ['kevin', 'blackbear', 'brokk', 'roxy', 'cleocatra']; drawPick(); };
+
+  // ---- the run
+  const log = $('log');
+  function say(l) { const p = document.createElement('p'); p.className = l.cls || ''; p.textContent = l.text; log.appendChild(p); log.scrollTop = log.scrollHeight; }
+  function potButtons() { ['heal', 'shield', 'fury'].forEach(id => { const b = $('p-' + id); b.disabled = !raid || !(raid.state.potions[id] > 0) || !running || !bossUp; }); }
+  let bossUp = false;
+  async function run(newSeed) {
+    if (stage) stage.stop(); seed = newSeed; running = true; bossUp = false;
+    $('setup').hidden = true; $('stagebox').hidden = false; $('after').hidden = true; $('controls').hidden = false; log.hidden = false; log.innerHTML = ''; $('choices').innerHTML = ''; $('seed').textContent = 'Raid number ' + seed;
+    stage = await RaidStage.create($('cv'), $('hud'), { base, ver: VER, team, rooms: ROOM_IDS, bossName: BOSS.name, bossSub: BOSS.sub,
+      onSound: (n, o) => { if (soundOn && window.OSSound) OSSound.play(n, o); } });
+    stage.speed = speed; stage.calm = calm;
+    raid = RaidSim.create({ team: team.map(id => M.heroes[id]), boss: BOSS, rooms: ROOMS, seed, potions: { heal: 1, shield: 1, fury: 1 } });
+    const names = {}; team.forEach(id => { const w = M.heroes[id].name.split(' '); names[id] = ['Captain', 'Pixel'].includes(w[0]) && w[1] ? w[1] : w[0]; }); names.florida = 'Florida Man';
+    const text = RaidText.create(seed, names, BOSS.id), mine = stage; let room = null;
+    if (soundOn && window.OSSound) OSSound.music && OSSound.music('b_ancient');
+    for (;;) {
+      const step = raid.next();
+      for (const e of step.events) {
+        if (mine !== stage) return;
+        if (e.t === 'room') room = ROOMS[e.i];
+        if (e.t === 'boss_enter') { bossUp = true; }
+        potButtons();
+        // the walk plays first and the words come when they arrive; everything else speaks as it happens
+        if (e.t === 'walk' || e.t === 'start') { text.lines(e, { room }).forEach(say); await stage.play(e); }
+        else { const pl = stage.play(e); text.lines(e, { room }).forEach(say); await pl; }
+        if (e.t === 'room') await choose(e);
+      }
+      potButtons();
+      if (step.wait === 'done') break;
+    }
+    running = false; potButtons(); $('after').hidden = false;
+  }
+  function choose(e) { return new Promise(ok => { const box = $('choices'); box.innerHTML = '';
+    e.choices.forEach(c => { const b = document.createElement('button'); b.innerHTML = `${c.label}<span>${c.stat[0].toUpperCase() + c.stat.slice(1)} · ${c.pct}% chance</span>`; b.onclick = () => { box.innerHTML = ''; raid.choose(c.k); ok(); }; box.appendChild(b); }); }); }
+
+  ['heal', 'shield', 'fury'].forEach(id => $('p-' + id).onclick = () => { if (raid && raid.drink(id)) { $('p-' + id).disabled = true; } });
+  $('spd').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; $('spd').textContent = 'Speed ' + speed + 'x'; $('spd').classList.toggle('on', speed > 1); if (stage) stage.speed = speed; };
+  $('calm').onclick = () => { calm = !calm; $('calm').textContent = 'Less motion: ' + (calm ? 'on' : 'off'); $('calm').classList.toggle('on', calm); if (stage) stage.calm = calm; };
+  $('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); if (window.OSSound && OSSound.music) OSSound.music(soundOn ? 'b_ancient' : null); };
+  const fresh = () => Math.floor(Math.random() * 900000) + 100000;   // picks which raid to play; the raid itself never uses Math.random
+  $('start').onclick = () => run(fresh()); $('again').onclick = () => run(seed); $('new').onclick = () => run(fresh());
+  $('team').onclick = () => { if (stage) stage.stop(); $('setup').hidden = false; $('stagebox').hidden = true; $('controls').hidden = true; log.hidden = true; $('choices').innerHTML = ''; $('after').hidden = true; };
+  const q = new URLSearchParams(location.search);
+  if (q.get('team')) { team = q.get('team').split(',').filter(id => M.heroes[id]).slice(0, 5); drawPick(); }
+  if (q.get('speed')) { speed = +q.get('speed') || 1; $('spd').textContent = 'Speed ' + speed + 'x'; }
+  window.__raid = { run, auto: q.get('auto'), get raid() { return raid; }, get running() { return running; } };
+  if (q.get('seed') && team.length === 5) run(+q.get('seed'));
+})();
+</script>
+</body>
+</html>
