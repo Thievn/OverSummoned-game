@@ -48,6 +48,12 @@ Detail: `docs/direction-cards.md`, `docs/card-system.md`, `docs/economy-loot.md`
   `css/duel.css` lines 39 and 110 use `.72`. **Not shipped. Waiting on Dean's OK.**
 - **Foil:** a rainbow edge with a slight shimmer and no sheen when the mouse moves over it. The first demo
   was rejected because it looked nothing like Grok's card. Notes are in `docs/ideas/foil-texture-and-scenario.md`.
+- **The world is ChronoShade (decided 3 Dec 2026).** One city where every era landed at once, which
+  is what Smudge's botched summoning caused. The name and city come from the dropped Thievn's Den
+  heist game, which is now folded into OverSummoned. First reference: `art2/scenes-ref/`
+  (pixel art, so it needs repainting in the painted style before real use).
+- **Thievn's Den is dropped (3 Dec 2026).** Dean thinks OverSummoned can cover it with a few changes.
+  Which heist parts come over is still open (see section 7).
 
 ## 3. Lore and Grok (Poppy Rose)
 
@@ -162,3 +168,7 @@ Rule: generate the garment, cut **only the garment**, and lay it on the one stan
 4. Second training pass on an expression sheet to fix his face in place?
 5. Poppy's ability design: adopt, change or park? (And the Inky rebalance.)
 6. The 66-page Grok PDF: attach it so it can be filed.
+7. Thievn's Den folded in: which parts come over (stealth jobs as a Smudge task, raiding dens,
+   the gold-on-charcoal UI screens saved as cosmetics, the Cinzel font already on branch
+   `cinzel-headings`)?
+8. ChronoShade pictures: repaint in the painted style, or allow pixel art for world scenes?

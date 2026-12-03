@@ -20,8 +20,8 @@ Flaws:
   OverSummoned's look is painted, not pixel. To use this world, it needs repainting in the
   game's painted style (or Dean decides the world pictures can be pixel).
 - He is small in the frame and a little slimmer than his drawings.
-- The name "ChronoShade" belongs to the Thievn's Den story. OverSummoned would need its own
-  name for this city if it keeps it.
+- ChronoShade is now OverSummoned's world (Dean, 3 Dec 2026). Thievn's Den is dropped, so the
+  name carries over as is.
 
 ## smudge-chronoshade-rooftop-v1-from-behind-REJECTED.png
 
