@@ -1,0 +1,175 @@
+{
+  "id": "jazzmin",
+  "name": "Jazzmin Sweat",
+  "title": "Feel the Burn",
+  "species": "Poodle",
+  "gender": "female",
+  "rarity": "uncommon",
+  "archetype": "fast",
+  "traits": [
+    "Showbiz",
+    "Pulp"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 16,
+    "defense": 8,
+    "health": 6,
+    "speed": 31
+  },
+  "power": 61,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "D",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "And Again!",
+      "type": "Triggered",
+      "keywords": [
+        "Spark"
+      ],
+      "duel": "Spark 1. Gain 1 extra energy next turn as soon as you draw this card.",
+      "raid": "Cardio. After every room, the team's Speed counts 8% more.",
+      "farm": "Marathon. Expeditions take 10% less time.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Jazzercise. Smudge works 9% faster.",
+        "l3": "Jazzercise. Smudge works 14% faster.",
+        "template": "Jazzercise. Smudge works {9}% faster."
+      }
+    },
+    "level7": {
+      "name": "Warm-Up Set",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Jazzmin gains Spark 1 if you played another Showbiz card last turn."
+    },
+    "awakened": {
+      "name": "Aerobics Champion",
+      "text": "Spark 3 on draw. Showbiz cards get +2 for every card played before this one."
+    }
+  },
+  "gear": [
+    {
+      "id": "jazzmin_armor",
+      "name": "Leg Warmers of Fury",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 3,
+        "health": 5
+      }
+    },
+    {
+      "id": "jazzmin_weapon",
+      "name": "Two-Pound Dumbbells",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 6,
+        "speed": 2
+      }
+    },
+    {
+      "id": "jazzmin_trinket",
+      "name": "Signed Workout Tape",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 3,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Leg Warmers of Fury",
+      "id": "jazzmin_armor",
+      "slot": "armor",
+      "effect": "Armor. Spark gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "bondi",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_bondi_4",
+        "name": "Single Thong",
+        "rarity": "common"
+      },
+      {
+        "id": "bondi_2",
+        "name": "Sunnies",
+        "rarity": "common"
+      },
+      {
+        "id": "bondi_7",
+        "name": "Message in a Stubby",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_bondi_2",
+        "name": "Flathead",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "And a one, and a two, and a never stop. Squeeze it out!",
+  "backdrop": "gym",
+  "files": {
+    "cutout": "jazzmin_cutout.png",
+    "card_front": "jazzmin_card_front.png",
+    "card_back": "jazzmin_card_back.png",
+    "card_back_anim": "jazzmin_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/jazzmin_raid_east.png",
+      "west": "raid/jazzmin_raid_west.png",
+      "south": "raid/jazzmin_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/jazzmin_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/jazzmin_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/jazzmin_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/jazzmin_vfx_sheet.png",
+      "gif": "vfx/jazzmin_vfx.gif",
+      "meta": "vfx/jazzmin_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "Cardio: a hot-pink speed aura flaring up"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "b26a4325-6a92-4ab9-b20f-22426e1c8d36"
+  },
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

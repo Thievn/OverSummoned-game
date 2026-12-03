@@ -1,0 +1,178 @@
+{
+  "id": "blackbear",
+  "name": "Captain Blackbear",
+  "title": "Pirate Captain",
+  "species": "Black Bear",
+  "gender": "male",
+  "rarity": "epic",
+  "archetype": "bruiser",
+  "traits": [
+    "Pirate"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 45,
+    "defense": 10,
+    "health": 37
+  },
+  "power": 92,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "B",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Lit Fuse",
+      "type": "Triggered",
+      "keywords": [
+        "Sap"
+      ],
+      "duel": "Sap 8. The other player's best card this turn loses 8 points.",
+      "raid": "Boarding Party. Breach 12% on the first two rounds.",
+      "farm": "Plunder the Cargo. Expeditions bring back 12% more gear drops.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Shiver Me Timbers. 6% chance Smudge pulls up a second item.",
+        "l3": "Shiver Me Timbers. 9% chance Smudge pulls up a second item.",
+        "template": "Shiver Me Timbers. {6}% chance Smudge pulls up a second item."
+      }
+    },
+    "level7": {
+      "name": "Light the Fuse",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: Sap hits their best card for 4 more."
+    },
+    "awakened": {
+      "name": "Terror of the Seven Seas",
+      "text": "Sap 14. Pirates you play this turn Sap for 3 too."
+    }
+  },
+  "gear": [
+    {
+      "id": "blackbear_weapon",
+      "name": "Boarding Cutlass",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 17,
+        "speed": 8
+      }
+    },
+    {
+      "id": "blackbear_armor",
+      "name": "Captain's Greatcoat",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 13,
+        "health": 12
+      }
+    },
+    {
+      "id": "blackbear_trinket",
+      "name": "Smoking Beard Fuse",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "speed": 9,
+        "luck": 12
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Boarding Cutlass",
+      "id": "blackbear_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Sap gets +2."
+    },
+    {
+      "item": "Smoking Beard Fuse",
+      "id": "blackbear_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "fjord",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_fjord_1",
+        "name": "Herring",
+        "rarity": "common"
+      },
+      {
+        "id": "fjord_6",
+        "name": "Walrus Ivory Comb",
+        "rarity": "rare"
+      },
+      {
+        "id": "fjord_4",
+        "name": "Rune Stone",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "fjord_1",
+        "name": "Skrei Cod",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Fire the cannon! No, the other cannon. The one that is not him.",
+  "backdrop": "caribbean",
+  "files": {
+    "cutout": "blackbear_cutout.png",
+    "card_front": "blackbear_card_front.png",
+    "card_back": "blackbear_card_back.png",
+    "card_back_anim": "blackbear_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/blackbear_raid_east.png",
+      "west": "raid/blackbear_raid_west.png",
+      "south": "raid/blackbear_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/blackbear_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/blackbear_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/blackbear_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/blackbear_vfx_sheet.png",
+      "gif": "vfx/blackbear_vfx.gif",
+      "meta": "vfx/blackbear_vfx.json",
+      "frames": 12,
+      "fps": 14,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "explosion",
+      "what": "Boarding Party: a cannon-fire explosion (Breach)"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "17f3639b-5104-44ec-a5dc-da5ef73763d3"
+  },
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

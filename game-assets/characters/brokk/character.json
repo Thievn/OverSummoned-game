@@ -1,0 +1,179 @@
+{
+  "id": "brokk",
+  "name": "Brokk",
+  "title": "Ice Age Hunter",
+  "species": "Badger",
+  "gender": "male",
+  "rarity": "uncommon",
+  "archetype": "bruiser",
+  "traits": [
+    "Warrior",
+    "Frost"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 21,
+    "defense": 7,
+    "health": 28
+  },
+  "power": 56,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "A",
+    "farm": "B",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Stick, Mostly",
+      "type": "Triggered",
+      "keywords": [
+        "Surge"
+      ],
+      "duel": "Surge 5 (Attack). +5 points when the turn calls Attack.",
+      "raid": "Spear Throw. Breach 10% on the first round of a boss fight.",
+      "farm": "Cave Cache. Expeditions to the Fjord bring back 10% more loot.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Dig In. 5% chance Smudge pulls up a second item.",
+        "l3": "Dig In. 8% chance Smudge pulls up a second item.",
+        "template": "Dig In. {5}% chance Smudge pulls up a second item."
+      }
+    },
+    "level7": {
+      "name": "First Fire",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Brokk with another Frost card, both get +3 points."
+    },
+    "awakened": {
+      "name": "Mammoth Hunter",
+      "text": "Surge 8 (Attack). Brokk is immune to Sap while a Frost card is beside him."
+    }
+  },
+  "gear": [
+    {
+      "id": "brokk_weapon",
+      "name": "Mammoth-Tusk Spear",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 6,
+        "speed": 2
+      }
+    },
+    {
+      "id": "brokk_armor",
+      "name": "Sabertooth Pelt",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 4,
+        "health": 5
+      }
+    },
+    {
+      "id": "brokk_trinket",
+      "name": "First Fire",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 3,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Mammoth-Tusk Spear",
+      "id": "brokk_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Surge gets +2."
+    },
+    {
+      "item": "First Fire",
+      "id": "brokk_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "dock",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "bath_scroll",
+        "name": "Soggy Scroll",
+        "rarity": "common"
+      },
+      {
+        "id": "bath_wreath",
+        "name": "Laurel Wreath",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_dock_4",
+        "name": "Left Sandal",
+        "rarity": "common"
+      },
+      {
+        "id": "j_dock_3",
+        "name": "Tiber Mullet",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "He found fire and a stick. He has not asked for more.",
+  "backdrop": "iceage",
+  "files": {
+    "cutout": "brokk_cutout.png",
+    "card_front": "brokk_card_front.png",
+    "card_back": "brokk_card_back.png",
+    "card_back_anim": "brokk_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/brokk_raid_east.png",
+      "west": "raid/brokk_raid_west.png",
+      "south": "raid/brokk_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/brokk_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/brokk_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/brokk_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/brokk_vfx_sheet.png",
+      "gif": "vfx/brokk_vfx.gif",
+      "meta": "vfx/brokk_vfx.json",
+      "frames": 32,
+      "fps": 9,
+      "frame_w": 272,
+      "frame_h": 104,
+      "cols": 8,
+      "effect": "ice_spike_line",
+      "what": "Spear Throw: a marching line of frost spikes (Breach)"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "7ad6e90e-f6f3-4576-a9fb-238cec77064b"
+  },
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

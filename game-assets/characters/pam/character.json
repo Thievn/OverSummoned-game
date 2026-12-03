@@ -1,0 +1,182 @@
+{
+  "id": "pam",
+  "name": "Pixel Pam",
+  "title": "Three Letters, Top of Every Board",
+  "species": "Red Panda",
+  "gender": "female",
+  "rarity": "common",
+  "archetype": "lucky",
+  "traits": [
+    "Pulp"
+  ],
+  "energy_cost": 2,
+  "stats": {
+    "attack": 5,
+    "defense": 7,
+    "health": 14,
+    "luck": 25
+  },
+  "power": 51,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "D",
+    "farm": "A",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Extra Life",
+      "type": "Triggered",
+      "keywords": [
+        "Boomerang",
+        "Surge"
+      ],
+      "duel": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Luck).",
+      "raid": "Extra Life. Once per raid, a failed room choice is retried.",
+      "farm": "High Score. Expeditions have a 10% chance of a bonus find.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Combo Streak. Smudge finds 6% better loot.",
+        "l3": "Combo Streak. Smudge finds 9% better loot.",
+        "template": "Combo Streak. Smudge finds {6}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Insert Coin",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When Pam returns with Boomerang, you gain 1 energy."
+    },
+    "awakened": {
+      "name": "Top of Every Board",
+      "text": "Boomerang. Also draws her straight to your hand. Surge 8 (Luck)."
+    }
+  },
+  "gear": [
+    {
+      "id": "pam_weapon",
+      "name": "Roll of Quarters",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 5,
+        "speed": 3
+      }
+    },
+    {
+      "id": "pam_armor",
+      "name": "Satin Arcade Jacket",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 2,
+        "defense": 5,
+        "health": 4
+      }
+    },
+    {
+      "id": "pam_trinket",
+      "name": "Lucky Joystick Knob",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 3,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Roll of Quarters",
+      "id": "pam_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Boomerang gives 1 extra energy once a duel."
+    },
+    {
+      "item": "Lucky Joystick Knob",
+      "id": "pam_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "closet_7",
+        "name": "The Good Stapler",
+        "rarity": "rare"
+      },
+      {
+        "id": "closet_5",
+        "name": "Ergonomic Mouse",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_closet_4",
+        "name": "Lanyard From a 2014 Conference",
+        "rarity": "common"
+      },
+      {
+        "id": "j_closet_2",
+        "name": "Mystery Key",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Three letters on the high score board. One more quarter.",
+  "backdrop": "arcade",
+  "files": {
+    "cutout": "pam_cutout.png",
+    "card_front": "pam_card_front.png",
+    "card_back": "pam_card_back.png",
+    "card_back_anim": "pam_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/pam_raid_east.png",
+      "west": "raid/pam_raid_west.png",
+      "south": "raid/pam_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/pam_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/pam_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/pam_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/pam_vfx_sheet.png",
+      "gif": "vfx/pam_vfx.gif",
+      "meta": "vfx/pam_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Extra Life: a burst of gold arcade glints and a 1UP pop"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "d1a39f99-77db-4a34-beb6-0ae61f78bc90"
+  },
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}

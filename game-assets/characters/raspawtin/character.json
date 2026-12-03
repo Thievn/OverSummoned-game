@@ -1,0 +1,179 @@
+{
+  "id": "raspawtin",
+  "name": "Raspawtin",
+  "title": "Unkillable Mystic",
+  "species": "Borzoi",
+  "gender": "male",
+  "rarity": "unhinged",
+  "archetype": "mystic",
+  "traits": [
+    "Hex",
+    "Frost"
+  ],
+  "energy_cost": 8,
+  "stats": {
+    "attack": 45,
+    "defense": 18,
+    "health": 21,
+    "speed": 33,
+    "luck": 42
+  },
+  "power": 159,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "S",
+    "raid": "B",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Seconds, Please",
+      "type": "Triggered",
+      "keywords": [
+        "Comeback"
+      ],
+      "duel": "Comeback 10. +10 points if you are losing the round when you play it.",
+      "raid": "Cannot Be Killed. The first time a team member falls each room, they get back up at 25% health.",
+      "farm": "Miraculous Survival. Expeditions never fail and bring back 10% more of every drop.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Unnatural Luck. Smudge finds 10% better loot.",
+        "l3": "Unnatural Luck. Smudge finds 15% better loot.",
+        "template": "Unnatural Luck. Smudge finds {10}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Another Cup, Thank You",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked."
+    },
+    "awakened": {
+      "name": "The Unkillable",
+      "text": "Comeback 20. If your total would fall to 0 this round, you keep 1 point."
+    }
+  },
+  "gear": [
+    {
+      "id": "raspawtin_weapon",
+      "name": "Suspicious Tea Cake",
+      "slot": "weapon",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 37,
+        "health": 11,
+        "speed": 12
+      }
+    },
+    {
+      "id": "raspawtin_armor",
+      "name": "Mystic's Black Robe",
+      "slot": "armor",
+      "rarity": "unhinged",
+      "stats": {
+        "attack": 1,
+        "defense": 33,
+        "health": 17
+      }
+    },
+    {
+      "id": "raspawtin_trinket",
+      "name": "The Stare",
+      "slot": "trinket",
+      "rarity": "unhinged",
+      "stats": {
+        "speed": 29,
+        "luck": 30
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Suspicious Tea Cake",
+      "id": "raspawtin_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Comeback gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "fjord",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_fjord_7",
+        "name": "Whale Song (Bottled)",
+        "rarity": "rare"
+      },
+      {
+        "id": "fjord_7",
+        "name": "Drowned Helm",
+        "rarity": "rare"
+      },
+      {
+        "id": "fjord_6",
+        "name": "Walrus Ivory Comb",
+        "rarity": "rare"
+      },
+      {
+        "id": "fjord_1",
+        "name": "Skrei Cod",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Poisoned, shot, drowned. He asked for seconds.",
+  "backdrop": "russia",
+  "files": {
+    "cutout": "raspawtin_cutout.png",
+    "card_front": "raspawtin_card_front.png",
+    "card_back": "raspawtin_card_back.png",
+    "card_back_anim": "raspawtin_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/raspawtin_raid_east.png",
+      "west": "raid/raspawtin_raid_west.png",
+      "south": "raid/raspawtin_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/raspawtin_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/raspawtin_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/raspawtin_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/raspawtin_vfx_sheet.png",
+      "gif": "vfx/raspawtin_vfx.gif",
+      "meta": "vfx/raspawtin_vfx.json",
+      "frames": 12,
+      "fps": 12,
+      "frame_w": 80,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "heal_pillar",
+      "what": "Cannot Be Killed: an icy violet revive pillar"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "5f69c207-2e18-4f26-be6d-78b031d03e1c"
+  },
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+}
