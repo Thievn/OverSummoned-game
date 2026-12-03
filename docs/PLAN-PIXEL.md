@@ -57,6 +57,45 @@ Flaws, honestly:
   pose to convert, not an AI redraw.
 - 128 px holds clearly more detail than 96 px. I suggest **128 px for Smudge**.
 
+## 3b. Summoning scene test (done 3 Dec 2026, raw material)
+
+Dean asked to see 128 px Smudge stamping the book on a Pixel Lab summoning circle, with glow and effects.
+
+| File | What |
+|---|---|
+| `summon_scene_drawn_preview.gif` (+ `_sheet.png`, `_1x.png`) | **The pick.** Drawn Pixel Lab circle, the effects glowing softly over it, twinkles, and a teal pop when the stamp lands. The circle flares on each stamp. |
+| `summon_scene_preview.gif` (+ `_sheet.png`, `_1x.png`) | Same, but with the effects-tool circle only. Brighter and plainer. |
+| `summon_circle_drawn.png` | The drawn circle on its own (208x104, transparent). |
+
+The effects are saved in Dean's Pixel Lab "My effects" as "Smudge summoning circle (teal)" and
+"Smudge stamp pop (teal)", so they can be tweaked with sliders there.
+
+Cost: 6 generations for the drawn circle. The effects tool is free.
+
+Flaws, honestly:
+- The circle stays still in the drawn version. Only the glow, twinkles and flare move. Making the
+  runes turn would need the circle animated (about 2 to 4 generations) or redrawn as a rotating loop.
+- Same face drift as the stamp test: his face shifts a little between frames. Pasting one face
+  on every frame doesn't work here, because his whole body bobs down with the stamp. Fix: redo the
+  animation with only the arm moving.
+- Smudge sits on the circle rather than in it; there's no shadow under him yet.
+- The pop is a ready-made effect, a bit "item pickup". A custom ink splash would fit the stamp better.
+
+## 3c. Sizes: recommendation (3 Dec 2026)
+
+Dean asked: 128, 96 or 48, and pixel cards or painted cards?
+
+- **Smudge: 128 px.** He's the face of the game and the only character that needs a readable face up close.
+- **Card art: test before deciding.** A 128 px pixel version of a card blown up to card size looks
+  chunky next to the paintings. Make 3 pixel cards (from the painted cards, about 1 generation each)
+  and put them next to the paintings before switching all of them. Keeping the painted cards is a
+  real option: many pixel games use painted card art with pixel sprites.
+- **Raid and side-scrolling sprites: 64 px, one size for everyone.** 48 px is too small for the
+  animals' faces to read; 96 px costs more per animation and makes a team of 3 plus a boss too wide
+  for a phone screen. 64 px is the middle. Bosses can be 128.
+- **Card backs: 128 px Smudge, yes.** One shared back for every card, so it costs almost nothing.
+  The stamping scene above could be the back (still) or the flip moment (animated).
+
 ## 4. Order of work
 
 | # | What | Cost | Needs |
@@ -77,9 +116,9 @@ without his OK.
 
 ## 5. Open questions for Dean
 
-1. Smudge at 128 px or 96 px?
+1. Smudge at 128 px or 96 px? (Recommended 128, see 3c.)
 2. Pixel cards, or keep the painted cards and make only the sprites pixel? (Test both, step 6.)
-3. 48 px for the heroes, as in Thievn's Den?
+3. Hero sprite size? (Recommended 64 px, see 3c.)
 4. The desktop pet: keep it and switch it to pixel Smudge? (The old plan called the pet
    syncing with the web game "the whole point".)
 5. Does the Chronoshade story replace the current story or sit on top of it?
