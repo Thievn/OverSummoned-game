@@ -102,7 +102,7 @@
       async boss_enter(e) {
         const ax = arenaX(nRooms); S.boss = { x: ax + BOSS_DX, y: FEET + 14, ox: 0, oy: 250, anim: 'idle', at: 0, flash: 0, hp: e.bossHp, max: e.bossHp, shown: e.bossHp, fast: 1 };
         snd('splash'); shake(7); for (let i = 0; i < 4; i++) addFx('splash', S.boss.x - 100 + i * 60, GROUND_Y + 6, { front: false, scale: 1.7 });
-        await wait(350); snd('summon'); await tween(S.boss, 'oy', 0, 1700, x => 1 - Math.pow(1 - x, 3)); shake(12); bossAnim('roar');
+        await wait(350); snd('raid_rise'); await tween(S.boss, 'oy', 0, 1700, x => 1 - Math.pow(1 - x, 3)); shake(12); bossAnim('roar'); snd('raid_roar');
         for (let i = 0; i < 4; i++) addFx('splash', S.boss.x - 110 + i * 70, GROUND_Y + 4, { front: false, scale: 2 });
         S.bossBar = true; banner(opts.bossName || 'The Boss', opts.bossSub || '', '#7ff5e6', 2200); await wait(1900); bossAnim('idle'); },
       async round(e) { S.roundN = e.n; await wait(120); },
@@ -120,14 +120,14 @@
         await wait(total * 0.38 * quick); tween(h, 'ox', 0, 160); setAnim(h, 'idle'); await wait(e.second ? 80 : 160); },
       async boss_windup() { const b = S.boss; snd('deny'); banner('RAMMING SPEED', 'It is winding up. Shield now!', '#ff6b6b', 1900);
         if (!S.calm) { S.zx = b.x - S.cam - 70; S.zy = FEET - 110; tween(S, 'zoom', 1.1, 500); }
-        bossAnim('roar'); addFx('charge', b.x - 80, b.y - 185, { scale: 2.4 }); tween(b, 'ox', 30, 900); b.tremble = true; shake(5); await wait(1100); addFx('charge', b.x - 50, b.y - 185, { scale: 2.8 }); await wait(700);
+        bossAnim('roar'); snd('raid_roar', { rate: 0.85 }); addFx('charge', b.x - 80, b.y - 185, { scale: 2.4 }); tween(b, 'ox', 30, 900); b.tremble = true; shake(5); await wait(1100); addFx('charge', b.x - 50, b.y - 185, { scale: 2.8 }); await wait(700);
         if (!S.calm) tween(S, 'zoom', 1, 300); },
       async boss_attack(e) {
         const b = S.boss; b.tremble = false; bossAnim(e.big ? 'bite' : e.move === 'volley' ? 'roar' : 'rake');
         const targets = e.hits.map(u => ({ u, h: hero(u.who) }));
-        if (e.big) { snd('summon'); await tween(b, 'ox', -150, 260, x => x * x); shake(18); addFx('slam', S.partyX - 60, FEET + 6, { scale: 2.2 }); addFx('splash', S.partyX + 30, FEET, { scale: 1.8 }); addFx('splash', S.partyX - 90, FEET, { scale: 1.8 }); }
-        else if (e.move === 'volley') { await wait(350); const mx = targets.reduce((s, t) => s + hx(t.h), 0) / targets.length; addFx('volley', mx + 20, FEET + 2, { scale: 1.6 }); await wait(700); }
-        else { await wait(330); await tween(b, 'ox', -62, 180, x => x * x); }
+        if (e.big) { await tween(b, 'ox', -150, 260, x => x * x); snd('raid_ram'); shake(18); addFx('slam', S.partyX - 60, FEET + 6, { scale: 2.2 }); addFx('splash', S.partyX + 30, FEET, { scale: 1.8 }); addFx('splash', S.partyX - 90, FEET, { scale: 1.8 }); }
+        else if (e.move === 'volley') { snd('raid_volley'); await wait(350); const mx = targets.reduce((s, t) => s + hx(t.h), 0) / targets.length; addFx('volley', mx + 20, FEET + 2, { scale: 1.6 }); await wait(700); }
+        else { snd('raid_claw'); await wait(330); await tween(b, 'ox', -62, 180, x => x * x); }
         snd('hit', { vol: 1 }); if (!e.big) shake(e.move === 'rake' ? 8 : 5);
         targets.forEach(({ u, h }) => {
           if (u.miss) { num(hx(h), hy(h) - 60, 'MISS', '#c9d3ff'); const l = hero('lola'); if (l) heroFx(l, hx(h)); return; }
@@ -136,12 +136,12 @@
           num(hx(h), hy(h) - 60, '-' + u.dmg, '#ff8a80', e.big); });
         if (e.brace && hero('kevin') && !hero('kevin').down) heroFx(hero('kevin'), 0);
         await hitStop(e.big ? 160 : 70); await wait(450);
-        targets.forEach(({ u, h }) => { if (u.miss) return; if (u.ko) { h.down = true; setAnim(h, 'ko', true); addFx('crit', hx(h), hy(h) - 30, { scale: 1.6 }); shake(6); snd('deny'); } else setAnim(h, 'idle'); });
+        targets.forEach(({ u, h }) => { if (u.miss) return; if (u.ko) { h.down = true; setAnim(h, 'ko', true); addFx('crit', hx(h), hy(h) - 30, { scale: 1.6 }); shake(6); snd('raid_ko'); } else setAnim(h, 'idle'); });
         await tween(b, 'ox', 0, e.big ? 700 : 320); bossAnim('idle'); await wait(300); },
       async revive(e) { const by = hero(e.by); snd('levelup'); banner(by.def.name, e.move, RAR[by.def.rarity], 1900); setAnim(by, 'attack'); heroFx(by, 0); await wait(700);
         e.who.forEach(w => { const h = hero(w.id); h.down = false; h.hp = w.hp; setAnim(h, 'idle'); h.hop = 1; addFx('heal', hx(h), hy(h) - 8); num(hx(h), hy(h) - 60, '+' + w.hp, '#9df0b4'); });
         await wait(1300); setAnim(by, by.down ? 'ko' : 'idle', by.down); },
-      async boss_phase() { const b = S.boss; snd('rare'); shake(8); b.flash = 400; b.fast = 1.7; b.angry = true; bossAnim('roar'); addFx('charge', b.x - 70, b.y - 180, { scale: 3 }); addFx('charge', b.x + 10, b.y - 120, { scale: 2 }); banner('The eagle is glowing', 'It hits harder now', '#7ff5e6', 1800); await wait(1500); bossAnim('idle'); },
+      async boss_phase() { const b = S.boss; snd('rare'); shake(8); b.flash = 400; b.fast = 1.7; b.angry = true; bossAnim('roar'); snd('raid_roar', { rate: 1.15 }); addFx('charge', b.x - 70, b.y - 180, { scale: 3 }); addFx('charge', b.x + 10, b.y - 120, { scale: 2 }); banner('The eagle is glowing', 'It hits harder now', '#7ff5e6', 1800); await wait(1500); bossAnim('idle'); },
       async potion(e) { snd('confirm'); if (e.id === 'heal') e.heals.forEach(u => { const h = hero(u.who); h.hp = u.hp; h.hop = 1; addFx('heal', hx(h), hy(h) - 8); if (u.amount) num(hx(h), hy(h) - 60, '+' + u.amount, '#9df0b4'); });
         if (e.id === 'shield') heroes.filter(h => !h.down).forEach(h => addFx('shield', hx(h), hy(h) - 26, { scale: 1.5 }));
         if (e.id === 'fury') heroes.filter(h => !h.down).forEach(h => { h.hop = 1; addFx('crit', hx(h), hy(h) - 40, { scale: 0.7 }); });
@@ -149,7 +149,7 @@
       async end(e) {
         const b = S.boss;
         if (e.win) { S.won = true; tween(S, 'zoom', 1, 500); b.tremble = true; shake(8); snd('splash');
-          bossAnim('die'); for (let i = 0; i < 6; i++) { addFx('splash', b.x - 100 + i * 40, GROUND_Y + 6, { front: false, scale: 1.8 }); addFx(i % 2 ? 'crit' : 'hit', b.x - 80 + (i * 37 % 100), b.y - 80 - (i * 53 % 110), { scale: 2.2 }); shake(6); await wait(260); } b.tremble = false; await wait(500);
+          bossAnim('die'); snd('raid_bossdie'); for (let i = 0; i < 6; i++) { addFx('splash', b.x - 100 + i * 40, GROUND_Y + 6, { front: false, scale: 1.8 }); addFx(i % 2 ? 'crit' : 'hit', b.x - 80 + (i * 37 % 100), b.y - 80 - (i * 53 % 110), { scale: 2.2 }); shake(6); await wait(260); } b.tremble = false; await wait(500);
           S.bossBar = false; await tween(b, 'oy', 260, 2400, x => x * x); S.boss = null; snd('win');
           heroes.forEach(h => { if (!h.down) h.cheer = true; }); banner('RAID CLEAR', opts.bossName + ' is back under the river', '#ffe9a8', 4000); await wait(2600); }
         else { S.lost = true; tween(S, 'dark', 0.45, 900); banner(e.timeout ? 'OUT OF TIME' : 'WASHED OUT', 'The team is back up the dock, coughing', '#ff8a80', 4000); await wait(2400); } }

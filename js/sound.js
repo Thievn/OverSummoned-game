@@ -7,7 +7,9 @@
   const SFX = { click: [.5, .05, .04], tab: [.5, .04, .06], back: [.5, .03, .06], confirm: [.6, .02, .08], stamp: [.6, .06, .05],
     haul: [.55, .05, .12], splash: [.5, .06, .15], lock: [.55, .04, .15], dig: [.55, .06, .15], rare: [.7, 0, .3], coin: [.6, .04, .1],
     crate: [.75, 0, .2], summon: [.85, 0, .5], levelup: [.8, 0, .5], flip: [.5, .05, .08], toast: [.3, .03, .25], deny: [.5, 0, .15],
-    hit: [.55, .08, .07], win: [.8, 0, .5] };
+    hit: [.55, .08, .07], win: [.8, 0, .5],
+    // pixel raid test: the boss and the fight
+    raid_rise: [.85, 0, .5], raid_roar: [.8, .03, .4], raid_claw: [.75, .05, .15], raid_ram: [.95, 0, .3], raid_volley: [.7, .04, .2], raid_bossdie: [.9, 0, 1], raid_ko: [.8, .03, .1] };
   // Every tune, and the battle pool the Raids screen picks from. A boss plays its own era's theme once you are inside.
   const MUSIC = { home: 'music_home', raid: 'music_raid', med: 'music_med', sun: 'music_sun', north: 'music_north', jazz: 'music_jazz',
     b_ancient: 'music_b_ancient', b_noir: 'music_b_noir', b_north: 'music_b_north', b_gothic: 'music_b_gothic', b_romp: 'music_b_romp',
