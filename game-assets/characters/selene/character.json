@@ -143,21 +143,19 @@
     "walk_sheet": {
       "file": "raid/selene_walk_east_sheet.png",
       "frames": 6,
-      "fps": 8,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 9,
       "direction": "east"
     },
     "attack_sheet": {
       "file": "raid/selene_attack_east_sheet.png",
       "frames": 9,
+      "frame_w": 92,
+      "frame_h": 92,
       "fps": 12,
       "direction": "east",
-      "note": "frame 0 is the rest pose"
-    },
-    "idle_sheet": {
-      "file": "raid/selene_idle_south_sheet.png",
-      "frames": 4,
-      "fps": 5,
-      "direction": "south"
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     },
     "vfx": {
       "sheet": "vfx/selene_vfx_sheet.png",
@@ -170,11 +168,37 @@
       "cols": 8,
       "effect": "shield_bubble",
       "what": "Quiet Entry: a violet shield bubble"
+    },
+    "idle_east_sheet": {
+      "file": "raid/selene_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/selene_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/selene_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 92,
+      "frame_h": 92,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "55018a86-697a-49b4-906b-c4b39b18a2fb"
   },
-  "raid_sprites": "pending (placeholder on card back only)",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "55018a86-697a-49b4-906b-c4b39b18a2fb"
 }

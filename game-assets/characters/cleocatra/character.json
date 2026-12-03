@@ -168,11 +168,37 @@
       "cols": 8,
       "effect": "slam_pillar",
       "what": "Nine Lives: a gold sand pillar slamming down"
+    },
+    "idle_east_sheet": {
+      "file": "raid/cleocatra_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/cleocatra_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/cleocatra_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "656acd42-bd42-4c9e-b2ec-bb7da40012b9"
   },
   "raid_sprites": "done",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "656acd42-bd42-4c9e-b2ec-bb7da40012b9"
 }

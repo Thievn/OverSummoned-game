@@ -173,11 +173,37 @@
       "cols": 8,
       "effect": "glint_scatter",
       "what": "Extra Life: a burst of gold arcade glints and a 1UP pop"
+    },
+    "idle_east_sheet": {
+      "file": "raid/pam_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/pam_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/pam_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "d1a39f99-77db-4a34-beb6-0ae61f78bc90"
   },
   "raid_sprites": "done",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "d1a39f99-77db-4a34-beb6-0ae61f78bc90"
 }

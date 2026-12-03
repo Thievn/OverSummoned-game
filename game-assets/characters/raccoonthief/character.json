@@ -60,7 +60,7 @@
   },
   "gear": [
     {
-      "id": "sable_weapon",
+      "id": "raccoonthief_weapon",
       "name": "Stiletto Dagger",
       "slot": "weapon",
       "rarity": "rare",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "id": "sable_armor",
+      "id": "raccoonthief_armor",
       "name": "Carnival Half-Mask",
       "slot": "armor",
       "rarity": "rare",
@@ -80,7 +80,7 @@
       }
     },
     {
-      "id": "sable_trinket",
+      "id": "raccoonthief_trinket",
       "name": "Skeleton Key Ring",
       "slot": "trinket",
       "rarity": "rare",
@@ -94,7 +94,7 @@
   "gear_synergies": [
     {
       "item": "Skeleton Key Ring",
-      "id": "sable_trinket",
+      "id": "raccoonthief_trinket",
       "slot": "trinket",
       "effect": "Trinket. Lock gets +1 on Speed turns."
     }
@@ -167,11 +167,37 @@
       "cols": 8,
       "effect": "glint_scatter",
       "what": "Pick the Lock: lockpick sparks"
+    },
+    "idle_east_sheet": {
+      "file": "raid/raccoonthief_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/raccoonthief_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/raccoonthief_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "1713cb4f-20b9-4bb0-83d4-7e60ac951840"
   },
   "raid_sprites": "done",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "1713cb4f-20b9-4bb0-83d4-7e60ac951840"
 }

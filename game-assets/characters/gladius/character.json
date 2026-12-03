@@ -139,21 +139,19 @@
     "walk_sheet": {
       "file": "raid/gladius_walk_east_sheet.png",
       "frames": 6,
-      "fps": 8,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 9,
       "direction": "east"
     },
     "attack_sheet": {
       "file": "raid/gladius_attack_east_sheet.png",
       "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
       "fps": 12,
       "direction": "east",
-      "note": "frame 0 is the rest pose"
-    },
-    "idle_sheet": {
-      "file": "raid/gladius_idle_south_sheet.png",
-      "frames": 4,
-      "fps": 5,
-      "direction": "south"
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     },
     "vfx": {
       "sheet": "vfx/gladius_vfx_sheet.png",
@@ -166,11 +164,37 @@
       "cols": 7,
       "effect": "slash_arc",
       "what": "Crowd Favorite: a gold slash arc"
+    },
+    "idle_east_sheet": {
+      "file": "raid/gladius_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/gladius_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/gladius_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "7986ac33-d55e-40e1-986f-91cee2b6ee67"
   },
-  "raid_sprites": "pending (placeholder on card back only)",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "7986ac33-d55e-40e1-986f-91cee2b6ee67"
 }

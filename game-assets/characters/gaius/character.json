@@ -171,11 +171,37 @@
       "cols": 8,
       "effect": "shield_bubble",
       "what": "Shield Wall: a gold brace bubble"
+    },
+    "idle_east_sheet": {
+      "file": "raid/gaius_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/gaius_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/gaius_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 92,
+      "frame_h": 92,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "f9e8eab9-dda6-4273-a45d-6df9a169152f"
   },
   "raid_sprites": "done",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "f9e8eab9-dda6-4273-a45d-6df9a169152f"
 }

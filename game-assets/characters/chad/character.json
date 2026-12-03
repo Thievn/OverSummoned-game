@@ -166,11 +166,37 @@
       "cols": 8,
       "effect": "tracer_bolt",
       "what": "To the Moon: a rocket streak"
+    },
+    "idle_east_sheet": {
+      "file": "raid/chad_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/chad_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/chad_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 76,
+      "frame_h": 76,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "54d03db8-4c69-4c10-a13c-afdd2fb2532d"
   },
   "raid_sprites": "done",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "54d03db8-4c69-4c10-a13c-afdd2fb2532d"
 }

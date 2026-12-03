@@ -142,21 +142,19 @@
     "walk_sheet": {
       "file": "raid/dolly_walk_east_sheet.png",
       "frames": 6,
-      "fps": 8,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 9,
       "direction": "east"
     },
     "attack_sheet": {
       "file": "raid/dolly_attack_east_sheet.png",
       "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
       "fps": 12,
       "direction": "east",
-      "note": "frame 0 is the rest pose"
-    },
-    "idle_sheet": {
-      "file": "raid/dolly_idle_south_sheet.png",
-      "frames": 4,
-      "fps": 5,
-      "direction": "south"
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     },
     "vfx": {
       "sheet": "vfx/dolly_vfx_sheet.png",
@@ -169,11 +167,37 @@
       "cols": 8,
       "effect": "aura",
       "what": "Morale: a sparkling pink aura"
+    },
+    "idle_east_sheet": {
+      "file": "raid/dolly_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/dolly_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/dolly_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "66224f01-f88d-4450-b9ec-2d98782ca405"
   },
-  "raid_sprites": "pending (placeholder on card back only)",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "66224f01-f88d-4450-b9ec-2d98782ca405"
 }

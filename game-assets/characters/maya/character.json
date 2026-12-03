@@ -172,11 +172,37 @@
       "cols": 8,
       "effect": "heal_pillar",
       "what": "Triage: a green heal pillar"
+    },
+    "idle_east_sheet": {
+      "file": "raid/maya_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/maya_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/maya_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 92,
+      "frame_h": 92,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
     }
   },
   "pixellab": {
     "raid_character_id": "6f3c4e72-e1d5-48ed-97b2-a62aea4f08c3"
   },
   "raid_sprites": "done",
-  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)"
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "6f3c4e72-e1d5-48ed-97b2-a62aea4f08c3"
 }
