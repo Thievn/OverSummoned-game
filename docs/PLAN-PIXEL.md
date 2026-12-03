@@ -99,6 +99,15 @@ description, not a conversion of Dean's drawings. Longer body, different face, n
 backpack, no scrolls. What he has that the converted one does not: all four sides, so he can
 walk and turn, and a proper standing pose.
 
+**Quill Pack cosmetic (same day).** Dean: the backpack and quill are a cosmetic item and should
+be added. Made with Pixel Lab's equipment tool as a separate transparent layer on the back slot
+(item id `6c7b0ae3-7ef2-4766-857a-bef408293201`), so it can be put on and taken off, which is the
+cosmetics rule. Files: `quill_pack_views.png` (bare, item alone, worn, four sides), the layers in
+`quill-pack/`, and `walk_quill_pack_preview.gif`. Cost: 14 generations for the item, 24 to put it
+on the 8-frame walk (one direction). Flaw: on the walk the pack was redrawn slimmer, with one
+scroll instead of three and a smaller quill, so it does not match the standing views. Putting a
+cosmetic on every animation costs about 3 generations a frame, which adds up fast.
+
 The lore book (`docs/lore.md`, draft 3) is waiting for Dean. New summoning circles made by
 Claude in Chrome with HoloPix have **not** reached this session or the repo yet.
 
