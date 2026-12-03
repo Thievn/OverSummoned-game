@@ -162,3 +162,11 @@ Rule: generate the garment, cut **only the garment**, and lay it on the one stan
 4. Second training pass on an expression sheet to fix his face in place?
 5. Poppy's ability design: adopt, change or park? (And the Inky rebalance.)
 6. The 66-page Grok PDF: attach it so it can be filed.
+
+## 3 Dec 2026: OverSummoned goes pixel
+
+Dean is staying with OverSummoned and moving the whole game to pixel art. Smudge stays the face
+(big, detailed, never playable), the heroes become small sprites from their cards, raids become
+side-scrolling scenes, the Cinzel font comes over from Thievn's Den, and the story is rewritten
+around Chronoshade. First test of a pixel Smudge is in `art2/pixel/smudge/`. Full plan and open
+questions: `docs/PLAN-PIXEL.md`. Thievn's Den is parked.
