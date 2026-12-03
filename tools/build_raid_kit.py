@@ -39,32 +39,49 @@ def load(folder):
     return [Image.open(f).convert('RGBA') for f in sorted(glob.glob(os.path.join(folder, '*.png')))]
 
 
-for h in HEROES:
-    base = glob.glob(os.path.join(WORK, 'dl', h, '*'))
-    base = [b for b in base if os.path.isdir(b)][0]
-    east = Image.open(os.path.join(base, 'rotations', 'east.png')).convert('RGBA')
-    foot = east.getbbox()[3]                       # the row under the feet on the 64 px canvas
+ALL = sorted(d for d in os.listdir(KIT) if os.path.exists(os.path.join(KIT, d, 'raid', d + '_walk_east_sheet.png')))
+for h in HEROES + [x for x in ALL if x not in HEROES]:
     anims = {}
-    src = {'idle': 'idle-east/east', 'walk': 'walking/east', 'attack': 'attack/east', 'hurt': 'hurt-east/east', 'ko': 'ko2-east/east'}
-    for name, sub in src.items():
-        fr = load(os.path.join(base, 'animations', sub))
-        if not fr:
-            if name == 'idle':
-                fr = [east]
-            else:
-                continue
-        w, hh = strip(fr, os.path.join(OUT, 'heroes', h, name + '.png'))
-        pad = (w - 64) // 2                        # Pixel Lab centres the 64 px figure on bigger canvases
-        anims[name] = {'src': f'heroes/{h}/{name}.png', 'w': w, 'h': hh, 'n': len(fr), 'fps': FPS[name], 'ax': w // 2, 'ay': foot + pad}
+    if h in HEROES:                                    # full set: the Pixel Lab download, one folder of frames per clip
+        base = glob.glob(os.path.join(WORK, 'dl', h, '*'))
+        base = [b for b in base if os.path.isdir(b)][0]
+        east = Image.open(os.path.join(base, 'rotations', 'east.png')).convert('RGBA')
+        foot = east.getbbox()[3]                       # the row under the feet on the 64 px canvas
+        src = {'idle': 'idle-east/east', 'walk': 'walking/east', 'attack': 'attack/east', 'hurt': 'hurt-east/east', 'ko': 'ko2-east/east'}
+        for name, sub in src.items():
+            fr = load(os.path.join(base, 'animations', sub))
+            if not fr:
+                if name == 'idle':
+                    fr = [east]
+                else:
+                    continue
+            w, hh = strip(fr, os.path.join(OUT, 'heroes', h, name + '.png'))
+            pad = (w - 64) // 2                        # Pixel Lab centres the 64 px figure on bigger canvases
+            anims[name] = {'src': f'heroes/{h}/{name}.png', 'w': w, 'h': hh, 'n': len(fr), 'fps': FPS[name], 'ax': w // 2, 'ay': foot + pad}
+    else:                                              # kit only: a still, a cropped walk sheet and an attack sheet. No idle, hurt or death clip yet
+        rd = os.path.join(KIT, h, 'raid')
+        east = Image.open(os.path.join(rd, h + '_raid_east.png')).convert('RGBA')
+        bb = east.getbbox()
+        os.makedirs(os.path.join(OUT, 'heroes', h), exist_ok=True)
+        east.save(os.path.join(OUT, 'heroes', h, 'idle.png'))
+        anims['idle'] = {'src': f'heroes/{h}/idle.png', 'w': 64, 'h': 64, 'n': 1, 'fps': 1, 'ax': (bb[0] + bb[2]) // 2, 'ay': bb[3]}
+        wk = Image.open(os.path.join(rd, h + '_walk_east_sheet.png')).convert('RGBA')
+        wk.save(os.path.join(OUT, 'heroes', h, 'walk.png'))
+        anims['walk'] = {'src': f'heroes/{h}/walk.png', 'w': wk.width // 6, 'h': wk.height, 'n': 6, 'fps': FPS['walk'], 'ax': wk.width // 12, 'ay': wk.height}
+        at = Image.open(os.path.join(rd, h + '_attack_east_sheet.png')).convert('RGBA')
+        at.save(os.path.join(OUT, 'heroes', h, 'attack.png'))
+        n = at.width // at.height
+        anims['attack'] = {'src': f'heroes/{h}/attack.png', 'w': at.height, 'h': at.height, 'n': n, 'fps': FPS['attack'], 'ax': at.height // 2, 'ay': bb[3] + (at.height - 64) // 2}
     c = json.load(open(os.path.join(KIT, h, 'character.json')))
     v = json.load(open(os.path.join(KIT, h, 'vfx', h + '_vfx.json')))
     Image.open(os.path.join(KIT, h, 'vfx', h + '_vfx_sheet.png')).save(os.path.join(OUT, 'heroes', h, 'vfx.png'))
     Image.open(os.path.join(KIT, h, h + '_cutout.png')).save(os.path.join(OUT, 'heroes', h, 'cutout.png'))
+    place = VFX.get(h, ('between', 'center'))
     man['heroes'][h] = {
         'id': h, 'name': c['name'], 'title': c.get('title', ''), 'species': c.get('species', ''), 'rarity': c['rarity'],
         'stats': c['stats'], 'move': c['abilities']['signature']['raid'].split('.')[0], 'move_text': c['abilities']['signature']['raid'],
-        'anims': anims, 'cutout': f'heroes/{h}/cutout.png',
-        'vfx': {'src': f'heroes/{h}/vfx.png', 'w': v['w'], 'h': v['h'], 'n': v['frames'], 'fps': v['fps'], 'cols': v['sheet_cols'], 'place': VFX[h][0], 'anchor': VFX[h][1]},
+        'full': h in HEROES, 'anims': anims, 'cutout': f'heroes/{h}/cutout.png',
+        'vfx': {'src': f'heroes/{h}/vfx.png', 'w': v['w'], 'h': v['h'], 'n': v['frames'], 'fps': v['fps'], 'cols': v['sheet_cols'], 'place': place[0], 'anchor': place[1]},
     }
 
 # shared effects from the Pixel Lab effects tool: sheet + its own JSON (frame boxes, anchor, timing)

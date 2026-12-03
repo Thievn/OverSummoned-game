@@ -43,7 +43,7 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
 .log .chip.d{background:#2c3357;color:#fff}.log .chip.c{background:#ffd24a;color:#2b1d00}.log .chip.t{background:#5a1f24;color:#ffb0a8}
 .log .move{display:inline-block;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;background:#9b87f5;color:#140f2e;border-radius:5px;padding:0 .35rem;margin-right:.4rem;vertical-align:1px}
 .log .crit{color:#ffd24a;font-weight:800}.log .foe{color:#ffaba3}.log .ability{color:#b9a6ff;font-weight:700}.log .warn{color:#ff6b6b;font-weight:800}.log .boss{color:#7ff5e6;font-weight:700}
-.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.5rem 0}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:.5rem 0}
 .hero{position:relative;background:#171b33;border:2px solid #2b3157;border-radius:8px;padding:.3rem .3rem .4rem;text-align:center;cursor:pointer;font-size:.78rem}
 .hero img{width:100%;height:72px;object-fit:contain;image-rendering:pixelated}
 .hero b{display:block;color:#fff;font-size:.8rem;line-height:1.1}.hero i{display:block;font-style:normal;color:#b9a6ff;font-size:.7rem}.hero em{display:block;font-style:normal;color:#8f99c2;font-size:.66rem}
@@ -51,7 +51,7 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
 .hero.in .n{display:block}
 .setup h2{font:400 1.05rem "Lilita One",sans-serif;margin:.8rem 0 .2rem}
 .seed{color:#7f89b3;font-size:.8rem;margin-left:auto}
-@media(max-width:560px){.pick{grid-template-columns:repeat(5,1fr)}.hero em{display:none}.hero img{height:52px}.log{height:210px}}
+@media(max-width:560px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.hero em{display:none}.hero img{height:52px}.log{height:210px}}
 </style>
 </head>
 <body>
@@ -71,8 +71,9 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
   <div class="bar" id="after" hidden><button class="go" id="again">Same raid again</button><button id="new">New raid, same team</button><button id="team">Change team</button></div>
   <div class="setup" id="setup">
     <h2>Pick five. The order you tap is the order they stand: first is at the front and takes the most hits.</h2>
-    <div class="pick" id="pick"></div>
+    <p class="sub">The first ten cards have their raid ability and a full set of moves. The rest can fight, but their ability is not in yet and they have no hurt or death animation yet.</p>
     <div class="bar"><button class="go" id="start" disabled>Start the raid</button><button id="suggest">Pick a good five for me</button></div>
+    <div class="pick" id="pick"></div>
   </div>
 </div>
 <script src="/js/sound.js"></script>
@@ -82,7 +83,7 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
 <script>
 (async function () {
   'use strict';
-  const VER = '?v=rt3', $ = id => document.getElementById(id), base = '/assets/v2/pixel/raid/';
+  const VER = '?v=rt5', $ = id => document.getElementById(id), base = '/assets/v2/pixel/raid/';
   // The dock boss. Rules and numbers live here for the test; they move into data/rules.json when the raid is wired in.
   const BOSS = { id: 'ninth', name: 'The Drowned Ninth', sub: 'A lost legion and its ship, now one thing', hp: 900, attack: 78, defense: 10, weak: 'speed', resist: null,
     phase2: { at: 0.4, attack: 1.25 }, big: { id: 'ram', power: 1.3, every: 4 }, moves: { rake: { power: 1 }, volley: { power: 0.65 } } };
@@ -98,7 +99,7 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
   Object.values(M.heroes).forEach(h => {
     const d = document.createElement('div'); d.className = 'hero'; d.dataset.id = h.id;
     const s = h.stats, st = ['attack', 'defense', 'health', 'speed', 'luck'].filter(k => s[k]).map(k => k.slice(0, 3).toUpperCase() + ' ' + s[k]).join(' · ');
-    d.innerHTML = `<span class="n"></span><img src="${base + h.cutout + VER}" alt=""><b>${h.name}</b><i>${h.move}</i><em>${st}</em>`; d.title = h.move_text;
+    d.innerHTML = `<span class="n"></span><img src="${base + h.cutout + VER}" alt=""><b>${h.name}</b><i>${h.full ? h.move : 'ability soon'}</i><em>${st}</em>`; d.title = h.move_text;
     d.onclick = () => { const i = team.indexOf(h.id); if (i >= 0) team.splice(i, 1); else if (team.length < 5) team.push(h.id); drawPick(); };
     pick.appendChild(d);
   });
@@ -129,7 +130,7 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
       onSound: (n, o) => { if (soundOn && window.OSSound) OSSound.play(n, o); } });
     stage.speed = speed; stage.calm = calm;
     raid = RaidSim.create({ team: team.map(id => M.heroes[id]), boss: BOSS, rooms: ROOMS, seed, potions: { heal: 1, shield: 1, fury: 1 } });
-    const names = {}; team.forEach(id => { const w = M.heroes[id].name.split(' '); names[id] = ['Captain', 'Pixel'].includes(w[0]) && w[1] ? w[1] : w[0]; }); names.florida = 'Florida Man';
+    const names = {}; team.forEach(id => { const w = M.heroes[id].name.split(' '); names[id] = ['Captain', 'Pixel', 'Doctor', 'General', 'Frau', 'Will'].includes(w[0]) && w[1] ? w[1] : w[0]; }); names.florida = 'Florida Man'; names.madjack = 'Mad Jack'; names.raccoonthief = 'the Master Thief';
     const text = RaidText.create(seed, names, BOSS.id), mine = stage; let room = null;
     if (soundOn && window.OSSound) OSSound.music && OSSound.music('b_ancient');
     for (;;) {

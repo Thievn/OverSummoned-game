@@ -13,6 +13,7 @@
    },
    "move": "Slow and Steady",
    "move_text": "Slow and Steady. Brace 8%: the boss hits 8% softer while Kevin is still standing.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/kevin/idle.png",
@@ -85,6 +86,7 @@
    },
    "move": "Spear Throw",
    "move_text": "Spear Throw. Breach 10% on the first round of a boss fight.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/brokk/idle.png",
@@ -157,6 +159,7 @@
    },
    "move": "Boarding Party",
    "move_text": "Boarding Party. Breach 12% on the first two rounds.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/blackbear/idle.png",
@@ -229,6 +232,7 @@
    },
    "move": "Feedback",
    "move_text": "Feedback. The boss loses 8% of its attack each round Roxy is alive.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/roxy/idle.png",
@@ -303,6 +307,7 @@
    },
    "move": "Nine Lives",
    "move_text": "Nine Lives. Once per raid, if the team would be wiped out, everyone is back up at 30% health.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/cleocatra/idle.png",
@@ -377,6 +382,7 @@
    },
    "move": "Cannot Be Killed",
    "move_text": "Cannot Be Killed. The first time a team member falls each room, they get back up at 25% health.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/raspawtin/idle.png",
@@ -450,6 +456,7 @@
    },
    "move": "Wild Card",
    "move_text": "Wild Card. At the start of each room, a random wild thing happens. It is usually good. Breach 10% on a good one.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/florida/idle.png",
@@ -524,6 +531,7 @@
    },
    "move": "Distraction",
    "move_text": "Distraction. The boss misses 10% of its attacks while Lola is on the team.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/lola/idle.png",
@@ -597,6 +605,7 @@
    },
    "move": "Cardio",
    "move_text": "Cardio. After every room, the team's Speed counts 8% more.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/jazzmin/idle.png",
@@ -670,6 +679,7 @@
    },
    "move": "Extra Life",
    "move_text": "Extra Life. Once per raid, a failed room choice is retried.",
+   "full": true,
    "anims": {
     "idle": {
      "src": "heroes/pam/idle.png",
@@ -727,6 +737,1788 @@
     "cols": 8,
     "place": "self",
     "anchor": "feet"
+   }
+  },
+  "ajolote": {
+   "id": "ajolote",
+   "name": "El Ajolote Dorado",
+   "title": "The Golden One",
+   "species": "Axolotl",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 17,
+    "defense": 35,
+    "health": 58
+   },
+   "move": "Grows Back",
+   "move_text": "Grows Back. After every room, he heals 10% of the team's lost health.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/ajolote/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 26,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/ajolote/walk.png",
+     "w": 42,
+     "h": 54,
+     "n": 6,
+     "fps": 9,
+     "ax": 21,
+     "ay": 54
+    },
+    "attack": {
+     "src": "heroes/ajolote/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/ajolote/cutout.png",
+   "vfx": {
+    "src": "heroes/ajolote/vfx.png",
+    "w": 80,
+    "h": 112,
+    "n": 12,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "albrecht": {
+   "id": "albrecht",
+   "name": "Doctor Albrecht",
+   "title": "Plague Doctor",
+   "species": "Crow",
+   "rarity": "rare",
+   "stats": {
+    "attack": 25,
+    "defense": 7,
+    "health": 13,
+    "luck": 32
+   },
+   "move": "More Leeches",
+   "move_text": "More Leeches. The boss loses 3% of its health every round.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/albrecht/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 29,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/albrecht/walk.png",
+     "w": 42,
+     "h": 55,
+     "n": 6,
+     "fps": 9,
+     "ax": 21,
+     "ay": 55
+    },
+    "attack": {
+     "src": "heroes/albrecht/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/albrecht/cutout.png",
+   "vfx": {
+    "src": "heroes/albrecht/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "astrid": {
+   "id": "astrid",
+   "name": "Astrid Ironhowl",
+   "title": "Shield-Maiden",
+   "species": "Wolf",
+   "rarity": "rare",
+   "stats": {
+    "attack": 39,
+    "defense": 24,
+    "health": 13
+   },
+   "move": "Raid Song",
+   "move_text": "Raid Song. Breach 8% while a Pirate or Frost card is also on the team.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/astrid/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/astrid/walk.png",
+     "w": 36,
+     "h": 56,
+     "n": 6,
+     "fps": 9,
+     "ax": 18,
+     "ay": 56
+    },
+    "attack": {
+     "src": "heroes/astrid/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/astrid/cutout.png",
+   "vfx": {
+    "src": "heroes/astrid/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "bella": {
+   "id": "bella",
+   "name": "Bella Pawsworth",
+   "title": "Influencer",
+   "species": "Flamingo",
+   "rarity": "rare",
+   "stats": {
+    "attack": 36,
+    "defense": 29,
+    "health": 13
+   },
+   "move": "Going Live",
+   "move_text": "Going Live. The team's Luck room choices get +10% to their chance.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/bella/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/bella/walk.png",
+     "w": 31,
+     "h": 60,
+     "n": 6,
+     "fps": 9,
+     "ax": 15,
+     "ay": 60
+    },
+    "attack": {
+     "src": "heroes/bella/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/bella/cutout.png",
+   "vfx": {
+    "src": "heroes/bella/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "bjorn": {
+   "id": "bjorn",
+   "name": "Bjorn the Twice-Dead",
+   "title": "Ice Fisherman",
+   "species": "Walrus",
+   "rarity": "common",
+   "stats": {
+    "attack": 11,
+    "defense": 17,
+    "health": 21
+   },
+   "move": "Died Twice",
+   "move_text": "Died Twice. The first time he falls, he returns at full health in the next room.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/bjorn/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 26,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/bjorn/walk.png",
+     "w": 41,
+     "h": 58,
+     "n": 6,
+     "fps": 9,
+     "ax": 20,
+     "ay": 58
+    },
+    "attack": {
+     "src": "heroes/bjorn/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    }
+   },
+   "cutout": "heroes/bjorn/cutout.png",
+   "vfx": {
+    "src": "heroes/bjorn/vfx.png",
+    "w": 80,
+    "h": 112,
+    "n": 12,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "chad": {
+   "id": "chad",
+   "name": "Chad Hodler",
+   "title": "Crypto Visionary",
+   "species": "Lemming",
+   "rarity": "common",
+   "stats": {
+    "attack": 6,
+    "defense": 4,
+    "health": 12,
+    "luck": 31
+   },
+   "move": "To the Moon",
+   "move_text": "To the Moon. Breach 20% in the final round, but nothing in the first two.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/chad/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 59
+    },
+    "walk": {
+     "src": "heroes/chad/walk.png",
+     "w": 37,
+     "h": 51,
+     "n": 6,
+     "fps": 9,
+     "ax": 18,
+     "ay": 51
+    },
+    "attack": {
+     "src": "heroes/chad/attack.png",
+     "w": 76,
+     "h": 76,
+     "n": 9,
+     "fps": 12,
+     "ax": 38,
+     "ay": 65
+    }
+   },
+   "cutout": "heroes/chad/cutout.png",
+   "vfx": {
+    "src": "heroes/chad/vfx.png",
+    "w": 246,
+    "h": 116,
+    "n": 31,
+    "fps": 30,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "doug": {
+   "id": "doug",
+   "name": "Doug from Accounts",
+   "title": "Expense Auditor",
+   "species": "Capybara",
+   "rarity": "common",
+   "stats": {
+    "attack": 5,
+    "defense": 25,
+    "health": 17
+   },
+   "move": "Audit",
+   "move_text": "Audit. 10% of boss damage is refunded to the team as health.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/doug/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 34,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/doug/walk.png",
+     "w": 34,
+     "h": 58,
+     "n": 6,
+     "fps": 9,
+     "ax": 17,
+     "ay": 58
+    },
+    "attack": {
+     "src": "heroes/doug/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    }
+   },
+   "cutout": "heroes/doug/cutout.png",
+   "vfx": {
+    "src": "heroes/doug/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 8,
+    "fps": 10,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "dusty": {
+   "id": "dusty",
+   "name": "Dusty Belle",
+   "title": "Gold Prospector",
+   "species": "Echidna",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 32,
+    "defense": 8,
+    "health": 20
+   },
+   "move": "Digging In",
+   "move_text": "Digging In. Brace 8% after the third round.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/dusty/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/dusty/walk.png",
+     "w": 39,
+     "h": 57,
+     "n": 6,
+     "fps": 9,
+     "ax": 19,
+     "ay": 57
+    },
+    "attack": {
+     "src": "heroes/dusty/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/dusty/cutout.png",
+   "vfx": {
+    "src": "heroes/dusty/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 8,
+    "fps": 10,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "edith": {
+   "id": "edith",
+   "name": "Edith Crane",
+   "title": "Engineer",
+   "species": "Beaver",
+   "rarity": "rare",
+   "stats": {
+    "attack": 10,
+    "defense": 17,
+    "health": 29,
+    "speed": 22
+   },
+   "move": "Quick Fix",
+   "move_text": "Quick Fix. Second Look: once per raid, retry a failed room choice.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/edith/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 33,
+     "ay": 60
+    },
+    "walk": {
+     "src": "heroes/edith/walk.png",
+     "w": 54,
+     "h": 54,
+     "n": 6,
+     "fps": 9,
+     "ax": 27,
+     "ay": 54
+    },
+    "attack": {
+     "src": "heroes/edith/attack.png",
+     "w": 80,
+     "h": 80,
+     "n": 9,
+     "fps": 12,
+     "ax": 40,
+     "ay": 68
+    }
+   },
+   "cutout": "heroes/edith/cutout.png",
+   "vfx": {
+    "src": "heroes/edith/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "emu": {
+   "id": "emu",
+   "name": "General Emu",
+   "title": "Undefeated Commander",
+   "species": "Emu",
+   "rarity": "absurd",
+   "stats": {
+    "attack": 39,
+    "defense": 13,
+    "health": 26,
+    "speed": 48
+   },
+   "move": "Rout",
+   "move_text": "Rout. Breach 12% for any team with a Speed total over 60.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/emu/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 31,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/emu/walk.png",
+     "w": 33,
+     "h": 57,
+     "n": 6,
+     "fps": 9,
+     "ax": 16,
+     "ay": 57
+    },
+    "attack": {
+     "src": "heroes/emu/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    }
+   },
+   "cutout": "heroes/emu/cutout.png",
+   "vfx": {
+    "src": "heroes/emu/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "flap": {
+   "id": "flap",
+   "name": "Commander Flap",
+   "title": "The Bird Who Finally Flew",
+   "species": "Penguin",
+   "rarity": "rare",
+   "stats": {
+    "attack": 13,
+    "defense": 6,
+    "health": 22,
+    "speed": 33
+   },
+   "move": "Rocket Pack",
+   "move_text": "Rocket Pack. The team's Speed counts 10% more in the final round.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/flap/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/flap/walk.png",
+     "w": 34,
+     "h": 54,
+     "n": 6,
+     "fps": 9,
+     "ax": 17,
+     "ay": 54
+    },
+    "attack": {
+     "src": "heroes/flap/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    }
+   },
+   "cutout": "heroes/flap/cutout.png",
+   "vfx": {
+    "src": "heroes/flap/vfx.png",
+    "w": 246,
+    "h": 116,
+    "n": 31,
+    "fps": 30,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "gaius": {
+   "id": "gaius",
+   "name": "Gaius Marcellus",
+   "title": "Legionary",
+   "species": "Bulldog",
+   "rarity": "rare",
+   "stats": {
+    "attack": 9,
+    "defense": 30,
+    "health": 35
+   },
+   "move": "Shield Wall",
+   "move_text": "Shield Wall. Brace 12% for the whole fight if two Warriors stand on the team.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/gaius/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/gaius/walk.png",
+     "w": 32,
+     "h": 58,
+     "n": 6,
+     "fps": 9,
+     "ax": 16,
+     "ay": 58
+    },
+    "attack": {
+     "src": "heroes/gaius/attack.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 12,
+     "ax": 46,
+     "ay": 77
+    }
+   },
+   "cutout": "heroes/gaius/cutout.png",
+   "vfx": {
+    "src": "heroes/gaius/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 8,
+    "fps": 10,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "gorm": {
+   "id": "gorm",
+   "name": "Gorm the Mighty",
+   "title": "Master of the Immediate Area",
+   "species": "Bison",
+   "rarity": "absurd",
+   "stats": {
+    "attack": 45,
+    "defense": 30,
+    "health": 51
+   },
+   "move": "Master of the Immediate Area",
+   "move_text": "Master of the Immediate Area. Breach 5% for each round Gorm has fought.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/gorm/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 38,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/gorm/walk.png",
+     "w": 47,
+     "h": 56,
+     "n": 6,
+     "fps": 9,
+     "ax": 23,
+     "ay": 56
+    },
+    "attack": {
+     "src": "heroes/gorm/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/gorm/cutout.png",
+   "vfx": {
+    "src": "heroes/gorm/vfx.png",
+    "w": 216,
+    "h": 204,
+    "n": 32,
+    "fps": 9,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "hootsworth": {
+   "id": "hootsworth",
+   "name": "Inspector Hootsworth",
+   "title": "Consulting Detective",
+   "species": "Tawny Owl",
+   "rarity": "rare",
+   "stats": {
+    "attack": 42,
+    "defense": 8,
+    "health": 29
+   },
+   "move": "Elementary",
+   "move_text": "Elementary. Scout: you see the boss's weak stat and weakest room choice before you pick.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/hootsworth/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 34,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/hootsworth/walk.png",
+     "w": 33,
+     "h": 54,
+     "n": 6,
+     "fps": 9,
+     "ax": 16,
+     "ay": 54
+    },
+    "attack": {
+     "src": "heroes/hootsworth/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    }
+   },
+   "cutout": "heroes/hootsworth/cutout.png",
+   "vfx": {
+    "src": "heroes/hootsworth/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "jacko": {
+   "id": "jacko",
+   "name": "Jacko Riley",
+   "title": "Surf Lifeguard",
+   "species": "Kangaroo",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 8,
+    "defense": 21,
+    "health": 30
+   },
+   "move": "Rescue Board",
+   "move_text": "Rescue Board. Patch 8% to the weakest team member, after every room.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/jacko/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 29,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/jacko/walk.png",
+     "w": 53,
+     "h": 55,
+     "n": 6,
+     "fps": 9,
+     "ax": 26,
+     "ay": 55
+    },
+    "attack": {
+     "src": "heroes/jacko/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/jacko/cutout.png",
+   "vfx": {
+    "src": "heroes/jacko/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "joost": {
+   "id": "joost",
+   "name": "Joost van der Bloem",
+   "title": "Tulip Speculator",
+   "species": "Hamster",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 4,
+    "defense": 5,
+    "health": 16,
+    "luck": 37
+   },
+   "move": "All In",
+   "move_text": "All In. Plunder 15%, but the team starts the fight with 10% less health.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/joost/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 32,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/joost/walk.png",
+     "w": 34,
+     "h": 53,
+     "n": 6,
+     "fps": 9,
+     "ax": 17,
+     "ay": 53
+    },
+    "attack": {
+     "src": "heroes/joost/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/joost/cutout.png",
+   "vfx": {
+    "src": "heroes/joost/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "kenji": {
+   "id": "kenji",
+   "name": "Kenji Shibata",
+   "title": "Ronin",
+   "species": "Shiba Inu",
+   "rarity": "rare",
+   "stats": {
+    "attack": 28,
+    "defense": 6,
+    "health": 10,
+    "speed": 34
+   },
+   "move": "Single Strike",
+   "move_text": "Single Strike. The first hit of every boss fight is a guaranteed crit.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/kenji/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 31,
+     "ay": 60
+    },
+    "walk": {
+     "src": "heroes/kenji/walk.png",
+     "w": 46,
+     "h": 56,
+     "n": 6,
+     "fps": 9,
+     "ax": 23,
+     "ay": 56
+    },
+    "attack": {
+     "src": "heroes/kenji/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 70
+    }
+   },
+   "cutout": "heroes/kenji/cutout.png",
+   "vfx": {
+    "src": "heroes/kenji/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 7,
+    "fps": 16,
+    "cols": 7,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "madjack": {
+   "id": "madjack",
+   "name": "Mad Jack Ramsbottom",
+   "title": "Officer and Lunatic",
+   "species": "Ram",
+   "rarity": "unhinged",
+   "stats": {
+    "attack": 65,
+    "defense": 22,
+    "health": 51,
+    "speed": 26
+   },
+   "move": "Death or Glory",
+   "move_text": "Death or Glory. Breach 20% for the first three rounds, then he is down 10% health.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/madjack/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/madjack/walk.png",
+     "w": 34,
+     "h": 56,
+     "n": 6,
+     "fps": 9,
+     "ax": 17,
+     "ay": 56
+    },
+    "attack": {
+     "src": "heroes/madjack/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/madjack/cutout.png",
+   "vfx": {
+    "src": "heroes/madjack/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 12,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "marco": {
+   "id": "marco",
+   "name": "Marco Reyes",
+   "title": "Delivery Rider",
+   "species": "Greyhound",
+   "rarity": "common",
+   "stats": {
+    "attack": 13,
+    "defense": 4,
+    "health": 9,
+    "speed": 25
+   },
+   "move": "Express Lane",
+   "move_text": "Express Lane. The first room is skipped and counts as cleared. Once per raid.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/marco/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 29,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/marco/walk.png",
+     "w": 39,
+     "h": 58,
+     "n": 6,
+     "fps": 9,
+     "ax": 19,
+     "ay": 58
+    },
+    "attack": {
+     "src": "heroes/marco/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    }
+   },
+   "cutout": "heroes/marco/cutout.png",
+   "vfx": {
+    "src": "heroes/marco/vfx.png",
+    "w": 246,
+    "h": 116,
+    "n": 31,
+    "fps": 30,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "max": {
+   "id": "max",
+   "name": "Sgt. Max Carnage",
+   "title": "One-Rhino Army",
+   "species": "Rhino",
+   "rarity": "epic",
+   "stats": {
+    "attack": 42,
+    "defense": 13,
+    "health": 14,
+    "speed": 18
+   },
+   "move": "One-Rhino Army",
+   "move_text": "One-Rhino Army. Breach 15%. If Max is the only fighter, double it.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/max/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 34,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/max/walk.png",
+     "w": 42,
+     "h": 59,
+     "n": 6,
+     "fps": 9,
+     "ax": 21,
+     "ay": 59
+    },
+    "attack": {
+     "src": "heroes/max/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    }
+   },
+   "cutout": "heroes/max/cutout.png",
+   "vfx": {
+    "src": "heroes/max/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 12,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "maya": {
+   "id": "maya",
+   "name": "Maya Washington",
+   "title": "Paramedic",
+   "species": "Golden Retriever",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 6,
+    "defense": 15,
+    "health": 25,
+    "speed": 21
+   },
+   "move": "Triage",
+   "move_text": "Triage. Patch 10%: the team heals 10% of its health before the boss fight.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/maya/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/maya/walk.png",
+     "w": 41,
+     "h": 61,
+     "n": 6,
+     "fps": 9,
+     "ax": 20,
+     "ay": 61
+    },
+    "attack": {
+     "src": "heroes/maya/attack.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 12,
+     "ax": 46,
+     "ay": 77
+    }
+   },
+   "cutout": "heroes/maya/cutout.png",
+   "vfx": {
+    "src": "heroes/maya/vfx.png",
+    "w": 80,
+    "h": 112,
+    "n": 12,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "mona": {
+   "id": "mona",
+   "name": "Mona Lisard",
+   "title": "Portrait Painter",
+   "species": "Chameleon",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 25,
+    "defense": 3,
+    "health": 5,
+    "speed": 29
+   },
+   "move": "Portrait Eyes",
+   "move_text": "Portrait Eyes. Once per raid, copy the best team member's stat for one room.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/mona/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 29,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/mona/walk.png",
+     "w": 34,
+     "h": 53,
+     "n": 6,
+     "fps": 9,
+     "ax": 17,
+     "ay": 53
+    },
+    "attack": {
+     "src": "heroes/mona/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    }
+   },
+   "cutout": "heroes/mona/cutout.png",
+   "vfx": {
+    "src": "heroes/mona/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "morwenna": {
+   "id": "morwenna",
+   "name": "Morwenna Duskwing",
+   "title": "Hedge Witch",
+   "species": "Moth",
+   "rarity": "rare",
+   "stats": {
+    "attack": 21,
+    "defense": 7,
+    "health": 10,
+    "speed": 14,
+    "luck": 24
+   },
+   "move": "Hex the Boss",
+   "move_text": "Hex the Boss. The boss's weak stat counts for 10% more.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/morwenna/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/morwenna/walk.png",
+     "w": 31,
+     "h": 50,
+     "n": 6,
+     "fps": 9,
+     "ax": 15,
+     "ay": 50
+    },
+    "attack": {
+     "src": "heroes/morwenna/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    }
+   },
+   "cutout": "heroes/morwenna/cutout.png",
+   "vfx": {
+    "src": "heroes/morwenna/vfx.png",
+    "w": 216,
+    "h": 204,
+    "n": 32,
+    "fps": 9,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "napoleon": {
+   "id": "napoleon",
+   "name": "Napoleon Bone-apart",
+   "title": "Emperor",
+   "species": "Corgi",
+   "rarity": "epic",
+   "stats": {
+    "attack": 20,
+    "defense": 34,
+    "health": 42
+   },
+   "move": "Grand Strategy",
+   "move_text": "Grand Strategy. Breach 10% when the team has a Soldier or a Royal.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/napoleon/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/napoleon/walk.png",
+     "w": 31,
+     "h": 53,
+     "n": 6,
+     "fps": 9,
+     "ax": 15,
+     "ay": 53
+    },
+    "attack": {
+     "src": "heroes/napoleon/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/napoleon/cutout.png",
+   "vfx": {
+    "src": "heroes/napoleon/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "raccoonthief": {
+   "id": "raccoonthief",
+   "name": "Raccoon Master Thief",
+   "title": "Master Thief",
+   "species": "Raccoon",
+   "rarity": "rare",
+   "stats": {
+    "attack": 37,
+    "defense": 4,
+    "health": 7,
+    "speed": 27
+   },
+   "move": "Pick the Lock",
+   "move_text": "Pick the Lock. The first room choice cannot fail.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/raccoonthief/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/raccoonthief/walk.png",
+     "w": 42,
+     "h": 55,
+     "n": 6,
+     "fps": 9,
+     "ax": 21,
+     "ay": 55
+    },
+    "attack": {
+     "src": "heroes/raccoonthief/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/raccoonthief/cutout.png",
+   "vfx": {
+    "src": "heroes/raccoonthief/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "rex": {
+   "id": "rex",
+   "name": "Rex Sizzle",
+   "title": "Voice of a Generation, He Says",
+   "species": "Afghan Hound",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 5,
+    "defense": 30,
+    "health": 24
+   },
+   "move": "Power Ballad",
+   "move_text": "Power Ballad. Allies get +5% to every roll for the first room.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/rex/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 30,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/rex/walk.png",
+     "w": 44,
+     "h": 58,
+     "n": 6,
+     "fps": 9,
+     "ax": 22,
+     "ay": 58
+    },
+    "attack": {
+     "src": "heroes/rex/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/rex/cutout.png",
+   "vfx": {
+    "src": "heroes/rex/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "slapton": {
+   "id": "slapton",
+   "name": "Will Slapton",
+   "title": "Leading Man",
+   "species": "Peacock",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 20,
+    "defense": 19,
+    "health": 37,
+    "speed": 32
+   },
+   "move": "Hero Shot",
+   "move_text": "Hero Shot. The first time a team member would fall, they stay up on 1 health.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/slapton/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 31,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/slapton/walk.png",
+     "w": 37,
+     "h": 56,
+     "n": 6,
+     "fps": 9,
+     "ax": 18,
+     "ay": 56
+    },
+    "attack": {
+     "src": "heroes/slapton/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/slapton/cutout.png",
+   "vfx": {
+    "src": "heroes/slapton/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "stella": {
+   "id": "stella",
+   "name": "Captain Stella Comet",
+   "title": "Ace of the Rocket Patrol",
+   "species": "Snow Leopard",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 40,
+    "defense": 18,
+    "health": 23,
+    "speed": 33
+   },
+   "move": "Rocket Patrol",
+   "move_text": "Rocket Patrol. Breach 12% against bosses weak to Speed.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/stella/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/stella/walk.png",
+     "w": 43,
+     "h": 62,
+     "n": 6,
+     "fps": 9,
+     "ax": 21,
+     "ay": 62
+    },
+    "attack": {
+     "src": "heroes/stella/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/stella/cutout.png",
+   "vfx": {
+    "src": "heroes/stella/vfx.png",
+    "w": 246,
+    "h": 116,
+    "n": 31,
+    "fps": 30,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "sterling": {
+   "id": "sterling",
+   "name": "Agent Sterling Stoat",
+   "title": "Gentleman Spy",
+   "species": "Stoat",
+   "rarity": "rare",
+   "stats": {
+    "attack": 28,
+    "defense": 6,
+    "health": 8,
+    "speed": 38
+   },
+   "move": "Undercover",
+   "move_text": "Undercover. Skip the final room check entirely. Once per raid.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/sterling/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 27,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/sterling/walk.png",
+     "w": 40,
+     "h": 55,
+     "n": 6,
+     "fps": 9,
+     "ax": 20,
+     "ay": 55
+    },
+    "attack": {
+     "src": "heroes/sterling/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    }
+   },
+   "cutout": "heroes/sterling/cutout.png",
+   "vfx": {
+    "src": "heroes/sterling/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "troffea": {
+   "id": "troffea",
+   "name": "Frau Troffea",
+   "title": "The Dancing Plague",
+   "species": "Hare",
+   "rarity": "uncommon",
+   "stats": {
+    "attack": 24,
+    "defense": 8,
+    "health": 7,
+    "speed": 21
+   },
+   "move": "Dancing Fever",
+   "move_text": "Dancing Fever. Foes lose 5% damage each round they fail to hit the same target twice.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/troffea/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 31,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/troffea/walk.png",
+     "w": 24,
+     "h": 55,
+     "n": 6,
+     "fps": 9,
+     "ax": 12,
+     "ay": 55
+    },
+    "attack": {
+     "src": "heroes/troffea/attack.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 12,
+     "ax": 46,
+     "ay": 77
+    }
+   },
+   "cutout": "heroes/troffea/cutout.png",
+   "vfx": {
+    "src": "heroes/troffea/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "vesper": {
+   "id": "vesper",
+   "name": "Vesper Nightshade",
+   "title": "Queen of the Batcave",
+   "species": "Bat",
+   "rarity": "epic",
+   "stats": {
+    "attack": 30,
+    "defense": 11,
+    "health": 16,
+    "speed": 35
+   },
+   "move": "Echolocation",
+   "move_text": "Echolocation. Scout the room before you act: you see which stat each room choice uses before picking.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/vesper/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/vesper/walk.png",
+     "w": 34,
+     "h": 59,
+     "n": 6,
+     "fps": 9,
+     "ax": 17,
+     "ay": 59
+    },
+    "attack": {
+     "src": "heroes/vesper/attack.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 12,
+     "ax": 46,
+     "ay": 77
+    }
+   },
+   "cutout": "heroes/vesper/cutout.png",
+   "vfx": {
+    "src": "heroes/vesper/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "vincenzo": {
+   "id": "vincenzo",
+   "name": "Vincenzo Moretti",
+   "title": "Gangster",
+   "species": "Weasel",
+   "rarity": "epic",
+   "stats": {
+    "attack": 24,
+    "defense": 9,
+    "health": 15,
+    "speed": 25,
+    "luck": 26
+   },
+   "move": "Protection Racket",
+   "move_text": "Protection Racket. Plunder 12%: a boss pays out an extra loot roll.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/vincenzo/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 1,
+     "fps": 1,
+     "ax": 28,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/vincenzo/walk.png",
+     "w": 45,
+     "h": 52,
+     "n": 6,
+     "fps": 9,
+     "ax": 22,
+     "ay": 52
+    },
+    "attack": {
+     "src": "heroes/vincenzo/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/vincenzo/cutout.png",
+   "vfx": {
+    "src": "heroes/vincenzo/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
    }
   }
  },

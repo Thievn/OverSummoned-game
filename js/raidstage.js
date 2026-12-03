@@ -110,7 +110,7 @@
         const h = hero(e.who), b = S.boss, a = h.def.anims.attack, total = animMs(h, 'attack'), quick = e.second ? 0.6 : 1;
         if (e.sig) banner(h.def.name, h.def.move, RAR[h.def.rarity], 1200);
         setAnim(h, 'attack'); tween(h, 'ox', 14, total * 0.45 * quick);
-        if (e.sig) heroFx(h, bossAt().x - 70);
+        if (e.sig || (e.crit && !e.second && !h.def.full)) heroFx(h, bossAt().x - 70);
         await wait(total * 0.62 * quick);
         const p = bossPoint(), last = e.bossHp <= 0;
         addFx(e.crit || last ? 'crit' : 'hit', p.x, p.y, { scale: e.crit || last ? 2.4 : 1.6 }); b.flash = 150; b.hp = e.bossHp; b.ox = 5; tween(b, 'ox', 0, 220);
@@ -188,7 +188,10 @@
       // heroes, back of the line first
       heroes.slice().sort((a, b) => hy(a) - hy(b)).forEach(h => { const def = h.def.anims[h.anim] || h.def.anims.idle, f = frameOf(def, h.at, h.hold || h.anim === 'attack' || h.anim === 'hurt');
         let y = hy(h); if (h.hop > 0) { y -= Math.round(Math.sin(h.hop * Math.PI) * 7); h.hop = Math.max(0, h.hop - 0.06 * S.speed); } if (h.cheer) y -= Math.round(Math.abs(Math.sin(S.t / 170 + h.slot)) * 9);
-        const x = hx(h) - cam; sprite(imgs[def.src], def, f, x, y); if (h.flash > 0) white(imgs[def.src], def, f, x, y, { alpha: Math.min(0.85, h.flash / 200) }); });
+        const x = hx(h) - cam;
+        if (h.down && !h.def.anims.ko) { // no death clip for this hero yet: the standing sprite laid flat on the stones
+          h.fall = Math.min(1, (h.fall || 0) + 0.07 * S.speed); g.save(); g.translate(x + 16 * h.fall, y - 10 * h.fall); g.rotate(-Math.PI / 2 * h.fall); sprite(imgs[def.src], def, 0, 0, 0); g.restore(); return; }
+        h.fall = 0; sprite(imgs[def.src], def, f, x, y); if (h.flash > 0) white(imgs[def.src], def, f, x, y, { alpha: Math.min(0.85, h.flash / 200) }); });
       S.fx.filter(q => q.front).forEach(drawFx);
       if (S.dark) { g.fillStyle = 'rgba(8,10,24,' + S.dark + ')'; g.fillRect(-20, -20, W + 40, H + 40); }
       g.restore(); drawHud(cam);
