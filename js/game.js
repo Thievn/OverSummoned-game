@@ -1323,7 +1323,7 @@
   }
   const ago = t => { const m = Math.floor((now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.floor(m / 60) + 'h ago' : Math.floor(m / 1440) + 'd ago'; };
   async function bellSheet() {
-    const L = await checkAlerts(true, true), d = el('div', 'bellsheet'); d.innerHTML = `<h3 style="font-size:1.4rem;margin-bottom:.6rem">Alerts and notes</h3>`;
+    const L = await checkAlerts(true, true), d = el('div', 'bellsheet'); d.innerHTML = `<h3 style="font-size:1.4rem;margin-bottom:.6rem">Alerts</h3>`;
     if (!L.length) d.appendChild(el('p', 'mut', 'No friend requests or gifts. Smudge rings this bell when one turns up.'));
     L.forEach(a => { const row = el('div', 'frow'), acts = el('div', 'facts');
       if (a.f) { row.innerHTML = `<div><i class="face sm" style="${faceStyle(a.f.avatar)}"></i>${nameTag(a.f.username, a.f.title, a.f.flair)}<span class="mut">wants to be friends</span></div>`;

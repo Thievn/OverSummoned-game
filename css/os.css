@@ -3,7 +3,7 @@
 @font-face{font-family:"Cinzel";src:url(/assets/fonts/cinzel-latin-700-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Cinzel";src:url(/assets/fonts/cinzel-latin-900-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
 :root{
-  --ink:#07060f;--ink2:#0d0b1c;--panel:#15122b;--panel2:#1d1838;--line:#3a2f55;
+  --ink:#080c1a;--ink2:#0e1530;--panel:#141d3b;--panel2:#1a2650;--line:#2b3a66;
   --teal:#3fe0c5;--teal2:#19b8a0;--gold:#f2b935;--gold2:#ffd35c;--ember:#ff8c4a;
   --parch:#f3e6c8;--parch2:#e4d2a8;--sepia:#4a3520;
   --text:#e9eefb;--mut:#9aa6c4;
@@ -21,7 +21,7 @@ h2{font-size:clamp(1.9rem,4vw,3rem)}
 h3{font-size:1.35rem}
 p{margin:0 0 1em}
 .wrap{width:min(1180px,92vw);margin:0 auto}
-.kicker{font:800 .8rem/1 Nunito;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.kicker{font:800 .8rem/1 Nunito;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
 .lede{font-size:1.2rem;color:#cfd7ee;max-width:38em}
 .mut{color:var(--mut)}
 .btn{display:inline-flex;align-items:center;gap:.5em;font:700 1.1rem "Cinzel",Georgia,serif,sans-serif;letter-spacing:.4px;color:#141c33;background:var(--gold);border:3px solid #0b1020;border-bottom-width:6px;border-radius:14px;padding:.6em 1.15em;text-decoration:none;cursor:pointer;transition:transform .12s,filter .12s}
@@ -33,10 +33,10 @@ p{margin:0 0 1em}
 .btn[disabled]{filter:grayscale(1) brightness(.6);cursor:not-allowed;transform:none}
 
 /* ---------- top bar */
-.top{position:sticky;top:0;z-index:50;background:rgba(7,6,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid #2a2140}
+.top{position:sticky;top:0;z-index:50;background:rgba(8,12,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid #1a2444}
 .top .wrap{display:flex;align-items:center;gap:1.4rem;height:64px}
-.brand{font:900 1.45rem "Cinzel",Georgia,serif;text-decoration:none;white-space:nowrap;background:linear-gradient(180deg,#fff1b0,#f6c443 55%,#b97a18);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1905)}
-.brand b{font-weight:900}
+.brand{font:700 1.5rem "Cinzel",Georgia,serif;color:#fff;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--teal);font-weight:400}
 .top nav{margin-left:auto;display:flex;gap:1.3rem;align-items:center}
 .top nav a{color:#cfd7ee;text-decoration:none;font-weight:700;font-size:.95rem}
 .top nav a:hover{color:#fff}
@@ -164,7 +164,7 @@ section{padding:clamp(3.2rem,8vw,6.5rem) 0;position:relative}
 .two .half h3{color:#fff;margin-bottom:.4rem}
 .two ul{margin:.6rem 0 1.2rem;padding-left:1.1em;color:#c3cce6}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
-footer{border-top:1px solid #2a2140;background:#05040b;padding:2rem 0 3rem;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid #1a2444;padding:2rem 0 3rem;color:var(--mut);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between}
 footer a{color:var(--mut)}
 .prose{max-width:46em;margin:0 auto;padding:3rem 0}.prose h1{font-size:2.4rem;margin-bottom:1rem}.prose h2{font-size:1.4rem;margin:1.6em 0 .4em}
@@ -231,7 +231,7 @@ body.game{padding-bottom:84px;background:radial-gradient(90% 60% at 50% 0,#121b3
 .statline .bar i{background:linear-gradient(90deg,#c98a18,var(--gold2))}
 .gear3{display:flex;gap:.6rem;margin:.6rem 0}
 .gear3 .g{text-align:center;font-size:.7rem;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
-.toast{position:fixed;left:50%;top:74px;transform:translateX(-50%);background:#120e24;color:#fbe7a6;border:2px solid #8a5e16;box-shadow:0 0 0 2px #07060f,0 10px 26px rgba(0,0,0,.6);border-radius:6px;padding:.5em 1em;font-weight:800;z-index:150;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:74px;transform:translateX(-50%);background:#fff;color:#1e2a47;border:3px solid #1e2a47;border-radius:14px;padding:.5em 1em;font-weight:800;z-index:150;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(8px)}
 .reveal{display:grid;place-items:center;gap:1rem;text-align:center}
 .reveal .card{animation:rise 1s cubic-bezier(.2,1.4,.4,1)}
@@ -989,9 +989,3 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .soon{font:800 .62rem/1 Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#141c33;background:var(--gold);border-radius:999px;padding:.3em .6em;white-space:nowrap}
 @media(max-width:1100px){.feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.feat{flex-direction:column;gap:.4rem;padding:.7rem}.feat img{width:36px;height:36px}.feat h3{font-size:.98rem}.feat p{font-size:.8rem}}
-
-/* Logo: Dean's drawn plaque replaces the lettering everywhere (4 Dec 2026) */
-.brand,.brand.gold{display:inline-block;flex:none;width:9.7rem;height:2.2rem;background:url(/assets/v2/land/logo_sm.webp) center/contain no-repeat;-webkit-background-clip:border-box;background-clip:border-box;font-size:0!important;color:transparent;filter:none;overflow:hidden}
-.brand .o,.brand b{font-size:0!important}
-.brand.authbrand{width:15rem;height:3.4rem;padding:0;margin:1.1rem 4vw}
-@media(max-width:600px){.brand,.brand.gold{width:7.5rem;height:1.7rem}.brand.authbrand{width:13rem;height:3rem}}
