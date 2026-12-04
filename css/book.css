@@ -1,0 +1,63 @@
+/* The story as a book you page through. */
+.bookpage main{padding:1.2rem 0 3rem}
+.book-h1{font:900 clamp(1.3rem,3vw,1.9rem)/1.1 "Cinzel",Georgia,serif;text-align:center;color:#fbe7a6;margin:.6rem 0 1rem}
+.book-src{width:min(40rem,90vw);margin:0 auto;color:#d6cfe6;font:400 1.1rem/1.7 Georgia,"Times New Roman",serif}
+.book-src h2{margin:2.4rem 0 1rem}
+.has-book .book-src{position:absolute;left:-9999px;top:0;visibility:hidden;height:0;overflow:hidden}
+.book-end{text-align:center;margin:2rem 0 0}
+.bookstage{--bw:min(1080px,96vw);--bh:min(72vh,calc(var(--bw) * .66));width:var(--bw);margin:0 auto;perspective:2600px}
+.book{position:relative;width:100%;height:var(--bh);display:grid;grid-template-columns:1fr 1fr;background:#3a2410;border:6px solid #2a1808;border-radius:6px;box-shadow:0 0 0 2px #8a5e16,0 30px 70px rgba(0,0,0,.75),0 0 80px rgba(168,107,255,.14);outline:none;transform-style:preserve-3d}
+.book:focus-visible{box-shadow:0 0 0 3px var(--g2),0 30px 70px rgba(0,0,0,.75)}
+.pg,.leaf-f,.leaf-b{position:relative;overflow:hidden;background:#f1e3c2;color:#3a2a17;font:400 var(--fs,1.02rem)/1.62 Georgia,"Times New Roman",serif}
+.pg.left,.leaf-b{background:linear-gradient(90deg,#efe0bd 0,#f3e6c8 82%,#d9c79c 97%,#b9a67c 100%)}
+.pg.right,.leaf-f{background:linear-gradient(270deg,#efe0bd 0,#f3e6c8 82%,#d9c79c 97%,#b9a67c 100%)}
+.pg-in{position:absolute;inset:6.5% 9% 11% 9%;overflow:hidden}
+.pg-in p{margin:0 0 .8em;text-align:left}
+.pg-in p.cont{margin-top:0}
+.pg-in h2{font:900 1.5em/1.15 "Cinzel",Georgia,serif;color:#5a3209;margin:.2em 0 .9em;text-shadow:none;text-align:center}
+.pg-in h2 small{display:block;font:800 .5em/1 Nunito,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#9a7a3e;margin-bottom:.8em}
+.pg-in h2::after{content:"";display:block;width:70px;height:2px;margin:.6em auto 0;background:#b98a2e}
+.pg-in p.first::first-letter{float:left;font:900 3.1em/.82 "Cinzel",Georgia,serif;color:#8a4f0c;padding:.08em .12em 0 0}
+.pg-no{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:700 .78em Georgia,serif;color:#9a865c}
+.pg-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
+.pg-title img{width:78%;image-rendering:pixelated;border:3px solid #5a3209;box-shadow:0 0 0 2px #b98a2e;margin-bottom:1.2em}
+.pg-title b{font:900 2.1em/1.05 "Cinzel",Georgia,serif;color:#5a3209}
+.pg-title i{margin-top:.7em;color:#7a6238}
+.toc{list-style:none;margin:0;padding:0}
+.toc li{border-bottom:1px dotted #b9a67c}
+.toc button{display:flex;justify-content:space-between;gap:1em;width:100%;background:none;border:0;padding:.55em 0;font:inherit;color:#3a2a17;cursor:pointer;text-align:left}
+.toc button:hover{color:#8a4f0c}
+.toc button span{color:#9a865c}
+.hintline{margin-top:1.4em;font-style:italic;color:#7a6238;font-size:.92em}
+/* the corner you can turn */
+.curl{position:absolute;right:0;bottom:0;width:64px;height:64px;border:0;padding:0;cursor:pointer;z-index:4;background:linear-gradient(135deg,transparent 0 49%,#8f7a4e 50%,#e9d9b3 56%,#fff6de 70%,#d9c79c 100%);box-shadow:-6px -6px 10px rgba(60,35,10,.35);border-top-left-radius:10px;transition:width .25s,height .25s;animation:curl 2.4s ease-in-out infinite}
+.curl:hover{width:96px;height:96px;animation:none}
+@keyframes curl{0%,100%{width:64px;height:64px}50%{width:80px;height:80px}}
+.back{position:absolute;left:0;top:0;bottom:0;width:12%;border:0;background:none;cursor:pointer;z-index:3}
+.book.first .back,.book.last .curl{display:none}
+/* the turning leaf */
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:5;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.3,1)}
+.leaf.fwd{left:50%;transform-origin:left center}
+.leaf.fwd.go{transform:rotateY(-180deg)}
+.leaf.rev{left:0;transform-origin:right center}
+.leaf.rev.go{transform:rotateY(180deg)}
+.leaf-f,.leaf-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf-b{transform:rotateY(180deg)}
+.leaf.rev .leaf-f{background:linear-gradient(90deg,#efe0bd 0,#f3e6c8 82%,#d9c79c 97%,#b9a67c 100%)}
+.leaf.rev .leaf-b{background:linear-gradient(270deg,#efe0bd 0,#f3e6c8 82%,#d9c79c 97%,#b9a67c 100%)}
+.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 40%);opacity:0;transition:opacity .85s;pointer-events:none}
+.leaf.go::after{opacity:1}
+.bookbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;color:#b9b1cc;font-size:.92rem}
+.bk{background:rgba(10,7,20,.9);border:2px solid #8a5e16;color:#fbe7a6;font:700 .95rem "Cinzel",Georgia,serif;padding:.55em 1em;cursor:pointer}
+.bk:hover{background:#241a08}.bk:disabled{opacity:.35;cursor:default}
+/* one page at a time on a phone */
+.one .bookstage{--bw:94vw;--bh:min(70svh,calc(var(--bw) * 1.5))}
+.one .book{grid-template-columns:1fr}
+.one .pg.left{display:none}
+.one .pg.right,.one .leaf-f{background:linear-gradient(90deg,#d9c79c 0,#f3e6c8 6%,#efe0bd 100%)}
+.one .leaf{left:0;width:100%}
+.one .leaf.fwd.go{transform:rotateY(-110deg)}
+.one .leaf.rev{transform-origin:left center;transform:rotateY(-110deg)}
+.one .leaf.rev.go{transform:rotateY(0)}
+.one .pg-in{inset:6% 8% 10% 8%}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}.curl{animation:none}}

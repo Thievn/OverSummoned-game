@@ -1,11 +1,25 @@
 [
  {
+  "v": "0.5.17",
+  "build": "1204b",
+  "date": "2026-12-04",
+  "title": "A darker look, and the story as a book",
+  "added": [
+   "The front page has a new night look, with pixel hero cards you can turn over.",
+   "The story is now a book. Turn the corner of the page to read on.",
+   "The whole site is darker, with more gold."
+  ],
+  "fixed": [
+   "The little white messages are now dark with a gold edge."
+  ]
+ },
+ {
   "v": "0.5.16",
   "build": "1204a",
   "date": "2026-12-04",
   "title": "A new look for the headings",
   "added": [
-    "Headings across the site and the game now use a new lettering style."
+   "Headings across the site and the game now use a new lettering style."
   ],
   "fixed": []
  },
@@ -15,11 +29,11 @@
   "date": "2026-12-03",
   "title": "Fewer pop-ups",
   "added": [
-    "Smudge's notes: crates, level-ups, finds and workshop jobs now go in a list under the bell instead of popping up over the screen. A gold dot on the bell means there is something new."
+   "Smudge's notes: crates, level-ups, finds and workshop jobs now go in a list under the bell instead of popping up over the screen. A gold dot on the bell means there is something new."
   ],
   "fixed": [
-    "Pop-ups now only show when you tap something, or when Smudge finds something absurd or unhinged.",
-    "Friend requests and gifts ring the bell instead of popping up as well."
+   "Pop-ups now only show when you tap something, or when Smudge finds something absurd or unhinged.",
+   "Friend requests and gifts ring the bell instead of popping up as well."
   ]
  },
  {

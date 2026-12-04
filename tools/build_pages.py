@@ -60,7 +60,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <!-- analytics:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080c1a">
+<meta name="theme-color" content="#07060f">
 <link rel="stylesheet" href="/css/os.css?v=1126v">
 {extra_css}</head>
 <body>

@@ -206,3 +206,24 @@ Dean asked to see everything live, with a backup first. Backup of the old `main`
 - `/raid-test` now has idle, hurt and death clips for all 50 heroes.
 - Not done: the game (`/play`) still uses the painted cards and scenes. Wiring pixel art in needs its own plan.
 - Lore draft 3 is still waiting on Dean's approval.
+
+## 4 Dec 2026 (later): dark pixel landing page, story book, darker theme (on the branch, not live)
+
+Built on branch `ccr-d1176aa0-3f4s5d`, build `1204b` (0.5.17). Waiting for Dean's OK before `main`.
+
+- **Landing page** (`index.html`, `css/land2.css`, `js/land.js`): night scene from Pixel Lab with embers,
+  flickering lights and the tear pulsing, gold Cinzel logo plaque, the earlier pixel Smudge test on the
+  rooftop, email sign-up unchanged (`js/wish.js`), five tiles, flipping pixel card row (Poppy's cards),
+  four steps, nine looping pixel places, raid clip, questions, closing sign-up. Art in `assets/v2/land/`.
+  The old DragonBones desk demo is off this page only; its files stay.
+- **Story book** (`story.html`, `css/book.css`, `js/book.js`): Part One of `docs/lore.md`, paged, with a
+  page-turn, a curled corner, swipe and arrow keys. Rebuild with `python3 tools/build_story.py` after
+  editing the lore. The lore text is still draft 3 and not approved. Appendices never go in.
+- **Theme:** darker colour tokens in `css/os.css`, gold brand and kickers, dark gold-edged toast.
+  `/play` is recoloured only, not redesigned.
+- **Raid test:** the quay stones now run to the bottom of the stage, so nothing shows under it when the
+  boss sinks.
+
+Open threads: Dean's OK to go live (backup first as `backup-pre-dark-pixel-2026-12-04`); the master pixel
+plan and its PDF (`docs/PLAN-PIXEL-MASTER.md`) are not written yet; top-quality pixel Smudge; the logo is
+font lettering, close to the reference but not the same; no news section (no news system); lore approval.
