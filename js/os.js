@@ -3,11 +3,13 @@ window.OS = (function () {
   const A = '/assets/v2/';
   const OS = { R: null, rig: null, voice: null, items: {}, heroes: {} };
 
-  OS.VER = '?v=1204c';   // bump when art or data changes, so browsers drop their cached copies
+  OS.VER = '?v=1204d';   // bump when art or data changes, so browsers drop their cached copies
   OS.load = async function () {
     const [R, rig, voice] = await Promise.all(['rules', 'rig', 'voice'].map(n => fetch('/data/' + n + '.json' + OS.VER).then(r => r.json())));
     OS.R = R; OS.rig = rig; OS.voice = voice; OS.items = R.items;
     R.heroes.forEach(h => OS.heroes[h.id] = h);
+    OS.faces = {};
+    try { const fr = await fetch('/data/card-faces.json' + OS.VER); if (fr.ok) OS.faces = await fr.json(); } catch (e) {}
     return OS;
   };
   OS.img = (kind, id) => A + kind + '/' + id + '.webp' + OS.VER;
@@ -180,44 +182,49 @@ window.OS = (function () {
     const out = {}; out[best] = 'good'; out[worst] = 'bad'; return out;
   };
 
+  const VAULT = {common:'set4-relicvault_1common.png', uncommon:'set4-relicvault_2uncommon.png', rare:'set4-relicvault_3rare.png', epic:'set4-relicvault_4epic.png', legendary:'set4-relicvault_5legendary.png', absurd:'set4-relicvault_6absurd.png', unhinged:'set4-relicvault_7unhinged.png'};
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   OS.card = function (h, opt) {
     opt = opt || {}; const owned = opt.owned !== false, R = OS.R, L = opt.load || {}, g = L.g || {}, own = L.own || [null, null, null];
-    const frame = owned ? (opt.frame !== undefined ? opt.frame : (OS.frameOf ? OS.frameOf(h.id) : null)) : null;
-    const c = OS.el('div', 'card r-' + h.rarity + (owned ? '' : ' locked') + (opt.mini ? ' mini' : '') + (opt.mini && opt.stats ? ' showstats' : '') + (frame ? ' framed fr-' + frame : ''));
+    const bought = owned ? (opt.frame !== undefined ? opt.frame : (OS.frameOf ? OS.frameOf(h.id) : null)) : null;
+    const c = OS.el('div', 'card r-' + h.rarity + (owned ? '' : ' locked') + (opt.mini ? ' mini' : '') + (opt.mini && opt.stats ? ' showstats' : '') + (bought ? ' framed fr-' + bought : ''));
     const stats = opt.stats || h.stats, base = opt.base || stats, power = L.power != null ? L.power : stats.attack + stats.defense + stats.health;
-    // What is this one actually good at? Each stat is measured against the middle of that stat across everyone,
-    // so the best of the five goes green and the weakest red, whatever their level or gear. A flat hero gets neither.
     const hi = opt.hi || (owned ? OS.spread(stats) : null);
     const col = id => id && OS.items[id] ? R.rarity_color[OS.items[id].rarity] : '';
-    const GS = R.slots.general, keys = GS.concat(['own0', 'own1', 'own2']), at = k => k.indexOf('own') === 0 ? own[+k[3]] : g[k];
-    const dots = keys.map((k, i) => (i === 5 ? '<u></u>' : '') + `<i class="${k === 'charm' ? 'o' : ''}" style="${at(k) ? 'background:' + col(at(k)) : ''}"></i>`).join('');
-    const lv = opt.level > 1 ? `<span class="lv">Lv ${opt.level}</span>` : '';
-    let front = `<div class="face front tcg">${frame ? '<i class="frm"></i>' : ''}
-      <div class="nbar"><span class="nm">${owned ? h.name : '???'}</span>${lv}</div>
-      <div class="win"><div class="bgi" style="background-image:url(/assets/v2/bg/${h.bg}.webp)"></div>
-        <div class="art"><img src="${OS.img('heroes', h.id)}" alt="${owned ? h.name + ', ' + h.species + ' ' + h.title : 'A hero not yet summoned'}"></div></div>
-      <div class="tline"><span>${owned ? h.species + ' · ' + h.title : 'Not yet summoned'}</span><b class="gem" title="${OS.cap(h.rarity)}"></b></div>
-      <div class="nums">${R.stats.map(k => `<div class="${hi && hi[k] || ''}"><b>${owned ? stats[k] : '?'}</b><span>${OS.statWord[k]}</span></div>`).join('')}</div>
-      <div class="foot"><span>Power <b>${owned ? power : '?'}</b></span><span class="dots">${dots}</span></div></div>`;
+    const face = (OS.faces && OS.faces[h.id]) || {};
+    const frameSrc = '/art/frames/relic-vault/' + (VAULT[h.rarity] || VAULT.common);
+    const sprite = face.gif
+      ? `<img class="sprite anim" src="${face.gif}" alt="">${face.still ? `<img class="sprite still" src="${face.still}" alt="">` : ''}`
+      : `<span class="nosprite">No pixel sprite yet</span>`;
+    const lv = opt.level > 1 ? `<span class="vlv">Lv ${opt.level}</span>` : '';
+    const statTile = (k, lab, v, title) => `<div class="${(hi && hi[k]) || ''}${k === 'crit' ? ' crit' : ''}"${title ? ` title="${esc(title)}"` : ''}><b>${v}</b><span>${lab}</span></div>`;
+    const nums = ['attack','defense','health','speed','luck'].map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?')).join('')
+      + statTile('crit', 'Crit', owned ? '—' : '?', 'No crit stat is stored on this card. Raids roll a crit from Luck.');
+    const meta = owned ? `${OS.cap(h.rarity)} · ${OS.cap(h.arch || '')} · ${h.species}` : 'Not yet summoned';
+    const abil = (!opt.mini && owned && face.name) ? `<div class="vabil"><b>${esc(face.name)}</b>${face.kind ? `<i>${esc(face.kind)}${face.keys ? ' · ' + esc(face.keys) : ''}</i>` : ''}${face.line ? `<p>${esc(face.line)}</p>` : ''}${face.lv7 ? `<p class="lv7">Lv 7 · ${esc(face.lv7)}</p>` : ''}</div>` : '';
+    let front = `<div class="face front vault">
+      <img class="vframe" src="${frameSrc}" alt="">
+      <div class="vwin">${sprite}</div>
+      <div class="vname"><span class="vnm">${owned ? esc(h.name) : '???'}</span>${lv}</div>
+      <div class="vbox"><div class="vmeta">${esc(meta)}</div><div class="vstats">${nums}</div>${abil}</div></div>`;
     let back = '';
     if (!opt.mini) {
-      const cell = (k, label, id, cls) => `<div class="gs ${cls || ''}${id ? ' has' : ''}${L.avail && L.avail[k] ? ' avail' : ''}" data-slot="${k}" style="${id ? '--q:' + col(id) : ''}"><u>${label}</u>${id ? `<img src="${OS.img('loot', OS.items[id].icon)}" alt="${OS.items[id].name}">` : ''}</div>`;
+      const cell = (k, label, id, cls) => `<div class="gs ${cls || ''}${id ? ' has' : ''}${L.avail && L.avail[k] ? ' avail' : ''}" data-slot="${k}" style="${id ? '--q:' + col(id) : ''}"><u>${esc(label)}</u>${id ? `<img src="${OS.img('loot', OS.items[id].icon)}" alt="${esc(OS.items[id].name)}">` : ''}</div>`;
       const charmOpen = L.charmOpen != null ? L.charmOpen : (opt.level || 1) >= R.slots.charm_level;
-      const left = ['weapon', 'head', 'body', 'feet'].map(k => cell(k, OS.cap(k), g[k])).join('');
-      const right = (charmOpen ? cell('charm', 'Charm', g.charm) : `<div class="gs lock" data-slot="charm"><u>Charm</u><em>Lv ${R.slots.charm_level}</em></div>`) +
-        h.gear.map((gid, i) => { const worn = own[i] === gid, have = worn || (L.has ? L.has(gid) : false);
-          return `<div class="gs own${worn ? ' has' : ''}${!worn && have ? ' avail' : ''}" data-slot="own${i}" style="${worn ? '--q:' + col(gid) : ''}"><u>${OS.shortName(OS.items[gid].name)}</u><img class="${worn ? '' : have ? 'ready' : 'sil'}" src="${OS.img('loot', OS.items[gid].icon)}" alt="${worn ? OS.items[gid].name : have ? OS.items[gid].name + ', in your armory' : 'Not found yet'}"></div>`; }).join('');
+      const found = ['weapon', 'head', 'body', 'feet'].map(k => cell(k, OS.cap(k), g[k])).join('')
+        + (charmOpen ? cell('charm', 'Charm', g.charm) : `<div class="gs lock" data-slot="charm"><u>Charm</u><em>Lv ${R.slots.charm_level}</em></div>`);
+      const sig = h.gear.map((gid, i) => { const it = OS.items[gid], worn = own[i] === gid, have = worn || (L.has ? L.has(gid) : false);
+        const label = it ? OS.cap(it.slot) : 'Gear';
+        return `<div class="gs own${worn ? ' has' : ''}${!worn && have ? ' avail' : ''}" data-slot="own${i}" style="${worn ? '--q:' + col(gid) : ''}"><u>${esc(label)}</u><img class="${worn ? '' : have ? 'ready' : 'sil'}" src="${OS.img('loot', it.icon)}" alt="${esc(worn ? it.name : have ? it.name + ', in your armory' : 'Not found yet')}"></div>`; }).join('');
       const st = R.gear_sets['set_' + h.id], k2 = st ? Object.keys(st.two)[0] : '';
-      const lines = L.lines || (st ? [`<s>${st.name} set · 2 worn: +${st.two[k2]} ${OS.statWord[k2]} · all 3: +${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}</s>`, `<s>${h.name.split(' ')[0]}’s kit · 2 worn: +${Math.round(R.kit.two * 100)}% all stats · all 3: +${Math.round(R.kit.three * 100)}%</s>`] : []);
-      const cp = L.copies ? `<span class="cl">Lv ${opt.level || 1} <i><b style="width:${Math.min(100, L.copies[0] / L.copies[1] * 100)}%"></b></i> ${L.copies[0]} / ${L.copies[1]} copies</span>` : `<span class="cl">Lv ${opt.level || 1}</span>`;
-      back = `<div class="face back tcg bk">${frame ? '<i class="frm"></i>' : ''}
-        <div class="nbar"><span class="nm">${h.name}</span><button class="ib" type="button" aria-label="About ${h.name}">i</button></div>
-        <div class="doll"><div class="bgi" style="background-image:url(/assets/v2/bg/${h.bg}.webp)"></div><div class="live"><img src="${OS.img('heroes', h.id)}" alt=""></div>
-          <div class="gcol l">${left}</div><div class="gcol r">${right}</div></div>
-        <div class="bon">${lines.slice(0, 3).join('<br>')}</div>
-        <div class="strip">${R.stats.map(k => `<span>${SW[k]}<b>${stats[k]}</b>${stats[k] > base[k] ? `<em>+${stats[k] - base[k]}</em>` : ''}</span>`).join('')}</div>
-        <div class="foot"><span>Power <b>${power}</b></span>${cp}</div>
-        <div class="story"><h4>${h.title} · ${h.era}</h4><p>${h.bio}</p>${h.fact ? `<h4>True fact</h4><p>${h.fact}</p>` : ''}<h4>Smudge says</h4><p>“${h.lines[1]}”</p></div></div>`;
+      const lines = L.lines || (st ? [`${st.name} set · 2 worn: +${st.two[k2]} ${OS.statWord[k2]} · all 3: +${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`, `${h.name.split(' ')[0]}’s kit · 2 worn: +${Math.round(R.kit.two * 100)}% all stats · all 3: +${Math.round(R.kit.three * 100)}%`] : []);
+      const cp = L.copies ? `Level ${opt.level || 1}. ${L.copies[0]} of ${L.copies[1]} copies toward the next level.` : `Level ${opt.level || 1}.`;
+      back = `<div class="face back vault">
+        <img class="vframe" src="${frameSrc}" alt="">
+        <div class="vwin era"><div class="bgi" style="background-image:url(/assets/v2/bg/${esc(h.bg)}.webp)"></div>${sprite}</div>
+        <div class="vname"><span class="vnm">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
+        <div class="vbox gear"><div class="vg-h">Signature</div><div class="vg-row">${sig}</div><div class="vg-h">Found gear</div><div class="vg-row five">${found}</div></div>
+        <div class="story"><h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(esc).join(' ')}</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
     }
     c.innerHTML = front + back;
     if (!opt.mini) {
@@ -228,14 +235,11 @@ window.OS = (function () {
         if (opt.onSlot) el.addEventListener('click', e => { e.stopPropagation(); opt.onSlot(k); });
       });
       c.querySelector('.ib').addEventListener('click', e => { e.stopPropagation(); const bk = c.querySelector('.back'); bk.classList.toggle('info'); e.currentTarget.textContent = bk.classList.contains('info') ? '×' : 'i'; });
-      // the hero stands idle on the back, but only once somebody is looking at it
-      const wake = () => { if (!opt.live || c._pup || !window.DBCanvas || !OS.rig['h_' + h.id]) return; const host = c.querySelector('.live'), e = OS.rig['h_' + h.id]; if (!host.clientHeight) return;
-        const sc = Math.min(host.clientHeight * 0.92 / e.size[1], host.clientWidth * 0.62 / e.size[0]); host.innerHTML = ''; c._pup = new DBCanvas.Puppet(host, h.id, sc, { hero: true, x: 0.5 - (e.size[0] / 2 - e.foot[0]) * sc / host.clientWidth, y: 0.995, ver: OS.VER }); };
-      c.wake = wake; c.sleep = () => { if (c._pup) { c._pup.destroy(); c._pup = null; } };
+      c.wake = () => {}; c.sleep = () => {};
       if (!opt.noflip && owned) c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; clearTimeout(c._ft);
         if (c.classList.contains('flip')) { c.classList.remove('flat'); void c.offsetWidth; c.classList.remove('flip'); }
-        else { c.classList.add('flip'); setTimeout(wake, 350); c._ft = setTimeout(() => c.classList.add('flat'), 720); } });
-      if (opt.back) { c.classList.add('flip', 'flat'); setTimeout(wake, 60); }
+        else { c.classList.add('flip'); c._ft = setTimeout(() => c.classList.add('flat'), 720); } });
+      if (opt.back) c.classList.add('flip', 'flat');
     }
     return c;
   };
