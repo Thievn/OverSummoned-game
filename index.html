@@ -44,8 +44,8 @@
 <link rel="preload" href="/assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/v2/land/scene.png" as="image">
-<link rel="stylesheet" href="/css/os.css?v=1204b">
-<link rel="stylesheet" href="/css/land2.css?v=1204b">
+<link rel="stylesheet" href="/css/os.css?v=1204c">
+<link rel="stylesheet" href="/css/land2.css?v=1204c">
 </head>
 <body class="land">
 <script>document.documentElement.classList.add('js-rv')</script>
@@ -73,7 +73,7 @@
     <canvas id="embers"></canvas>
   </div>
   <div class="lhero-in">
-    <div class="plaque"><h1 class="logo" data-t="OverSummoned"><span>OverSummoned</span></h1></div>
+    <div class="plaque"><h1 class="logo">OverSummoned</h1><img src="/assets/v2/land/logo.webp" width="1400" height="318" alt="OverSummoned"></div>
     <p class="ltag">Collect heroes from all the wrong centuries.</p>
     <p class="lsub">Smudge the otter keeps summoning the wrong people from history. Collect them as cards, send them to work while you are away, and fight bosses with your best team.</p>
     <form class="wish" data-where="hero" novalidate>
@@ -161,10 +161,10 @@
   <span>OverSummoned. Made by one human and one very patient otter.</span>
   <span><a href="/heroes">Heroes</a> · <a href="/places">Places</a> · <a href="/story">The story</a> · <a href="/desktop-pet">Desktop pet</a> · <a href="/roadmap">What's coming</a> · <a href="https://x.com/OverSummonedHQ" target="_blank" rel="noopener">@OverSummonedHQ on X</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
 </div></footer>
-<script src="/js/land.js?v=1204b"></script>
+<script src="/js/land.js?v=1204c"></script>
 <script src="/js/wish.js?v=1130a"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));</script>
-<script src="/js/sound.js?v=1204b"></script>
+<script src="/js/sound.js?v=1204c"></script>
 <script>(function () { var b = document.getElementById('music-btn'), on = false; if (!b || !window.OSSound) return;
   b.onclick = function () { on = !on; OSSound.unlock(); OSSound.config({ music: true }); OSSound.music(on ? 'home' : null); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Stop the music' : 'Play the music'); b.classList.toggle('on', on); }; })();</script>
 </body>

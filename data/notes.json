@@ -1,5 +1,16 @@
 [
  {
+  "v": "0.5.18",
+  "build": "1204c",
+  "date": "2026-12-04",
+  "title": "A new logo, and Smudge on the rooftop",
+  "added": [
+   "OverSummoned has a new gold logo on every page.",
+   "Smudge now stands on the rooftop on the front page, and he blinks."
+  ],
+  "fixed": []
+ },
+ {
   "v": "0.5.17",
   "build": "1204b",
   "date": "2026-12-04",

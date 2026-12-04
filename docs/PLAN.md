@@ -244,3 +244,12 @@ reads "Alerts and notes". Not fixable: the night scene is already at Pixel Lab's
   Next try: separate short clips for cast, wait and reel, from a side view, with C's head pixels pasted back per frame.
 - Pixel Lab spend for all Smudge work so far: 69 generations (side still added).
 - Still waiting on Dean: go live, lore draft 3, card size fix, Godot answer.
+
+### 4 Dec: live, and Dean's logo
+
+- Dean said go live. Backup of the old `main`: `backup-pre-dark-pixel-2026-12-04` in Thievn/oversummoned.
+- Dean sent the real logo (drawn gold lettering on a dark plaque). Source kept at
+  `art2/logo_oversummoned_dean_2026-12-04.png`; the site uses `assets/v2/land/logo.webp` and `logo_sm.webp`.
+  It replaces the Cinzel lettering on the landing page and in the top bar of every page (rule at the end of `css/os.css`).
+  Not yet replaced: the share picture `assets/og-share.jpg`, favicons, and the desktop pet.
+- Build 1204c, version 0.5.18.
