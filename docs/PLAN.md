@@ -240,7 +240,7 @@ reads "Alerts and notes". Not fixable: the night scene is already at Pixel Lab's
 - Dean approved candidate C ("C is beautiful"). C is the pixel Smudge to build on.
 - Made from C (raw material, in `art2/pixel/smudge/v2/`): arms-down standing pose, 8-frame idle with a blink,
   a rod-holding pose. The idle is on the landing page rooftop on the branch.
-- The first fishing test clip is not usable (he only holds the rod, then turns; face changes on the turn).
+- The first fishing test and its rod pose are scrapped (Dean: the rod goes through his shoulder).
   Next try: separate short clips for cast, wait and reel, from a side view, with C's head pixels pasted back per frame.
-- Pixel Lab spend for all Smudge work so far: 49 generations.
+- Pixel Lab spend for all Smudge work so far: 69 generations (side still added).
 - Still waiting on Dean: go live, lore draft 3, card size fix, Godot answer.

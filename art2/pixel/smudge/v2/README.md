@@ -22,3 +22,12 @@ All raw material, 200 by 200 frames, transparent.
 - `smudge_rod_200.png`: C holding a rod, same head pixels.
 - `smudge_rod_test_200_sheet.png` and `smudge_rod_test_preview.gif`: 16-frame test. Not a usable fishing clip: he holds
   the rod still for 11 frames, then turns and lifts it. No cast, no line, and the face changes when he turns.
+
+## 4 Dec: side view
+
+- `smudge_side_pro.png` (78 by 155, transparent): Pro converter from his real side drawing `art2/turn/smudge_side.png`.
+  Raw material, waiting on Dean. Flaws: he comes out about 8% shorter than C, so one of them must be scaled before
+  they share a scene; the side drawing has the satchel of scrolls, which the front view hides.
+- `compare_front_c_and_side.png`: C and the side view together.
+- Dean spotted that the rod goes through the shoulder in `smudge_rod_200.png`. That pose and the rod test clip are
+  scrapped. Fishing will be redone from the side view.
