@@ -1,7 +1,7 @@
 // OverSummoned app shell. Pages and code come from the network first (so updates show at once) and
 // fall back to the last copy when offline; pictures with a version in their link are kept.
-const V = 'os-1130a';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['/offline', '/css/os.css', '/assets/fonts/LilitaOne.ttf', '/assets/fonts/Nunito.ttf']).catch(() => { }))); });
+const V = 'os-1203a';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['/offline', '/css/os.css', '/assets/fonts/cinzel-latin-700-normal.woff2', '/assets/fonts/cinzel-latin-900-normal.woff2', '/assets/fonts/Nunito.ttf']).catch(() => { }))); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== V) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
