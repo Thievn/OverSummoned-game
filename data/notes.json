@@ -1,5 +1,15 @@
 [
  {
+  "v": "0.5.16",
+  "build": "1204a",
+  "date": "2026-12-04",
+  "title": "A new look for the headings",
+  "added": [
+    "Headings across the site and the game now use a new lettering style."
+  ],
+  "fixed": []
+ },
+ {
   "v": "0.5.15",
   "build": "1203a",
   "date": "2026-12-03",

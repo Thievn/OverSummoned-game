@@ -192,3 +192,17 @@ Dean is staying with OverSummoned and moving the whole game to pixel art. Smudge
 side-scrolling scenes, the Cinzel font comes over from Thievn's Den, and the story is rewritten
 around Chronoshade. First test of a pixel Smudge is in `art2/pixel/smudge/`. Full plan and open
 questions: `docs/PLAN-PIXEL.md`. Thievn's Den is parked.
+
+## 4 Dec 2026: everything new put live for Dean to look at
+
+Dean asked to see everything live, with a backup first. Backup of the old `main`:
+`backup-before-everything-2026-12-04` in Thievn/oversummoned. He may go back to it.
+
+- Merged into `main`: `game-assets-kit` (Poppy's 50-card pixel kit), `pixel-scenes`, `art-refs-circle-and-city`
+  and `cinzel-headings` (Cinzel is now the heading font site-wide).
+- `/new` shows or links everything new. `/lore` is the new story (draft 3, without the appendices, because
+  Appendix A is secrets). Both are noindex and not linked from public pages. Rebuild them with
+  `python3 tools/build_preview_pages.py` after `docs/lore.md` or the kit changes.
+- `/raid-test` now has idle, hurt and death clips for all 50 heroes.
+- Not done: the game (`/play`) still uses the painted cards and scenes. Wiring pixel art in needs its own plan.
+- Lore draft 3 is still waiting on Dean's approval.
