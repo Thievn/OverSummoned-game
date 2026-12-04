@@ -1,0 +1,10 @@
+{
+ "name": "gorm",
+ "effect": "slam_pillar",
+ "desc": "Immediate Area: a ground slam pillar",
+ "frames": 32,
+ "w": 216,
+ "h": 204,
+ "fps": 9,
+ "sheet_cols": 8
+}

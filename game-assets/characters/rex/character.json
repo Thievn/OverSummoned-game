@@ -1,0 +1,206 @@
+{
+  "id": "rex",
+  "name": "Rex Sizzle",
+  "title": "Voice of a Generation, He Says",
+  "species": "Afghan Hound",
+  "gender": "male",
+  "rarity": "uncommon",
+  "archetype": "support",
+  "traits": [
+    "Punk",
+    "Showbiz"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 5,
+    "defense": 30,
+    "health": 24
+  },
+  "power": 59,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Power Ballad",
+      "type": "Triggered",
+      "keywords": [
+        "Rally"
+      ],
+      "duel": "Rally 3 (Dog and Wolf). Your other Dog and Wolf cards this turn get +3.",
+      "raid": "Power Ballad. Allies get +5% to every roll for the first room.",
+      "farm": "Greatest Hits. Expeditions bring back 8% more gifts.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Back Catalog. Smudge earns 7% more ink.",
+        "l3": "Back Catalog. Smudge earns 11% more ink.",
+        "template": "Back Catalog. Smudge earns {7}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Encore Chorus",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Rex with another Dog or Wolf card, both get +2."
+    },
+    "awakened": {
+      "name": "Voice of a Generation",
+      "text": "Rally 6 (Dog and Wolf). Showbiz and Punk cards get +3 too."
+    }
+  },
+  "gear": [
+    {
+      "id": "rex_weapon",
+      "name": "Keytar of Destiny",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 6,
+        "speed": 2
+      }
+    },
+    {
+      "id": "rex_armor",
+      "name": "Leopard Spandex",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 3,
+        "health": 4
+      }
+    },
+    {
+      "id": "rex_trinket",
+      "name": "Industrial Hairspray",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 4,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Keytar of Destiny",
+      "id": "rex_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Rally gets +1."
+    },
+    {
+      "item": "Industrial Hairspray",
+      "id": "rex_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_vault_4",
+        "name": "Wax Seal (Somebody Else's)",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_4",
+        "name": "Lace Handkerchief",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_2",
+        "name": "Murano Glass Bead",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_1",
+        "name": "Carnival Confetti",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "A voice for a generation. Mostly his own, and mostly in the mirror.",
+  "backdrop": "stage",
+  "files": {
+    "cutout": "rex_cutout.png",
+    "card_front": "rex_card_front.png",
+    "card_back": "rex_card_back.png",
+    "card_back_anim": "rex_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/rex_raid_east.png",
+      "west": "raid/rex_raid_west.png",
+      "south": "raid/rex_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/rex_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/rex_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/rex_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/rex_vfx_sheet.png",
+      "gif": "vfx/rex_vfx.gif",
+      "meta": "vfx/rex_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Power Ballad: a pink music shockwave"
+    },
+    "idle_east_sheet": {
+      "file": "raid/rex_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/rex_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/rex_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "16923dd1-2000-4894-a720-b6323dc34eaf"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "16923dd1-2000-4894-a720-b6323dc34eaf"
+}

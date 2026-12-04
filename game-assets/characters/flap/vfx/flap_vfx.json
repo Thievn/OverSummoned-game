@@ -1,0 +1,10 @@
+{
+ "name": "flap",
+ "effect": "tracer_bolt",
+ "desc": "Rocket Pack: a jetpack streak",
+ "frames": 31,
+ "w": 246,
+ "h": 116,
+ "fps": 30,
+ "sheet_cols": 8
+}

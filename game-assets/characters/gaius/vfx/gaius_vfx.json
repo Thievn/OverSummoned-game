@@ -1,0 +1,10 @@
+{
+ "name": "gaius",
+ "effect": "shield_bubble",
+ "desc": "Shield Wall: a gold brace bubble",
+ "frames": 8,
+ "w": 96,
+ "h": 96,
+ "fps": 10,
+ "sheet_cols": 8
+}

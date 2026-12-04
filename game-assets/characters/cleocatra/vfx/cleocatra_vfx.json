@@ -1,0 +1,10 @@
+{
+ "name": "cleocatra",
+ "effect": "slam_pillar",
+ "desc": "Nine Lives: a gold sand pillar slamming down",
+ "frames": 32,
+ "w": 216,
+ "h": 204,
+ "fps": 9,
+ "sheet_cols": 8
+}

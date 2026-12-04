@@ -1,0 +1,10 @@
+{
+ "name": "joost",
+ "effect": "glint_scatter",
+ "desc": "All In: a gold glint burst",
+ "frames": 32,
+ "w": 168,
+ "h": 128,
+ "fps": 8,
+ "sheet_cols": 8
+}

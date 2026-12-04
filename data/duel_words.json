@@ -1,0 +1,123 @@
+{
+ "_note": "Rule (Dean, 27 Nov): anything that tells the player what to do or what something does is PLAIN English. Jokes are only for commentary (round results, big hits, win/lose) and rival lines.",
+ "calls": {
+  "attack": "Attack",
+  "defense": "Defense",
+  "health": "Health",
+  "speed": "Speed",
+  "luck": "Luck"
+ },
+ "level": [
+  "Easy",
+  "Normal",
+  "Careful"
+ ],
+ "level_text": [
+  "Plays cards without much thought.",
+  "Plays the best cards it can each turn.",
+  "Saves cards for the right turn and gives up rounds it cannot win."
+ ],
+ "round_start": [
+  "Round {n}. The three turns will use {calls}.",
+  "Round {n}: {calls}."
+ ],
+ "your_turn": [
+  "This turn uses {call}.",
+  "{call} this turn."
+ ],
+ "you_round": [
+  "Yours. Smudge stamps it before anyone argues.",
+  "That round goes in your column.",
+  "Round to you. {rival} is pretending not to mind."
+ ],
+ "them_round": [
+  "{rival} takes that one. Smudge writes it very small.",
+  "That round went the other way.",
+  "Round to {rival}. There are more rounds."
+ ],
+ "big": [
+  "{n} from {you} alone. Smudge underlined it.",
+  "{you} put up {n}. Somebody had a good breakfast.",
+  "{n}. {you} would like that noted, and it is."
+ ],
+ "sapped": [
+  "{you} has been got at.",
+  "Something happened to {you} on the way to the table.",
+  "{you} came out of that smaller than they went in."
+ ],
+ "pass": [
+  "You played nothing. Your energy is saved for next turn."
+ ],
+ "win": [
+  "Yours. Smudge closes the ledger on it.",
+  "Won. {rival} is asking for a recount and not getting one.",
+  "That is the duel. Smudge has already inked it."
+ ],
+ "lose": [
+  "{rival} wins this one.",
+  "That one goes to {rival}. Smudge has seen worse.",
+  "{rival} takes it. The deck is already reshuffled."
+ ],
+ "paid": "+{n} gold. You get paid for {max} repeat wins a day.",
+ "unpaid": "No gold this time. You have used up today's paid wins.",
+ "first": "First win against {rival} on {level}: {n} gold.",
+ "cant_energy": "Not enough energy to play {you}.",
+ "cant_three": "You can play up to 3 cards a turn.",
+ "cant_lock": "{you} is locked and cannot be played this turn.",
+ "stand_you": "You sat out the rest of this round. You get 3 extra energy next round.",
+ "stand_them": "{rival} is sitting out the rest of this round.",
+ "stand_banner": "{rival} sat out",
+ "captain_you": "Captain's Call is on. Play {you} this turn to get the bonus points.",
+ "captain_them": "{rival} used Captain's Call on {you}.",
+ "captain_banner": "Captain: {you}",
+ "sum_idle": "Tap a card to play it. This turn uses {call}.",
+ "sum_down": "You are sitting out this round. +{n} energy next round.",
+ "swap_title": "Swap up to {n} cards",
+ "swap_text": "Tap any cards you do not want. You will draw new ones, and the old ones go back into your deck.",
+ "swap_keep": "Keep all",
+ "swap_go": "Swap {n}",
+ "lesson": [
+  "This is your energy. Cards cost energy to play. You get 7 more every turn, and any energy you do not use is saved for later.",
+  "Each turn uses one stat. This turn it is the one shown here. Cards only score points from that stat.",
+  "Tap a card to play it. The number in the top right is the points it scores this turn. The blue number is its energy cost.",
+  "Now press Ready. Both players show their cards at the same time.",
+  "Smudge's sign shows how far ahead the leader is. A round is 3 turns. Win 3 rounds to win the duel."
+ ],
+ "rival_win": {
+  "tiber": "Something in the river laughs. It goes on for a while.",
+  "tony": "“No hard feelings. We will be keeping the table.”",
+  "brenda": "“I will be putting this in the minutes.”",
+  "vanguard": "They did not even break formation.",
+  "gary": "He circles the table once, slowly, to make the point.",
+  "nephew": "“Uncle will hear of this. He will be so pleased.”",
+  "well": "The well makes a satisfied sound.",
+  "antlers": "The ice creaks. It sounds like an opinion."
+ },
+ "rival_lose": {
+  "tiber": "A long bubble rises from the Tiber and pops, sourly.",
+  "tony": "“The boys would like a rematch. The boys insist.”",
+  "brenda": "“Fine. But somebody is restocking the staples.”",
+  "vanguard": "They retreat in good order and will deny it.",
+  "gary": "Gary leaves between the flags, which he never does.",
+  "nephew": "“I let you win. Ask anyone. Do not ask anyone.”",
+  "well": "Something goes back down, slowly, muttering.",
+  "antlers": "The antlers sink out of sight. The ice says nothing."
+ },
+ "fx": {
+  "boost": "Boost",
+  "ramp": "Ramp",
+  "rally": "Rally",
+  "lift": "Lift",
+  "mend": "Mend",
+  "guard": "Guard",
+  "sap": "Sap",
+  "burn": "Burn",
+  "lock": "Lock",
+  "spark": "Spark",
+  "tax": "Tax",
+  "twist": "Twist",
+  "peek": "Peek",
+  "gamble": "Lucky",
+  "top": "Back on top"
+ }
+}

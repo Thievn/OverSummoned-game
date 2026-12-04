@@ -1,0 +1,204 @@
+{
+  "id": "vesper",
+  "name": "Vesper Nightshade",
+  "title": "Queen of the Batcave",
+  "species": "Bat",
+  "gender": "female",
+  "rarity": "epic",
+  "archetype": "mystic",
+  "traits": [
+    "Night",
+    "Punk"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 30,
+    "defense": 11,
+    "health": 16,
+    "speed": 35
+  },
+  "power": 92,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "B",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Not on the List",
+      "type": "Triggered",
+      "keywords": [
+        "Sap"
+      ],
+      "duel": "Sap 5. The other player's best card this turn loses 5 points.",
+      "raid": "Echolocation. Scout the room before you act: you see which stat each room choice uses before picking.",
+      "farm": "Night Flight. Night expeditions return 10% sooner.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Wingbeats. Smudge works 8% faster.",
+        "l3": "Wingbeats. Smudge works 12% faster.",
+        "template": "Wingbeats. Smudge works {8}% faster."
+      }
+    },
+    "level7": {
+      "name": "Wall of Sound",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Vesper with another Punk, Sap hits for 3 more."
+    },
+    "awakened": {
+      "name": "Queen of the Batcave",
+      "text": "Sap 10. Peek: you see the other player's whole hand."
+    }
+  },
+  "gear": [
+    {
+      "id": "vesper_trinket",
+      "name": "Ankh of Eternal Sighing",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "speed": 7,
+        "luck": 15
+      }
+    },
+    {
+      "id": "vesper_weapon",
+      "name": "Crimping Iron of Doom",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 12,
+        "speed": 5,
+        "luck": 4
+      }
+    },
+    {
+      "id": "vesper_armor",
+      "name": "Fishnets (Third Pair Today)",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 8,
+        "health": 11,
+        "speed": 3
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Ankh of Eternal Sighing",
+      "id": "vesper_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Sap gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "speakeasy",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "easy_bills",
+        "name": "Banded Bills",
+        "rarity": "common"
+      },
+      {
+        "id": "j_speakeasy_4",
+        "name": "Empty Hip Flask",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_envelope",
+        "name": "Sealed Envelope",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_ring",
+        "name": "Diamond Ring",
+        "rarity": "epic"
+      }
+    ]
+  },
+  "flavor": "If you are not on the list, you are not getting in. If you are on it, tonight is yours.",
+  "backdrop": "gothclub",
+  "files": {
+    "cutout": "vesper_cutout.png",
+    "card_front": "vesper_card_front.png",
+    "card_back": "vesper_card_back.png",
+    "card_back_anim": "vesper_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/vesper_raid_east.png",
+      "west": "raid/vesper_raid_west.png",
+      "south": "raid/vesper_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/vesper_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/vesper_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/vesper_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/vesper_vfx_sheet.png",
+      "gif": "vfx/vesper_vfx.gif",
+      "meta": "vfx/vesper_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Echolocation: a purple sonar ring"
+    },
+    "idle_east_sheet": {
+      "file": "raid/vesper_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/vesper_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/vesper_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 92,
+      "frame_h": 92,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "0061c0ee-8a5a-4e47-bec2-46da41d1f42e"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "0061c0ee-8a5a-4e47-bec2-46da41d1f42e"
+}

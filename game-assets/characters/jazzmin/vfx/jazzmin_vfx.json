@@ -1,0 +1,10 @@
+{
+ "name": "jazzmin",
+ "effect": "aura",
+ "desc": "Cardio: a hot-pink speed aura flaring up",
+ "frames": 8,
+ "w": 96,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}

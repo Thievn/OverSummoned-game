@@ -9,3 +9,7 @@ CHANGELOG.md
 !js/**
 .git
 docs
+desktop
+desktop-fable
+art2
+rules/*.py

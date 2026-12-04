@@ -1,0 +1,209 @@
+{
+  "id": "florida",
+  "name": "Florida Man",
+  "title": "Local Legend",
+  "species": "Alligator",
+  "gender": "male",
+  "rarity": "absurd",
+  "archetype": "bruiser",
+  "traits": [
+    "Florida",
+    "Swamp"
+  ],
+  "energy_cost": 7,
+  "stats": {
+    "attack": 41,
+    "defense": 24,
+    "health": 45,
+    "speed": 14
+  },
+  "power": 124,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "S",
+    "raid": "B",
+    "farm": "B",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Hold My Drink",
+      "type": "Triggered",
+      "keywords": [
+        "Swagger"
+      ],
+      "duel": "Swagger 10. +10 points if you are winning the round when you play it.",
+      "raid": "Wild Card. At the start of each room, a random wild thing happens. It is usually good. Breach 10% on a good one.",
+      "farm": "Found Something. Expeditions return one extra random item, which may be junk, and sometimes is treasure.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Weird Finds. 6% chance of a second item, and one in ten of those is a surprise.",
+        "l3": "Weird Finds. 9% chance of a second item, and one in ten of those is a surprise.",
+        "template": "Weird Finds. {6}% chance of a second item, and one in ten of those is a surprise."
+      }
+    },
+    "level7": {
+      "name": "Hold My Other Drink",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Swagger doubles this turn. If you were not ahead, it still gets half."
+    },
+    "awakened": {
+      "name": "The Legend of Florida",
+      "text": "Swagger 20. If it fires, your next card this turn costs 0 energy."
+    }
+  },
+  "gear": [
+    {
+      "id": "florida_weapon",
+      "name": "Gas Station Machete",
+      "slot": "weapon",
+      "rarity": "absurd",
+      "stats": {
+        "attack": 30,
+        "speed": 15
+      }
+    },
+    {
+      "id": "florida_armor",
+      "name": "Jorts of Power",
+      "slot": "armor",
+      "rarity": "absurd",
+      "stats": {
+        "defense": 25,
+        "health": 20
+      }
+    },
+    {
+      "id": "florida_trinket",
+      "name": "Lucky Scratch-Off",
+      "slot": "trinket",
+      "rarity": "absurd",
+      "stats": {
+        "defense": 5,
+        "speed": 15,
+        "luck": 25
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Jorts of Power",
+      "id": "florida_armor",
+      "slot": "armor",
+      "effect": "Armor. Swagger gets +2."
+    },
+    {
+      "item": "Lucky Scratch-Off",
+      "id": "florida_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Luck on Florida Man."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "bondi",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_bondi_7",
+        "name": "Message in a Bottle (It Is a Bill)",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_bondi_5",
+        "name": "Sunscreen Lid",
+        "rarity": "common"
+      },
+      {
+        "id": "bondi_5",
+        "name": "Shark Tooth Necklace",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "bondi_3",
+        "name": "Soggy Sausage Roll",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Hold my drink. No, really. Hold it. Watch this.",
+  "backdrop": "beach",
+  "files": {
+    "cutout": "florida_cutout.png",
+    "card_front": "florida_card_front.png",
+    "card_back": "florida_card_back.png",
+    "card_back_anim": "florida_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/florida_raid_east.png",
+      "west": "raid/florida_raid_west.png",
+      "south": "raid/florida_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/florida_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/florida_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/florida_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/florida_vfx_sheet.png",
+      "gif": "vfx/florida_vfx.gif",
+      "meta": "vfx/florida_vfx.json",
+      "frames": 26,
+      "fps": 16,
+      "frame_w": 240,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "gator_throw",
+      "what": "Wild Card: throws a live gator that lands with a splash burst"
+    },
+    "idle_east_sheet": {
+      "file": "raid/florida_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/florida_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/florida_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "d30323bc-751f-45c4-b697-fa6040b87569"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "d30323bc-751f-45c4-b697-fa6040b87569"
+}

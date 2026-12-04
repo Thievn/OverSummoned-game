@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pixel raid test | OverSummoned</title>
+<style>
+@font-face{font-family:"Lilita One";src:url(/assets/fonts/LilitaOne.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#0d0f1e;color:#e8ecff;font:500 15px/1.45 Nunito,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:10px 10px 40px}
+h1{font:400 1.35rem "Lilita One",sans-serif;margin:.3rem 0 .1rem;color:#fff}
+.note{color:#9aa4c7;font-size:.86rem;margin:0 0 .6rem}
+[hidden]{display:none!important}
+.stage{position:relative;width:100%;aspect-ratio:480/280;background:#05060d;border:2px solid #252a44;border-radius:8px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{image-rendering:auto;pointer-events:none}
+.bar{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+button{font:700 .9rem Nunito,sans-serif;color:#fff;background:#2b3157;border:1px solid #454d80;border-radius:8px;padding:.5rem .8rem;cursor:pointer;min-height:40px}
+button:hover{background:#353c6b}button:disabled{opacity:.4;cursor:default}
+button.go{background:#17a08f;border-color:#35d6c2;font-size:1rem}
+button.on{background:#5a4bd1;border-color:#8f83ff}
+.pot{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.pot small{font-weight:600;color:#c9d0f0;font-size:.72rem}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin:.5rem 0}
+.choices button{background:#3a2f12;border-color:#c79a36;text-align:left}.choices button span{display:block;font-weight:600;color:#ffd98a;font-size:.8rem}
+.log{background:#12152a;border:1px solid #252a44;border-radius:8px;height:230px;overflow-y:auto;padding:.5rem .6rem;font-size:.92rem;scroll-behavior:smooth}
+.log p{margin:.3rem 0;display:flex;gap:.5rem;align-items:flex-start;padding:.3rem .5rem;border-radius:8px;border-left:3px solid transparent;animation:in .28s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.log p{animation:none}}
+.log p>span{flex:1;min-width:0}
+.log .face{flex:0 0 30px;width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#0b0d1c;border:2px solid #3a4168;image-rendering:auto}
+.log .face.bossf{border-radius:8px;border-color:#2aa79a;image-rendering:pixelated;object-position:50% 50%}
+.log .tag{justify-content:center;color:#9aa3cf;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;margin:.6rem 0 .2rem;padding:0}
+.log .tag>span{flex:0 0 auto;display:flex;align-items:center;gap:.6rem}.log .tag>span:before,.log .tag>span:after{content:"";width:46px;height:1px;background:#353c63}
+.log .scene{color:#e8dcc0;font-style:italic;background:#1c1a24;border-left-color:#8a7445}.log .mut{color:#7f89b3;padding-top:0;padding-bottom:0}
+.log .you{color:#ffd98a;background:#2a2412;border-left-color:#c79a36}.log .good{color:#8ff0ad;background:#12261d;border-left-color:#3fbf78}.log .bad{color:#ffb0a8;background:#2a1618;border-left-color:#d0554a}
+.log .hit{color:#e9ecff}.log .crit{color:#fff;background:#2b2410;border-left-color:#ffd24a}
+.log .foe,.log .boss{color:#bfeee8;background:#0f2429;border-left-color:#2aa79a}.log .warn{color:#ffd1cc;background:#3a1418;border-left-color:#ff6b6b;font-weight:800}
+.log .ability{color:#e4dcff;background:#1d1a36;border-left-color:#9b87f5}
+.log b.h{font-weight:800}.log .chip{display:inline-block;font-weight:900;border-radius:6px;padding:0 .35rem;margin:0 .05rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.log .chip.d{background:#2c3357;color:#fff}.log .chip.c{background:#ffd24a;color:#2b1d00}.log .chip.t{background:#5a1f24;color:#ffb0a8}
+.log .move{display:inline-block;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;background:#9b87f5;color:#140f2e;border-radius:5px;padding:0 .35rem;margin-right:.4rem;vertical-align:1px}
+.log .crit{color:#ffd24a;font-weight:800}.log .foe{color:#ffaba3}.log .ability{color:#b9a6ff;font-weight:700}.log .warn{color:#ff6b6b;font-weight:800}.log .boss{color:#7ff5e6;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:.5rem 0}
+.hero{position:relative;background:#171b33;border:2px solid #2b3157;border-radius:8px;padding:.3rem .3rem .4rem;text-align:center;cursor:pointer;font-size:.78rem}
+.hero img{width:100%;height:72px;object-fit:contain;image-rendering:pixelated}
+.hero b{display:block;color:#fff;font-size:.8rem;line-height:1.1}.hero i{display:block;font-style:normal;color:#b9a6ff;font-size:.7rem}.hero em{display:block;font-style:normal;color:#8f99c2;font-size:.66rem}
+.hero.in{border-color:#35d6c2;background:#12302f}.hero .n{position:absolute;top:3px;left:5px;background:#35d6c2;color:#04201d;font-weight:900;border-radius:50%;width:19px;height:19px;line-height:19px;font-size:.72rem;display:none}
+.hero.in .n{display:block}
+.setup h2{font:400 1.05rem "Lilita One",sans-serif;margin:.8rem 0 .2rem}
+.seed{color:#7f89b3;font-size:.8rem;margin-left:auto}
+@media(max-width:560px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.hero em{display:none}.hero img{height:52px}.log{height:210px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pixel raid test: the Roman Dock</h1>
+  <p class="note">Test build. Not part of the live game. Nothing here saves, costs tickets or pays out.</p>
+  <div class="stage" id="stagebox" hidden><canvas id="cv"></canvas><canvas id="hud"></canvas></div>
+  <div class="bar" id="controls" hidden>
+    <button id="p-heal" class="pot">Healing Draught<small>heals everyone standing</small></button>
+    <button id="p-shield" class="pot">Ironskin Draught<small>next 3 hits land half as hard</small></button>
+    <button id="p-fury" class="pot">Fury Draught<small>next 3 blows hit harder</small></button>
+    <button id="spd">Speed 1x</button><button id="calm">Less motion: off</button><button id="snd">Sound: on</button>
+    <span class="seed" id="seed"></span>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="log" id="log" aria-live="polite" hidden></div>
+  <div class="bar" id="after" hidden><button class="go" id="again">Same raid again</button><button id="new">New raid, same team</button><button id="team">Change team</button></div>
+  <div class="setup" id="setup">
+    <h2>Pick five. The order you tap is the order they stand: first is at the front and takes the most hits.</h2>
+    <p class="sub">Every card now has idle, hurt and death animations. The first ten also have their raid ability. The rest fight with a plain attack until their ability is added.</p>
+    <div class="bar"><button class="go" id="start" disabled>Start the raid</button><button id="suggest">Pick a good five for me</button></div>
+    <div class="pick" id="pick"></div>
+  </div>
+</div>
+<script src="/js/sound.js"></script>
+<script src="/js/raidsim.js"></script>
+<script src="/js/raidtext.js"></script>
+<script src="/js/raidstage.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const VER = '?v=rt6', $ = id => document.getElementById(id), base = '/assets/v2/pixel/raid/';
+  // The dock boss. Rules and numbers live here for the test; they move into data/rules.json when the raid is wired in.
+  const BOSS = { id: 'ninth', name: 'The Drowned Ninth', sub: 'A lost legion and its ship, now one thing', hp: 900, attack: 78, defense: 10, weak: 'speed', resist: null,
+    phase2: { at: 0.4, attack: 1.25 }, big: { id: 'ram', power: 1.3, every: 4 }, moves: { rake: { power: 1 }, volley: { power: 0.65 } } };
+  const ROOM_IDS = ['nets', 'neptune', 'garum'];
+  const M = await fetch(base + 'manifest.json' + VER).then(r => r.json());
+  const rar = {}; Object.values(M.heroes).forEach(h => { rar[h.id] = h.rarity; });
+  const raids = await fetch('/data/raids.json' + VER).then(r => r.json());
+  const ROOMS = ROOM_IDS.map(id => raids.bosses.tiber.rooms.find(r => r.id === id));
+  let team = [], seed = 0, stage = null, raid = null, running = false, soundOn = true, speed = 1, calm = false;
+
+  // ---- team picker
+  const pick = $('pick');
+  Object.values(M.heroes).forEach(h => {
+    const d = document.createElement('div'); d.className = 'hero'; d.dataset.id = h.id;
+    const s = h.stats, st = ['attack', 'defense', 'health', 'speed', 'luck'].filter(k => s[k]).map(k => k.slice(0, 3).toUpperCase() + ' ' + s[k]).join(' · ');
+    d.innerHTML = `<span class="n"></span><img src="${base + h.cutout + VER}" alt=""><b>${h.name}</b><i>${h.full ? h.move : 'ability soon'}</i><em>${st}</em>`; d.title = h.move_text;
+    d.onclick = () => { const i = team.indexOf(h.id); if (i >= 0) team.splice(i, 1); else if (team.length < 5) team.push(h.id); drawPick(); };
+    pick.appendChild(d);
+  });
+  function drawPick() { [...pick.children].forEach(d => { const i = team.indexOf(d.dataset.id); d.classList.toggle('in', i >= 0); d.querySelector('.n').textContent = i + 1; }); $('start').disabled = team.length !== 5; }
+  $('suggest').onclick = () => { team = ['kevin', 'blackbear', 'brokk', 'roxy', 'cleocatra']; drawPick(); };
+
+  // ---- the run
+  const log = $('log');
+  const RARC = { common: '#c8cedb', uncommon: '#6fe09a', rare: '#6db3ff', epic: '#cf9bff', legendary: '#ffc266', absurd: '#ff86b0', unhinged: '#6ff7e4' };
+  // one log line: a face for whoever it is about, names in their rarity colour, numbers as chips
+  function say(l) {
+    const p = document.createElement('p'), body = document.createElement('span'); p.className = l.cls || '';
+    if (l.who) { const f = document.createElement('img'); f.alt = ''; f.className = 'face' + (l.who === 'boss' ? ' bossf' : ''); f.src = l.who === 'boss' ? '/assets/v2/pixel/raid/boss/ninth_face.png' + VER : '/assets/v2/pixel/raid/heroes/' + l.who + '/cutout.png' + VER;
+      if (l.who !== 'boss' && rar[l.who]) f.style.borderColor = RARC[rar[l.who]]; p.appendChild(f); }
+    if (l.move) { const m = document.createElement('span'); m.className = 'move'; m.textContent = l.move; body.appendChild(m); }
+    let i = 0; const re = /<<(\w):([^>|]*)(?:\|([^>]*))?>>/g; let m;
+    while ((m = re.exec(l.text))) { if (m.index > i) body.appendChild(document.createTextNode(l.text.slice(i, m.index))); i = re.lastIndex;
+      if (m[1] === 'h') { const b = document.createElement('b'); b.className = 'h'; b.textContent = m[3]; b.style.color = RARC[rar[m[2]]] || '#fff'; body.appendChild(b); }
+      else { const c = document.createElement('span'); c.className = 'chip ' + m[1]; c.textContent = (m[1] === 't' ? '-' : '') + m[2]; body.appendChild(c); } }
+    if (i < l.text.length) body.appendChild(document.createTextNode(l.text.slice(i)));
+    p.appendChild(body); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+  function potButtons() { ['heal', 'shield', 'fury'].forEach(id => { const b = $('p-' + id); b.disabled = !raid || !(raid.state.potions[id] > 0) || !running || !bossUp; }); }
+  let bossUp = false;
+  async function run(newSeed) {
+    if (stage) stage.stop(); seed = newSeed; running = true; bossUp = false;
+    $('setup').hidden = true; $('stagebox').hidden = false; $('after').hidden = true; $('controls').hidden = false; log.hidden = false; log.innerHTML = ''; $('choices').innerHTML = ''; $('seed').textContent = 'Raid number ' + seed;
+    stage = await RaidStage.create($('cv'), $('hud'), { base, ver: VER, team, rooms: ROOM_IDS, bossName: BOSS.name, bossSub: BOSS.sub,
+      onSound: (n, o) => { if (soundOn && window.OSSound) OSSound.play(n, o); } });
+    stage.speed = speed; stage.calm = calm;
+    raid = RaidSim.create({ team: team.map(id => M.heroes[id]), boss: BOSS, rooms: ROOMS, seed, potions: { heal: 1, shield: 1, fury: 1 } });
+    const names = {}; team.forEach(id => { const w = M.heroes[id].name.split(' '); names[id] = ['Captain', 'Pixel', 'Doctor', 'General', 'Frau', 'Will'].includes(w[0]) && w[1] ? w[1] : w[0]; }); names.florida = 'Florida Man'; names.madjack = 'Mad Jack'; names.raccoonthief = 'the Master Thief';
+    const text = RaidText.create(seed, names, BOSS.id), mine = stage; let room = null;
+    if (soundOn && window.OSSound) OSSound.music && OSSound.music('b_ancient');
+    for (;;) {
+      const step = raid.next();
+      for (const e of step.events) {
+        if (mine !== stage) return;
+        if (e.t === 'room') room = ROOMS[e.i];
+        if (e.t === 'boss_enter') { bossUp = true; }
+        potButtons();
+        // the walk plays first and the words come when they arrive; everything else speaks as it happens
+        if (e.t === 'walk' || e.t === 'start') { text.lines(e, { room }).forEach(say); await stage.play(e); }
+        else { const pl = stage.play(e); text.lines(e, { room }).forEach(say); await pl; }
+        if (e.t === 'room') await choose(e);
+      }
+      potButtons();
+      if (step.wait === 'done') break;
+    }
+    running = false; potButtons(); $('after').hidden = false;
+  }
+  function choose(e) { return new Promise(ok => { const box = $('choices'); box.innerHTML = '';
+    e.choices.forEach(c => { const b = document.createElement('button'); b.innerHTML = `${c.label}<span>${c.stat[0].toUpperCase() + c.stat.slice(1)} · ${c.pct}% chance</span>`; b.onclick = () => { box.innerHTML = ''; raid.choose(c.k); ok(); }; box.appendChild(b); }); }); }
+
+  ['heal', 'shield', 'fury'].forEach(id => $('p-' + id).onclick = () => { if (raid && raid.drink(id)) { $('p-' + id).disabled = true; } });
+  $('spd').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; $('spd').textContent = 'Speed ' + speed + 'x'; $('spd').classList.toggle('on', speed > 1); if (stage) stage.speed = speed; };
+  $('calm').onclick = () => { calm = !calm; $('calm').textContent = 'Less motion: ' + (calm ? 'on' : 'off'); $('calm').classList.toggle('on', calm); if (stage) stage.calm = calm; };
+  $('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); if (window.OSSound && OSSound.music) OSSound.music(soundOn ? 'b_ancient' : null); };
+  const fresh = () => Math.floor(Math.random() * 900000) + 100000;   // picks which raid to play; the raid itself never uses Math.random
+  $('start').onclick = () => run(fresh()); $('again').onclick = () => run(seed); $('new').onclick = () => run(fresh());
+  $('team').onclick = () => { if (stage) stage.stop(); $('setup').hidden = false; $('stagebox').hidden = true; $('controls').hidden = true; log.hidden = true; $('choices').innerHTML = ''; $('after').hidden = true; };
+  const q = new URLSearchParams(location.search);
+  if (q.get('team')) { team = q.get('team').split(',').filter(id => M.heroes[id]).slice(0, 5); drawPick(); }
+  if (q.get('speed')) { speed = +q.get('speed') || 1; $('spd').textContent = 'Speed ' + speed + 'x'; }
+  window.__raid = { run, auto: q.get('auto'), get raid() { return raid; }, get running() { return running; } };
+  if (q.get('seed') && team.length === 5) run(+q.get('seed'));
+})();
+</script>
+</body>
+</html>

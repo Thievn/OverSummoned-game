@@ -1,0 +1,10 @@
+{
+ "name": "florida",
+ "effect": "gator_throw",
+ "desc": "Wild Card: throws a live gator that lands with a splash burst",
+ "frames": 26,
+ "w": 240,
+ "h": 112,
+ "fps": 16,
+ "sheet_cols": 8
+}
