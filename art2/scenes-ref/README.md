@@ -16,9 +16,7 @@ Hood up, teal cloak in the wind, brass clasp, belt, ragged skirt, tail hanging o
 The city is unchanged from the original.
 
 Flaws:
-- **It is pixel art.** The original picture is pixel art, so Smudge came out pixel art too.
-  OverSummoned's look is painted, not pixel. To use this world, it needs repainting in the
-  game's painted style (or Dean decides the world pictures can be pixel).
+- **It is pixel art,** which fits: the game is pixel art (Dean, 3 Dec 2026).
 - He is small in the frame and a little slimmer than his drawings.
 - ChronoShade is now OverSummoned's world (Dean, 3 Dec 2026). Thievn's Den is dropped, so the
   name carries over as is.

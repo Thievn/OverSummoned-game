@@ -45,8 +45,7 @@ All files have transparent backgrounds.
   are not identical between the teal sheet and the colour sheet. Pick one and repeat it.
 - The rarity colours were drawn as a separate picture from the teal states. The shape is the
   same design but not pixel-for-pixel the same circle.
-- These are smooth painted glows. Pixel Lab will make it pixel art; for OverSummoned's
-  painted look, the glow may be better done as real light in the game than baked into pixels.
+- These are smooth glows. Pixel Lab will make it pixel art, which fits: the game is pixel art.
 - **The circle in the current landing scene has a star in it.** It breaks the no-star rule
   and should be replaced by this design when the scene is redone.
 

@@ -22,4 +22,4 @@ Flaws (fix these when building the real page):
 - Smudge is redrawn by AI and has drifted from his turnarounds. The real page must use his real art.
 - Made-up text to remove: "© 2025 ChronoShade Studios", the ChronoShade Studios logo, links to
   Discord, YouTube and Reddit (only X exists), "real-time duels", "24/7".
-- It is pixel art, and the game's art is painted. The style question is still open in `docs/PLAN.md`.
+- It is pixel art, which fits: the game is pixel art (Dean, 3 Dec 2026).

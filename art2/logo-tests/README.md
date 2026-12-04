@@ -11,8 +11,7 @@ The name is written **OverSummoned**: one word, capital O and capital S.
   very close to **Cinzel**, which is already on the `cinzel-headings` branch as the site's heading font.
 
 Flaws:
-- Both are pixel art. The site's logo would need a clean version (lettering in a font file, or a
-  painted logo), not a crop of these.
+- Both are pixel art, which fits the game. The chosen logo is `oversummoned-logo-plaque-no-star.png`.
 - The cloaked figure is the old Thievn's Den thief, not Smudge. The posters are lettering tests
   only. `art2/scenes-ref/` has Smudge in the same city.
 - "Coming soon" is the old poster's wording. OverSummoned is a closed beta.

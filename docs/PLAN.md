@@ -48,6 +48,12 @@ Detail: `docs/direction-cards.md`, `docs/card-system.md`, `docs/economy-loot.md`
   `css/duel.css` lines 39 and 110 use `.72`. **Not shipped. Waiting on Dean's OK.**
 - **Foil:** a rainbow edge with a slight shimmer and no sheen when the mouse moves over it. The first demo
   was rejected because it looked nothing like Grok's card. Notes are in `docs/ideas/foil-texture-and-scenario.md`.
+- **New logo (Dean, 3 Dec 2026): the gold OverSummoned plaque** (`art2/logo-tests/oversummoned-logo-plaque-no-star.png`,
+  served as `assets/v2/site/logo-oversummoned.webp`). It is now the header logo on every page, done in
+  `css/os.css` on branch `cinzel-headings` together with the Cinzel font. Not live yet: waits on Dean's OK,
+  then back up `main` and merge. The name is always written OverSummoned: one word, capital O and S.
+- **The game is pixel art (Dean, 3 Dec 2026).** Pixel-art world scenes, logos and mockups fit the game,
+  so ChronoShade pictures do not need repainting.
 - **New summoning circle replaces the star one (Dean, 3 Dec 2026).** The circle painted into the
   landing scene (`assets/v2/scenes/archive.webp`, and anywhere else a star circle appears) breaks the
   no-star rule. Use the new design in `art2/circle/` instead: rune ring, thin inner ring, four
@@ -183,4 +189,4 @@ Rule: generate the garment, cut **only the garment**, and lay it on the one stan
    `cinzel-headings`)?
 9. Merge the `art-refs-circle-and-city` branch (art references and plan notes only, nothing visible on
    the site) so every chat sees them on `main`?
-8. ChronoShade pictures: repaint in the painted style, or allow pixel art for world scenes?
+8. ~~ChronoShade pictures: repaint or pixel art?~~ Settled 3 Dec: the game is pixel art.
