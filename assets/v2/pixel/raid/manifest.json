@@ -758,8 +758,8 @@
      "src": "heroes/ajolote/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 26,
      "ay": 62
     },
@@ -778,6 +778,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/ajolote/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 26,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/ajolote/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 72
     }
@@ -814,19 +832,19 @@
      "src": "heroes/albrecht/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 29,
-     "ay": 62
+     "ay": 64
     },
     "walk": {
      "src": "heroes/albrecht/walk.png",
-     "w": 42,
-     "h": 55,
+     "w": 45,
+     "h": 58,
      "n": 6,
      "fps": 9,
-     "ax": 21,
-     "ay": 55
+     "ax": 22,
+     "ay": 58
     },
     "attack": {
      "src": "heroes/albrecht/attack.png",
@@ -835,7 +853,25 @@
      "n": 9,
      "fps": 12,
      "ax": 42,
-     "ay": 72
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/albrecht/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 29,
+     "ay": 64
+    },
+    "ko": {
+     "src": "heroes/albrecht/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 74
     }
    },
    "cutout": "heroes/albrecht/cutout.png",
@@ -869,8 +905,8 @@
      "src": "heroes/astrid/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 62
     },
@@ -891,6 +927,24 @@
      "fps": 12,
      "ax": 44,
      "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/astrid/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/astrid/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 74
     }
    },
    "cutout": "heroes/astrid/cutout.png",
@@ -900,6 +954,80 @@
     "h": 64,
     "n": 8,
     "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "beep": {
+   "id": "beep",
+   "name": "Unit B33-P",
+   "title": "Butler, Slightly On Fire",
+   "species": "Robot",
+   "rarity": "epic",
+   "stats": {
+    "attack": 8,
+    "defense": 35,
+    "health": 19,
+    "speed": 27
+   },
+   "move": "Always Ready",
+   "move_text": "Always Ready. Once per room, one team member's worst stat counts as their best.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/beep/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 31,
+     "ay": 61
+    },
+    "walk": {
+     "src": "heroes/beep/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/beep/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/beep/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 61
+    },
+    "ko": {
+     "src": "heroes/beep/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 71
+    }
+   },
+   "cutout": "heroes/beep/cutout.png",
+   "vfx": {
+    "src": "heroes/beep/vfx.png",
+    "w": 168,
+    "h": 128,
+    "n": 32,
+    "fps": 8,
     "cols": 8,
     "place": "between",
     "anchor": "center"
@@ -924,8 +1052,8 @@
      "src": "heroes/bella/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 62
     },
@@ -944,6 +1072,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/bella/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/bella/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 72
     }
@@ -979,8 +1125,8 @@
      "src": "heroes/bjorn/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 26,
      "ay": 63
     },
@@ -999,6 +1145,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/bjorn/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 26,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/bjorn/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 75
     }
@@ -1035,19 +1199,19 @@
      "src": "heroes/chad/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
-     "ax": 30,
-     "ay": 59
+     "n": 4,
+     "fps": 5,
+     "ax": 29,
+     "ay": 62
     },
     "walk": {
      "src": "heroes/chad/walk.png",
-     "w": 37,
-     "h": 51,
+     "w": 42,
+     "h": 57,
      "n": 6,
      "fps": 9,
-     "ax": 18,
-     "ay": 51
+     "ax": 21,
+     "ay": 57
     },
     "attack": {
      "src": "heroes/chad/attack.png",
@@ -1056,7 +1220,25 @@
      "n": 9,
      "fps": 12,
      "ax": 38,
-     "ay": 65
+     "ay": 68
+    },
+    "hurt": {
+     "src": "heroes/chad/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 29,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/chad/ko.png",
+     "w": 76,
+     "h": 76,
+     "n": 9,
+     "fps": 10,
+     "ax": 38,
+     "ay": 68
     }
    },
    "cutout": "heroes/chad/cutout.png",
@@ -1066,6 +1248,80 @@
     "h": 116,
     "n": 31,
     "fps": 30,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "dolly": {
+   "id": "dolly",
+   "name": "Dolly LaRue",
+   "title": "Canteen Sweetheart",
+   "species": "Fallow Deer",
+   "rarity": "rare",
+   "stats": {
+    "attack": 10,
+    "defense": 21,
+    "health": 31,
+    "speed": 15
+   },
+   "move": "Morale",
+   "move_text": "Morale. The team gets +5% to every roll for the whole fight.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/dolly/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 30,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/dolly/walk.png",
+     "w": 30,
+     "h": 54,
+     "n": 6,
+     "fps": 9,
+     "ax": 15,
+     "ay": 54
+    },
+    "attack": {
+     "src": "heroes/dolly/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/dolly/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/dolly/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 75
+    }
+   },
+   "cutout": "heroes/dolly/cutout.png",
+   "vfx": {
+    "src": "heroes/dolly/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
     "cols": 8,
     "place": "between",
     "anchor": "center"
@@ -1090,8 +1346,8 @@
      "src": "heroes/doug/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 34,
      "ay": 61
     },
@@ -1110,6 +1366,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/doug/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 34,
+     "ay": 61
+    },
+    "ko": {
+     "src": "heroes/doug/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 71
     }
@@ -1145,8 +1419,8 @@
      "src": "heroes/dusty/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 62
     },
@@ -1167,6 +1441,24 @@
      "fps": 12,
      "ax": 42,
      "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/dusty/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/dusty/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/dusty/cutout.png",
@@ -1176,6 +1468,81 @@
     "h": 96,
     "n": 8,
     "fps": 10,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "eagleton": {
+   "id": "eagleton",
+   "name": "President Baldwin Eagleton",
+   "title": "Candidate for Everything",
+   "species": "Bald Eagle",
+   "rarity": "absurd",
+   "stats": {
+    "attack": 11,
+    "defense": 10,
+    "health": 32,
+    "speed": 18,
+    "luck": 64
+   },
+   "move": "Recount",
+   "move_text": "Recount. Once per raid, redo a failed room choice with a bonus.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/eagleton/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 33,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/eagleton/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/eagleton/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/eagleton/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 33,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/eagleton/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/eagleton/cutout.png",
+   "vfx": {
+    "src": "heroes/eagleton/vfx.png",
+    "w": 112,
+    "h": 64,
+    "n": 8,
+    "fps": 14,
     "cols": 8,
     "place": "between",
     "anchor": "center"
@@ -1201,19 +1568,19 @@
      "src": "heroes/edith/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 33,
-     "ay": 60
+     "ay": 64
     },
     "walk": {
      "src": "heroes/edith/walk.png",
-     "w": 54,
-     "h": 54,
+     "w": 60,
+     "h": 59,
      "n": 6,
      "fps": 9,
-     "ax": 27,
-     "ay": 54
+     "ax": 30,
+     "ay": 59
     },
     "attack": {
      "src": "heroes/edith/attack.png",
@@ -1222,7 +1589,25 @@
      "n": 9,
      "fps": 12,
      "ax": 40,
-     "ay": 68
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/edith/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 33,
+     "ay": 64
+    },
+    "ko": {
+     "src": "heroes/edith/ko.png",
+     "w": 80,
+     "h": 80,
+     "n": 9,
+     "fps": 10,
+     "ax": 40,
+     "ay": 72
     }
    },
    "cutout": "heroes/edith/cutout.png",
@@ -1257,19 +1642,19 @@
      "src": "heroes/emu/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 31,
      "ay": 63
     },
     "walk": {
      "src": "heroes/emu/walk.png",
-     "w": 33,
-     "h": 57,
+     "w": 31,
+     "h": 54,
      "n": 6,
      "fps": 9,
-     "ax": 16,
-     "ay": 57
+     "ax": 15,
+     "ay": 54
     },
     "attack": {
      "src": "heroes/emu/attack.png",
@@ -1277,6 +1662,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/emu/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/emu/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 75
     }
@@ -1313,8 +1716,8 @@
      "src": "heroes/flap/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 61
     },
@@ -1333,6 +1736,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/flap/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 61
+    },
+    "ko": {
+     "src": "heroes/flap/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 71
     }
@@ -1368,19 +1789,19 @@
      "src": "heroes/gaius/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 63
     },
     "walk": {
      "src": "heroes/gaius/walk.png",
-     "w": 32,
-     "h": 58,
+     "w": 30,
+     "h": 55,
      "n": 6,
      "fps": 9,
-     "ax": 16,
-     "ay": 58
+     "ax": 15,
+     "ay": 55
     },
     "attack": {
      "src": "heroes/gaius/attack.png",
@@ -1388,6 +1809,24 @@
      "h": 92,
      "n": 9,
      "fps": 12,
+     "ax": 46,
+     "ay": 77
+    },
+    "hurt": {
+     "src": "heroes/gaius/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/gaius/ko.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 10,
      "ax": 46,
      "ay": 77
     }
@@ -1400,6 +1839,80 @@
     "n": 8,
     "fps": 10,
     "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "gladius": {
+   "id": "gladius",
+   "name": "Gladius Maximus",
+   "title": "People's Champion",
+   "species": "Lion",
+   "rarity": "rare",
+   "stats": {
+    "attack": 33,
+    "defense": 18,
+    "health": 14,
+    "speed": 15
+   },
+   "move": "Crowd Favorite",
+   "move_text": "Crowd Favorite. Breach 10% after every round the team survives.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/gladius/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 35,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/gladius/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/gladius/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/gladius/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 35,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/gladius/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/gladius/cutout.png",
+   "vfx": {
+    "src": "heroes/gladius/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 7,
+    "fps": 16,
+    "cols": 7,
     "place": "between",
     "anchor": "center"
    }
@@ -1423,8 +1936,8 @@
      "src": "heroes/gorm/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 38,
      "ay": 62
     },
@@ -1443,6 +1956,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/gorm/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 38,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/gorm/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 72
     }
@@ -1478,8 +2009,8 @@
      "src": "heroes/hootsworth/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 34,
      "ay": 63
     },
@@ -1498,6 +2029,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/hootsworth/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 34,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/hootsworth/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 75
     }
@@ -1533,8 +2082,8 @@
      "src": "heroes/jacko/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 29,
      "ay": 62
     },
@@ -1553,6 +2102,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/jacko/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 29,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/jacko/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 74
     }
@@ -1589,8 +2156,8 @@
      "src": "heroes/joost/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 32,
      "ay": 62
     },
@@ -1609,6 +2176,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/joost/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/joost/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 72
     }
@@ -1645,8 +2230,8 @@
      "src": "heroes/kenji/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 31,
      "ay": 60
     },
@@ -1665,6 +2250,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 70
+    },
+    "hurt": {
+     "src": "heroes/kenji/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 60
+    },
+    "ko": {
+     "src": "heroes/kenji/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 70
     }
@@ -1701,8 +2304,8 @@
      "src": "heroes/madjack/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 62
     },
@@ -1721,6 +2324,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/madjack/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/madjack/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 74
     }
@@ -1757,8 +2378,8 @@
      "src": "heroes/marco/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 29,
      "ay": 63
     },
@@ -1777,6 +2398,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/marco/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 29,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/marco/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 75
     }
@@ -1813,8 +2452,8 @@
      "src": "heroes/max/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 34,
      "ay": 63
     },
@@ -1833,6 +2472,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 75
+    },
+    "hurt": {
+     "src": "heroes/max/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 34,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/max/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 75
     }
@@ -1869,19 +2526,19 @@
      "src": "heroes/maya/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 63
     },
     "walk": {
      "src": "heroes/maya/walk.png",
-     "w": 41,
-     "h": 61,
+     "w": 38,
+     "h": 56,
      "n": 6,
      "fps": 9,
-     "ax": 20,
-     "ay": 61
+     "ax": 19,
+     "ay": 56
     },
     "attack": {
      "src": "heroes/maya/attack.png",
@@ -1889,6 +2546,24 @@
      "h": 92,
      "n": 9,
      "fps": 12,
+     "ax": 46,
+     "ay": 77
+    },
+    "hurt": {
+     "src": "heroes/maya/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/maya/ko.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 10,
      "ax": 46,
      "ay": 77
     }
@@ -1925,8 +2600,8 @@
      "src": "heroes/mona/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 29,
      "ay": 61
     },
@@ -1945,6 +2620,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/mona/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 29,
+     "ay": 61
+    },
+    "ko": {
+     "src": "heroes/mona/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 71
     }
@@ -1982,8 +2675,8 @@
      "src": "heroes/morwenna/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 61
     },
@@ -2002,6 +2695,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/morwenna/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 61
+    },
+    "ko": {
+     "src": "heroes/morwenna/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 71
     }
@@ -2037,8 +2748,8 @@
      "src": "heroes/napoleon/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 62
     },
@@ -2059,6 +2770,24 @@
      "fps": 12,
      "ax": 42,
      "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/napoleon/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/napoleon/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/napoleon/cutout.png",
@@ -2068,6 +2797,80 @@
     "h": 64,
     "n": 8,
     "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "quack": {
+   "id": "quack",
+   "name": "Dr. Quackenstein",
+   "title": "Galvanic Physician",
+   "species": "Pekin Duck",
+   "rarity": "epic",
+   "stats": {
+    "attack": 40,
+    "defense": 13,
+    "health": 27,
+    "speed": 15
+   },
+   "move": "Jump Start",
+   "move_text": "Jump Start. A fallen team member comes back with 15% health once per raid.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/quack/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 31,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/quack/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/quack/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/quack/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/quack/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/quack/cutout.png",
+   "vfx": {
+    "src": "heroes/quack/vfx.png",
+    "w": 246,
+    "h": 116,
+    "n": 31,
+    "fps": 30,
     "cols": 8,
     "place": "between",
     "anchor": "center"
@@ -2093,8 +2896,8 @@
      "src": "heroes/raccoonthief/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 62
     },
@@ -2113,6 +2916,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/raccoonthief/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/raccoonthief/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 74
     }
@@ -2148,8 +2969,8 @@
      "src": "heroes/rex/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 30,
      "ay": 62
     },
@@ -2170,6 +2991,24 @@
      "fps": 12,
      "ax": 44,
      "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/rex/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/rex/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 74
     }
    },
    "cutout": "heroes/rex/cutout.png",
@@ -2179,6 +3018,81 @@
     "h": 64,
     "n": 8,
     "fps": 14,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "selene": {
+   "id": "selene",
+   "name": "Selene Nightbloom",
+   "title": "Jewel Thief",
+   "species": "Black Panther",
+   "rarity": "epic",
+   "stats": {
+    "attack": 30,
+    "defense": 6,
+    "health": 9,
+    "speed": 19,
+    "luck": 26
+   },
+   "move": "Quiet Entry",
+   "move_text": "Quiet Entry. The first room cannot hurt the team.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/selene/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 32,
+     "ay": 63
+    },
+    "walk": {
+     "src": "heroes/selene/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/selene/attack.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 12,
+     "ax": 46,
+     "ay": 77
+    },
+    "hurt": {
+     "src": "heroes/selene/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 32,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/selene/ko.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 10,
+     "ax": 46,
+     "ay": 77
+    }
+   },
+   "cutout": "heroes/selene/cutout.png",
+   "vfx": {
+    "src": "heroes/selene/vfx.png",
+    "w": 96,
+    "h": 96,
+    "n": 8,
+    "fps": 10,
     "cols": 8,
     "place": "between",
     "anchor": "center"
@@ -2204,8 +3118,8 @@
      "src": "heroes/slapton/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 31,
      "ay": 62
     },
@@ -2224,6 +3138,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/slapton/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/slapton/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 72
     }
@@ -2260,8 +3192,8 @@
      "src": "heroes/stella/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 62
     },
@@ -2280,6 +3212,24 @@
      "h": 88,
      "n": 9,
      "fps": 12,
+     "ax": 44,
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/stella/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/stella/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
      "ax": 44,
      "ay": 74
     }
@@ -2316,8 +3266,8 @@
      "src": "heroes/sterling/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 27,
      "ay": 61
     },
@@ -2336,6 +3286,24 @@
      "h": 84,
      "n": 9,
      "fps": 12,
+     "ax": 42,
+     "ay": 71
+    },
+    "hurt": {
+     "src": "heroes/sterling/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 27,
+     "ay": 61
+    },
+    "ko": {
+     "src": "heroes/sterling/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
      "ax": 42,
      "ay": 71
     }
@@ -2372,8 +3340,8 @@
      "src": "heroes/troffea/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 31,
      "ay": 63
     },
@@ -2394,6 +3362,24 @@
      "fps": 12,
      "ax": 46,
      "ay": 77
+    },
+    "hurt": {
+     "src": "heroes/troffea/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/troffea/ko.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 10,
+     "ax": 46,
+     "ay": 77
     }
    },
    "cutout": "heroes/troffea/cutout.png",
@@ -2403,6 +3389,79 @@
     "h": 112,
     "n": 8,
     "fps": 12,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "tut": {
+   "id": "tut",
+   "name": "Pharaoh Tutankhamoose",
+   "title": "Boy King, Wrong Continent",
+   "species": "Moose",
+   "rarity": "legendary",
+   "stats": {
+    "attack": 15,
+    "defense": 61,
+    "health": 40
+   },
+   "move": "Curse of the Pharaoh",
+   "move_text": "Curse of the Pharaoh. The boss loses 5% of its health each round.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/tut/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 31,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/tut/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/tut/attack.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 12,
+     "ax": 44,
+     "ay": 74
+    },
+    "hurt": {
+     "src": "heroes/tut/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 31,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/tut/ko.png",
+     "w": 88,
+     "h": 88,
+     "n": 9,
+     "fps": 10,
+     "ax": 44,
+     "ay": 74
+    }
+   },
+   "cutout": "heroes/tut/cutout.png",
+   "vfx": {
+    "src": "heroes/tut/vfx.png",
+    "w": 216,
+    "h": 204,
+    "n": 32,
+    "fps": 9,
     "cols": 8,
     "place": "between",
     "anchor": "center"
@@ -2428,19 +3487,19 @@
      "src": "heroes/vesper/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 63
     },
     "walk": {
      "src": "heroes/vesper/walk.png",
-     "w": 34,
-     "h": 59,
+     "w": 31,
+     "h": 55,
      "n": 6,
      "fps": 9,
-     "ax": 17,
-     "ay": 59
+     "ax": 15,
+     "ay": 55
     },
     "attack": {
      "src": "heroes/vesper/attack.png",
@@ -2448,6 +3507,24 @@
      "h": 92,
      "n": 9,
      "fps": 12,
+     "ax": 46,
+     "ay": 77
+    },
+    "hurt": {
+     "src": "heroes/vesper/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 63
+    },
+    "ko": {
+     "src": "heroes/vesper/ko.png",
+     "w": 92,
+     "h": 92,
+     "n": 9,
+     "fps": 10,
      "ax": 46,
      "ay": 77
     }
@@ -2485,8 +3562,8 @@
      "src": "heroes/vincenzo/idle.png",
      "w": 64,
      "h": 64,
-     "n": 1,
-     "fps": 1,
+     "n": 4,
+     "fps": 5,
      "ax": 28,
      "ay": 62
     },
@@ -2507,6 +3584,24 @@
      "fps": 12,
      "ax": 42,
      "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/vincenzo/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 28,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/vincenzo/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
     }
    },
    "cutout": "heroes/vincenzo/cutout.png",
@@ -2516,6 +3611,81 @@
     "h": 128,
     "n": 32,
     "fps": 8,
+    "cols": 8,
+    "place": "between",
+    "anchor": "center"
+   }
+  },
+  "zorp": {
+   "id": "zorp",
+   "name": "Zorp, Destroyer of Tuesdays",
+   "title": "Definitely a Human",
+   "species": "Alien",
+   "rarity": "unhinged",
+   "stats": {
+    "attack": 13,
+    "defense": 20,
+    "health": 30,
+    "speed": 39,
+    "luck": 47
+   },
+   "move": "Weird Science",
+   "move_text": "Weird Science. Each round the team gets a random buff of 10%.",
+   "full": false,
+   "anims": {
+    "idle": {
+     "src": "heroes/zorp/idle.png",
+     "w": 64,
+     "h": 64,
+     "n": 4,
+     "fps": 5,
+     "ax": 30,
+     "ay": 62
+    },
+    "walk": {
+     "src": "heroes/zorp/walk.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 9,
+     "ax": 32,
+     "ay": 64
+    },
+    "attack": {
+     "src": "heroes/zorp/attack.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 12,
+     "ax": 42,
+     "ay": 72
+    },
+    "hurt": {
+     "src": "heroes/zorp/hurt.png",
+     "w": 64,
+     "h": 64,
+     "n": 6,
+     "fps": 12,
+     "ax": 30,
+     "ay": 62
+    },
+    "ko": {
+     "src": "heroes/zorp/ko.png",
+     "w": 84,
+     "h": 84,
+     "n": 9,
+     "fps": 10,
+     "ax": 42,
+     "ay": 72
+    }
+   },
+   "cutout": "heroes/zorp/cutout.png",
+   "vfx": {
+    "src": "heroes/zorp/vfx.png",
+    "w": 96,
+    "h": 112,
+    "n": 8,
+    "fps": 12,
     "cols": 8,
     "place": "between",
     "anchor": "center"

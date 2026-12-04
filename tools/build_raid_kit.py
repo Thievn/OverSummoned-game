@@ -58,7 +58,7 @@ for h in HEROES + [x for x in ALL if x not in HEROES]:
             w, hh = strip(fr, os.path.join(OUT, 'heroes', h, name + '.png'))
             pad = (w - 64) // 2                        # Pixel Lab centres the 64 px figure on bigger canvases
             anims[name] = {'src': f'heroes/{h}/{name}.png', 'w': w, 'h': hh, 'n': len(fr), 'fps': FPS[name], 'ax': w // 2, 'ay': foot + pad}
-    else:                                              # kit only: a still, a cropped walk sheet and an attack sheet. No idle, hurt or death clip yet
+    else:                                              # from Poppy's kit: a still, a cropped walk sheet, an attack sheet, and her idle, hurt and death sheets
         rd = os.path.join(KIT, h, 'raid')
         east = Image.open(os.path.join(rd, h + '_raid_east.png')).convert('RGBA')
         bb = east.getbbox()
@@ -72,6 +72,15 @@ for h in HEROES + [x for x in ALL if x not in HEROES]:
         at.save(os.path.join(OUT, 'heroes', h, 'attack.png'))
         n = at.width // at.height
         anims['attack'] = {'src': f'heroes/{h}/attack.png', 'w': at.height, 'h': at.height, 'n': n, 'fps': FPS['attack'], 'ax': at.height // 2, 'ay': bb[3] + (at.height - 64) // 2}
+        # Poppy's idle, hurt and death sheets (square frames), when the kit has them
+        for name in ('idle', 'hurt', 'ko'):
+            f = os.path.join(rd, f'{h}_{name}_east_sheet.png')
+            if not os.path.exists(f):
+                continue
+            im = Image.open(f).convert('RGBA')
+            im.save(os.path.join(OUT, 'heroes', h, name + '.png'))
+            fh = im.height
+            anims[name] = {'src': f'heroes/{h}/{name}.png', 'w': fh, 'h': fh, 'n': im.width // fh, 'fps': FPS[name], 'ax': fh // 2 if fh != 64 else (bb[0] + bb[2]) // 2, 'ay': bb[3] + (fh - 64) // 2}
     c = json.load(open(os.path.join(KIT, h, 'character.json')))
     v = json.load(open(os.path.join(KIT, h, 'vfx', h + '_vfx.json')))
     Image.open(os.path.join(KIT, h, 'vfx', h + '_vfx_sheet.png')).save(os.path.join(OUT, 'heroes', h, 'vfx.png'))
