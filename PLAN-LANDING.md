@@ -5,8 +5,8 @@ same layout, same night-city mood, same framed gold-on-dark style, top to bottom
 the real content from the site. The fake parts of the picture (its hero cards, its AI Smudge, the news,
 "Realm hopping") are swapped for real ones.
 
-**The big idea of the page is the world:** one night city where every era landed at once (castles, Big
-Ben, neon towers, market stalls). Summoning is just one thing you do in the game, so the summoning
+**The big idea of the page is the world, Chronoshade:** the whole world where every era landed at once
+(castles, Big Ben, neon towers, market stalls). Aldermere is the town in the middle of it. Summoning is just one thing you do in the game, so the summoning
 circle is no longer the centre of the page. The type-or-tap circle game leaves the top section.
 
 ## The page, top to bottom (matches the picture)
@@ -15,17 +15,18 @@ circle is no longer the centre of the page. The type-or-tap circle game leaves t
 branch `cinzel-headings`, commit a427764), then Heroes, Places, The story, Desktop pet, Sign in, the
 music button, Follow on X, and the gold "Save my spot" button.
 
-**2. The world (top section).** Full-width night city of every era, like the picture. Smudge in his
+**2. The world (top section).** Full-width night view of Chronoshade, every era side by side, like the picture. Smudge in his
 teal hooded cloak sits on a rooftop on the left, looking out over it. In the middle: the big logo
 plaque, then "Collect heroes from all the wrong centuries." (the h1), the email box with the gold
 "Save my spot" button, and "Closed beta" under it. The existing kicker and fine print stay, small.
-- Art needed: the city with no Smudge in it (taken from the existing poster art, with the thief painted
-  out), and Smudge as his own layer on top, so he can move (idle, tail, cloak).
+- Art needed: the scene with no Smudge in it (taken from the existing poster art, with the thief painted
+  out), and Smudge as his own layer on top, so he can move (idle, tail, cloak). A pixel Smudge already
+  exists in `art2/pixel/smudge/` (standing, idle and stamp animations); he needs a sitting pose.
 - Light movement only: the lightning flickers, neon signs blink, lanterns glow. Off for reduced motion.
 
 **3. Hero cards row** (the picture's five framed cards with arrows). Real pixel cards from Poppy's kit,
-the best-looking ones first: **Cleocatra, Napoleon Bone-apart, Captain Blackbear, Gladius Maximus,
-Raspawtin**. The arrows scroll through more of the good ones; tap a card to flip it. Heading as in the
+in this order (Dean, 3 Dec: no two girls next to each other): **Cleocatra, Captain Blackbear, Morwenna
+Duskwing, Gladius Maximus, Captain Stella Comet, Raspawtin**. Napoleon is out. The arrows scroll through more of the good ones; tap a card to flip it. Heading as in the
 picture's gold style: "Meet a few of the heroes". Button: "See all heroes". No hero count.
 - I checked all of the pixel cards: they look good, so none need remaking. If Dean doesn't like one,
   it gets swapped for another, not redrawn.
@@ -55,13 +56,16 @@ Not "sign-ups are now open": the beta is closed.
 Desktop pet, What's coming, Privacy, Terms, @OverSummonedHQ on X) and "Made by one human and one very
 patient otter." No studio name, no copyright line, no Discord, YouTube or Reddit.
 
+**Heads-up from Dean (3 Dec):** the game is changing a lot (ideas and mechanics from Thievn's Den).
+Feature lists on this page may change; build sections so tiles and steps are easy to swap.
+
 **Left out:** the picture's "Latest news" (made up) and its five-item strip (it repeats section 6).
 
 ## Art to make first (prices checked before spending)
 1. **The city backdrop without Smudge or the thief,** wide for desktop and a taller crop for phones.
    Holopix edit of the existing poster art, about 20 to 40 credits.
-2. **A pixel Smudge** sitting on the ledge, made from his real turnarounds in Pixel Lab, on a
-   transparent layer, plus a few idle frames. Price checked with a dry run.
+2. **The pixel Smudge sitting on the ledge,** made from the existing pixel Smudge in
+   `art2/pixel/smudge/` in Pixel Lab, on a transparent layer, plus a few idle frames. Price checked first.
 3. **The archive's summoning circle redrawn** without the star, for the How it works picture.
 4. Banner art for sections 8 and 9 (city edges, lanterns) can be cut from the same backdrop.
 
@@ -75,9 +79,7 @@ patient otter." No studio name, no copyright line, no Discord, YouTube or Reddit
 - **V5.** Preview link for Dean. Merge to `main` only after his OK, deploy, check it's READY.
 
 ## Questions for Dean
-1. Are those five cards the right ones?
-2. The world's name on the site: the rules file says "Aldermere", the new story says Chronoshade.
-   Which one does the page use?
+1. OK to start? (Cards and world name are settled.)
 
 ---
 
