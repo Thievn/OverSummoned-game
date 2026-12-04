@@ -1,0 +1,61 @@
+/* Landing page mock-ups for Dean, 4 Dec 2026. Shared look for /mock/a, /mock/b, /mock/c. */
+body.mock{background:#07060f;color:var(--text)}
+.mock .top .brand{width:10.5rem;height:2.4rem}
+.mock h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.2 "Cinzel",Georgia,serif;color:#f3e6c8;margin:0 0 .6rem}
+.mock .kick{font:800 .78rem Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .7rem}
+.mock .lede{color:#c9c2da;font-size:1.08rem;line-height:1.6;max-width:34em}
+.mock .logo-img{display:block;width:min(560px,100%);height:auto}
+.mock .tagline{font:700 clamp(1.3rem,2.6vw,1.9rem)/1.25 "Cinzel",Georgia,serif;color:#fff;margin:1.4rem 0 .7rem}
+.mock .beta{display:inline-block;margin-top:1rem;font:800 .72rem Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,185,53,.55);padding:.35em .8em;border-radius:4px}
+.mock .wish{max-width:520px;margin-top:1.2rem}
+.mock .wish-fine{grid-column:1/-1;margin:.2rem 0 0;color:#9a92ad;font-size:.88rem}
+.mock .wish-msg{grid-column:1/-1;margin:0}
+.mock section.blk{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid #1d1830}
+.mock .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2rem}
+.mock .three figure{margin:0}
+.mock .three img,.mock .three video{display:block;width:100%;border-radius:10px;border:1px solid #2c2442;background:#0d0b1c}
+.mock .three figcaption{margin-top:.9rem}
+.mock .three figcaption b{display:block;font:700 1.15rem "Cinzel",Georgia,serif;color:#f3e6c8;margin-bottom:.25rem}
+.mock .three figcaption span{color:#a9a1bd;font-size:.98rem;line-height:1.5}
+.mock .closing{text-align:center}
+.mock .closing .wish{margin:1.4rem auto 0}
+.mock .closing .lede{margin:0 auto}
+@media(max-width:760px){.mock .three{grid-template-columns:1fr;gap:2.2rem}.mock .wish{grid-template-columns:1fr}.mock .wish .btn{justify-content:center}}
+
+/* ---------- A: the archive ---------- */
+.ma .hero{position:relative;padding:clamp(2rem,5vw,4rem) 0 clamp(2.5rem,5vw,4rem);background:radial-gradient(120% 90% at 75% 40%,#1a1430 0%,#07060f 70%)}
+.ma .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.ma .stagebox{position:relative;border-radius:14px;overflow:hidden;border:1px solid #3a2f55;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 6px #0d0b1c,0 0 0 7px #4a3a18}
+.ma .desk .scene{filter:brightness(1.1) saturate(1.05)}
+.ma .fan{position:absolute;left:50%;top:9%;width:52%;height:52%;transform:translateX(-50%);pointer-events:none}
+.ma .fan .card{position:absolute;top:0;width:34%!important;left:33%;transform-origin:50% 110%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6)) brightness(.82)}
+.ma .fan .card:nth-child(1){transform:rotate(-17deg) translateX(-62%)}
+.ma .fan .card:nth-child(2){transform:translateY(-8%)}
+.ma .fan .card:nth-child(3){transform:rotate(17deg) translateX(62%)}
+.ma .steps3 img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+@media(max-width:900px){.ma .hero .wrap{grid-template-columns:1fr}}
+
+/* ---------- B: quiet night ---------- */
+.mb .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.mb .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:brightness(.62)}
+.mb .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,15,.35) 0%,rgba(7,6,15,.15) 40%,rgba(7,6,15,.85) 92%,#07060f 100%)}
+.mb .hero .in{position:relative;z-index:1;width:min(720px,92vw);padding:3rem 0}
+.mb .hero .logo-img{margin:0 auto;width:min(620px,100%)}
+.mb .hero .wish{margin:1.4rem auto 0}
+.mb .hero .tagline{text-shadow:0 2px 0 #000,0 0 24px #000}
+.mb .places video{aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
+.mb .raidrow{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem;align-items:center}
+.mb .raidrow video{width:100%;border-radius:10px;border:1px solid #2c2442;image-rendering:pixelated}
+@media(max-width:760px){.mb .raidrow{grid-template-columns:1fr}.mb .hero{min-height:620px}}
+
+/* ---------- C: show the game ---------- */
+.mc .hero{padding:clamp(2.5rem,6vw,5rem) 0;background:radial-gradient(70% 80% at 80% 50%,rgba(63,224,197,.08),transparent 70%),#07060f}
+.mc .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3rem;align-items:center}
+.mc .phone{position:relative;justify-self:center;width:min(300px,70vw);aspect-ratio:540/1169;border-radius:34px;padding:10px;background:#151221;border:1px solid #3a2f55;box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 1px #000}
+.mc .phone .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#000}
+.mc .phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.mc .phone img.on{opacity:1}
+.mc .three img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+.mc .stampy{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;color:#a9a1bd;font-size:.95rem}
+.mc .stampy img{width:72px;height:72px;object-fit:contain}
+@media(max-width:860px){.mc .hero .wrap{grid-template-columns:1fr}.mc .phone{width:min(240px,62vw)}}

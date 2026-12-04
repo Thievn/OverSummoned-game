@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07060f">
+<title>Mock-up A: The Archive · OverSummoned</title>
+<link rel="preload" href="/assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/os.css?v=mock1">
+<link rel="stylesheet" href="/css/mock.css?v=mock1">
+</head>
+<body class="mock ma">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="OverSummoned">OverSummoned</a>
+  <nav>
+    <a class="hide-s" href="/heroes">Heroes</a>
+    <a class="hide-s" href="/places">Places</a>
+    <a class="hide-s" href="/story">The story</a>
+    <a class="hide-s" href="/play">Sign in</a>
+    <a class="btn small" href="#join">Save my spot</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <p class="kick">Free browser game</p>
+    <img class="logo-img" src="/assets/v2/land/logo.webp" width="1400" height="318" alt="OverSummoned">
+    <h1 class="tagline">Collect heroes from all the wrong centuries.</h1>
+    <p class="lede">Smudge the otter keeps summoning the wrong people from history. Collect them as cards, send them to work while you are away, and fight bosses with your best team.</p>
+    <form class="wish" data-where="hero" novalidate>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Your email address" required>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Save my spot</button>
+      <p class="wish-msg" aria-live="polite"></p>
+      <p class="wish-fine">Free. The doors open soon, and Smudge will email your way in.</p>
+    </form>
+    <span class="beta">Closed beta</span>
+  </div>
+  <div class="stagebox">
+    <div class="desk" id="desk-demo" aria-label="Smudge in his archive. Type or tap to help him fill the summoning circle.">
+      <img class="scene" src="/assets/v2/scenes/archive.webp" alt="Smudge the otter in a candle-lit archive with a glowing summoning circle on the floor">
+      <div class="fan" id="fan"></div>
+      <svg class="ring" viewBox="0 0 910 520" aria-hidden="true">
+        <ellipse id="glow" cx="453" cy="370" rx="150" ry="62" fill="#3fe0c5" opacity="0"/>
+        <ellipse cx="453" cy="370" rx="182" ry="76" fill="none" stroke="rgba(8,16,24,.6)" stroke-width="9"/>
+        <ellipse id="prog" cx="453" cy="370" rx="182" ry="76" fill="none" stroke="#9ffff0" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <div class="hint" id="hint">Go on. <kbd>Type anything</kbd> or tap him.</div>
+    </div>
+  </div>
+</div></section>
+<section class="blk"><div class="wrap">
+  <p class="kick">How it works</p>
+  <h2>Collect them, put them to work, take on a boss.</h2>
+  <div class="three steps3">
+    <figure><img src="/assets/v2/site/shot-cards.webp" alt="The hero collection" loading="lazy"><figcaption><b>Collect</b><span>Every summon is a new hero card. Some are rare. Some are very, very wrong.</span></figcaption></figure>
+    <figure><img src="/assets/v2/site/shot-work.webp" alt="Smudge fishing at the dock" loading="lazy"><figcaption><b>Send them to work</b><span>Smudge fishes, digs and picks locks while you are away. Come back to loot.</span></figcaption></figure>
+    <figure><img src="/assets/v2/site/shot-raid.webp" alt="A boss raid" loading="lazy"><figcaption><b>Fight bosses</b><span>Pick your best team and take on a raid boss with other players.</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="blk closing" id="join"><div class="wrap">
+  <h2>Save your spot in the closed beta</h2>
+  <p class="lede">Leave your email. When the doors open, Smudge sends your way in. No spam, and nothing to pay.</p>
+  <form class="wish" data-where="bottom" novalidate>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Your email address" required>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Save my spot</button>
+      <p class="wish-msg" aria-live="polite"></p>
+      <p class="wish-fine">Free. The doors open soon, and Smudge will email your way in.</p>
+    </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>OverSummoned. Made by one human and one very patient otter.</span>
+  <span><a href="/heroes">Heroes</a> · <a href="/places">Places</a> · <a href="/story">The story</a> · <a href="/desktop-pet">Desktop pet</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js" defer></script>
+<script src="/js/os.js"></script>
+<script src="/js/vendor/dragonBones.core.min.js"></script>
+<script src="/js/dbcanvas.js?v=1204a"></script>
+<script src="/js/stage.js?v=1204a"></script>
+<script src="/js/mock-a.js?v=mock1"></script>
+<script src="/js/wish.js?v=1130a"></script>
+</body>
+</html>
