@@ -1,3 +1,115 @@
+# Landing page v2: the pixel look (Claude, 3 Dec 2026). Waiting for Dean's OK.
+
+This replaces the look of the page, not its content. The words, the sign-up form, the sections and
+the rules below (L1 to L5, no hero count, closed beta) all stay. The picture to copy the *look* from is
+`art2/landing-mockups/oversummoned-landing-mockup-02-new-logo.png`. It is a reference picture only:
+its cards, Smudge, news and feature names are made up and must not be copied (see that folder's README).
+
+## What the page has today (index.html on main, build 1204a)
+1. **Top bar:** text logo "OverSummoned", links Heroes, Places, The story, Desktop pet, Follow on X,
+   the music button, Sign in, and a gold "Save my spot" button.
+2. **Top section:** kicker "Free browser game · Closed beta opening soon", the headline "Collect heroes
+   from all the wrong centuries.", the lede, the email form ("Save my spot", fine print "Free. The doors
+   open soon, and Smudge will email your way in."), and on the right the painted archive scene with the
+   animated Smudge (DragonBones, `js/stage.js`, `js/land.js`). Typing or tapping fills the summoning circle.
+3. **See the game:** three phone screenshots (cards, a raid, the work screen). These show the painted game.
+4. **How it works:** three steps (Summon heroes / Put them to work / Gear up and fight).
+5. **The heroes:** five flip cards built by `js/land.js` from the painted card art, and "See all heroes".
+6. **What is in the game:** twelve tiles (Summon, Heroes, Work, Expeditions, Gear, Workshop, Training,
+   Raids, Duels coming soon, City, Shop coming soon, Desktop pet coming soon).
+7. **Questions:** five questions.
+8. **Last call:** the headline again and the second email form.
+9. **Footer:** "OverSummoned. Made by one human and one very patient otter." and real links only.
+
+## What changes, section by section
+
+**Everywhere: the logo.** The gold OverSummoned plaque (`assets/v2/site/logo-oversummoned.webp`)
+replaces the text logo in the top bar on every page. This is already built on branch `cinzel-headings`
+(commit a427764, made after that branch was merged, so it is not on main yet). Merge that one commit.
+
+**1. Top bar.** Same links, same order, same buttons. Only the logo changes. Darker bar with a thin gold
+line under it, as in the reference.
+
+**2. Top section.** Copy the reference layout: one wide night scene across the full width, the big logo
+plaque in the middle, the headline under it, then the form, then "Closed beta". Keep:
+- the headline as real text in the `h1` (the big plaque is an image above it, with the h1 for search),
+- the kicker, the lede, the email box and the fine print, word for word,
+- the type-or-tap game with the summoning circle.
+
+Art this needs (none of it exists yet):
+- **A pixel Smudge.** There is no pixel Smudge anywhere in the repo. The reference shows an AI redraw,
+  which can't be used. Make one in Pixel Lab from his real turnarounds (see docs/PLAN.md), on its own
+  transparent layer, sitting and idle at least. Until then, keep the painted Smudge rig.
+- **A backdrop for the top section.** Two choices for Dean (question 2 below).
+
+**3. See the game.** Keep it as it is. The screenshots show the game as it really is, which is still
+painted. Recapture them once /play switches to pixel art. Do not fake pixel screenshots.
+
+**4. How it works.** Keep the three steps and their wording. Give each step a framed pixel picture as in
+the reference, using art that already exists:
+- Summon heroes: `assets/v2/pixel/scenes/archive` (but see the star problem below),
+- Put them to work: `assets/v2/pixel/scenes/dock`,
+- Gear up and fight: a raid backdrop from `assets/v2/pixel/raid` or `game-assets/characters/*/raid`.
+The reference shows a fourth step; we keep three.
+
+**5. The heroes.** The reference's row of framed cards with arrows. Use the real pixel cards from
+Poppy's kit: `game-assets/characters/<id>/<id>_card_front.png` and `_card_back.png` (750 x 1050, which
+is 5 by 7). They already have the rarity frames, so no stars or extra frames are needed. Tap to flip
+stays. Convert to webp at about 360 px wide (the PNGs are about 600 KB each) and lazy-load them.
+Heading and "See all heroes" button stay as they are. Never state a hero count.
+
+**6. New: the places row.** The reference's "places" strip, but real: the nine pixel place scenes in
+`assets/v2/pixel/scenes/<id>/`, each with its real name from `rules.json` (The Archive, Roman Dock,
+Bondi Rock Pool and so on) and a link to `/places/<id>`. Show the static PNG; play the 4 second loop
+only while it is on screen, and never for people who ask for reduced motion.
+Heading: "Places". Under it: "Smudge works in all of these." (Dean to approve the wording.)
+
+**7. What is in the game.** Keep all twelve tiles and their wording. Restyle them as the reference's
+framed dark tiles with gold headings. The reference's short five-item strip under the top section is
+not added: it would repeat this grid.
+
+**8. Questions.** Keep the five questions as they are. Optionally put the reference's banner (Smudge
+with a lantern) above them, once a pixel Smudge exists.
+
+**9. Last call.** The reference's framed banner, with our words, not its words: keep "Collect heroes
+from all the wrong centuries.", "Free, on your phone or computer." and the second form. Do not use
+"Be part of the chaos" or "sign-ups are now open" (the beta is closed).
+
+**10. Footer.** The logo plaque, the same real links as now, and the same line. No studio name,
+company logo, copyright line, Discord, YouTube or Reddit.
+
+**Left out on purpose:** the reference's "Latest news" (made up), "Realm hopping" (not a feature),
+the made-up hero cards, and the AI Smudge.
+
+## Problems to fix first
+- **The pixel archive scene has a star in its summoning circle** (`assets/v2/pixel/scenes/archive`).
+  That breaks the no-star rule. Repaint only the circle with the new design from `art2/circle/`
+  before using it anywhere.
+- **The world's name.** `rules.json` calls the home city "Aldermere"; the new story (/lore) and the
+  plan say Chronoshade. The page must use one name. Dean to decide (question 4).
+
+## Steps
+- **V1.** Back up `main` to Thievn/oversummoned as `backup-pre-landing-v2-<date>`. Work on a branch.
+- **V2.** Merge the logo commit (a427764).
+- **V3.** Restyle sections 1, 4, 7, 8, 9 and 10 with the pixel frames and colours. Words stay.
+- **V4.** Pixel cards in section 5, and the places row (section 6).
+- **V5.** Top section layout. Keep the painted Smudge until the pixel Smudge is made and approved.
+- **V6.** Check at 360, 390 and 1366 wide, with reduced motion on, and with scripts off (every
+  section must still show). Page weight: keep the first screen under about 1.5 MB.
+- **V7.** Show Dean on a preview link. Only merge to `main` after his OK, then deploy by hand and
+  check the deployment is READY.
+
+## Questions for Dean
+1. Show pixel cards and pixel places on the landing page now, while /play still uses the painted art?
+2. Top section backdrop: (a) the pixel archive scene after its circle is repainted (it exists and is
+   animated, and it is where Smudge summons), or (b) a new pixel night city like the reference, made in
+   Pixel Lab without Smudge in it (new art, costs credits).
+3. OK to make a pixel Smudge in Pixel Lab from his turnarounds? It's needed for the top section and
+   the banners. The price will be checked with a dry run first.
+4. The world's name on the site: Chronoshade or Aldermere?
+
+---
+
 # Landing page rework (Fable, 27 Nov). Opus builds: steps L1 to L5.
 
 ## What is wrong with index.html today
