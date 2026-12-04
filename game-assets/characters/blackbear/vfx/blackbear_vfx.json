@@ -1,0 +1,10 @@
+{
+ "name": "blackbear",
+ "effect": "explosion",
+ "desc": "Boarding Party: a cannon-fire explosion (Breach)",
+ "frames": 12,
+ "w": 96,
+ "h": 96,
+ "fps": 14,
+ "sheet_cols": 8
+}

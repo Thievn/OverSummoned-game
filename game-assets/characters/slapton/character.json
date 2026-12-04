@@ -1,0 +1,202 @@
+{
+  "id": "slapton",
+  "name": "Will Slapton",
+  "title": "Leading Man",
+  "species": "Peacock",
+  "gender": "male",
+  "rarity": "legendary",
+  "archetype": "star",
+  "traits": [
+    "Showbiz"
+  ],
+  "energy_cost": 6,
+  "stats": {
+    "attack": 20,
+    "defense": 19,
+    "health": 37,
+    "speed": 32
+  },
+  "power": 108,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "C",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Top Billing",
+      "type": "Triggered",
+      "keywords": [
+        "Rally"
+      ],
+      "duel": "Rally 8 (Wartime). Your other Wartime cards this turn get +8.",
+      "raid": "Hero Shot. The first time a team member would fall, they stay up on 1 health.",
+      "farm": "Press Tour. Expeditions earn 8% more ink.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Fan Mail. Smudge earns 7% more ink, and crew feel fresh 5% longer.",
+        "l3": "Fan Mail. Smudge earns 11% more ink, and crew feel fresh 8% longer.",
+        "template": "Fan Mail. Smudge earns {7}% more ink, and crew feel fresh {5}% longer."
+      }
+    },
+    "level7": {
+      "name": "Roll Camera",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: your Wartime cards this turn get +4 more."
+    },
+    "awakened": {
+      "name": "Lifetime Achievement",
+      "text": "Rally 12 (Wartime). If you are ahead, every Showbiz card gets +4 more."
+    }
+  },
+  "gear": [
+    {
+      "id": "slapton_weapon",
+      "name": "The Golden Hand",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "stats": {
+        "attack": 19,
+        "health": 6,
+        "speed": 10
+      }
+    },
+    {
+      "id": "slapton_armor",
+      "name": "Red Carpet Tuxedo",
+      "slot": "armor",
+      "rarity": "legendary",
+      "stats": {
+        "defense": 18,
+        "health": 16
+      }
+    },
+    {
+      "id": "slapton_trinket",
+      "name": "Walk of Fame Star",
+      "slot": "trinket",
+      "rarity": "legendary",
+      "stats": {
+        "speed": 16,
+        "luck": 19
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Walk of Fame Star",
+      "id": "slapton_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Rally gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "speakeasy",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_speakeasy_5",
+        "name": "Loaded Dice",
+        "rarity": "common"
+      },
+      {
+        "id": "j_speakeasy_3",
+        "name": "IOU From \"A Friend\"",
+        "rarity": "common"
+      },
+      {
+        "id": "j_speakeasy_7",
+        "name": "Photograph of the Mayor at the Bar",
+        "rarity": "rare"
+      },
+      {
+        "id": "easy_moonshine",
+        "name": "Moonshine",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Take the shot from the left. That is the good side.",
+  "backdrop": "hollywood",
+  "files": {
+    "cutout": "slapton_cutout.png",
+    "card_front": "slapton_card_front.png",
+    "card_back": "slapton_card_back.png",
+    "card_back_anim": "slapton_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/slapton_raid_east.png",
+      "west": "raid/slapton_raid_west.png",
+      "south": "raid/slapton_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/slapton_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/slapton_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/slapton_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/slapton_vfx_sheet.png",
+      "gif": "vfx/slapton_vfx.gif",
+      "meta": "vfx/slapton_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Hero Shot: a star-burst glint"
+    },
+    "idle_east_sheet": {
+      "file": "raid/slapton_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/slapton_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/slapton_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "e2fde7e3-fc39-4741-a106-26d225c5ce75"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "e2fde7e3-fc39-4741-a106-26d225c5ce75"
+}

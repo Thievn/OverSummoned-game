@@ -1,0 +1,201 @@
+{
+  "id": "kevin",
+  "name": "Kevin Latham",
+  "title": "Office Worker",
+  "species": "Sloth",
+  "gender": "male",
+  "rarity": "common",
+  "archetype": "tank",
+  "traits": [
+    "Day Job"
+  ],
+  "energy_cost": 2,
+  "stats": {
+    "attack": 8,
+    "defense": 16,
+    "health": 24
+  },
+  "power": 48,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Circling Back",
+      "type": "Triggered",
+      "keywords": [
+        "Boomerang",
+        "Surge"
+      ],
+      "duel": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Health).",
+      "raid": "Slow and Steady. Brace 8%: the boss hits 8% softer while Kevin is still standing.",
+      "farm": "Long Nap. Sent on an expedition, he brings back 10% more gold. The trip takes 5% longer.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Meeting Notes. Smudge earns 5% more skill xp.",
+        "l3": "Meeting Notes. Smudge earns 8% more skill xp.",
+        "template": "Meeting Notes. Smudge earns {5}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Fresh Pot",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Kevin gains Guard. The mug is never empty, so neither is his patience."
+    },
+    "awakened": {
+      "name": "Out of Office, For Good",
+      "text": "Surge 10 (Health). His Guard now covers your whole side for two turns, and Boomerang also draws him straight back into your hand."
+    }
+  },
+  "gear": [
+    {
+      "id": "kevin_weapon",
+      "name": "Passive-Aggressive Stapler",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 5,
+        "speed": 3
+      }
+    },
+    {
+      "id": "kevin_armor",
+      "name": "Lanyard of Mild Authority",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 5,
+        "health": 4
+      }
+    },
+    {
+      "id": "kevin_trinket",
+      "name": "Bottomless Mug",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 1,
+        "speed": 5,
+        "luck": 4
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Bottomless Mug",
+      "id": "kevin_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Surge turns that call Health get +3 more. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_closet_6",
+        "name": "Box of 5,000 Staples",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_1",
+        "name": "Good Pens",
+        "rarity": "common"
+      },
+      {
+        "id": "j_closet_3",
+        "name": "Toner Cartridge (Empty)",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_8",
+        "name": "Brenda's Key",
+        "rarity": "epic"
+      }
+    ]
+  },
+  "flavor": "One more sip, then he will get right on it.",
+  "backdrop": "office",
+  "files": {
+    "cutout": "kevin_cutout.png",
+    "card_front": "kevin_card_front.png",
+    "card_back": "kevin_card_back.png",
+    "card_back_anim": "kevin_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/kevin_raid_east.png",
+      "west": "raid/kevin_raid_west.png",
+      "south": "raid/kevin_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/kevin_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/kevin_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/kevin_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/kevin_vfx_sheet.png",
+      "gif": "vfx/kevin_vfx.gif",
+      "meta": "vfx/kevin_vfx.json",
+      "frames": 8,
+      "fps": 10,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "shield_bubble",
+      "what": "Slow and Steady: a warm coffee-brown Brace bubble"
+    },
+    "idle_east_sheet": {
+      "file": "raid/kevin_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/kevin_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/kevin_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "16e97456-3204-451f-b1e0-f91192483d06"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "16e97456-3204-451f-b1e0-f91192483d06"
+}

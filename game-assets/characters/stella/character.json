@@ -1,0 +1,204 @@
+{
+  "id": "stella",
+  "name": "Captain Stella Comet",
+  "title": "Ace of the Rocket Patrol",
+  "species": "Snow Leopard",
+  "gender": "female",
+  "rarity": "legendary",
+  "archetype": "star",
+  "traits": [
+    "Pulp",
+    "Beyond"
+  ],
+  "energy_cost": 6,
+  "stats": {
+    "attack": 40,
+    "defense": 18,
+    "health": 23,
+    "speed": 33
+  },
+  "power": 114,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "C",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Next Week's Episode",
+      "type": "Triggered",
+      "keywords": [
+        "Rally"
+      ],
+      "duel": "Rally 4 (Neon). Your other Neon cards this turn get +4.",
+      "raid": "Rocket Patrol. Breach 12% against bosses weak to Speed.",
+      "farm": "Interstellar Mail. Expeditions return 8% sooner and 5% fuller.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Space Cadet Class. Smudge earns 8% more skill xp.",
+        "l3": "Space Cadet Class. Smudge earns 12% more skill xp.",
+        "template": "Space Cadet Class. Smudge earns {8}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Cliffhanger",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Stella, Neon cards in your hand cost 1 less next turn."
+    },
+    "awakened": {
+      "name": "Ace of the Rocket Patrol",
+      "text": "Rally 8 (Neon). Pulp and Beyond cards get +4 too."
+    }
+  },
+  "gear": [
+    {
+      "id": "stella_weapon",
+      "name": "Atomic Ray Pistol",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "stats": {
+        "attack": 23,
+        "health": 6,
+        "speed": 5
+      }
+    },
+    {
+      "id": "stella_armor",
+      "name": "Bubble Helmet",
+      "slot": "armor",
+      "rarity": "legendary",
+      "stats": {
+        "attack": 4,
+        "defense": 13,
+        "health": 19
+      }
+    },
+    {
+      "id": "stella_trinket",
+      "name": "Rocket Patrol Badge",
+      "slot": "trinket",
+      "rarity": "legendary",
+      "stats": {
+        "speed": 16,
+        "luck": 20
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Rocket Patrol Badge",
+      "id": "stella_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Rally gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "vault_5",
+        "name": "Spice Pouch",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_vault_4",
+        "name": "Wax Seal (Somebody Else's)",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_5",
+        "name": "Guard's Lunch",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_2",
+        "name": "Glass Bead",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Tune in next week for the next amazing instalment!",
+  "backdrop": "rocketship",
+  "files": {
+    "cutout": "stella_cutout.png",
+    "card_front": "stella_card_front.png",
+    "card_back": "stella_card_back.png",
+    "card_back_anim": "stella_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/stella_raid_east.png",
+      "west": "raid/stella_raid_west.png",
+      "south": "raid/stella_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/stella_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/stella_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/stella_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/stella_vfx_sheet.png",
+      "gif": "vfx/stella_vfx.gif",
+      "meta": "vfx/stella_vfx.json",
+      "frames": 31,
+      "fps": 30,
+      "frame_w": 246,
+      "frame_h": 116,
+      "cols": 8,
+      "effect": "tracer_bolt",
+      "what": "Rocket Patrol: a rocket tracer"
+    },
+    "idle_east_sheet": {
+      "file": "raid/stella_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/stella_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/stella_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "3c0268aa-07ef-461b-b752-2bd003085325"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "3c0268aa-07ef-461b-b752-2bd003085325"
+}

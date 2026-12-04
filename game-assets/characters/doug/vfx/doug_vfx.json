@@ -1,0 +1,10 @@
+{
+ "name": "doug",
+ "effect": "shield_bubble",
+ "desc": "Audit: a refund shield bubble",
+ "frames": 8,
+ "w": 96,
+ "h": 96,
+ "fps": 10,
+ "sheet_cols": 8
+}

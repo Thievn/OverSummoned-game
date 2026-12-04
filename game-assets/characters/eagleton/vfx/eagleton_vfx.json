@@ -1,0 +1,10 @@
+{
+ "name": "eagleton",
+ "effect": "shockwave",
+ "desc": "Recount: a gavel shockwave",
+ "frames": 8,
+ "w": 112,
+ "h": 64,
+ "fps": 14,
+ "sheet_cols": 8
+}

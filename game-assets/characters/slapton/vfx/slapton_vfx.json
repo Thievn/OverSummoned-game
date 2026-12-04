@@ -1,0 +1,10 @@
+{
+ "name": "slapton",
+ "effect": "glint_scatter",
+ "desc": "Hero Shot: a star-burst glint",
+ "frames": 32,
+ "w": 168,
+ "h": 128,
+ "fps": 8,
+ "sheet_cols": 8
+}

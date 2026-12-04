@@ -1,0 +1,200 @@
+{
+  "id": "cleocatra",
+  "name": "Cleocatra",
+  "title": "Queen of the Nile",
+  "species": "Egyptian Cat",
+  "gender": "female",
+  "rarity": "legendary",
+  "archetype": "star",
+  "traits": [
+    "Royal",
+    "Showbiz"
+  ],
+  "energy_cost": 6,
+  "stats": {
+    "attack": 22,
+    "defense": 18,
+    "health": 26,
+    "speed": 25,
+    "luck": 20
+  },
+  "power": 111,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "S",
+    "raid": "B",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Royal Audience",
+      "type": "Triggered",
+      "keywords": [
+        "Lift"
+      ],
+      "duel": "Lift 4. Your other cards this turn get +4.",
+      "raid": "Nine Lives. Once per raid, if the team would be wiped out, everyone is back up at 30% health.",
+      "farm": "Tribute. Expeditions bring back 10% more of every drop.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Royal Favor. Smudge finds 9% better loot.",
+        "l3": "Royal Favor. Smudge finds 14% better loot.",
+        "template": "Royal Favor. Smudge finds {9}% better loot."
+      }
+    },
+    "level7": {
+      "name": "The Court Rises",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Royal cards you play this turn get Lift 3 too."
+    },
+    "awakened": {
+      "name": "Queen of the Nile",
+      "text": "Lift 8. A Royal card you play this turn cannot lose points to Sap or Burn."
+    }
+  },
+  "gear": [
+    {
+      "id": "cleocatra_weapon",
+      "name": "Asp Scepter",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "stats": {
+        "attack": 23,
+        "speed": 9
+      }
+    },
+    {
+      "id": "cleocatra_armor",
+      "name": "Collar of Isis",
+      "slot": "armor",
+      "rarity": "legendary",
+      "stats": {
+        "defense": 20,
+        "health": 11
+      }
+    },
+    {
+      "id": "cleocatra_trinket",
+      "name": "Royal Milk Bath",
+      "slot": "trinket",
+      "rarity": "legendary",
+      "stats": {
+        "speed": 18,
+        "luck": 14
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Collar of Isis",
+      "id": "cleocatra_armor",
+      "slot": "armor",
+      "effect": "Armor. Lift gets +2 when two Royals are in play."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "dock",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "bath_nose",
+        "name": "Marble Bust's Nose",
+        "rarity": "epic"
+      },
+      {
+        "id": "j_dock_1",
+        "name": "Sprat",
+        "rarity": "common"
+      },
+      {
+        "id": "bath_eel",
+        "name": "Rift Eel",
+        "rarity": "common"
+      },
+      {
+        "id": "bath_carp",
+        "name": "Golden Carp",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Nine lives, nine palaces, and not one dull afternoon.",
+  "backdrop": "egypt",
+  "files": {
+    "cutout": "cleocatra_cutout.png",
+    "card_front": "cleocatra_card_front.png",
+    "card_back": "cleocatra_card_back.png",
+    "card_back_anim": "cleocatra_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/cleocatra_raid_east.png",
+      "west": "raid/cleocatra_raid_west.png",
+      "south": "raid/cleocatra_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/cleocatra_walk_east_sheet.png",
+      "frames": 6,
+      "frame_w": 34,
+      "frame_h": 54,
+      "fps": 9,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/cleocatra_attack_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 12,
+      "direction": "east"
+    },
+    "vfx": {
+      "sheet": "vfx/cleocatra_vfx_sheet.png",
+      "gif": "vfx/cleocatra_vfx.gif",
+      "meta": "vfx/cleocatra_vfx.json",
+      "frames": 32,
+      "fps": 9,
+      "frame_w": 216,
+      "frame_h": 204,
+      "cols": 8,
+      "effect": "slam_pillar",
+      "what": "Nine Lives: a gold sand pillar slamming down"
+    },
+    "idle_east_sheet": {
+      "file": "raid/cleocatra_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/cleocatra_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/cleocatra_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "502c5321-9e24-4d42-9a3b-144fb359535b"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "502c5321-9e24-4d42-9a3b-144fb359535b"
+}

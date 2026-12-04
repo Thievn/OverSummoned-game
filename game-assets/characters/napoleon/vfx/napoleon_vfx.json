@@ -1,0 +1,10 @@
+{
+ "name": "napoleon",
+ "effect": "shockwave",
+ "desc": "Grand Strategy: a blue command shockwave",
+ "frames": 8,
+ "w": 112,
+ "h": 64,
+ "fps": 14,
+ "sheet_cols": 8
+}

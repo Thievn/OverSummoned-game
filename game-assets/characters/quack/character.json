@@ -1,0 +1,201 @@
+{
+  "id": "quack",
+  "name": "Dr. Quackenstein",
+  "title": "Galvanic Physician",
+  "species": "Pekin Duck",
+  "gender": "male",
+  "rarity": "epic",
+  "archetype": "mystic",
+  "traits": [
+    "Mad Science",
+    "Medic"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 40,
+    "defense": 13,
+    "health": 27,
+    "speed": 15
+  },
+  "power": 95,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "More Lightning",
+      "type": "Triggered",
+      "keywords": [
+        "Tax"
+      ],
+      "duel": "Tax 1. The other player's most expensive card costs 1 more energy next turn.",
+      "raid": "Jump Start. A fallen team member comes back with 15% health once per raid.",
+      "farm": "Lab Samples. Expeditions bring back 12% more parts.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Spark of Genius. Smudge earns 9% more ink.",
+        "l3": "Spark of Genius. Smudge earns 14% more ink.",
+        "template": "Spark of Genius. Smudge earns {9}% more ink."
+      }
+    },
+    "level7": {
+      "name": "More Power!",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Tax 1 more, and the taxed card also scores 3 less."
+    },
+    "awakened": {
+      "name": "Galvanic Physician",
+      "text": "Tax 3. Mad Science cards you play get +3."
+    }
+  },
+  "gear": [
+    {
+      "id": "quack_weapon",
+      "name": "Copper Lightning Rod",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 18,
+        "speed": 6
+      }
+    },
+    {
+      "id": "quack_armor",
+      "name": "Scorched Lab Coat",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 11,
+        "health": 9,
+        "speed": 2
+      }
+    },
+    {
+      "id": "quack_trinket",
+      "name": "Jar With Something In It",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "speed": 9,
+        "luck": 13
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Copper Lightning Rod",
+      "id": "quack_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Tax gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "blackforest",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_blackforest_7",
+        "name": "Wolf's Dentures",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_blackforest_2",
+        "name": "Toadstool (Do Not)",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_7",
+        "name": "Grimoire Page",
+        "rarity": "rare"
+      },
+      {
+        "id": "blackforest_6",
+        "name": "Cursed Thimble",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "flavor": "It's alive! It's also a little bit cross. Pass the cables.",
+  "backdrop": "castle",
+  "files": {
+    "cutout": "quack_cutout.png",
+    "card_front": "quack_card_front.png",
+    "card_back": "quack_card_back.png",
+    "card_back_anim": "quack_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/quack_raid_east.png",
+      "west": "raid/quack_raid_west.png",
+      "south": "raid/quack_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/quack_walk_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 9,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/quack_attack_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 12,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    },
+    "vfx": {
+      "sheet": "vfx/quack_vfx_sheet.png",
+      "gif": "vfx/quack_vfx.gif",
+      "meta": "vfx/quack_vfx.json",
+      "frames": 31,
+      "fps": 30,
+      "frame_w": 246,
+      "frame_h": 116,
+      "cols": 8,
+      "effect": "tracer_bolt",
+      "what": "Jump Start: a lightning bolt"
+    },
+    "idle_east_sheet": {
+      "file": "raid/quack_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/quack_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/quack_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "5468b25d-48af-488b-b952-2f76b9b7bdac"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "5468b25d-48af-488b-b952-2f76b9b7bdac"
+}

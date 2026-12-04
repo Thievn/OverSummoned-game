@@ -1,0 +1,201 @@
+{
+  "id": "dolly",
+  "name": "Dolly LaRue",
+  "title": "Canteen Sweetheart",
+  "species": "Fallow Deer",
+  "gender": "female",
+  "rarity": "rare",
+  "archetype": "support",
+  "traits": [
+    "Aussie",
+    "Showbiz"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 10,
+    "defense": 21,
+    "health": 31,
+    "speed": 15
+  },
+  "power": 77,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "A",
+    "farm": "B",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Singing to You",
+      "type": "Triggered",
+      "keywords": [
+        "Lift"
+      ],
+      "duel": "Lift 3. Your other cards this turn get +3.",
+      "raid": "Morale. The team gets +5% to every roll for the whole fight.",
+      "farm": "Canteen Run. Expeditions send everyone home 10% less rested.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Troop Concert. Smudge earns 8% more ink.",
+        "l3": "Troop Concert. Smudge earns 12% more ink.",
+        "template": "Troop Concert. Smudge earns {8}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Box of Forty-One Rings",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Dolly, give another Aussie or Showbiz card +3."
+    },
+    "awakened": {
+      "name": "Sweetheart of Sydney",
+      "text": "Lift 6. Every card you play this turn gets Guard."
+    }
+  },
+  "gear": [
+    {
+      "id": "dolly_weapon",
+      "name": "Chrome Stage Microphone",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 9,
+        "defense": 2,
+        "speed": 3
+      }
+    },
+    {
+      "id": "dolly_armor",
+      "name": "Polka-Dot Halter Dress",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "defense": 6,
+        "health": 5
+      }
+    },
+    {
+      "id": "dolly_trinket",
+      "name": "Box of Forty-One Rings",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "speed": 7,
+        "luck": 6
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Chrome Stage Microphone",
+      "id": "dolly_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Lift gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "bondi",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "bondi_7",
+        "name": "Message in a Stubby",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_bondi_6",
+        "name": "Tourist's Waterproof Camera",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_bondi_1",
+        "name": "Whiting",
+        "rarity": "common"
+      },
+      {
+        "id": "bondi_8",
+        "name": "Black Pearl",
+        "rarity": "epic"
+      }
+    ]
+  },
+  "flavor": "One more song, boys. Then home. I promise. Probably.",
+  "backdrop": "beach",
+  "files": {
+    "cutout": "dolly_cutout.png",
+    "card_front": "dolly_card_front.png",
+    "card_back": "dolly_card_back.png",
+    "card_back_anim": "dolly_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/dolly_raid_east.png",
+      "west": "raid/dolly_raid_west.png",
+      "south": "raid/dolly_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/dolly_walk_east_sheet.png",
+      "frames": 6,
+      "frame_w": 30,
+      "frame_h": 54,
+      "fps": 9,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/dolly_attack_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 12,
+      "direction": "east"
+    },
+    "vfx": {
+      "sheet": "vfx/dolly_vfx_sheet.png",
+      "gif": "vfx/dolly_vfx.gif",
+      "meta": "vfx/dolly_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "Morale: a sparkling pink aura"
+    },
+    "idle_east_sheet": {
+      "file": "raid/dolly_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/dolly_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/dolly_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "bc4b8aba-9b76-48ad-be81-58ce35ac3ddc"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "bc4b8aba-9b76-48ad-be81-58ce35ac3ddc"
+}

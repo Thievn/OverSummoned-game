@@ -1,0 +1,204 @@
+{
+  "id": "lola",
+  "name": "Lola Vixen",
+  "title": "Cabaret Star",
+  "species": "Fox",
+  "gender": "female",
+  "rarity": "epic",
+  "archetype": "rogue",
+  "traits": [
+    "Showbiz",
+    "Thief"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 21,
+    "defense": 6,
+    "health": 20,
+    "speed": 23,
+    "luck": 26
+  },
+  "power": 96,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Encore, Monsieur",
+      "type": "Triggered",
+      "keywords": [
+        "Sap"
+      ],
+      "duel": "Sap 6. The other player's best card this turn loses 6 points.",
+      "raid": "Distraction. The boss misses 10% of its attacks while Lola is on the team.",
+      "farm": "Encore Haul. Expeditions have a 8% chance to bring back stolen treasure.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Pick-Pocket. Smudge finds 8% better loot.",
+        "l3": "Pick-Pocket. Smudge finds 12% better loot.",
+        "template": "Pick-Pocket. Smudge finds {8}% better loot."
+      }
+    },
+    "level7": {
+      "name": "Fan Dance",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: Sap hits again for half."
+    },
+    "awakened": {
+      "name": "Star of the Moulin",
+      "text": "Sap 10. Their best card also cannot Boomerang this turn."
+    }
+  },
+  "gear": [
+    {
+      "id": "lola_weapon",
+      "name": "Ostrich Feather Fans",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 14,
+        "speed": 7
+      }
+    },
+    {
+      "id": "lola_armor",
+      "name": "Sequined Corset",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 12,
+        "health": 10
+      }
+    },
+    {
+      "id": "lola_trinket",
+      "name": "Stolen Pocket Watch",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "speed": 11,
+        "luck": 13
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Stolen Pocket Watch",
+      "id": "lola_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Sap gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "speakeasy",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_speakeasy_3",
+        "name": "IOU From \"A Friend\"",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_envelope",
+        "name": "Sealed Envelope",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_ring",
+        "name": "Diamond Ring",
+        "rarity": "epic"
+      },
+      {
+        "id": "easy_moonshine",
+        "name": "Moonshine",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "She will take a bow. She will also take your watch. Both are lovely.",
+  "backdrop": "paris",
+  "files": {
+    "cutout": "lola_cutout.png",
+    "card_front": "lola_card_front.png",
+    "card_back": "lola_card_back.png",
+    "card_back_anim": "lola_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/lola_raid_east.png",
+      "west": "raid/lola_raid_west.png",
+      "south": "raid/lola_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/lola_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/lola_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/lola_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/lola_vfx_sheet.png",
+      "gif": "vfx/lola_vfx.gif",
+      "meta": "vfx/lola_vfx.json",
+      "frames": 7,
+      "fps": 16,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 7,
+      "effect": "slash_arc",
+      "what": "Distraction: a pink feather-fan slash"
+    },
+    "idle_east_sheet": {
+      "file": "raid/lola_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/lola_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/lola_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "206ce6c5-ee4a-46f9-9ac9-dc3042f05a60"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "206ce6c5-ee4a-46f9-9ac9-dc3042f05a60"
+}

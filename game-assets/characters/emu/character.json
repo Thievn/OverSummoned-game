@@ -1,0 +1,204 @@
+{
+  "id": "emu",
+  "name": "General Emu",
+  "title": "Undefeated Commander",
+  "species": "Emu",
+  "gender": "male",
+  "rarity": "absurd",
+  "archetype": "fast",
+  "traits": [
+    "Soldier",
+    "Aussie"
+  ],
+  "energy_cost": 7,
+  "stats": {
+    "attack": 39,
+    "defense": 13,
+    "health": 26,
+    "speed": 48
+  },
+  "power": 126,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "A",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Never Lost a War",
+      "type": "Triggered",
+      "keywords": [
+        "Spark"
+      ],
+      "duel": "Spark 2. Gain 2 extra energy next turn.",
+      "raid": "Rout. Breach 12% for any team with a Speed total over 60.",
+      "farm": "Run Them Down. Expeditions finish 12% sooner.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Charge. Smudge works 9% faster.",
+        "l3": "Charge. Smudge works 14% faster.",
+        "template": "Charge. Smudge works {9}% faster."
+      }
+    },
+    "level7": {
+      "name": "Victory Lap",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Spark 2 more. If you win the turn, draw a card."
+    },
+    "awakened": {
+      "name": "Undefeated",
+      "text": "Spark 4. When you win a round, your next round starts with 2 extra energy."
+    }
+  },
+  "gear": [
+    {
+      "id": "emu_weapon",
+      "name": "Captured Lewis Gun",
+      "slot": "weapon",
+      "rarity": "absurd",
+      "stats": {
+        "attack": 29,
+        "speed": 8,
+        "luck": 7
+      }
+    },
+    {
+      "id": "emu_armor",
+      "name": "Outback Slouch Hat",
+      "slot": "armor",
+      "rarity": "absurd",
+      "stats": {
+        "defense": 16,
+        "health": 22,
+        "luck": 7
+      }
+    },
+    {
+      "id": "emu_trinket",
+      "name": "Medal of Total Victory",
+      "slot": "trinket",
+      "rarity": "absurd",
+      "stats": {
+        "speed": 17,
+        "luck": 24
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Medal of Total Victory",
+      "id": "emu_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Spark gets +1."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "outback",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "outback_1",
+        "name": "Spent Casing",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_5",
+        "name": "Boot With a Spider In",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_4",
+        "name": "Tin of Bully Beef",
+        "rarity": "common"
+      },
+      {
+        "id": "outback_7",
+        "name": "Opal Chunk",
+        "rarity": "rare"
+      }
+    ]
+  },
+  "flavor": "The enemy had tanks. We had enthusiasm. We both ran out of tanks.",
+  "backdrop": "outback",
+  "files": {
+    "cutout": "emu_cutout.png",
+    "card_front": "emu_card_front.png",
+    "card_back": "emu_card_back.png",
+    "card_back_anim": "emu_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/emu_raid_east.png",
+      "west": "raid/emu_raid_west.png",
+      "south": "raid/emu_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/emu_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/emu_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/emu_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/emu_vfx_sheet.png",
+      "gif": "vfx/emu_vfx.gif",
+      "meta": "vfx/emu_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Rout: a dusty charge shockwave"
+    },
+    "idle_east_sheet": {
+      "file": "raid/emu_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/emu_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/emu_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "3c74b584-29b5-4533-80d4-eb1c72c5cb14"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "3c74b584-29b5-4533-80d4-eb1c72c5cb14"
+}

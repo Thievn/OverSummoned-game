@@ -1,0 +1,10 @@
+{
+ "name": "maya",
+ "effect": "heal_pillar",
+ "desc": "Triage: a green heal pillar",
+ "frames": 12,
+ "w": 80,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}

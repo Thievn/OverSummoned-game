@@ -1,0 +1,202 @@
+{
+  "id": "napoleon",
+  "name": "Napoleon Bone-apart",
+  "title": "Emperor",
+  "species": "Corgi",
+  "gender": "male",
+  "rarity": "epic",
+  "archetype": "tank",
+  "traits": [
+    "Royal",
+    "Soldier"
+  ],
+  "energy_cost": 5,
+  "stats": {
+    "attack": 20,
+    "defense": 34,
+    "health": 42
+  },
+  "power": 96,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "A",
+    "farm": "D",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Top Shelf",
+      "type": "Triggered",
+      "keywords": [
+        "Comeback"
+      ],
+      "duel": "Comeback 8. +8 points if you are losing the round when you play it.",
+      "raid": "Grand Strategy. Breach 10% when the team has a Soldier or a Royal.",
+      "farm": "Campaign Season. Expeditions are 12% more likely to find gold.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "War Council. Smudge earns 6% more skill xp.",
+        "l3": "War Council. Smudge earns 9% more skill xp.",
+        "template": "War Council. Smudge earns {6}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Stand on the Stepladder",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Napoleon while losing, you also draw a card."
+    },
+    "awakened": {
+      "name": "Emperor of Everything",
+      "text": "Comeback 14. If you are ahead, Royal and Soldier cards get +4 instead."
+    }
+  },
+  "gear": [
+    {
+      "id": "napoleon_weapon",
+      "name": "Saber of Austerlitz",
+      "slot": "weapon",
+      "rarity": "epic",
+      "stats": {
+        "attack": 14,
+        "health": 3,
+        "speed": 8
+      }
+    },
+    {
+      "id": "napoleon_armor",
+      "name": "Bicorne Hat",
+      "slot": "armor",
+      "rarity": "epic",
+      "stats": {
+        "defense": 12,
+        "health": 13
+      }
+    },
+    {
+      "id": "napoleon_trinket",
+      "name": "Imperial Stepladder",
+      "slot": "trinket",
+      "rarity": "epic",
+      "stats": {
+        "attack": 3,
+        "speed": 5,
+        "luck": 13
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Imperial Stepladder",
+      "id": "napoleon_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Comeback gets +2. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_vault_3",
+        "name": "Pigeon Feather",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_1",
+        "name": "Carnival Confetti",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_8",
+        "name": "Golden Carnival Mask",
+        "rarity": "epic"
+      },
+      {
+        "id": "vault_3",
+        "name": "Sealing Wax",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Short? I prefer to say compact and well organized.",
+  "backdrop": "france",
+  "files": {
+    "cutout": "napoleon_cutout.png",
+    "card_front": "napoleon_card_front.png",
+    "card_back": "napoleon_card_back.png",
+    "card_back_anim": "napoleon_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/napoleon_raid_east.png",
+      "west": "raid/napoleon_raid_west.png",
+      "south": "raid/napoleon_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/napoleon_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/napoleon_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/napoleon_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/napoleon_vfx_sheet.png",
+      "gif": "vfx/napoleon_vfx.gif",
+      "meta": "vfx/napoleon_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Grand Strategy: a blue command shockwave"
+    },
+    "idle_east_sheet": {
+      "file": "raid/napoleon_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/napoleon_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/napoleon_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "a601a992-c6d1-481c-8e85-f93498fa1a34"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "a601a992-c6d1-481c-8e85-f93498fa1a34"
+}
