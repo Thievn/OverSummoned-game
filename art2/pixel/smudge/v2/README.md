@@ -12,3 +12,13 @@ with Pixel Lab. None was drawn from a description.
 
 Known flaws of C: eyes a little larger and rounder than drawn, the brow line is heavier, the tail tip
 is shorter, and his arms are held out because that is how the turnaround is drawn. No clips exist yet.
+
+## 4 Dec, after Dean approved C
+
+All raw material, 200 by 200 frames, transparent.
+
+- `smudge_stand_200.png`: C with his arms down. The head is C's own pixels pasted back, so the face is the same.
+- `smudge_idle_200_sheet.png` and `smudge_idle_preview.gif`: 8-frame idle with a blink. Faces are a touch softer than C.
+- `smudge_rod_200.png`: C holding a rod, same head pixels.
+- `smudge_rod_test_200_sheet.png` and `smudge_rod_test_preview.gif`: 16-frame test. Not a usable fishing clip: he holds
+  the rod still for 11 frames, then turns and lifts it. No cast, no line, and the face changes when he turns.
