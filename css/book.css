@@ -17,7 +17,7 @@
 .pg-in h2{font:900 1.5em/1.15 "Cinzel",Georgia,serif;color:#5a3209;margin:.2em 0 .9em;text-shadow:none;text-align:center}
 .pg-in h2 small{display:block;font:800 .5em/1 Nunito,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#9a7a3e;margin-bottom:.8em}
 .pg-in h2::after{content:"";display:block;width:70px;height:2px;margin:.6em auto 0;background:#b98a2e}
-.pg-in p.first::first-letter{float:left;font:900 3.1em/.82 "Cinzel",Georgia,serif;color:#8a4f0c;padding:.08em .12em 0 0}
+.pg-in p.first::first-letter{float:left;font:900 2.9em/.8 "Cinzel",Georgia,serif;color:#8a4f0c;margin:.07em .06em 0 0}
 .pg-no{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:700 .78em Georgia,serif;color:#9a865c}
 .pg-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
 .pg-title img{width:78%;image-rendering:pixelated;border:3px solid #5a3209;box-shadow:0 0 0 2px #b98a2e;margin-bottom:1.2em}

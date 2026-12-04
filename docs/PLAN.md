@@ -227,3 +227,10 @@ Built on branch `ccr-d1176aa0-3f4s5d`, build `1204b` (0.5.17). Waiting for Dean'
 Open threads: Dean's OK to go live (backup first as `backup-pre-dark-pixel-2026-12-04`); the master pixel
 plan is written (`docs/PLAN-PIXEL-MASTER.md` and `.pdf`) and waits for Dean to read it; top-quality pixel Smudge; the logo is
 font lettering, close to the reference but not the same; no news section (no news system); lore approval.
+
+Later the same day: fixes after my own review. Smudge on the landing page is now candidate C from
+`art2/pixel/smudge/v2/` (converted from his real front drawing; a still with a slow breathing move, since
+no clips exist yet). The sign-up form was tested end to end with a stand-in for the waitlist function
+(no real email sent). The boss sinking behind the quay was checked on a screenshot. Bell heading now
+reads "Alerts and notes". Not fixable: the night scene is already at Pixel Lab's largest size (688 by
+384); the logo stays font lettering until a drawn one is made.
