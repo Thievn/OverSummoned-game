@@ -225,5 +225,5 @@ Built on branch `ccr-d1176aa0-3f4s5d`, build `1204b` (0.5.17). Waiting for Dean'
   boss sinks.
 
 Open threads: Dean's OK to go live (backup first as `backup-pre-dark-pixel-2026-12-04`); the master pixel
-plan and its PDF (`docs/PLAN-PIXEL-MASTER.md`) are not written yet; top-quality pixel Smudge; the logo is
+plan is written (`docs/PLAN-PIXEL-MASTER.md` and `.pdf`) and waits for Dean to read it; top-quality pixel Smudge; the logo is
 font lettering, close to the reference but not the same; no news section (no news system); lore approval.
