@@ -984,3 +984,9 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .soon{font:800 .62rem/1 Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#141c33;background:var(--gold);border-radius:999px;padding:.3em .6em;white-space:nowrap}
 @media(max-width:1100px){.feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.feat{flex-direction:column;gap:.4rem;padding:.7rem}.feat img{width:36px;height:36px}.feat h3{font-size:.98rem}.feat p{font-size:.8rem}}
+
+/* ---------- logo: the gold OverSummoned plaque (art2/logo-tests). The text stays in the link for screen readers and search. */
+.brand{display:inline-block;flex:none;width:calc(var(--logo-h,44px)*4.327);height:var(--logo-h,44px);background:url(/assets/v2/site/logo-oversummoned.webp) center/contain no-repeat;font-size:0!important;color:transparent;overflow:hidden}
+.brand .o,.brand b,.gbar .brand .o{font-size:0!important}
+.authbrand{--logo-h:48px;display:block;width:calc(48px*4.327);margin:1.1rem 4vw;padding:0}
+@media(max-width:600px){.brand{--logo-h:32px}.gbar .brand{--logo-h:26px}}
