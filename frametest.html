@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><head>
+<title>Card frame test · OverSummoned</title>
+<meta name="robots" content="noindex,nofollow">
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<link rel=stylesheet href="/css/os.css?v=1204a">
+<style>
+body{background:#0b1020;margin:0;padding:22px 16px 40px;font-family:Nunito,sans-serif;color:#e8edfb}
+h1{font:700 1.6rem "Cinzel",Georgia,serif;margin:0 0 .2em;text-align:center}
+p.lead{color:#aab6d6;text-align:center;margin:0 auto 1em;max-width:640px;line-height:1.45}
+.bar{display:flex;gap:10px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.bar button{font:700 .9rem Nunito;padding:.5em 1em;border-radius:10px;border:2px solid #2a3761;background:#161d3d;color:#cfd8f3;cursor:pointer}.bar button.on{background:#f3b930;color:#141c33;border-color:#f3b930}
+.row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.fc{--w:250px;width:var(--w);aspect-ratio:5/7;position:relative;flex:none;container-type:inline-size}
+.fc .win{position:absolute;left:12.1%;top:20.6%;width:75.8%;height:50.8%;overflow:hidden;background:#0d1430}
+.fc .win .bgi{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.85)}
+.fc .win .bgi::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,transparent 35%,rgba(6,9,22,.55) 100%)}
+.fc .win img{position:absolute;left:50%;bottom:0;height:97%;transform:translateX(-50%)}
+.fc .frm{position:absolute;pointer-events:none;z-index:2}
+.fc.px .frm{image-rendering:pixelated}
+.fc .nm{position:absolute;left:17%;right:17%;top:8.4%;height:9.4%;z-index:3;display:flex;align-items:center;justify-content:center;font:700 max(9px,5.4cqw) "Cinzel",Georgia,serif;color:#1a1206;text-shadow:0 1px 0 rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .3em}
+.fc.dark .nm{color:#f5e9c8;text-shadow:0 1px 2px #000}
+.fc .lv{position:absolute;right:15%;top:9%;z-index:4;font:800 .6rem Nunito;color:#fff;background:#221708;border-radius:999px;padding:.25em .55em}
+.fc .tl{position:absolute;left:14%;right:14%;top:72.2%;height:4.4%;z-index:3;display:flex;align-items:center;justify-content:space-between;font:800 .6rem Nunito;color:#dfe6ff;text-shadow:0 1px 2px #000;white-space:nowrap}
+.fc .tl b{width:.7em;height:.7em;rotate:45deg;background:var(--rc);box-shadow:0 0 0 1.5px #0b1020,inset 1px 1px 0 rgba(255,255,255,.5)}
+.fc .st{position:absolute;left:14.5%;right:14.5%;top:77.5%;height:12.4%;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center}
+.fc .st b{display:block;font:700 1.15rem/1 "Cinzel",Georgia,serif;color:#fff;text-shadow:0 1px 3px #000}.fc .st span{display:block;font:800 .46rem Nunito;letter-spacing:.08em;text-transform:uppercase;color:#aab6d6;margin-top:.25em}
+.fc .st .good b{color:#7dffb0}.fc .st .bad b{color:#ff8a80}
+.fc .pw{position:absolute;left:14.5%;right:14.5%;top:90.4%;height:4.6%;z-index:3;display:flex;align-items:center;justify-content:space-between;font:800 .58rem Nunito;color:#dfe6ff;text-shadow:0 1px 2px #000}.fc .pw b{font:700 .8rem "Cinzel",Georgia,serif;margin-left:.3em}
+/* animation layers: a foil sheen masked to the frame art, and a glow for the top tiers */
+.fc .foil{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);background-size:300% 300%;animation:sheen 4.5s ease-in-out infinite;-webkit-mask:var(--mask) center/100% 100% no-repeat;mask:var(--mask) center/100% 100% no-repeat}
+@keyframes sheen{0%{background-position:120% 0}100%{background-position:-20% 100%}}
+.fc.r-absurd .foil{background:linear-gradient(115deg,rgba(255,79,180,.6),rgba(63,224,197,.6),rgba(176,107,255,.6),rgba(255,211,92,.6),rgba(255,79,180,.6));background-size:400% 400%;animation:sheen 3s linear infinite;opacity:.45}
+.fc.r-unhinged .foil{background:radial-gradient(circle at 50% 50%,rgba(255,80,40,.9),transparent 60%);background-size:100% 100%;animation:ember 1.6s ease-in-out infinite alternate;opacity:.5}
+@keyframes ember{0%{opacity:.15}100%{opacity:.6}}
+.fc .glow{position:absolute;inset:3%;border-radius:4%;z-index:0;pointer-events:none}
+.fc.r-legendary .glow{box-shadow:0 0 28px rgba(255,170,40,.55)}.fc.r-absurd .glow{box-shadow:0 0 32px rgba(255,79,180,.6)}.fc.r-unhinged .glow{box-shadow:0 0 36px rgba(255,59,48,.75);animation:ember 1.6s ease-in-out infinite alternate}
+.fc.r-epic .glow{box-shadow:0 0 22px rgba(176,107,255,.45)}
+.cap{text-align:center;font:800 .72rem Nunito;letter-spacing:.14em;text-transform:uppercase;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.fc .foil,.fc .glow{animation:none}}
+</style></head><body>
+<h1>Card frames: common to unhinged</h1>
+<p class=lead>Seven painted frames, plus a pixel version of each. Name, type line and stats are live text drawn over the frame, so a stat change never touches the art. Click a frame to flip the set.</p>
+<div class=bar><button id=bP class=on>Painted</button><button id=bX>Pixel</button><button id=bA class=on>Shimmer on</button><button id=bL>Silhouette (not summoned)</button></div>
+<div class=row id=r></div>
+<script src="/js/os.js?v=1204a"></script>
+<script>
+const WIN={x:.121,y:.206,w:.758,h:.508}; // where the art window sits on every card
+let style=location.search.includes('px')?'pixel':'painted',anim=true,locked=false,meta={};
+const SW={attack:'Attack',defense:'Defense',health:'Health',speed:'Speed',luck:'Luck'};
+async function go(){
+  meta.painted=await (await fetch('/assets/v2/frames/painted/frames.json')).json();
+  meta.pixel=await (await fetch('/assets/v2/frames/pixel/frames.json')).json();
+  await OS.load(); render();
+}
+function render(){
+  const R=OS.R,picks={};Object.values(OS.heroes).forEach(h=>{if(!picks[h.rarity])picks[h.rarity]=h});
+  const r=document.getElementById('r');r.innerHTML='';
+  R.rarities.forEach(rar=>{const h=picks[rar];if(!h)return;const m=meta[style][rar],fw=m.window;
+    // scale the frame so its own window lands on WIN
+    const sx=WIN.w/fw.w,sy=WIN.h/fw.h,left=(WIN.x-fw.x*sx)*100,top=(WIN.y-fw.y*sy)*100;
+    const src=style==='painted'?`/assets/v2/frames/painted/${rar}.webp`:`/assets/v2/frames/pixel/${rar}.png`;
+    const hi=OS.spread(h.stats),dark=['epic','absurd','unhinged','common','rare'].includes(rar);
+    const el=OS.el('div',`fc r-${rar}${style==='pixel'?' px':''}${dark?' dark':''}`);el.style.setProperty('--rc',R.rarity_color[rar]);el.style.setProperty('--mask',`url(${src})`);
+    el.innerHTML=`<div class=glow></div>
+      <div class=win><div class=bgi style="background-image:url(/assets/v2/bg/${h.bg}.webp)${locked?';filter:grayscale(1) brightness(.25)':''}"></div><img src="${OS.img('heroes',h.id)}" alt="" style="${locked?'filter:brightness(0) opacity(.85)':''}"></div>
+      <img class=frm src="${src}" alt="" style="left:${left}%;top:${top}%;width:${sx*100}%;height:${sy*100}%">
+      ${anim?'<div class=foil></div>':''}
+      <div class=nm>${locked?'???':h.name}</div>${locked?'':'<span class=lv>Lv 3</span>'}
+      <div class=tl><span>${locked?'Not yet summoned':h.species+' · '+h.title}</span><b title="${OS.cap(rar)}"></b></div>
+      <div class=st>${R.stats.map(k=>`<div class="${locked?'':(hi[k]||'')}"><b>${locked?'?':h.stats[k]}</b><span>${SW[k]}</span></div>`).join('')}</div>
+      <div class=pw><span>Power <b>${locked?'?':h.stats.attack+h.stats.defense+h.stats.health}</b></span><span>${OS.cap(rar)}</span></div>`;
+    const wrap=OS.el('div');wrap.appendChild(el);const c=OS.el('p','cap');c.style.color=R.rarity_color[rar];c.textContent=rar;wrap.appendChild(c);r.appendChild(wrap);
+    el.addEventListener('click',()=>{style=style==='painted'?'pixel':'painted';sync();render()});
+  });
+  document.title='done';
+}
+function sync(){bP.classList.toggle('on',style==='painted');bX.classList.toggle('on',style==='pixel');bA.classList.toggle('on',anim);bL.classList.toggle('on',locked);bA.textContent=anim?'Shimmer on':'Shimmer off'}
+bP.onclick=()=>{style='painted';sync();render()};bX.onclick=()=>{style='pixel';sync();render()};bA.onclick=()=>{anim=!anim;sync();render()};bL.onclick=()=>{locked=!locked;sync();render()};
+go();
+</script></body></html>
