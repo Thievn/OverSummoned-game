@@ -16,3 +16,14 @@ Flaws:
 - The cloaked figure is the old Thievn's Den thief, not Smudge. The posters are lettering tests
   only. `art2/scenes-ref/` has Smudge in the same city.
 - "Coming soon" is the old poster's wording. OverSummoned is a closed beta.
+
+## oversummoned-logo-plaque-no-star.png (3 Dec 2026)
+
+Font B title, with the plaque redone to be used as a logo. GPT Image 2.5 flare, transparent background,
+20 credits. Dean asked for the off-centre crest and star on top to be removed.
+
+- The crest and star are gone. The plaque is symmetrical, with one small gold point in the middle of the
+  top edge and a matching one on the bottom.
+- The background is transparent and trimmed to the plaque. There is no white fringe (checked).
+- Flaws: it is pixel art. The small gold diamonds on the left and right points look a little like
+  four-point sparkles. The tail of the S dips below the line a little.
