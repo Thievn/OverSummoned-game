@@ -58,10 +58,11 @@ Detail: `docs/direction-cards.md`, `docs/card-system.md`, `docs/economy-loot.md`
      `summoning-circle-rarity-colours.png` (one colour per rarity, from `rules.json`).
   3. Repaint only the floor circle in the archive scene. Smudge must stay untouched.
   4. Show Dean before it goes live, and back up `main` first.
-- **The world is ChronoShade (decided 3 Dec 2026).** One city where every era landed at once, which
-  is what Smudge's botched summoning caused. The name and city come from the dropped Thievn's Den
-  heist game, which is now folded into OverSummoned. First reference: `art2/scenes-ref/`
-  (pixel art, so it needs repainting in the painted style before real use).
+- **The world is Chronoshade (Dean, 3 Dec 2026).** The whole world, not one city: every era landed in
+  it at once, which is what Smudge's botched summoning caused. Aldermere is the town in the middle of
+  it (see `docs/lore.md`). Spelled Chronoshade, one word. It is in the rules file as `world` (and
+  `home_town`: Aldermere). The idea comes from the dropped Thievn's Den game. First picture:
+  `art2/scenes-ref/` (pixel art, which fits: the game is pixel art).
 - **Thievn's Den is dropped (3 Dec 2026).** Dean thinks OverSummoned can cover it with a few changes.
   Which heist parts come over is still open (see section 7).
 
@@ -206,3 +207,8 @@ Dean asked to see everything live, with a backup first. Backup of the old `main`
 - `/raid-test` now has idle, hurt and death clips for all 50 heroes.
 - Not done: the game (`/play`) still uses the painted cards and scenes. Wiring pixel art in needs its own plan.
 - Lore draft 3 is still waiting on Dean's approval.
+
+## 3 Dec 2026 (late): Dean's heads-up
+Dean is taking a lot of ideas and mechanics from Thievn's Den and changing the game a lot. A lot of the
+newest work won't stay, and a lot of the old OverSummoned won't either. Don't treat any feature as fixed
+without checking with him, and keep the plans up to date as he decides.

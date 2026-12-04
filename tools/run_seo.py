@@ -36,7 +36,7 @@ GAME={"@type":"VideoGame","@id":SITE+"/#game","name":"OverSummoned","url":SITE+"
  "operatingSystem":"Windows, any modern web browser","playMode":["SinglePlayer","MultiPlayer"],
  "isAccessibleForFree":True,"inLanguage":"en",
  "keywords":"idle game, card game, browser game, free idle RPG, hero collector, collectible cards, boss raids, desktop pet",
- "gameLocation":{"@type":"Place","name":"Aldermere"},
+ "gameLocation":{"@type":"Place","name":"Chronoshade"},
  "numberOfPlayers":{"@type":"QuantitativeValue","minValue":1},
  "publisher":{"@id":SITE+"/#org"},"author":{"@id":SITE+"/#org"},
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},

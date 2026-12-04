@@ -7,6 +7,8 @@ from content import HEROES, PLACES, ARCH
 RARITIES = ["common", "uncommon", "rare", "epic", "legendary", "absurd", "unhinged"]
 C = dict(
     version=3,
+    world="Chronoshade",      # the whole world (Dean, 3 Dec 2026). Aldermere is the town in the middle of it.
+    home_town="Aldermere",
     rarities=RARITIES,
     rarity_color={"common": "#9aa3b8", "uncommon": "#3ecf6b", "rare": "#4a8dff", "epic": "#b06bff", "legendary": "#ff9a2e", "absurd": "#ff4fb4", "unhinged": "#ff3b30"},
     stats=["attack", "defense", "health", "speed", "luck"],

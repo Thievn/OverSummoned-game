@@ -1,5 +1,7 @@
 {
  "version": 3,
+ "world": "Chronoshade",
+ "home_town": "Aldermere",
  "rarities": [
   "common",
   "uncommon",

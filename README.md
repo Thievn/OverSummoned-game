@@ -1,6 +1,6 @@
 # OverSummoned
 
-Idle craft, delves, and collector cards in Aldermere. The site is static files at the repository root. There is no build step.
+Idle craft, delves, and collector cards in Chronoshade, the world where every era landed at once. The site is static files at the repository root. There is no build step.
 
 ## Ship it on the existing project
 
