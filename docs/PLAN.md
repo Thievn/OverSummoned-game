@@ -253,3 +253,25 @@ reads "Alerts and notes". Not fixable: the night scene is already at Pixel Lab's
   It replaces the Cinzel lettering on the landing page and in the top bar of every page (rule at the end of `css/os.css`).
   Not yet replaced: the share picture `assets/og-share.jpg`, favicons, and the desktop pet.
 - Build 1204c, version 0.5.18.
+
+### 4 Dec, evening: landing page redo, round 2
+
+- The 1204c landing page is off the live site (rolled back to 1204a). All that work stays on the branch.
+- Dean picked mock-up A (`/mock/a`) as the base. Round 2 is three pixel mock-ups (`/mock/d`, `/mock/e`, `/mock/f`):
+  pixel Smudge stamping at the new summoning circle, relic-vault frames behind him with an embossed Smudge
+  silhouette (no heroes), a pixel filigree frame round the sign-up, darker leather-and-brass colours.
+- Card frames: Poppy's Set 4 relic-vault frames (`art/frames/relic-vault/`) are the ones. The older bright gold
+  pixel frames on the `card-frames` branch are not used.
+- Summoning circle: Poppy's Holopix circle (`art2/circle/`) is right. Teal by default; fades to the rarity colour
+  of the card that comes out.
+
+Later, after the landing page (Dean, 4 Dec):
+- Pixel Smudge in the game, same as the landing page.
+- Every work place redone in pixel, high quality, lots of movement (water, plants, lights, sand, wind), sized
+  for computer and phone.
+- Chibi heroes on each place, each with their own idle actions.
+- Signature details per hero, especially when knocked out (Kevin Latham the sloth drops his cup and it breaks),
+  and a signature power-up per hero.
+- Dock boss: more visual effects; it should read as a boat that turned into a monster.
+- Copy pass: more voice and better jokes, especially for fights. Plain English only for instructions.
+- Poppy's Holopix housing and movement references, to turn into pixel art with Pixel Lab.
