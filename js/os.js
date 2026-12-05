@@ -198,8 +198,11 @@ window.OS = (function () {
       : `<span class="nosprite">No pixel sprite yet</span>`;
     const lv = opt.level > 1 ? `<span class="vlv">Lv ${opt.level}</span>` : '';
     const statTile = (k, lab, v, title) => `<div class="${(hi && hi[k]) || ''}${k === 'crit' ? ' crit' : ''}"${title ? ` title="${esc(title)}"` : ''}><b>${v}</b><span>${lab}</span></div>`;
+    const critLuck = stats.luck;
+    const critText = owned && window.OSCrit ? OSCrit.label(critLuck) : '?';
+    const critTip = window.OSCrit ? OSCrit.note + '. Luck / 300, capped at 50%.' : '';
     const nums = ['attack','defense','health','speed','luck'].map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?')).join('')
-      + statTile('crit', 'Crit', owned ? '—' : '?', 'No crit stat is stored on this card. Raids roll a crit from Luck.');
+      + statTile('crit', 'Crit', critText, critTip);
     const meta = owned ? `${OS.cap(h.rarity)} · ${OS.cap(h.arch || '')} · ${h.species}` : 'Not yet summoned';
     const abil = (!opt.mini && owned && face.name) ? `<div class="vabil"><b>${esc(face.name)}</b>${face.kind ? `<i>${esc(face.kind)}${face.keys ? ' · ' + esc(face.keys) : ''}</i>` : ''}${face.line ? `<p>${esc(face.line)}</p>` : ''}${face.lv7 ? `<p class="lv7">Lv 7 · ${esc(face.lv7)}</p>` : ''}</div>` : '';
     let front = `<div class="face front vault">
@@ -224,7 +227,7 @@ window.OS = (function () {
         <div class="vwin era"><div class="bgi" style="background-image:url(/assets/v2/bg/${esc(h.bg)}.webp)"></div>${sprite}</div>
         <div class="vname"><span class="vnm">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
         <div class="vbox gear"><div class="vg-h">Signature</div><div class="vg-row">${sig}</div><div class="vg-h">Found gear</div><div class="vg-row five">${found}</div></div>
-        <div class="story"><h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(esc).join(' ')}</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
+        <div class="story"><h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(esc).join(' ')}</p>` : ''}${window.OSCrit ? `<p>${esc(OSCrit.note)}.</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
     }
     c.innerHTML = front + back;
     if (!opt.mini) {

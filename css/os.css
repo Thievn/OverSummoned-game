@@ -1069,6 +1069,7 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .hero-pg .factbox{background:#140e16;color:#f6edd8;border:1px solid #6b4e22;border-radius:12px;padding:.85rem 1rem;box-shadow:inset 0 0 0 1px rgba(242,185,53,.28),0 10px 22px rgba(0,0,0,.4)}
 .hero-pg .hsec p{color:#e4dcc8}
 .hero-pg .statlist span{color:#d9c7a2}
+.hero-pg .statlist li{grid-template-columns:5.2rem 1fr 3.6rem}
 .hero-pg .gcard{background:#161022;border-color:#3a2f55}
 .hero-pg .cta-end{background:linear-gradient(160deg,#1c1230,#100c18);border-color:#6b4e22;padding:1.2rem}
 @media (prefers-reduced-motion:reduce){

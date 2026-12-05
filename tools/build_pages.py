@@ -88,7 +88,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07060f">
-<link rel="stylesheet" href="/css/os.css?v=1204d">
+<link rel="stylesheet" href="/css/os.css?v=1204e">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -159,6 +159,9 @@ def hero_page(h):
     bars = "".join(
         f'<li><span>{lab}</span><div class="bar"><i style="width:{round(h["stats"].get(k,0)/MAXSTAT*100)}%;background:{col}"></i></div><b>{h["stats"].get(k,0)}</b></li>'
         for k, lab in STATN)
+    luck = h['stats'].get('luck', 0)
+    bars += (f'<li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:{col}"></i></div>'
+             f'<b data-crit-luck="{luck}" title="Crit hits for 2x">—</b></li>')
     says = [l for l in h.get('lines', [])[:2] if l]
     saying = "".join('<blockquote class="say">%s</blockquote>' % E(s) for s in says)
     lore_html = ""
@@ -211,7 +214,7 @@ def hero_page(h):
 
   <section class="hsec"><h2>The numbers</h2>
     <ul class="statlist">{bars}</ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things {E(name)} lost on the way</h2>
@@ -230,7 +233,7 @@ def hero_page(h):
 </div>
 </article>
 """
-    return head(title, desc, "/heroes/" + hid, img, ld) + body + FOOT
+    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1204e"></script>\n' + FOOT
 
 def place_page(p):
     pid = p['id']
