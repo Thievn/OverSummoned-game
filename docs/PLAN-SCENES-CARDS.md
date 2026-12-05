@@ -159,6 +159,27 @@ same character.
 - Write these rules into `docs/art-style.md` in step 1, with one example image each, so every
   later job follows them.
 
+## 5c. Hero pages and the painted art (Dean, 5 Dec)
+
+- **Hero pages keep painted art** and all the facts. Add the pixel card (front and back, with
+  tap-for-special-move) to each page too.
+- **Changed heroes get new painted art.** If a hero's form changes (animal, human or thin ink), the
+  painting is redone so the page matches the card. Unchanged heroes keep theirs. Facts carry over
+  through `rules.json` and `python3 tools/build_pages.py`; only bios that mention the form need
+  edits.
+- **Grok first, Pixel Lab second.** For each hero, Dean or Poppy makes a painted master in Grok,
+  plus the card-front pose. Pixel Lab then makes the card front, the game sprite and its
+  animations, using those as references. Claude has no Grok access.
+  - To keep Grok consistent, always give it the style sheet and two existing painted cards as
+    examples.
+- **Order per hero:**
+  1. Dean picks the form (roster sheet).
+  2. Grok paints the master and the front pose.
+  3. Pixel Lab makes the front, the sprite and the animations.
+  4. Claude builds the card and page.
+- For the three sample heroes in step 2, ask Dean for their Grok paintings first. Heroes whose
+  painting won't change can use their current art as the reference.
+
 ## 6. Scenes
 
 Each of the nine places is drawn fresh as one whole scene that makes sense.
