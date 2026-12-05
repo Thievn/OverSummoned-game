@@ -7,7 +7,7 @@
 // - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
 //   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
 (async function () {
-  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6e', $ = s => document.querySelector(s);
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6f', $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
   const SAMPLE = Object.keys(CARDS);
@@ -55,9 +55,11 @@
   function animate(c, id) {
     const P = PX[id]; if (!P) return;
     const sheet = new Image(); sheet.src = B + P.src + V;
+    const frontFig = c.querySelector('.front .sprite.figure'), frontCss = frontFig ? frontFig.style.cssText : '';
     c.querySelectorAll('.sprite.figure').forEach(im => {
       const cv = document.createElement('canvas'); cv.width = cv.height = 192;
-      cv.className = im.className + ' pxanim'; cv.style.cssText = im.style.cssText.replace(/translateX\([^)]*\)/, 'translateX(-50%)');
+      // the back uses the front's size too, so the special move is as big as the idle
+      cv.className = im.className + ' pxanim'; cv.style.cssText = (frontCss || im.style.cssText).replace(/translateX\([^)]*\)/, 'translateX(-50%)');
       cv.style.imageRendering = 'pixelated'; im.replaceWith(cv);
       const back = !!cv.closest('.back');
       pxRuns.push({ c, cv, ctx: cv.getContext('2d'), sheet, P, back, clip: 'idle', f: Math.floor(Math.random() * (P.idle[1] - P.idle[0])), acc: 0 });
@@ -83,6 +85,8 @@
   function card(id) {
     const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
     animate(c, id);
+    // small landing cards: a short word for the weapon slot in the five-slot row, so every label fits
+    c.querySelectorAll('.vg-row.five .gs[data-slot="weapon"] u').forEach(u => { u.textContent = 'Wpn'; });
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
     c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });

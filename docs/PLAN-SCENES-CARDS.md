@@ -498,21 +498,23 @@ the hero's skills in Poppy's roster (`docs/ideas/card-abilities-roster.md`).
 - **Kevin (done):** idle = slow sleepy sip (16 frames). Move = **Circling Back**: puts the mug aside,
   folds a memo into a paper plane, it loops round like a boomerang and he catches it (24 frames).
   The Fresh Pot shield try came out as a solid orange ball and was dropped. 6 generations.
-- For now the back uses the same figure as the front at a smaller size. The gear box on the back is
-  still cramped (labels cut off); fixed with the new card layout.
+- The back now shows the figure at the same size as the front. The gear labels on the small landing
+  cards fit now (landing-only CSS in `css/mock3.css`, and "Wpn" for the weapon slot in the five-slot
+  row). The game's own card (`js/os.js`, `css/os.css`) is unchanged.
 - **Speed (Dean, 5 Dec):** normal speeds, never sped up; slow heroes slower. Kevin idle 6 fps
   (16 frames, about 2.7 s), move 10 fps. Default for others: idle 8 fps, move 10 to 12 fps.
 - **The other seven (done, 5 Dec):** a 16-frame idle and a 24-frame move each, 2 generations a clip
-  (30 generations, including one Kenji retry: the first try had a big solid slash crescent that hid him). Speeds: idle 8 fps (Cleocatra 6, Raspawtin and Vesper 7),
+  (34 generations, with retries for Kenji, Brokk and Raspawtin: Kenji's first slash was a big solid crescent
+  that hid him, Brokk kept his spear, Raspawtin only leaned back). Speeds: idle 8 fps (Cleocatra 6, Raspawtin and Vesper 7),
   move 10 fps (Kenji and Emu 12, Cleocatra 9). Preview of all eight: `art2/pixel/heroes/landing_moves.mp4`.
-  - Brokk, *Stick, Mostly*: roars and hurls the spear, then has his spear again (he doesn't visibly
-    pull out a new stick; the model kept the spear in hand).
+  - Brokk, *Stick, Mostly*: throws the spear away, looks at his empty paws, pulls a stick from behind
+    his back (it becomes his spear again in the last frames, where the clip meets his normal pose).
   - Kenji, *Single Strike*: crouch, fast draw-slash, sheathes, rice ball back.
   - Lola, *Encore, Monsieur*: full fan twirl, wink, holds up the stolen pocket watch.
   - Cleocatra, *Royal Audience*: staff up, gold sparkles, grand arm sweep.
   - General Emu, *Never Lost a War*: frantic flapping lap, turns round, salutes.
-  - Raspawtin, *Seconds, Please*: eats the cake, keels back, comes up wanting more (the keel is a
-    lean, not a full collapse).
+  - Raspawtin, *Seconds, Please*: eats the cake, falls flat, then pops straight back up (one-frame snap,
+    on purpose for the gag) holding the plate out for more.
   - Vesper, *Not on the List*: "no" hand, wings out, sound rings. Not on the landing row yet
     (`data/landing-cards.json` has seven heroes); her sheet is ready if she's added.
 

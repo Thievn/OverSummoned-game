@@ -15,7 +15,7 @@ def head(title, cls):
 <link rel="preload" href="/assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/os.css?v=m5b">
 <link rel="stylesheet" href="/css/mock2.css?v=m5b">
-<link rel="stylesheet" href="/css/mock3.css?v=m5b">
+<link rel="stylesheet" href="/css/mock3.css?v=m6f">
 </head>
 <body class="mock m2 m3 {cls}">
 <header class="top"><div class="wrap">
@@ -128,7 +128,7 @@ FOOT = '''</main>
 <script src="/js/vendor/dragonBones.core.min.js"></script>
 <script src="/js/dbcanvas.js?v=1204a"></script>
 <script src="/js/stage.js?v=1204a"></script>
-<script src="/js/mock3.js?v=m6e"></script>
+<script src="/js/mock3.js?v=m6f"></script>
 <script src="/js/wish.js?v=1130a"></script>
 %EXTRA%
 </body>
