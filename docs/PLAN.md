@@ -362,3 +362,11 @@ Fixes from Dean's round-3 notes. Everything here is raw material on the preview,
 Use every Pixel Lab tool that helps, not just the first generator: clean-up tools for really
 clean edges, the animation tools for really smooth motion, and `vfx_workbench` for flashy
 effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` section 5d.
+
+## 5 Dec 2026: landing page A3 is live
+
+- Dean said go live. `main` is now commit 83051488 (one squashed commit, tagged `[skip discord]`),
+  deployed to production by hand. Backup of the old `main`: `backup-pre-landing-a3-2026-12-05`.
+- `.claude/settings.json` stays on the branch only.
+- Next: the game and the other pages get the same look, mixing pixel and painted art. The plan is
+  `docs/PLAN-GAME-RESTYLE.md` and waits for Dean's OK and answers.
