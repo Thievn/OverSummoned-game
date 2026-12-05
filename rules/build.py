@@ -8,7 +8,7 @@ RARITIES = ["common", "uncommon", "rare", "epic", "legendary", "absurd", "unhing
 C = dict(
     version=3,
     rarities=RARITIES,
-    rarity_color={"common": "#9aa3b8", "uncommon": "#3ecf6b", "rare": "#4a8dff", "epic": "#b06bff", "legendary": "#ff9a2e", "absurd": "#ff4fb4", "unhinged": "#ff3b30"},
+    rarity_color={"common": "#9aa3b8", "uncommon": "#3ecf6b", "rare": "#4a8dff", "epic": "#b06bff", "legendary": "#ff9a2e", "absurd": "#ff4fb4", "unhinged": "#9e1b2a"},
     stats=["attack", "defense", "health", "speed", "luck"],
     skills=["Summoning", "Fishing", "Lockpicking", "Digging"],
     # ---- pacing
