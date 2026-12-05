@@ -134,6 +134,31 @@ later in the open world.
 
 **Size:** the card stays a standard 5 by 7 trading card (see `docs/card-system.md` 6b).
 
+## 5b. Art style: front and back
+
+**One pixel style, two levels of detail.** Think of a trading card next to the game sprite of the
+same character.
+
+- **Front (the showpiece):** a big, detailed pixel illustration, about 160 to 256 px tall, shown
+  at 2x. More colours, finer shading, a real pose, dramatic light, its own backdrop and effects.
+- **Back (the game sprite):** the in-game character at Smudge's scale, about 64 to 100 px, shown
+  at 3x or 4x. Simpler shading and a strong, readable shape, because it also has to work in scenes
+  and raids.
+- **Same hero on both:**
+  - one palette per hero: lock the front's colours and make the sprite with the same palette,
+    using Pixel Lab's `palette` option;
+  - the same key features (hat, scar, cup, tail, colours).
+- **House rules for everything:**
+  - light from the top-left;
+  - dark coloured outlines, not pure black;
+  - one master colour range shared by heroes and places, so it all sits together;
+  - whole-number zoom only;
+  - clean transparent edges.
+- **Frames:** keep Poppy's painted relic-vault frames as the physical card around the pixel art.
+  Turning them into pixel art can come later if it looks off. No spend on that now.
+- Write these rules into `docs/art-style.md` in step 1, with one example image each, so every
+  later job follows them.
+
 ## 6. Scenes
 
 Each of the nine places is drawn fresh as one whole scene that makes sense.
