@@ -68,9 +68,9 @@ for i in range(N):
         c = glow(c, cx, cy, r, col, k)
     for fn in vfx:
         for (im, pos) in fn(t): c.alpha_composite(im, pos) if pos[0] >= 0 and pos[1] >= 0 else c.paste(im, pos, im)
-    c.convert('RGB').resize((W * 3, H * 3), Image.NEAREST).save(f'{tmp}/{i:03d}.png')
+    c.convert('RGB').resize((W * 4, H * 4), Image.NEAREST).save(f'{tmp}/{i:03d}.png')  # 4x: the video's half-size colour blocks line up with whole pixels (3x smeared the reds)
 out = os.path.join(D, f'{scene}_preview.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{tmp}/%03d.png', '-c:v', 'libx264',
-                '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', out], check=True)
+                '-pix_fmt', 'yuv420p', '-crf', '14', '-movflags', '+faststart', out], check=True)
 Image.open(f'{tmp}/000.png').save(os.path.join(D, f'{scene}_poster.webp'), quality=88)
 print(scene, os.path.getsize(out) // 1024, 'KB')
