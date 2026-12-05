@@ -428,6 +428,10 @@ big spend.
   - Some are off-model: Brokk's back is a **raccoon** (mask, ringed tail), not a badger; Emu's hat
     differs; Raspawtin's looks like a different dog.
   - The raid sprite for Brokk (`assets/v2/pixel/raid/heroes/brokk/`) has the same raccoon problem.
+- **Dean OK'd (5 Dec): do the 7 landing heroes now** (steps 2 and 3 below), and the rest of the
+  roster later, so the landing page can go ahead. Step 1 is done (commit 20641aba). The gear box on
+  the back is still cramped, with labels cut off ("WEAP", "CHAR"). Fix that with the new card
+  layout (section 5).
 - **Steps for the landing:**
   1. **Quick fix (free):** drop the chibis and show the hero's own front pixel art, smaller, on the
      back, beside the gear and ability. It's a stand-in until the sprites exist.
