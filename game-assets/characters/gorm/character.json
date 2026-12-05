@@ -1,0 +1,202 @@
+{
+  "id": "gorm",
+  "name": "Gorm the Mighty",
+  "title": "Master of the Immediate Area",
+  "species": "Bison",
+  "gender": "male",
+  "rarity": "absurd",
+  "archetype": "tank",
+  "traits": [
+    "Pulp",
+    "Warrior"
+  ],
+  "energy_cost": 7,
+  "stats": {
+    "attack": 45,
+    "defense": 30,
+    "health": 51
+  },
+  "power": 126,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "D",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Immediate Area",
+      "type": "Passive",
+      "keywords": [
+        "Crescendo"
+      ],
+      "duel": "Crescendo 3. +3 points for each time you have already played this card in this duel.",
+      "raid": "Master of the Immediate Area. Breach 5% for each round Gorm has fought.",
+      "farm": "Collector's Edition. Expeditions bring back 10% more gear.",
+      "helper": {
+        "lane": "Double Haul",
+        "l1": "Heavy Lifting. 5% chance of a second item.",
+        "l3": "Heavy Lifting. 8% chance of a second item.",
+        "template": "Heavy Lifting. {5}% chance of a second item."
+      }
+    },
+    "level7": {
+      "name": "Mail-In Offer",
+      "type": "Activated",
+      "cost": 3,
+      "text": "Spend ◆3: Crescendo triggers twice this turn."
+    },
+    "awakened": {
+      "name": "Master of the Aisle",
+      "text": "Crescendo 6. Gorm cannot be Locked or Taxed."
+    }
+  },
+  "gear": [
+    {
+      "id": "gorm_weapon",
+      "name": "Sword of Considerable Size",
+      "slot": "weapon",
+      "rarity": "absurd",
+      "stats": {
+        "attack": 23,
+        "health": 6,
+        "speed": 13
+      }
+    },
+    {
+      "id": "gorm_armor",
+      "name": "Fur Trunks of Command",
+      "slot": "armor",
+      "rarity": "absurd",
+      "stats": {
+        "attack": 8,
+        "defense": 18,
+        "health": 17
+      }
+    },
+    {
+      "id": "gorm_trinket",
+      "name": "Mail-In Power Amulet",
+      "slot": "trinket",
+      "rarity": "absurd",
+      "stats": {
+        "speed": 19,
+        "luck": 21
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Mail-In Power Amulet",
+      "id": "gorm_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Crescendo gets +1. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "blackforest",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_blackforest_3",
+        "name": "Owl Pellet",
+        "rarity": "common"
+      },
+      {
+        "id": "j_blackforest_2",
+        "name": "Toadstool (Do Not)",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_1",
+        "name": "Toadstool",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_3",
+        "name": "Bent Silver Spoon",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "By the power of the toy aisle, this area is mine!",
+  "backdrop": "castle",
+  "files": {
+    "cutout": "gorm_cutout.png",
+    "card_front": "gorm_card_front.png",
+    "card_back": "gorm_card_back.png",
+    "card_back_anim": "gorm_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/gorm_raid_east.png",
+      "west": "raid/gorm_raid_west.png",
+      "south": "raid/gorm_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/gorm_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/gorm_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/gorm_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/gorm_vfx_sheet.png",
+      "gif": "vfx/gorm_vfx.gif",
+      "meta": "vfx/gorm_vfx.json",
+      "frames": 32,
+      "fps": 9,
+      "frame_w": 216,
+      "frame_h": 204,
+      "cols": 8,
+      "effect": "slam_pillar",
+      "what": "Immediate Area: a ground slam pillar"
+    },
+    "idle_east_sheet": {
+      "file": "raid/gorm_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/gorm_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/gorm_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "df516181-7dfb-47a3-a03b-34e456bfe3d8"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "df516181-7dfb-47a3-a03b-34e456bfe3d8"
+}

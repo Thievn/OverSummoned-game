@@ -1,0 +1,10 @@
+{
+ "name": "troffea",
+ "effect": "aura",
+ "desc": "Dancing Fever: a pink dance aura",
+ "frames": 8,
+ "w": 96,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}

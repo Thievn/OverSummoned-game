@@ -1,0 +1,10 @@
+{
+ "name": "pam",
+ "effect": "glint_scatter",
+ "desc": "Extra Life: a burst of gold arcade glints and a 1UP pop",
+ "frames": 32,
+ "w": 168,
+ "h": 128,
+ "fps": 8,
+ "sheet_cols": 8
+}

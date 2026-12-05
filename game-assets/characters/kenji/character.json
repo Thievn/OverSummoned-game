@@ -1,0 +1,203 @@
+{
+  "id": "kenji",
+  "name": "Kenji Shibata",
+  "title": "Ronin",
+  "species": "Shiba Inu",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "fast",
+  "traits": [
+    "Warrior"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 28,
+    "defense": 6,
+    "health": 10,
+    "speed": 34
+  },
+  "power": 78,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "For the Biscuit",
+      "type": "Triggered",
+      "keywords": [
+        "Surge"
+      ],
+      "duel": "Surge 4 (Speed). +4 points when the turn calls Speed.",
+      "raid": "Single Strike. The first hit of every boss fight is a guaranteed crit.",
+      "farm": "Wandering Blade. Short expeditions take 10% less time.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Quick Paws. Smudge works 8% faster.",
+        "l3": "Quick Paws. Smudge works 12% faster.",
+        "template": "Quick Paws. Smudge works {8}% faster."
+      }
+    },
+    "level7": {
+      "name": "Honorable Rice Ball",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Kenji on a Speed turn, draw a card."
+    },
+    "awakened": {
+      "name": "Ronin of the Mountain",
+      "text": "Surge 8 (Speed). Kenji always plays first in a Move clash."
+    }
+  },
+  "gear": [
+    {
+      "id": "kenji_weapon",
+      "name": "Katana 'Good Boy'",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 7,
+        "defense": 2,
+        "speed": 5
+      }
+    },
+    {
+      "id": "kenji_armor",
+      "name": "Straw Travel Hat",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 6,
+        "health": 7
+      }
+    },
+    {
+      "id": "kenji_trinket",
+      "name": "Honorable Rice Ball",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "health": 3,
+        "speed": 4,
+        "luck": 8
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Katana 'Good Boy'",
+      "id": "kenji_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Surge gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "fjord",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "fjord_4",
+        "name": "Rune Stone",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "fjord_3",
+        "name": "Hack-Silver",
+        "rarity": "common"
+      },
+      {
+        "id": "j_fjord_4",
+        "name": "Frozen Mitten",
+        "rarity": "common"
+      },
+      {
+        "id": "j_fjord_5",
+        "name": "Lump of Ice Shaped Like Nothing",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "A good dog never draws first. A good dog finishes.",
+  "backdrop": "japan",
+  "files": {
+    "cutout": "kenji_cutout.png",
+    "card_front": "kenji_card_front.png",
+    "card_back": "kenji_card_back.png",
+    "card_back_anim": "kenji_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/kenji_raid_east.png",
+      "west": "raid/kenji_raid_west.png",
+      "south": "raid/kenji_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/kenji_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/kenji_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/kenji_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/kenji_vfx_sheet.png",
+      "gif": "vfx/kenji_vfx.gif",
+      "meta": "vfx/kenji_vfx.json",
+      "frames": 7,
+      "fps": 16,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 7,
+      "effect": "slash_arc",
+      "what": "Single Strike: a red slash arc"
+    },
+    "idle_east_sheet": {
+      "file": "raid/kenji_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/kenji_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/kenji_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "d3a3c567-2045-48ab-a286-ee4879cb0aca"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "d3a3c567-2045-48ab-a286-ee4879cb0aca"
+}

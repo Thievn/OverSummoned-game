@@ -1,0 +1,208 @@
+{
+  "id": "maya",
+  "name": "Maya Washington",
+  "title": "Paramedic",
+  "species": "Golden Retriever",
+  "gender": "female",
+  "rarity": "uncommon",
+  "archetype": "support",
+  "traits": [
+    "Medic",
+    "Day Job"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 6,
+    "defense": 15,
+    "health": 25,
+    "speed": 21
+  },
+  "power": 67,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "A",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Triage",
+      "type": "Triggered",
+      "keywords": [
+        "Mend"
+      ],
+      "duel": "Mend 3. Remove Burn from your side. Your other cards this turn get +3.",
+      "raid": "Triage. Patch 10%: the team heals 10% of its health before the boss fight.",
+      "farm": "Field Kit. Any hero sent out alongside Maya comes home with 8% less rest time.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Teaching Hospital. Smudge earns 6% more skill xp, and crew rest 5% faster.",
+        "l3": "Teaching Hospital. Smudge earns 9% more skill xp, and crew rest 8% faster.",
+        "template": "Teaching Hospital. Smudge earns {6}% more skill xp, and crew rest {5}% faster."
+      }
+    },
+    "level7": {
+      "name": "Steady Hands",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Maya, remove Burn from your side and draw a card if you were behind."
+    },
+    "awakened": {
+      "name": "Chief Paramedic",
+      "text": "Mend 6. Also, your lowest-scoring card this turn cannot lose points to Sap."
+    }
+  },
+  "gear": [
+    {
+      "id": "maya_weapon",
+      "name": "Trauma Shears",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 5,
+        "speed": 3
+      }
+    },
+    {
+      "id": "maya_armor",
+      "name": "High-Vis Jacket",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 5,
+        "health": 3
+      }
+    },
+    {
+      "id": "maya_trinket",
+      "name": "Lucky Stethoscope",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 3,
+        "luck": 6
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Trauma Shears",
+      "id": "maya_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Mend gets +1 for each Medic you play this turn."
+    },
+    {
+      "item": "Lucky Stethoscope",
+      "id": "maya_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Luck here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "outback",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_outback_2",
+        "name": "Emu Feather",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_7",
+        "name": "Major's Resignation Letter",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_outback_6",
+        "name": "Boomerang That Did Not Come Back",
+        "rarity": "common"
+      },
+      {
+        "id": "j_outback_4",
+        "name": "Tin of Bully Beef",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Stay with me. You are doing great. Look at the dog.",
+  "backdrop": "city",
+  "files": {
+    "cutout": "maya_cutout.png",
+    "card_front": "maya_card_front.png",
+    "card_back": "maya_card_back.png",
+    "card_back_anim": "maya_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/maya_raid_east.png",
+      "west": "raid/maya_raid_west.png",
+      "south": "raid/maya_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/maya_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/maya_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/maya_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/maya_vfx_sheet.png",
+      "gif": "vfx/maya_vfx.gif",
+      "meta": "vfx/maya_vfx.json",
+      "frames": 12,
+      "fps": 12,
+      "frame_w": 80,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "heal_pillar",
+      "what": "Triage: a green heal pillar"
+    },
+    "idle_east_sheet": {
+      "file": "raid/maya_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/maya_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/maya_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 92,
+      "frame_h": 92,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "6f3c4e72-e1d5-48ed-97b2-a62aea4f08c3"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "6f3c4e72-e1d5-48ed-97b2-a62aea4f08c3"
+}

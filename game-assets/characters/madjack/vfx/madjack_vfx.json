@@ -1,0 +1,10 @@
+{
+ "name": "madjack",
+ "effect": "explosion",
+ "desc": "Death or Glory: a cannon blast",
+ "frames": 12,
+ "w": 96,
+ "h": 96,
+ "fps": 14,
+ "sheet_cols": 8
+}

@@ -1,0 +1,204 @@
+{
+  "id": "flap",
+  "name": "Commander Flap",
+  "title": "The Bird Who Finally Flew",
+  "species": "Penguin",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "fast",
+  "traits": [
+    "Pulp",
+    "Frost"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 13,
+    "defense": 6,
+    "health": 22,
+    "speed": 33
+  },
+  "power": 74,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Thirty Years Late",
+      "type": "Triggered",
+      "keywords": [
+        "Comeback"
+      ],
+      "duel": "Comeback 5. +5 points if you are losing the round when you play it.",
+      "raid": "Rocket Pack. The team's Speed counts 10% more in the final round.",
+      "farm": "Long Way Home. Expeditions bring back 10% more loot.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Aerial Mail. Smudge works 8% faster.",
+        "l3": "Aerial Mail. Smudge works 12% faster.",
+        "template": "Aerial Mail. Smudge works {8}% faster."
+      }
+    },
+    "level7": {
+      "name": "Altimeter",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Flap while losing, Comeback is 3 higher."
+    },
+    "awakened": {
+      "name": "The Bird Who Finally Flew",
+      "text": "Comeback 10. A Frost or Pulp card played with him gets +3."
+    }
+  },
+  "gear": [
+    {
+      "id": "flap_weapon",
+      "name": "Twin-Tank Rocket Pack",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 8,
+        "speed": 4,
+        "luck": 2
+      }
+    },
+    {
+      "id": "flap_armor",
+      "name": "Finned Flight Helmet",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "defense": 6,
+        "health": 7
+      }
+    },
+    {
+      "id": "flap_trinket",
+      "name": "Bent Altimeter",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 6,
+        "luck": 8
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Twin-Tank Rocket Pack",
+      "id": "flap_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Comeback gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "fjord",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "fjord_1",
+        "name": "Skrei Cod",
+        "rarity": "common"
+      },
+      {
+        "id": "fjord_3",
+        "name": "Hack-Silver",
+        "rarity": "common"
+      },
+      {
+        "id": "fjord_6",
+        "name": "Walrus Ivory Comb",
+        "rarity": "rare"
+      },
+      {
+        "id": "fjord_5",
+        "name": "Amber Bead",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "flavor": "Thirty years of waddling. One glorious afternoon of flying.",
+  "backdrop": "skyline",
+  "files": {
+    "cutout": "flap_cutout.png",
+    "card_front": "flap_card_front.png",
+    "card_back": "flap_card_back.png",
+    "card_back_anim": "flap_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/flap_raid_east.png",
+      "west": "raid/flap_raid_west.png",
+      "south": "raid/flap_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/flap_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/flap_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/flap_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/flap_vfx_sheet.png",
+      "gif": "vfx/flap_vfx.gif",
+      "meta": "vfx/flap_vfx.json",
+      "frames": 31,
+      "fps": 30,
+      "frame_w": 246,
+      "frame_h": 116,
+      "cols": 8,
+      "effect": "tracer_bolt",
+      "what": "Rocket Pack: a jetpack streak"
+    },
+    "idle_east_sheet": {
+      "file": "raid/flap_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/flap_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/flap_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "66f6b114-fb24-4816-9a55-fc8531f919e2"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "66f6b114-fb24-4816-9a55-fc8531f919e2"
+}

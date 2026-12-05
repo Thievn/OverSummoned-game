@@ -1,0 +1,202 @@
+{
+  "id": "bella",
+  "name": "Bella Pawsworth",
+  "title": "Influencer",
+  "species": "Flamingo",
+  "gender": "female",
+  "rarity": "rare",
+  "archetype": "star",
+  "traits": [
+    "Showbiz",
+    "Florida"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 36,
+    "defense": 29,
+    "health": 13
+  },
+  "power": 78,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Do It for the Feed",
+      "type": "Triggered",
+      "keywords": [
+        "Rally"
+      ],
+      "duel": "Rally 6 (Bird). Your other Bird cards this turn get +6.",
+      "raid": "Going Live. The team's Luck room choices get +10% to their chance.",
+      "farm": "Sponsored Trip. Expeditions bring back 8% more ink.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Brand Deal. Smudge earns 8% more ink.",
+        "l3": "Brand Deal. Smudge earns 12% more ink.",
+        "template": "Brand Deal. Smudge earns {8}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Verified",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Bella with another Bird or Florida card, both get +2."
+    },
+    "awakened": {
+      "name": "Viral",
+      "text": "Rally 10 (Bird). Every Showbiz and Florida card you play gets the bonus too."
+    }
+  },
+  "gear": [
+    {
+      "id": "bella_weapon",
+      "name": "Ring Light",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 9,
+        "defense": 2,
+        "speed": 4
+      }
+    },
+    {
+      "id": "bella_armor",
+      "name": "Sponsored Bikini",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "defense": 7,
+        "health": 4
+      }
+    },
+    {
+      "id": "bella_trinket",
+      "name": "Verified Checkmark",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 7,
+        "luck": 8
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Verified Checkmark",
+      "id": "bella_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Rally gets +2 for each Florida card. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "bondi",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_bondi_6",
+        "name": "Tourist's Waterproof Camera",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "bondi_6",
+        "name": "Waterproof Speaker",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "bondi_4",
+        "name": "Blue Swimmer Crab",
+        "rarity": "common"
+      },
+      {
+        "id": "j_bondi_5",
+        "name": "Sunscreen Lid",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Smile, tilt, post. The sunset waits for nobody.",
+  "backdrop": "beach",
+  "files": {
+    "cutout": "bella_cutout.png",
+    "card_front": "bella_card_front.png",
+    "card_back": "bella_card_back.png",
+    "card_back_anim": "bella_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/bella_raid_east.png",
+      "west": "raid/bella_raid_west.png",
+      "south": "raid/bella_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/bella_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/bella_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/bella_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/bella_vfx_sheet.png",
+      "gif": "vfx/bella_vfx.gif",
+      "meta": "vfx/bella_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Going Live: camera flash glints"
+    },
+    "idle_east_sheet": {
+      "file": "raid/bella_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/bella_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/bella_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "be810a2a-83fd-4ed4-a47a-aea47b28dc32"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "be810a2a-83fd-4ed4-a47a-aea47b28dc32"
+}

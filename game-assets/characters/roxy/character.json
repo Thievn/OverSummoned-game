@@ -1,0 +1,206 @@
+{
+  "id": "roxy",
+  "name": "Roxy Riot",
+  "title": "Three Chords and a Grudge",
+  "species": "Skunk",
+  "gender": "female",
+  "rarity": "rare",
+  "archetype": "bruiser",
+  "traits": [
+    "Punk"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 34,
+    "defense": 10,
+    "health": 29
+  },
+  "power": 73,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "D",
+    "farm": "C",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Soundcheck",
+      "type": "Triggered",
+      "keywords": [
+        "Sap"
+      ],
+      "duel": "Sap 6. The other player's best card this turn loses 6 points.",
+      "raid": "Feedback. The boss loses 8% of its attack each round Roxy is alive.",
+      "farm": "Tour Bus. Expeditions are 8% more likely to bring back a gift.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Merch Table. Smudge earns 6% more ink.",
+        "l3": "Merch Table. Smudge earns 9% more ink.",
+        "template": "Merch Table. Smudge earns {6}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Mosh Pit",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Roxy with another Punk, both Sap for 3."
+    },
+    "awakened": {
+      "name": "Queen of the Pit",
+      "text": "Sap 12. The other player's best card also cannot be Mended."
+    }
+  },
+  "gear": [
+    {
+      "id": "roxy_weapon",
+      "name": "Out-of-Tune Bass",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 11,
+        "speed": 4
+      }
+    },
+    {
+      "id": "roxy_armor",
+      "name": "Tartan Bondage Trousers",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "defense": 7,
+        "health": 4
+      }
+    },
+    {
+      "id": "roxy_trinket",
+      "name": "Safety Pin (Structural)",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 5,
+        "luck": 11
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Out-of-Tune Bass",
+      "id": "roxy_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Sap gets +1."
+    },
+    {
+      "item": "Safety Pin (Structural)",
+      "id": "roxy_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "speakeasy",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_speakeasy_1",
+        "name": "Bent Hairpin",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_chips",
+        "name": "Poker Chips",
+        "rarity": "common"
+      },
+      {
+        "id": "easy_fedora",
+        "name": "Feathered Fedora",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "easy_moonshine",
+        "name": "Moonshine",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Three chords, one grudge, and a sound check that never ends.",
+  "backdrop": "punkclub",
+  "files": {
+    "cutout": "roxy_cutout.png",
+    "card_front": "roxy_card_front.png",
+    "card_back": "roxy_card_back.png",
+    "card_back_anim": "roxy_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/roxy_raid_east.png",
+      "west": "raid/roxy_raid_west.png",
+      "south": "raid/roxy_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/roxy_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/roxy_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/roxy_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/roxy_vfx_sheet.png",
+      "gif": "vfx/roxy_vfx.gif",
+      "meta": "vfx/roxy_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Feedback: a pink-violet bass shockwave along the ground"
+    },
+    "idle_east_sheet": {
+      "file": "raid/roxy_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/roxy_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/roxy_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "0f40b4d4-735c-44b1-b33f-faf13b51bd38"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "0f40b4d4-735c-44b1-b33f-faf13b51bd38"
+}

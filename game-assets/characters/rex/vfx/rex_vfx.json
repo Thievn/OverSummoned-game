@@ -1,0 +1,10 @@
+{
+ "name": "rex",
+ "effect": "shockwave",
+ "desc": "Power Ballad: a pink music shockwave",
+ "frames": 8,
+ "w": 112,
+ "h": 64,
+ "fps": 14,
+ "sheet_cols": 8
+}

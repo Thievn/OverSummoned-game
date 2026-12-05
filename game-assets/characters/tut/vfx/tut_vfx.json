@@ -1,0 +1,10 @@
+{
+ "name": "tut",
+ "effect": "slam_pillar",
+ "desc": "Curse of the Pharaoh: a sand pillar",
+ "frames": 32,
+ "w": 216,
+ "h": 204,
+ "fps": 9,
+ "sheet_cols": 8
+}

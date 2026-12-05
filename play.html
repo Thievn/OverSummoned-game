@@ -1,43 +1,238 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FFC83D">
-<title>OverSummoned</title>
+<!-- seo:start -->
+<title>Play OverSummoned</title>
+<meta name="description" content="Open your ledger and put your arrivals to work.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://oversummoned.com/play">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon_32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon_16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="OverSummoned">
 <meta name="apple-mobile-web-app-title" content="OverSummoned">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NN244PNK');</script>
+<!-- seo:end -->
+<!-- analytics:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R4C4V95HD5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-R4C4V95HD5');</script>
-<script defer src="/js/analytics.js"></script>
-<script defer src="/js/updates.js"></script>
-<script defer src="/js/pwa.js"></script>
-<link rel="stylesheet" href="/css/mocks.css">
-<link rel="stylesheet" href="/css/game.css">
-<link rel="stylesheet" href="/css/cards3d.css">
-<link rel="stylesheet" href="/css/collect.css">
-<link rel="stylesheet" href="/css/updates.css">
-<link rel="stylesheet" href="/css/pwa.css">
-<link rel="stylesheet" href="/css/theme.css">
+<!-- analytics:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#07060f">
+<link rel="stylesheet" href="/css/os.css?v=1204f">
+<link rel="stylesheet" href="/css/duel.css?v=1204c">
 </head>
-<body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN244PNK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<script src="/js/splash.js"></script>
-<div id="root"></div>
-<div id="toast" class="toast" role="status"></div>
+<body class="game">
+<div class="boot" id="boot"><div class="boothi"><img src="/assets/v2/smudge/boot.webp?v=1204c" alt=""><img class="wink" src="/assets/v2/smudge/boot_wink.webp?v=1204c" alt=""></div><p>Opening the ledger…</p></div>
+<header class="gbar"><div class="wrap">
+  <button class="backbtn" id="go-back" type="button" aria-label="Back" hidden>&#8249;</button>
+  <a class="brand" href="/" aria-label="OverSummoned"><span class="o">O</span>ver<b>Summoned</b></a>
+  <div class="res">
+    <span title="Energy. Spend it on training." data-go="training"><img src="/assets/v2/loot/x_energy.webp" alt="Energy"><b id="r-energy">0</b></span>
+    <span title="Ink. Smudge spends it to summon." data-go="summon"><img src="/assets/v2/loot/x_ink.webp" alt="Ink"><b id="r-ink">0</b></span>
+    <span title="Gold. Spend it in the shop." data-go="shop"><img src="/assets/v2/loot/x_gold.webp" alt="Gold"><b id="r-gold">0</b></span>
+    <button class="fbbtn" id="go-feedback" type="button">Ideas or feedback?</button>
+    <button class="bell" id="go-bell" type="button" aria-label="Alerts"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.7A6 6 0 0 0 6 10v4.2l-1.6 2.4A.9.9 0 0 0 5.2 18h13.600a.9.9 0 0 0 .8-1.400L18 14.200V10a6 6 0 0 0-4.500-5.800v-.7A1.500 1.500 0 0 0 12 2zm-2.2 17.5a2.3 2.3 0 0 0 4.4 0z"/></svg><b id="bell-n" hidden></b></button>
+    <button class="avatar" id="go-account" aria-label="Your account"><i class="face" id="av-face"></i></button>
+  </div>
+</div></header>
+<div class="upbar" id="upbar" hidden></div>
+
+<main class="wrap">
+  <section class="view on" id="v-home">
+    <div class="hello"><div><div class="tag" id="h-day"></div><h2 id="h-hi"></h2><p class="mut" id="h-sub"></p></div><a class="adminbtn" id="adminbtn" href="/admin" hidden><span>Owner's office</span></a></div>
+    <div class="panel guide" id="guide" hidden></div>
+    <div class="statrow" id="h-stats"></div>
+    <div class="grid2">
+      <div class="panel"><div class="spread"><h3>On the job</h3><button class="btn small ghost" data-go="jobs">Manage</button></div><div id="h-jobs"></div></div>
+      <div>
+        <div class="panel"><div class="spread"><h3>Smudge</h3><span class="mut" id="h-inkpct"></span></div><div class="bar"><i id="h-inkbar"></i></div><p class="mut" style="font-size:.9rem;margin:.5rem 0 .6rem" id="h-inktext"></p><button class="btn small" data-go="summon">Go to the Archive</button></div>
+        <div class="panel" style="margin-top:.9rem"><div class="spread"><h3>Active tonics</h3></div><div id="h-tonics" class="mut" style="font-size:.9rem"></div></div>
+      </div>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="workshop"><img src="/assets/v2/loot/x_anvil.webp" alt=""><b>Workshop</b><span>Brew tonics. Upgrade gear.</span></button>
+      <button class="tile" data-go="training"><img src="/assets/v2/loot/x_dumbbell.webp" alt=""><b>Training</b><span>Spend energy on stats.</span></button>
+      <button class="tile" data-go="raids"><img src="/assets/v2/loot/x_sword.webp" alt=""><b>Raids</b><span id="t-raids">Three against one boss.</span></button>
+      <button class="tile" data-go="duels"><img src="/assets/v2/loot/x_trophy.webp" alt=""><b>Duels</b><span>Card against card.</span></button>
+      <button class="tile" data-go="board"><img src="/assets/v2/loot/x_trophy.webp" alt=""><b>The city</b><span>Friends, guilds, the market.</span></button>
+      <button class="tile" data-go="shop"><img src="/assets/v2/loot/x_gold.webp" alt=""><b>Shop</b><span>Opening soon.</span></button>
+      <a class="tile" href="/roadmap" style="text-decoration:none"><img src="/assets/v2/loot/x_map.webp" alt=""><b>What's coming</b><span>New arrivals, raids, seasons.</span></a>
+      <button class="tile" data-go="account"><img src="/assets/v2/loot/x_key.webp" alt=""><b>Account</b><span>Name, logins, settings.</span></button>
+    </div>
+  </section>
+
+  <section class="view" id="v-jobs">
+    <div class="spread" style="margin-bottom:.4rem"><h2>Work</h2><span class="mut" id="j-slots"></span></div>
+    <p class="mut" style="margin-bottom:1rem">Smudge does the work, one place at a time. Stand arrivals behind him as crew to make him better at it, and send the rest home on expeditions.</p>
+    <div class="jobs" id="joblist"></div>
+  </section>
+
+  <section class="view" id="v-summon">
+    <div class="grid2">
+      <div><div class="stage" id="sstage">
+        <img class="scene" src="/assets/v2/scenes/archive.webp" alt="The Archive">
+        <svg class="glowring" viewBox="0 0 910 540" aria-hidden="true">
+          <ellipse id="s-glow" cx="453" cy="390" rx="150" ry="62" fill="#3fe0c5" opacity="0"/>
+          <ellipse cx="453" cy="390" rx="182" ry="76" fill="none" stroke="rgba(8,16,24,.6)" stroke-width="9"/>
+          <ellipse id="s-prog" cx="453" cy="390" rx="182" ry="76" fill="none" stroke="#9ffff0" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+          <ellipse id="s-flash" cx="453" cy="390" rx="182" ry="76" fill="none" stroke="#fff" stroke-width="10" opacity="0"/>
+        </svg>
+        <div class="bubble" id="sbubble"></div>
+      </div></div>
+      <div class="panel">
+        <div class="tag">Aldermere, home · Summoning <span id="s-lvl"></span></div>
+        <h3>The Archive</h3>
+        <p class="mut">Only Smudge can do this part. Every stamp is a drop of ink. Fill the circle and the book gives up one of its strangers. The more of them you have met, the more ink the next one costs.</p>
+        <div class="bar"><i id="s-bar"></i></div>
+        <div class="spread" style="margin:.4rem 0 .9rem"><b id="s-ink"></b><span class="mut" id="s-met"></span></div>
+        <div class="row"><button class="btn" id="s-go">Summon</button><button class="btn ghost small" id="s-stamp">Stamp the ledger (or type)</button><button class="btn ghost small" id="s-trade">Buy ink</button></div>
+        <h3 style="margin-top:1.2rem;font-size:1.05rem">The odds, in plain sight</h3>
+        <div class="odds" id="s-odds"></div>
+        <p class="mut" style="font-size:.8rem;margin-top:.6rem">These never change. No streaks, no pity, no tricks. Within a rarity every stranger is equally likely.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-heroes">
+    <div class="spread" style="margin-bottom:.7rem"><h2>The arrivals</h2><b class="mut" id="h-count"></b></div>
+    <div class="finder" id="h-find">
+      <input type="search" id="h-q" placeholder="Search a name, animal, era or place" autocomplete="off" aria-label="Search the arrivals">
+      <select id="h-sort" aria-label="Sort the arrivals"><option value="rarity">Rarest first</option><option value="power">Strongest first</option><option value="level">Highest card level</option><option value="name">A to Z</option><option value="era">By era</option></select>
+      <div class="chips" id="h-chips"></div>
+    </div>
+    <p class="mut finder-none" id="h-none" hidden>Nobody matches that. Try fewer words.</p>
+    <div class="heroes" id="hgrid"></div>
+  </section>
+
+  <section class="view" id="v-bag">
+    <div class="spread" style="margin-bottom:.6rem"><h2>The bag</h2><div class="row"><span class="mut" id="b-cap" style="font-size:.85rem"></span><button class="btn small" id="b-sell">Sell spare treasure</button></div></div>
+    <div class="bagroom" id="b-room"></div>
+    <p class="mut" style="margin-bottom:1rem">Tap anything to read its label. Crates open, tonics get drunk, gear is worn from an arrival's card, treasure is for selling or brewing.</p>
+    <div class="finder" id="b-find">
+      <input type="search" id="b-q" placeholder="Search the bag and the armory" autocomplete="off" aria-label="Search the bag">
+      <select id="b-sort" aria-label="Sort the bag"><option value="kind">By kind</option><option value="rarity">Rarest first</option><option value="name">A to Z</option><option value="count">Most first</option><option value="value">Most valuable</option></select>
+      <div class="chips" id="b-chips"></div>
+    </div>
+    <div class="panel"><div class="itemrow" id="bgrid"></div></div>
+  </section>
+
+  <section class="view" id="v-workshop"><button class="back" data-go="home">← Home</button><h2>Workshop</h2>
+    <p class="mut" style="margin-bottom:1rem">Treasure that is no use to anyone can be boiled down into something that is.</p>
+    <div class="panel"><h3>Tonics</h3><div id="w-tonics"></div></div>
+    <div class="panel" style="margin-top:.9rem"><h3>Gear upgrades</h3><p class="mut" style="font-size:.9rem">Spare parts from the bench and some gold. Each level adds 15% to its numbers, up to level 5.</p><div id="w-gear"></div></div>
+  </section>
+
+  <section class="view" id="v-training"><button class="back" data-go="home">← Home</button><h2>Training</h2>
+    <p class="mut" style="margin-bottom:1rem">Energy comes back on its own, one point every three minutes. Ten of it buys one point in whatever you pick. Higher card levels can be trained further.</p>
+    <div class="panel"><div class="spread"><b id="tr-energy"></b><span class="mut" id="tr-next"></span></div><div class="bar" style="margin-top:.4rem"><i id="tr-bar" style="background:linear-gradient(90deg,#d9731a,#ffb14a)"></i></div></div>
+    <div id="tr-list" style="margin-top:.9rem"></div>
+  </section>
+
+  <section class="view" id="v-raids"><button class="back" data-go="home">← Home</button><div class="spread"><h2>Raids</h2><b id="rd-tix"></b></div>
+    <p class="mut" style="margin-bottom:1rem">Three arrivals against something that should have been left alone. Attack does the damage, Defense and Health keep them standing, Speed strikes first and Luck lands the big hits. Winning brings home the best things a place has.</p>
+    <div class="plist" id="rd-list"></div>
+  </section>
+
+  <section class="view" id="v-duels"><button class="back" data-go="home">← Home</button><div class="spread"><h2>Duels</h2><span class="mut">Practice</span></div>
+    <p class="mut" style="margin-bottom:1rem">Play your cards against 8 rivals. Each rival has 3 difficulty levels, and you get a gold prize the first time you beat each one.</p>
+    <div id="du-body"></div>
+  </section>
+
+  <section class="view" id="v-board"><button class="back" data-go="home">← Home</button><h2>The city</h2>
+    <div class="atabs" id="city-tabs"></div><div id="city-body"></div>
+  </section>
+
+  <section class="view" id="v-shop"><button class="back" data-go="home">← Home</button><h2>The shop</h2>
+    <p class="mut" style="margin-bottom:1rem">Smudge is still arranging the shelves. When it opens it will sell looks, not luck: outfits for him, frames for your cards, new scenery. Nothing here will ever make a rare stranger more likely.</p>
+    <div class="tiles" id="shoplist"></div>
+  </section>
+
+  <section class="view" id="v-account"><button class="back" data-go="home">← Home</button>
+    <div class="acthead"><div class="acwho"><i class="face xl" id="ac-face"></i>
+        <div><h2 id="ac-name">Your account</h2><p class="mut" id="ac-sub"></p>
+          <div class="row" id="ac-look"></div></div></div>
+      <div class="actiles" id="ac-top"></div></div>
+    <div class="chips actabs" id="ac-tabs"></div>
+    <div id="ac-pane"></div>
+    <div class="acpane" id="acp-you" hidden>
+      <div class="grid2">
+        <div class="panel"><h3>The basics</h3><div id="ac-you"></div></div>
+        <div class="panel"><h3>Ways to sign in</h3><div id="ac-logins"></div></div>
+      </div>
+      <div class="panel" style="margin-top:.9rem"><h3>Smudge on your desktop</h3>
+        <p class="mut" style="margin:.2rem 0 .6rem">Smudge can sit on your desktop and work while you type, on this same ledger. Two ways to link it, both under the pet’s Settings: press <i>Link in browser</i> there and say Yes here, or get a code here and type it in. Once per computer: a second PC links again. Every code is random, works one time and runs out after ten minutes. When the game reaches Steam you will not need a code at all.</p>
+        <div id="ac-pet"></div></div>
+      <div class="row" style="margin-top:.9rem"><button class="btn small ghost" id="ac-out">Sign out</button></div>
+    </div>
+    <div class="acpane" id="acp-set" hidden>
+      <div class="grid2">
+        <div class="panel"><h3>Settings</h3><div id="ac-settings"></div></div>
+        <div class="panel"><div class="spread"><h3>Updates</h3><b class="mut" id="ac-ver"></b></div><div id="ac-up"></div></div>
+      </div>
+    </div>
+    <div class="acpane" id="acp-stats" hidden><div id="ac-stats"></div></div>
+  </section>
+</main>
+
+<nav class="gnav" id="gnav">
+  <button data-v="home" class="on"><img src="/assets/v2/loot/x_map.webp" alt="">Home</button>
+  <button data-v="jobs"><img src="/assets/v2/loot/outback_4.webp" alt="">Work</button>
+  <button data-v="summon"><img src="/assets/v2/loot/x_ink.webp" alt="">Summon</button>
+  <button data-v="heroes"><img src="/assets/v2/loot/x_shard.webp" alt="">Arrivals</button>
+  <button data-v="bag"><img src="/assets/v2/loot/x_crate.webp" alt="">Bag</button>
+  <button data-v="workshop" class="more"><img src="/assets/v2/loot/x_anvil.webp" alt="">Workshop</button>
+  <button data-v="training" class="more"><img src="/assets/v2/loot/x_dumbbell.webp" alt="">Training</button>
+  <button data-v="raids" class="more"><img src="/assets/v2/loot/x_sword.webp" alt="">Raids</button>
+  <button data-v="duels" class="more"><img src="/assets/v2/loot/x_trophy.webp" alt="">Duels</button>
+  <button data-v="board" class="more"><img src="/assets/v2/loot/x_friends.webp" alt="">City</button>
+  <button data-v="shop" class="more"><img src="/assets/v2/loot/x_gold.webp" alt="">Shop</button>
+</nav>
+
+<div class="duel" id="duel" hidden>
+  <div class="dtbg"></div>
+  <div class="dtable">
+    <div class="dtop"><button class="dquit" id="dt-quit" aria-label="Leave the duel">←</button><div class="drounds" id="dt-rounds"></div><span class="darena" id="dt-arena"></span></div>
+    <div class="dside them"><span class="den" id="dt-them-en"></span><div class="dbar them" id="dt-them-bar"><b id="dt-them-pts">0</b><span id="dt-them">The house</span></div></div>
+    <div class="dslots them" id="dt-slots-them"></div>
+    <div class="dmid">
+      <svg class="dtrail" id="dt-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="dsmudge" id="dt-smudge"><b class="sign" id="dt-sign">0</b><img src="/assets/v2/duel/smudge_walk.webp" alt="Smudge, keeping score"></div>
+      <div class="dcallbox"><span class="lbl">This turn</span><b id="dt-call"></b><div class="dcalls" id="dt-calls"></div></div>
+      <p class="dsay" id="dt-say"></p>
+      <div class="dbanner" id="dt-banner"></div>
+    </div>
+    <div class="dslots you" id="dt-slots-you"></div>
+    <div class="dside you"><span class="den" id="dt-you-en"></span><div class="dbar you" id="dt-you-bar"><b id="dt-you-pts">0</b><span>You</span></div></div>
+    <div class="dpips" id="dt-pips"></div>
+    <div class="dhand" id="dt-hand"></div>
+    <p class="dsum" id="dt-sum"></p>
+    <div class="dfoot"><span class="ddeck"><i></i><b id="dt-deck">0</b></span><div class="dinfo" id="dt-info"></div>
+      <button class="btn small ghost dcap" id="dt-captain" hidden>Captain's Call</button>
+      <button class="btn small ghost ddown" id="dt-down" hidden>Stand down</button>
+      <button class="btn dready" id="dt-ready">Ready</button></div>
+  </div>
+  <div class="dend" id="dt-end" hidden></div>
+  <div class="dlesson" id="dt-lesson" hidden></div>
+  <div class="dswap" id="dt-swap" hidden></div>
+</div>
+<div class="modal" id="modal"><div class="sheet"><div class="xwrap"><button class="x" id="modal-x" aria-label="Close">X</button></div><div id="modal-body"></div></div></div>
+<div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
-<script type="module" src="/js/play.js"></script>
+<script src="/js/cloud.js"></script>
+<script src="/js/crit.js?v=1204e"></script>
+<script src="/js/os.js?v=1204e"></script>
+<script src="/js/sound.js?v=1204c"></script>
+<script src="/js/stage.js?v=1204c"></script>
+<script src="/js/scenefx.js?v=1204c"></script>
+<script src="/js/vendor/dragonBones.core.min.js"></script>
+<script src="/js/dbcanvas.js?v=1204c"></script>
+<script src="/js/duel.js?v=1204c"></script>
+<script src="/js/game.js?v=1204c"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));</script>
 </body>
 </html>

@@ -1,0 +1,208 @@
+{
+  "id": "astrid",
+  "name": "Astrid Ironhowl",
+  "title": "Shield-Maiden",
+  "species": "Wolf",
+  "gender": "female",
+  "rarity": "rare",
+  "archetype": "bruiser",
+  "traits": [
+    "Pirate",
+    "Warrior"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 39,
+    "defense": 24,
+    "health": 13
+  },
+  "power": 76,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "C",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Bored of Winning",
+      "type": "Triggered",
+      "keywords": [
+        "Rally"
+      ],
+      "duel": "Rally 4 (Old World). Your other Old World cards this turn get +4.",
+      "raid": "Raid Song. Breach 8% while a Pirate or Frost card is also on the team.",
+      "farm": "Longship. Expeditions to the Fjord bring back 10% more loot.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Row Together. Smudge works 5% faster.",
+        "l3": "Row Together. Smudge works 8% faster.",
+        "template": "Row Together. Smudge works {5}% faster."
+      }
+    },
+    "level7": {
+      "name": "Shield Maiden's Oath",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When your side would lose points to Sap, Astrid gives that card +3 instead."
+    },
+    "awakened": {
+      "name": "Ironhowl",
+      "text": "Rally 8 (Old World). Pirates and Warriors in that group get Guard."
+    }
+  },
+  "gear": [
+    {
+      "id": "astrid_weapon",
+      "name": "Bearded Axe",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 10,
+        "defense": 3,
+        "speed": 2
+      }
+    },
+    {
+      "id": "astrid_armor",
+      "name": "Raven Round Shield",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 6,
+        "health": 7,
+        "luck": 3
+      }
+    },
+    {
+      "id": "astrid_trinket",
+      "name": "Mead Horn",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "speed": 9,
+        "luck": 8
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Bearded Axe",
+      "id": "astrid_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Rally gets +1."
+    },
+    {
+      "item": "Mead Horn",
+      "id": "astrid_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "fjord",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "fjord_4",
+        "name": "Rune Stone",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_fjord_2",
+        "name": "Cod",
+        "rarity": "common"
+      },
+      {
+        "id": "fjord_1",
+        "name": "Skrei Cod",
+        "rarity": "common"
+      },
+      {
+        "id": "fjord_3",
+        "name": "Hack-Silver",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "We sing before we fight. The songs are shorter than the arguments.",
+  "backdrop": "norway",
+  "files": {
+    "cutout": "astrid_cutout.png",
+    "card_front": "astrid_card_front.png",
+    "card_back": "astrid_card_back.png",
+    "card_back_anim": "astrid_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/astrid_raid_east.png",
+      "west": "raid/astrid_raid_west.png",
+      "south": "raid/astrid_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/astrid_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/astrid_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/astrid_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/astrid_vfx_sheet.png",
+      "gif": "vfx/astrid_vfx.gif",
+      "meta": "vfx/astrid_vfx.json",
+      "frames": 8,
+      "fps": 14,
+      "frame_w": 112,
+      "frame_h": 64,
+      "cols": 8,
+      "effect": "shockwave",
+      "what": "Raid Song: an icy song shockwave"
+    },
+    "idle_east_sheet": {
+      "file": "raid/astrid_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/astrid_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/astrid_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "646fe327-595d-4abc-85dd-68d7c5283676"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "646fe327-595d-4abc-85dd-68d7c5283676"
+}

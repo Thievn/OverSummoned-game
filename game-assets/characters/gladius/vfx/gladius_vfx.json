@@ -1,0 +1,10 @@
+{
+ "name": "gladius",
+ "effect": "slash_arc",
+ "desc": "Crowd Favorite: a gold slash arc",
+ "frames": 7,
+ "w": 96,
+ "h": 96,
+ "fps": 16,
+ "sheet_cols": 7
+}

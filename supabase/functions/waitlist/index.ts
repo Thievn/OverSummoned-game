@@ -1,4 +1,5 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { NOTIFY_TO, sendMail, listMail, listOwnerMail } from './mail.ts';
 
 const ALLOWED = new Set([
   'https://oversummoned.com',
@@ -36,7 +37,7 @@ Deno.serve(async (req) => {
 
   const email = String(b.email || '').trim().toLowerCase();
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return J({ ok: false, msg: "That's not an email. That's a cry for help." }, 400);
+    return J({ ok: false, msg: "Smudge can't write that address down. Check it and try again." }, 400);
   }
 
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('cf-connecting-ip') || 'unknown';
@@ -44,8 +45,14 @@ Deno.serve(async (req) => {
 
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const { data, error } = await sb.rpc('den_waitlist_join', { p_email: email, p_ip_hash: ipHash });
-  if (error) return J({ ok: false, msg: "The Den coughed and didn't catch it. Try again in a minute." }, 500);
+  if (error) return J({ ok: false, msg: 'Smudge dropped that one. Try again in a minute.' }, 500);
   if (data && data.code === 'slow_down') return J({ ok: false, msg: 'Easy there. Try again in a few minutes.' }, 429);
-  if (data && data.code === 'bad_email') return J({ ok: false, msg: "That's not an email. That's a cry for help." }, 400);
-  return J(data && data.dupe ? { ok: true, dupe: true } : { ok: true });
+  if (data && data.code === 'bad_email') return J({ ok: false, msg: "Smudge can't write that address down. Check it and try again." }, 400);
+  // Closed beta: signing up only saves a spot. Nobody is let in from here; invites go out by hand from the admin Beta tab.
+  if (data && data.dupe) return J({ ok: true, dupe: true });
+
+  // first time: a "your spot is saved" note to them, and a heads-up to the owner
+  const [welcome] = await Promise.allSettled([sendMail(email, listMail(email)), sendMail(NOTIFY_TO, listOwnerMail(email))]);
+  const mailed = welcome.status === 'fulfilled' && welcome.value === true;
+  return J({ ok: true, mailed });
 });

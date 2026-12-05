@@ -1,0 +1,10 @@
+{
+ "name": "astrid",
+ "effect": "shockwave",
+ "desc": "Raid Song: an icy song shockwave",
+ "frames": 8,
+ "w": 112,
+ "h": 64,
+ "fps": 14,
+ "sheet_cols": 8
+}

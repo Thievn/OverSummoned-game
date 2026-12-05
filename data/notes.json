@@ -1,0 +1,225 @@
+[
+ {
+  "v": "0.5.18",
+  "build": "1204c",
+  "date": "2026-12-04",
+  "title": "A new logo, and Smudge on the rooftop",
+  "added": [
+   "OverSummoned has a new gold logo on every page.",
+   "Smudge now stands on the rooftop on the front page, and he blinks."
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.17",
+  "build": "1204b",
+  "date": "2026-12-04",
+  "title": "A darker look, and the story as a book",
+  "added": [
+   "The front page has a new night look, with pixel hero cards you can turn over.",
+   "The story is now a book. Turn the corner of the page to read on.",
+   "The whole site is darker, with more gold."
+  ],
+  "fixed": [
+   "The little white messages are now dark with a gold edge."
+  ]
+ },
+ {
+  "v": "0.5.16",
+  "build": "1204a",
+  "date": "2026-12-04",
+  "title": "A new look for the headings",
+  "added": [
+   "Headings across the site and the game now use a new lettering style."
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.15",
+  "build": "1203a",
+  "date": "2026-12-03",
+  "title": "Fewer pop-ups",
+  "added": [
+   "Smudge's notes: crates, level-ups, finds and workshop jobs now go in a list under the bell instead of popping up over the screen. A gold dot on the bell means there is something new."
+  ],
+  "fixed": [
+   "Pop-ups now only show when you tap something, or when Smudge finds something absurd or unhinged.",
+   "Friend requests and gifts ring the bell instead of popping up as well."
+  ]
+ },
+ {
+  "v": "0.5.14",
+  "build": "1127s",
+  "date": "2026-11-27",
+  "title": "Everything on one page",
+  "added": [
+   "The front page now lists everything in the game, including what is coming soon: Duels, the Shop and the new desktop pet."
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.13",
+  "build": "1127r",
+  "date": "2026-11-27",
+  "title": "Speech bubbles that stay out of the way",
+  "added": [
+   "New speech bubbles with the speaker's name on a little tab."
+  ],
+  "fixed": [
+   "Speech bubbles no longer cover Smudge's face or anyone else's, on the front page and in the Work scene.",
+   "Lines stay up longer, so you have time to read them, then fade out."
+  ]
+ },
+ {
+  "v": "0.5.12",
+  "build": "1127q",
+  "date": "2026-11-27",
+  "title": "A clearer front page",
+  "added": [
+   "The front page now says plainly what the game is, shows real screenshots, and has the sign-up box at the top.",
+   "The sample hero cards on the front page now wear gear: some a couple of pieces, some their full kit, picked at random each visit."
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.11",
+  "build": "1127o",
+  "date": "2026-11-27",
+  "title": "Groundwork, continued",
+  "added": [
+   "Nine painted scenes and a set of new drawings of Smudge, for something Smudge is still setting up."
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.6",
+  "build": "1127j",
+  "date": "2026-11-27",
+  "title": "A tune for every fight",
+  "added": [
+   "Every boss now fights to its own music. Five new battle themes: ancient, gangster, northern, gothic and whatever Gary the Great White counts as"
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.5",
+  "build": "1127i",
+  "date": "2026-11-27",
+  "title": "Groundwork",
+  "added": [
+   "Every arrival now belongs to an era and a family. Something card-shaped is being built on top of it."
+  ],
+  "fixed": []
+ },
+ {
+  "v": "0.5.4",
+  "build": "1127h",
+  "date": "2026-11-27",
+  "title": "Room in the bag",
+  "added": [
+   "The bag now shows how full it is: 90 different things to start with",
+   "Buy more room with gold, ten pockets at a time"
+  ],
+  "fixed": [
+   "A full bag means Smudge leaves new junk where it lies. Treasure, crates and tonics always come home, and a stack you already have can always grow"
+  ]
+ },
+ {
+  "v": "0.5.3",
+  "build": "1127g",
+  "date": "2026-11-27",
+  "title": "A proper account page",
+  "added": [
+   "Your account is three tabs now, with your name, your picture and your four best numbers up top",
+   "Trades show a level bar each, and the counts are sorted and coloured",
+   "Battle music is picked at random on the Raids screen, and each boss will fight to its own era"
+  ],
+  "fixed": [
+   "Profile pictures are cut from each drawing's own face, so nobody is off-centre any more",
+   "No more scrolling to the bottom of your account to find anything"
+  ],
+  "known": [
+   "The new battle tracks are not in the build yet, so raids still use the old one",
+   "Alerts only reach you while the game is open"
+  ]
+ },
+ {
+  "v": "0.5.2",
+  "build": "1127f",
+  "date": "2026-11-27",
+  "title": "Raids pay properly",
+  "added": [
+   "Every card marks what its hero is best and worst at",
+   "Resting heroes carry a countdown and the price to wake them",
+   "Beating a boss for the first time pays five times the gold",
+   "Deeper raids give more loot rolls, a crate, and shards"
+  ],
+  "fixed": [
+   "Waking a resting hero is now priced off the raid, not a flat rate",
+   "Boss gold raised across the board",
+   "Start over has moved out of your account; ask and it will be done for you"
+  ],
+  "known": [
+   "Alerts only reach you while the game is open"
+  ]
+ },
+ {
+  "v": "0.5.1",
+  "build": "1127e",
+  "date": "2026-11-27",
+  "title": "Raids, and your name in lights",
+  "added": [
+   "The raid sheet rebuilt: the boss, what it is weak to, and what you win, all in one place",
+   "Every card in a picker now shows its stats, with green for what this boss hates",
+   "Titles and name colours, earned and worn under your name wherever other players see it",
+   "Smudge gives advice when a raid goes badly"
+  ],
+  "fixed": [
+   "The pick you made is obvious now: a gold ring and a number",
+   "The close button no longer hides behind the artwork",
+   "Scrollbars match the rest of the game",
+   "Your three are called by name during a fight",
+   "The FC mark is off the cards; Founding Clerk is a title now"
+  ],
+  "known": [
+   "Alerts only reach you while the game is open"
+  ]
+ },
+ {
+  "v": "0.5.0",
+  "build": "1127d",
+  "date": "2026-11-26",
+  "title": "Alerts, pictures and a tidy-up",
+  "added": [
+   "A bell up top for friend requests and gifts",
+   "Pick your profile picture from any hero you have met",
+   "Update notes, which you are reading",
+   "Update emails, if you tick the box in your account"
+  ],
+  "fixed": [
+   "Friend requests no longer turn up unannounced",
+   "The account picture is bigger and no longer squashed",
+   "Changes made on another device now show up when you come back",
+   "Card frames, the ink shop and the raid patch-up have proper names"
+  ],
+  "known": [
+   "Alerts only reach you while the game is open",
+   "A few heroes still talk without moving their mouths"
+  ]
+ },
+ {
+  "v": "0.4.0",
+  "build": "1126",
+  "date": "2026-11-26",
+  "title": "Loot and gold",
+  "added": [
+   "Card frames, bought with gold",
+   "Buy ink with gold, a few pots a day",
+   "Pay gold to get resting heroes back on their feet"
+  ],
+  "fixed": [
+   "Era sets are three pieces everywhere",
+   "Gear for the newest heroes now drops"
+  ]
+ }
+]

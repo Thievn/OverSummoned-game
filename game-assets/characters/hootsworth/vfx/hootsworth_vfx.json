@@ -1,0 +1,10 @@
+{
+ "name": "hootsworth",
+ "effect": "glint_scatter",
+ "desc": "Elementary: scouting glints",
+ "frames": 32,
+ "w": 168,
+ "h": 128,
+ "fps": 8,
+ "sheet_cols": 8
+}

@@ -1,0 +1,200 @@
+{
+  "id": "doug",
+  "name": "Doug from Accounts",
+  "title": "Expense Auditor",
+  "species": "Capybara",
+  "gender": "male",
+  "rarity": "common",
+  "archetype": "tank",
+  "traits": [
+    "Day Job",
+    "Swamp"
+  ],
+  "energy_cost": 2,
+  "stats": {
+    "attack": 5,
+    "defense": 25,
+    "health": 17
+  },
+  "power": 47,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "A",
+    "farm": "B",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Denied",
+      "type": "Triggered",
+      "keywords": [
+        "Guard"
+      ],
+      "duel": "Guard. Your side ignores the other player's Sap and Burn this turn.",
+      "raid": "Audit. 10% of boss damage is refunded to the team as health.",
+      "farm": "Expense Report. Expeditions bring back 10% more gold, but nothing else.",
+      "helper": {
+        "lane": "Inky",
+        "l1": "Tidy Books. Smudge earns 6% more ink.",
+        "l3": "Tidy Books. Smudge earns 9% more ink.",
+        "template": "Tidy Books. Smudge earns {6}% more ink."
+      }
+    },
+    "level7": {
+      "name": "Paper Trail",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Doug gains Surge 2 on every turn, but only if you have not played another Day Job."
+    },
+    "awakened": {
+      "name": "Chief Auditor",
+      "text": "Guard. Your side also takes 3 less from Sap and Burn next turn."
+    }
+  },
+  "gear": [
+    {
+      "id": "doug_weapon",
+      "name": "Red Pen of Rejection",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 4,
+        "speed": 3
+      }
+    },
+    {
+      "id": "doug_armor",
+      "name": "Short-Sleeve Shirt, Tie Optional",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 4,
+        "health": 5
+      }
+    },
+    {
+      "id": "doug_trinket",
+      "name": "Lanyard With Nine Keycards",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 4,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Lanyard With Nine Keycards",
+      "id": "doug_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Guard also blocks Lock. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_closet_6",
+        "name": "Box of 5,000 Staples",
+        "rarity": "common"
+      },
+      {
+        "id": "j_closet_5",
+        "name": "Someone's Labelled Lunch",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_7",
+        "name": "The Good Stapler",
+        "rarity": "rare"
+      },
+      {
+        "id": "closet_6",
+        "name": "Label Maker",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "flavor": "Receipt, please. And a note on why you needed the second sandwich.",
+  "backdrop": "office",
+  "files": {
+    "cutout": "doug_cutout.png",
+    "card_front": "doug_card_front.png",
+    "card_back": "doug_card_back.png",
+    "card_back_anim": "doug_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/doug_raid_east.png",
+      "west": "raid/doug_raid_west.png",
+      "south": "raid/doug_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/doug_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/doug_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/doug_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/doug_vfx_sheet.png",
+      "gif": "vfx/doug_vfx.gif",
+      "meta": "vfx/doug_vfx.json",
+      "frames": 8,
+      "fps": 10,
+      "frame_w": 96,
+      "frame_h": 96,
+      "cols": 8,
+      "effect": "shield_bubble",
+      "what": "Audit: a refund shield bubble"
+    },
+    "idle_east_sheet": {
+      "file": "raid/doug_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/doug_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/doug_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "0e5da437-8dad-4426-b73e-03dae37a216a"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "0e5da437-8dad-4426-b73e-03dae37a216a"
+}

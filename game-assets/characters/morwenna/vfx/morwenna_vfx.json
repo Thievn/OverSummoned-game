@@ -1,0 +1,10 @@
+{
+ "name": "morwenna",
+ "effect": "slam_pillar",
+ "desc": "Hex the Boss: a purple hex pillar",
+ "frames": 32,
+ "w": 216,
+ "h": 204,
+ "fps": 9,
+ "sheet_cols": 8
+}

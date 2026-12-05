@@ -1,0 +1,202 @@
+{
+  "id": "chad",
+  "name": "Chad Hodler",
+  "title": "Crypto Visionary",
+  "species": "Lemming",
+  "gender": "male",
+  "rarity": "common",
+  "archetype": "lucky",
+  "traits": [
+    "Hustler",
+    "Florida"
+  ],
+  "energy_cost": 2,
+  "stats": {
+    "attack": 6,
+    "defense": 4,
+    "health": 12,
+    "luck": 31
+  },
+  "power": 53,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "D",
+    "raid": "D",
+    "farm": "A",
+    "helper": "C"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Buying the Dip",
+      "type": "Passive",
+      "keywords": [
+        "Gamble"
+      ],
+      "duel": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+      "raid": "To the Moon. Breach 20% in the final round, but nothing in the first two.",
+      "farm": "Buy the Dip. Expeditions that run long (4 hours or more) bring back 15% more gold.",
+      "helper": {
+        "lane": "Fortune",
+        "l1": "Hodl. Smudge finds 7% better loot, but loses 3% speed.",
+        "l3": "Hodl. Smudge finds 11% better loot, but loses 5% speed.",
+        "template": "Hodl. Smudge finds {7}% better loot, but loses {3}% speed."
+      }
+    },
+    "level7": {
+      "name": "Iron Grip",
+      "type": "Passive",
+      "cost": 0,
+      "text": "Chad cannot be Locked or Taxed."
+    },
+    "awakened": {
+      "name": "Whale",
+      "text": "Gamble. If it works, the bonus is 2x and you draw a card."
+    }
+  },
+  "gear": [
+    {
+      "id": "chad_weapon",
+      "name": "Laser Eyes",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 7,
+        "speed": 1
+      }
+    },
+    {
+      "id": "chad_armor",
+      "name": "Ape Hoodie",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 4,
+        "health": 5
+      }
+    },
+    {
+      "id": "chad_trinket",
+      "name": "Diamond Hands",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 5,
+        "luck": 4
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Diamond Hands",
+      "id": "chad_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Gamble chance gets +10%. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "closet",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_closet_3",
+        "name": "Toner Cartridge (Empty)",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_1",
+        "name": "Good Pens",
+        "rarity": "common"
+      },
+      {
+        "id": "closet_5",
+        "name": "Ergonomic Mouse",
+        "rarity": "uncommon"
+      },
+      {
+        "id": "j_closet_5",
+        "name": "Someone's Labelled Lunch",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Diamond hands. Laser eyes. A hoodie with ears.",
+  "backdrop": "office",
+  "files": {
+    "cutout": "chad_cutout.png",
+    "card_front": "chad_card_front.png",
+    "card_back": "chad_card_back.png",
+    "card_back_anim": "chad_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/chad_raid_east.png",
+      "west": "raid/chad_raid_west.png",
+      "south": "raid/chad_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/chad_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/chad_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/chad_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/chad_vfx_sheet.png",
+      "gif": "vfx/chad_vfx.gif",
+      "meta": "vfx/chad_vfx.json",
+      "frames": 31,
+      "fps": 30,
+      "frame_w": 246,
+      "frame_h": 116,
+      "cols": 8,
+      "effect": "tracer_bolt",
+      "what": "To the Moon: a rocket streak"
+    },
+    "idle_east_sheet": {
+      "file": "raid/chad_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/chad_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/chad_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 76,
+      "frame_h": 76,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "54d03db8-4c69-4c10-a13c-afdd2fb2532d"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "54d03db8-4c69-4c10-a13c-afdd2fb2532d"
+}

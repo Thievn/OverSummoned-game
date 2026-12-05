@@ -1,0 +1,10 @@
+{
+ "name": "stella",
+ "effect": "tracer_bolt",
+ "desc": "Rocket Patrol: a rocket tracer",
+ "frames": 31,
+ "w": 246,
+ "h": 116,
+ "fps": 30,
+ "sheet_cols": 8
+}

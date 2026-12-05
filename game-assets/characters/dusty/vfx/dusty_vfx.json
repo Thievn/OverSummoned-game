@@ -1,0 +1,10 @@
+{
+ "name": "dusty",
+ "effect": "shield_bubble",
+ "desc": "Digging In: a dusty shield bubble",
+ "frames": 8,
+ "w": 96,
+ "h": 96,
+ "fps": 10,
+ "sheet_cols": 8
+}

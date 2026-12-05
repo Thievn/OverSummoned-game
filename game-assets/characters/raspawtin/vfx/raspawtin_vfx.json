@@ -1,0 +1,10 @@
+{
+ "name": "raspawtin",
+ "effect": "heal_pillar",
+ "desc": "Cannot Be Killed: an icy violet revive pillar",
+ "frames": 12,
+ "w": 80,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}

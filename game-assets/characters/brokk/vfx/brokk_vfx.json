@@ -1,0 +1,10 @@
+{
+ "name": "brokk",
+ "effect": "ice_spike_line",
+ "desc": "Spear Throw: a marching line of frost spikes (Breach)",
+ "frames": 32,
+ "w": 272,
+ "h": 104,
+ "fps": 9,
+ "sheet_cols": 8
+}

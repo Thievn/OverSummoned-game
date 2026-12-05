@@ -1,0 +1,205 @@
+{
+  "id": "morwenna",
+  "name": "Morwenna Duskwing",
+  "title": "Hedge Witch",
+  "species": "Moth",
+  "gender": "female",
+  "rarity": "rare",
+  "archetype": "mystic",
+  "traits": [
+    "Hex",
+    "Night"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 21,
+    "defense": 7,
+    "health": 10,
+    "speed": 14,
+    "luck": 24
+  },
+  "power": 76,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed",
+    "luck"
+  ],
+  "mode_ratings": {
+    "duel": "B",
+    "raid": "C",
+    "farm": "B",
+    "helper": "A"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Wrong Candle",
+      "type": "Passive",
+      "keywords": [
+        "Twist"
+      ],
+      "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+      "raid": "Hex the Boss. The boss's weak stat counts for 10% more.",
+      "farm": "Moonlit Foraging. Night expeditions bring back 12% more loot.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Witch's Lessons. Smudge earns 8% more skill xp.",
+        "l3": "Witch's Lessons. Smudge earns 12% more skill xp.",
+        "template": "Witch's Lessons. Smudge earns {8}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Curse and Counter-Curse",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When a Sap hits your side, Morwenna turns 2 points of it into Twist."
+    },
+    "awakened": {
+      "name": "Hedge Queen",
+      "text": "Twist. Also scores best stat +4, and a Hex card in play gains Twist too."
+    }
+  },
+  "gear": [
+    {
+      "id": "morwenna_weapon",
+      "name": "Crooked Wand",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 11,
+        "speed": 4
+      }
+    },
+    {
+      "id": "morwenna_armor",
+      "name": "Cloak of Dusk",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 6,
+        "health": 8
+      }
+    },
+    {
+      "id": "morwenna_trinket",
+      "name": "Suspiciously Warm Lantern",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "speed": 6,
+        "luck": 7
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Suspiciously Warm Lantern",
+      "id": "morwenna_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Twist gets +2."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "blackforest",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "blackforest_2",
+        "name": "Crow's Foot Charm",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_8",
+        "name": "Wolfsbane Bloom",
+        "rarity": "epic"
+      },
+      {
+        "id": "blackforest_3",
+        "name": "Bent Silver Spoon",
+        "rarity": "common"
+      },
+      {
+        "id": "blackforest_4",
+        "name": "Candle Stub",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "The candle was the wrong colour. So were the toads.",
+  "backdrop": "forest",
+  "files": {
+    "cutout": "morwenna_cutout.png",
+    "card_front": "morwenna_card_front.png",
+    "card_back": "morwenna_card_back.png",
+    "card_back_anim": "morwenna_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/morwenna_raid_east.png",
+      "west": "raid/morwenna_raid_west.png",
+      "south": "raid/morwenna_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/morwenna_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/morwenna_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/morwenna_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/morwenna_vfx_sheet.png",
+      "gif": "vfx/morwenna_vfx.gif",
+      "meta": "vfx/morwenna_vfx.json",
+      "frames": 32,
+      "fps": 9,
+      "frame_w": 216,
+      "frame_h": 204,
+      "cols": 8,
+      "effect": "slam_pillar",
+      "what": "Hex the Boss: a purple hex pillar"
+    },
+    "idle_east_sheet": {
+      "file": "raid/morwenna_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/morwenna_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/morwenna_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 84,
+      "frame_h": 84,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "ca776cc5-f80c-49a9-9c56-c4a4daff264c"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "ca776cc5-f80c-49a9-9c56-c4a4daff264c"
+}

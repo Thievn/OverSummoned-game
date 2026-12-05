@@ -1,0 +1,207 @@
+{
+  "id": "jacko",
+  "name": "Jacko Riley",
+  "title": "Surf Lifeguard",
+  "species": "Kangaroo",
+  "gender": "male",
+  "rarity": "uncommon",
+  "archetype": "support",
+  "traits": [
+    "Aussie",
+    "Medic"
+  ],
+  "energy_cost": 3,
+  "stats": {
+    "attack": 8,
+    "defense": 21,
+    "health": 30
+  },
+  "power": 59,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health"
+  ],
+  "mode_ratings": {
+    "duel": "C",
+    "raid": "B",
+    "farm": "A",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Between the Flags",
+      "type": "Triggered",
+      "keywords": [
+        "Mend"
+      ],
+      "duel": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
+      "raid": "Rescue Board. Patch 8% to the weakest team member, after every room.",
+      "farm": "Beach Patrol. Expeditions to Bondi bring back 10% more gold.",
+      "helper": {
+        "lane": "Scholar",
+        "l1": "Lifeguard Lessons. Smudge earns 6% more skill xp.",
+        "l3": "Lifeguard Lessons. Smudge earns 9% more skill xp.",
+        "template": "Lifeguard Lessons. Smudge earns {6}% more skill xp."
+      }
+    },
+    "level7": {
+      "name": "Rip Current",
+      "type": "Triggered",
+      "cost": 0,
+      "text": "When you play Jacko, remove Burn from your side and give a Water Folk card +3."
+    },
+    "awakened": {
+      "name": "Legend of Bondi",
+      "text": "Mend 4. Your side takes no Burn at all this turn."
+    }
+  },
+  "gear": [
+    {
+      "id": "jacko_weapon",
+      "name": "Rescue Board",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "stats": {
+        "attack": 5,
+        "speed": 3
+      }
+    },
+    {
+      "id": "jacko_armor",
+      "name": "Red-and-Yellow Cap",
+      "slot": "armor",
+      "rarity": "uncommon",
+      "stats": {
+        "defense": 5,
+        "health": 3,
+        "speed": 1
+      }
+    },
+    {
+      "id": "jacko_trinket",
+      "name": "Zinc Stripe",
+      "slot": "trinket",
+      "rarity": "uncommon",
+      "stats": {
+        "speed": 4,
+        "luck": 5
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Rescue Board",
+      "id": "jacko_weapon",
+      "slot": "weapon",
+      "effect": "Weapon. Mend gets +1."
+    },
+    {
+      "item": "Zinc Stripe",
+      "id": "jacko_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Unlocks Speed here, at the gear's own value."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "bondi",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "j_bondi_4",
+        "name": "Single Thong",
+        "rarity": "common"
+      },
+      {
+        "id": "j_bondi_2",
+        "name": "Flathead",
+        "rarity": "common"
+      },
+      {
+        "id": "bondi_3",
+        "name": "Soggy Sausage Roll",
+        "rarity": "common"
+      },
+      {
+        "id": "j_bondi_6",
+        "name": "Tourist's Waterproof Camera",
+        "rarity": "uncommon"
+      }
+    ]
+  },
+  "flavor": "Between the flags, mate. Swim where it is safe and everyone goes home.",
+  "backdrop": "beach",
+  "files": {
+    "cutout": "jacko_cutout.png",
+    "card_front": "jacko_card_front.png",
+    "card_back": "jacko_card_back.png",
+    "card_back_anim": "jacko_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/jacko_raid_east.png",
+      "west": "raid/jacko_raid_west.png",
+      "south": "raid/jacko_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/jacko_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/jacko_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/jacko_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/jacko_vfx_sheet.png",
+      "gif": "vfx/jacko_vfx.gif",
+      "meta": "vfx/jacko_vfx.json",
+      "frames": 8,
+      "fps": 12,
+      "frame_w": 96,
+      "frame_h": 112,
+      "cols": 8,
+      "effect": "aura",
+      "what": "Rescue Board: a green rescue aura"
+    },
+    "idle_east_sheet": {
+      "file": "raid/jacko_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/jacko_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/jacko_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "fd17447a-6118-4633-8a15-a49abd3e76a8"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "fd17447a-6118-4633-8a15-a49abd3e76a8"
+}

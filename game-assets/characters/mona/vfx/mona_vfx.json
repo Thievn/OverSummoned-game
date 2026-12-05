@@ -1,0 +1,10 @@
+{
+ "name": "mona",
+ "effect": "aura",
+ "desc": "Portrait Eyes: a copycat teal aura",
+ "frames": 8,
+ "w": 96,
+ "h": 112,
+ "fps": 12,
+ "sheet_cols": 8
+}
