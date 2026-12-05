@@ -1,0 +1,19 @@
+{
+ "scene": "bondi",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 186, "y": 216, "face": "east", "activity": "dig_treasure", "fx": {"find": "treasure sparkle (to make)", "at": [204, 208]}},
+ "helpers": [
+  {"id": "umbrella",  "x": 172, "y": 166, "face": "south", "activity": "sit_under_umbrella", "options": ["sit", "eat_drink"]},
+  {"id": "flag",      "x": 112, "y": 190, "face": "south", "activity": "wave_from_flag",     "options": ["wave", "point"]},
+  {"id": "surfboard", "x": 238, "y": 232, "face": "east",  "activity": "carry_surfboard",    "options": ["carry", "stretch"]},
+  {"id": "castle",    "x": 204, "y": 180, "face": "east",  "activity": "build_sandcastle",   "options": ["kneel_work", "sit"]}
+ ],
+ "walk": {
+  "points": {"steps_top": [88, 98], "steps_bottom": [40, 165], "sand": [100, 205], "flag": [112, 190], "umbrella": [172, 166], "castle": [204, 180], "hole": [186, 216], "board": [238, 232]},
+  "links": [["steps_top", "steps_bottom"], ["steps_bottom", "sand"], ["sand", "flag"], ["sand", "hole"], ["flag", "umbrella"], ["umbrella", "castle"], ["castle", "hole"], ["hole", "board"]],
+  "enter_from": "steps_top"
+ },
+ "crowd": "swimmers, the surfer and far sunbathers are part of the 'surf' layer; they stay in the water and far sand"
+}
