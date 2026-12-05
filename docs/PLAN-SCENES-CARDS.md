@@ -1,113 +1,221 @@
-# Plan: new scenes, heroes at work, better cards (5 Dec 2026)
+# Plan: one pixel world: characters, cards and scenes (5 Dec 2026)
 
-Status: **waiting for Dean's OK.** Nothing here is built yet. Prices are Pixel Lab generations
-(3,040 left this month, resets 2 Jan). Each price gets checked again before the job runs.
+**Status: waiting for Dean's OK.** Nothing here is built yet. This replaces the earlier
+version of this file from the same day.
 
-## 1. Redo every place as a proper scene
+**For a new session:** read `docs/PLAN.md` first, then this file. Work on branch
+`ccr-d1176aa0-3f4s5d` (see section 9). Start with section 8, step 1, and show Dean before
+going further.
 
-The fill-out experiment didn't work: Pixel Lab invented things that make no sense (people under
-the office, patrons by the speakeasy safe, a beach next to Bondi's ledge, a Viking boat on an
-ice floe with no way on). So each place gets drawn fresh, as one whole scene, with the old
-little room used only as a style reference.
+---
 
-**Every scene has to make sense as a real place.** Before drawing, each one gets a short brief:
-what the place is, how you got in, where the heroes stand and work, and what moves.
+## 1. What Dean decided (5 Dec)
 
-| Place | What it should be |
-|---|---|
-| Archive | Smudge's archive under Aldermere: tall shelves, the rune circle, a door or stair up to the town |
-| Dock | Already liked. Keep the current one, add hero spots |
-| Black Forest | The mushroom house clearing (liked), redrawn whole: path in, well, dig spot |
-| Bondi | The rock ledge as part of the beach: sand, surf, the flag, a path down the cliff |
-| Fjord | The ice shelf meeting the shore, so the boat is pulled up onto it; campfire and fishing hole |
-| Outback | Liked. Redraw whole: dig site, tank, track leading in |
-| Speakeasy | A hidden back room with a door: a bar, the safe, a way in through a fake wall or a cellar stair. No random people |
-| Vault | The Venetian treasure room as a real room: door, window to the canal, the chest |
-| Closet | The office supply closet with its door open onto the office. No people under the floor |
+These change older rules. Once Dean OKs this plan, update `CLAUDE.md` and `docs/lore.md` to
+match.
 
-**How:** `create_image_pro` at 456x256 (shown at 3x), with the old room and the dock as style
-references. One phone version per place at 256x456 (portrait).
+1. **All nine scenes get redone from scratch.** The old little rooms are only a style reference.
+   The fill-out attempt (Pixel Lab painting around the old rooms) is dropped. It made things
+   that don't make sense: people under the office, patrons by the speakeasy safe, a beach next to
+   Bondi, a boat on an ice floe with no way on.
+2. **Smudge does the job in each scene** (digging, fishing, lock-picking). The heroes who help
+   him do other things nearby. They don't do his job and they don't just stand around talking.
+   Chatter and banter stay.
+3. **Scene activities belong to the scene, not the hero.** Each scene has a set of things to do,
+   and whichever hero is sent there does them. Heroes don't hold their signature items in
+   scenes; they're just themselves doing things.
+4. **Everyone is to scale with Smudge.** Heroes are sized to who they are next to him. This also
+   sets up the open world later, where heroes walk beside Smudge.
+5. **The card back shows a full-scale pixel character**, not a separate chibi. It's the same
+   sprite used in scenes, raids and the open world. Tap it and it does its special move.
+6. **Both sides of the card are pixel art.** One art style, not two.
+7. **Card fronts get exciting, detailed pixel art with an idle animation.** A mix of action poses
+   and standing poses. More frames, so it's smooth. Clean edges.
+8. **Humans don't have to be rare.** A mix of humans and animals is fine. How someone was
+   summoned matters more than what they look like.
+9. **The roster of about 50 heroes can be re-split** between human and animal to fit the new lore.
+10. **Poppy can supply pose and expression reference sheets.** Ask for them (section 7).
 
-**Movement:** each scene gets its own animation layers (water, flames, fog, lamps, dust). The old
-layers won't line up with new art, so they get remade. Where I can, I'll do this with Pixel
-Lab's free pixel tools. Where it needs AI, I'll price it first.
+## 2. Lore: how humans and animals fit
 
-**Cost:** 15 per image. Nine places x (desktop + phone) x up to 2 tries = up to about 540.
-Probably nearer 300. I'll do **two places first** (speakeasy and fjord, the hardest) and show
-you before doing the rest.
+Chronoshade is a broken world, and the way you were summoned decides what you came out as.
+This keeps the current lore (`docs/lore.md`) and loosens it:
 
-## 2. Heroes working in the scenes
+- **Clean (human).** The ink missed your name. You arrive as yourself.
+- **Mixed up (animal).** The ink ran across your name. You came out as an animal with a
+  nearly-right name. You're still yourself inside.
+- **Joined (monster).** Names that ran together. These are the raid bosses.
+- **Locals (human).** People of Aldermere and the towns that were already there before the tear:
+  shopkeepers, guards, thieves, rival crews. Most of the Thievn's Den ideas fit here, with the
+  den as a district of Aldermere.
+- **Thin ink (optional, Dean to decide).** At the edges of the spill the ink was faint, so the
+  person is only partly changed (ears, a tail).
 
-When a hero is sent to a place, they show up in that scene doing that place's job, not standing
-around. For example, Brokk digs in the outback, Kevin sorts paper in the closet, Emu fishes off
-the dock, Raspawtin picks the speakeasy safe. Smudge's chatter carries over: short lines in
-Smudge's voice about what they're doing, placed so they never cover anyone.
+**Rarity no longer depends on being human.** Rarity comes from the hero, not their form.
 
-- Each place gets 2 to 4 marked spots, so heroes don't overlap.
-- Each hero gets one or two work loops (dig, fish, carry, pick a lock, sweep).
-- The pixel heroes from the raid kit (idle, attack, hurt, knocked out, walk) are the starting
-  point, so they stay the same characters.
-- **Cost:** about 2 to 4 per work loop. Seven sample heroes x 2 loops = about 30 to 60.
+**Roster re-split:** make a sheet of all 50 heroes showing their current form, a proposed form
+(clean, mixed up or thin ink) and the reason. Dean picks. Then update `data/rules.json` with
+Dean's OK and rebuild the pages (`python3 tools/build_pages.py`).
 
-## 3. Cards
+## 3. One size chart for everyone
 
-### What's wrong now
-The stats box is crammed: six tiny boxes plus ability text that gets cut off. It doesn't look
-like part of the card.
+Without a single scale, nothing will look right in scenes or the open world.
 
-### Recommendation: clean front, full back (like a real TCG card)
-**Front:**
-- The art.
-- The name plate, with rarity and "title · era" underneath.
-- **One clean row of six numbers** set into the frame's lower plate: ATK, DEF, HP, SPD, LCK
-  and CRIT. These use the real formulas (crit from Luck, `crit.js`), which is how Poppy's sample
-  cards do it.
-- No ability text on the front. Big, readable numbers, sized to the card, never cut off or
-  scrolling.
+- **Smudge sets the scale.** His world sprite is the measuring stick, roughly 64 px tall on a
+  96 px canvas, drawn at 1 px = 1 world pixel and shown at a whole-number zoom (2x or 3x). The
+  first job is to fix his exact height from his real drawings. Rule: Smudge is always the same
+  otter, so start from his turnarounds and never redraw his face.
+- **Everyone else is sized relative to him.** For example, a sloth is a bit taller, an adult
+  human is about one and a half times his height, and Emu is tall. Write this down as a table
+  (`docs/scale.md`), one height per hero.
+- **One pixel density everywhere.** No mixing big and small pixels in the same scene.
+
+## 4. Characters: one sprite set per hero
+
+Each hero gets one full-scale pixel character, used on the card back, in scenes, in raids and
+later in the open world.
+
+- **Made with** Pixel Lab `create_character`, from their current art as reference.
+  - 4 directions now (front, back, left, right).
+  - 8 directions later for the open world.
+- **Animations per hero:**
+
+| Animation | Used in | Length |
+|---|---|---|
+| Idle | card back, scenes, world | 8 to 16 frames |
+| Walk | scenes, world | 6 to 8 frames |
+| Special move | card back (on tap), raids | 16 to 40 frames |
+| Shared activities (see below) | scenes | 8 to 16 frames each |
+| Hurt, knocked out | raids | already exist side-on; redo at the new scale |
+
+- **Shared activity library.** This is about 8 everyday actions that every hero can do: carry,
+  sit, sweep, cheer, point, kneel and work, eat or drink, stretch.
+  - Each scene uses a few of them, with the scene's props drawn in the scene (a crate, a rope,
+    a stool).
+  - This is what keeps the cost sane. Without it you'd need 50 heroes x 9 scenes x several
+    actions.
+  - The skeleton tool already has these moves built in (carry, sit, sweep, cheer, kneel_work,
+    eat, wave, point).
+- **Smoothness:** use longer clips (16 to 40 frames) where it shows: the card back, special
+  moves and idles.
+- **Clean edges:** every frame is checked for leftover white or dark fringe. Only real
+  transparency is allowed.
+
+## 5. Cards
+
+**Front (the exciting side):**
+- A detailed pixel illustration of the hero, bigger and finer than the world sprite, with a
+  real pose: mid-action, a moment that says who they are, or a strong standing pose. Mix them
+  up across the roster.
+- Their own backdrop behind them. Epic and higher get the moving backdrop.
+- Ideas to make fronts exciting:
+  - The hero breaks out of the frame window a little (a hand, a tail or a weapon over the edge).
+  - Effects in front of them (snow, sparks, ink drops).
+  - A small extra moving detail (steam from a cup, a flicker).
+- An idle animation on the art: breathing, a blink, their prop or effect moving. 24 to 40
+  frames so it's smooth.
+- The name plate, rarity, "title · era", and **one clean row of six numbers** (ATK, DEF, HP,
+  SPD, LCK, CRIT) built into the frame's lower plate. Big, readable, never cut off, no scroll
+  bars. Crit is worked out from Luck (`js/crit.js`). This follows Poppy's sample cards
+  (`art/raw/upgrade/cards-mockup-style/all_cards.png` on the `art` branch).
 
 **Back:**
-- The chibi, animated.
-- The gear slots: signature gear and found gear.
-- The ability with its full text, and the bio.
-- Everything fits at card size with no scroll bars. If text is long, it gets shorter, not smaller.
+- The full-scale pixel hero (section 4), facing you, idling. Tap it: it does its special move.
+- The gear slots (signature and found gear), the ability with its full text, and a short bio.
+  All of it fits at card size. If text is too long, shorten it rather than shrink it.
 
-### Animation
-- **Back (chibi):** facing out of the card toward you, with an idle loop. Tapping or hovering
-  plays their power-up, the same move as their signature ability. Optional extras: a cheer and
-  a knocked-out pose.
-- **Front (idle):** a gentle idle loop on the hero art (breathing, a blink, their prop moving).
-  Epic and higher also get the moving backdrop that already exists for 32 places.
-- **Speed:** a few small looping clips per card (about 100 to 300 KB each). They only load and
-  play when the card is on screen, so it won't slow the page. I'll test it on a phone-sized
-  screen.
-- **Rule change:** `CLAUDE.md` says "hero cards are still art". Your message changes that, so
-  I'll update the rule once you OK this.
-- **Cost:** front idle about 2 to 4 per hero. Chibi idle + power-up about 4 to 8 per hero. Seven
-  sample heroes = about 40 to 85.
-- **Risk:** AI animation can make a face drift. I'll check every loop against the still art and
-  redo any that drift.
+**Speed:** animations only load and play while a card is on screen. Clips are small, about
+100 to 300 KB each. Test on a phone-sized screen.
 
-## 4. Lore: animals and humans
+**Size:** the card stays a standard 5 by 7 trading card (see `docs/card-system.md` 6b).
 
-The lore already allows both (`docs/lore.md`): when the ink ran, most names came out
-"mixed up" (animals), a few were missed ("untouched", humans, the rarest arrivals), and some ran
-together into raid monsters. Options to bring in the Thievn's Den ideas:
+## 6. Scenes
 
-1. **Keep the rule, add locals (recommended).** Arrivals are mostly animals and human hero cards
-   stay rare. But Aldermere and the towns of Chronoshade were there before the tear, and their
-   own people are human: shopkeepers, guards, the thieves' den, rival crews. That gives a world
-   full of humans without touching card rarity. Thievn's Den fits in as a district of Aldermere.
-2. **Whole places came through.** When the tear pulled in a chunk of a place, its people came
-   with it untouched. There are more humans in the world, and human heroes are less rare.
-3. **Thin ink.** At the edges of the spill the ink was faint, so some arrivals are only partly
-   changed (ears, a tail). That's a new in-between card type.
+Each of the nine places is drawn fresh as one whole scene that makes sense.
 
-## 5. Order of work, after your OK
+**First, a one-paragraph brief for each place:**
+- What the place is.
+- How you get in (a door, a path or a stair).
+- Where Smudge does his job.
+- Where 2 to 4 helpers can stand and what they do there.
+- What moves.
 
-1. Two scenes (speakeasy, fjord) as samples → show you.
-2. The new card front and back layout, with no new art needed → show you.
-3. One hero's full animation set (front idle, chibi idle, power-up, one work loop) as a sample
-   → show you.
-4. Then the rest.
+| Place | What it should be | Smudge's job | Helper activities (examples) |
+|---|---|---|---|
+| Archive | Smudge's archive under Aldermere, with a stair up to town | stamping the ledger | carry books, sweep, sit and read |
+| Dock | Keep the liked dock; redraw at the new scale | fishing | coil rope, carry crates, sit on the edge |
+| Black Forest | The mushroom house clearing (liked), with a path in | digging | gather mushrooms, draw from the well, sit by the door |
+| Bondi | One whole beach: cliff path, sand, surf, the flag | digging for treasure in the sand | carry a surfboard, wave, sit under an umbrella |
+| Fjord | Ice shelf against the shore, so the boat is pulled up; campfire | ice fishing | warm hands at the fire, chop wood, haul the sled |
+| Outback | Liked; redraw whole with a track leading in | digging | carry the barrel, sit in the shade, point at the horizon |
+| Speakeasy | A hidden back room with a door (a fake wall or cellar stair), bar and safe. No random people | lock-picking the safe | polish glasses, keep watch at the door, sit at a table |
+| Vault | The Venetian treasure room with a door and the canal window | lock-picking the chest | count coins, try on masks, sweep |
+| Closet | The supply closet with its door open onto the office | lock-picking the cabinet | carry boxes, use the water cooler, sit at a desk |
 
-Total if everything goes ahead: about 400 to 700 generations.
+- **Made with** `create_image_pro` at 456x256 (15 generations each, one image per call), shown
+  at 3x. Use the old room plus the dock as style references.
+- **Phone version:** 256x456, the same place reframed.
+- **Movement:** new animation layers for each scene (water, flames, fog, lamps, dust). The old
+  layers won't line up with new art, so remake them. Use Pixel Lab's free pixel tools first,
+  and price any AI animation before running it.
+- **Marked spots:** each scene stores Smudge's spot and the helper spots, so code can place
+  whichever heroes are sent.
+
+## 7. Ask Poppy for
+
+- **Pose reference sheets:** action poses and standing poses, for card fronts.
+- **Expression sheets:** happy, smug, scared, angry, sleepy, surprised.
+- **Size line-ups:** a few heroes standing next to Smudge, to agree the scale.
+- Her stat card samples, if there's a newer set than `all_cards.png`.
+
+## 8. Order of work and cost
+
+Pixel Lab: 3,040 generations left this month, refilling 2 Jan. The full roster is bigger than
+one month's allowance, so it runs over about two months. Price every job before running it.
+
+1. **Size chart and Smudge's world sprite.** Small cost (about 10 to 20). Show Dean.
+2. **Three sample heroes in full** (one small, one human, one big):
+   - the world sprite (4 directions), idle, walk, special move and 3 activities;
+   - a card front illustration with idle animation;
+   - the new card front and back layout.
+
+   About 40 to 60 each, so about 150 in total. Show Dean.
+3. **Two sample scenes** (speakeasy and fjord, the hardest) with Smudge and two helpers at work.
+   About 60 to 80. Show Dean.
+4. **The roster re-split sheet** (no cost). Dean picks.
+5. **The other seven scenes**, about 200 to 250.
+6. **The rest of the heroes** in batches of 10, about 40 to 60 each, so about 1,900 to 2,800
+   for the remaining ~47. This runs over this month and next.
+
+Steps 1 to 3 are about 250 generations, and they show whether the whole idea works before the
+big spend.
+
+## 9. Hand-off notes for the next session
+
+- **Branch:** `ccr-d1176aa0-3f4s5d`. Nothing on this branch is live. Never push to `main`
+  without Dean's OK.
+- **Permissions:** `.claude/settings.json` on this branch lets Pixel Lab run without prompts.
+  It only works in a session that starts on this branch with this one repo.
+- **Mock-up pages:** `mock/a2`, `b2`, `c2`, `g`, `h`, `i` are built by
+  `python3 tools/mock/build_mock3.py`, with styles in `css/mock3.css` and code in `js/mock3.js`.
+  - Its output folder is set near the top of the file. Check the path before running it in a
+    new container.
+- **Testing:** `node tools/mock/shoot_pages.js <outDir> '<json list of [name,url,w,h,[steps]]>'`
+  serves the repo locally and takes screenshots. Use widths 1440 and 390.
+- **Scene animation helper:** `tools/mock/scene_anim.py` stacks a scene's `parts/*.apng` onto a
+  base image and writes an mp4. Rewrite it for the new scenes.
+- **Preview deploy:** with the Vercel tool `create_deployment`, project `thievns-den`, team
+  `thievns-projects`, gitSource github Thievn/OverSummoned-game on this branch. Wait for READY.
+  Preview address:
+  `https://thievns-den-git-ccr-d1176aa0-3f4s5d-thievns-projects.vercel.app/mock/<page>`.
+  Always give Dean all six links in full.
+- **Pixel Lab uploads:** `get_upload_url`, then `curl -F file=@x.png <url>`, then pass
+  `upload:<id>`. Download results without a prompt by calling
+  `https://api.pixellab.ai/mcp/images/<job>/download` with curl.
+- **Existing assets worth reusing:**
+  - raid hero sprites: `assets/v2/pixel/raid/heroes/<id>/` (side-on, small);
+  - 32 animated card backdrops: `assets/v2/pixel/bg/`;
+  - Poppy's transparent card frames: `art/frames/relic-vault-alpha/`;
+  - the fill-out scene tests (dropped, reference only): `art/scenes-full/`.
+- **Writing rules:** plain English for instructions; in-game text in Smudge's voice; never state
+  a hero count on the site; closed beta, never "open" or "free".

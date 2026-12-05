@@ -349,9 +349,10 @@ Fixes from Dean's round-3 notes. Everything here is raw material on the preview,
   clips in `assets/v2/mock3/scenes/`. The "Out on the job" clip cycles through them.
   Flaws: the speakeasy has human patrons in one corner and a small smudge on the floor; the
   archive and Black Forest still sit on a visible raised edge.
-- **Card plan (waiting for Dean's OK):** stats front or back, chibi animations on the back,
-  idle animation on the front. This changes the rule "hero cards are still art".
-- **Lore question from Dean:** do we keep animals only? The lore already has humans (untouched
-  names, the rarest arrivals). Options sent to Dean; waiting on his pick.
+- **Next: `docs/PLAN-SCENES-CARDS.md`** is the plan for redoing scenes, characters and cards. Waiting for Dean's OK.
+- **Dean's decisions (5 Dec, later):** all scenes redone from scratch; Smudge does the job and
+  helpers do other things nearby; everyone to scale with Smudge; no chibis (one full-scale pixel
+  sprite per hero); both card sides are pixel; animated card fronts; humans don't have to be
+  rare; the roster can be re-split. Details are in `docs/PLAN-SCENES-CARDS.md` sections 1 and 2.
 - **Permissions:** `.claude/settings.json` allows Pixel Lab without a prompt. It's on the work
   branch only. A new session reads it only if it starts on that branch and has one repo.
