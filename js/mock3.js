@@ -16,6 +16,9 @@
   // The game's own card (js/os.js, OS.card): relic-vault frame, stats and crit on the front, chibi and gear on
   // the back. The numbers are Poppy's (character.json). Where she left Speed or Luck out, the live game's value fills in.
   const OS = await window.OS.load();
+  // Landing only: no chibis on the backs (off-model, and the plan drops them). OS.card then shows the hero's own
+  // front pixel art, smaller, until the new full-size sprites are made (docs/PLAN-SCENES-CARDS.md section 10).
+  Object.values(OS.sprites || {}).forEach(s => { delete s.chibi; delete s.chibiStill; });
   function statsOf(id) {
     const live = (OS.heroes[id] && OS.heroes[id].stats) || {};
     return Object.assign({}, live, CARDS[id].stats);

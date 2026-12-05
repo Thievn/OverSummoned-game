@@ -13,9 +13,9 @@ def head(title, cls):
 <meta name="theme-color" content="#120b08">
 <title>{title} · OverSummoned</title>
 <link rel="preload" href="/assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/os.css?v=m5a">
-<link rel="stylesheet" href="/css/mock2.css?v=m5a">
-<link rel="stylesheet" href="/css/mock3.css?v=m5a">
+<link rel="stylesheet" href="/css/os.css?v=m5b">
+<link rel="stylesheet" href="/css/mock2.css?v=m5b">
+<link rel="stylesheet" href="/css/mock3.css?v=m5b">
 </head>
 <body class="mock m2 m3 {cls}">
 <header class="top"><div class="wrap">
@@ -70,8 +70,8 @@ CARDS_SEC = f'''<section class="blk alt"><div class="wrap">
 
 RAID = '<video src="/game-assets/demos/raid_scroll_demo.mp4" muted loop playsinline autoplay preload="metadata" aria-label="A raid fight"></video>'
 ATTACKS = '<video src="/game-assets/demos/attacks_all10.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Signature moves"></video>'
-FISH = '<video src="/assets/v2/mock3/fishing.mp4?v=m5a" poster="/assets/v2/mock3/fishing.webp?v=m5a" muted loop playsinline autoplay preload="metadata" aria-label="Smudge fishing"></video>'
-DOCK = '<video data-cycle="dock,archive,bondi,blackforest,speakeasy,fjord,vault,outback,closet" src="/assets/v2/mock3/scenes/dock.mp4?v=m5a" poster="/assets/v2/mock3/scenes/dock.webp?v=m5a" muted loop playsinline autoplay preload="metadata" aria-label="Places your heroes work"></video>'
+FISH = '<video src="/assets/v2/mock3/fishing.mp4?v=m5b" poster="/assets/v2/mock3/fishing.webp?v=m5b" muted loop playsinline autoplay preload="metadata" aria-label="Smudge fishing"></video>'
+DOCK = '<video src="/assets/v2/mock3/scenes/dock.mp4?v=m5b" poster="/assets/v2/mock3/scenes/dock.webp?v=m5b" muted loop playsinline autoplay preload="metadata" aria-label="Places your heroes work"></video>'
 ROOM = lambda p, n: f'<video src="/assets/v2/pixel/scenes/{p}/{p}.mp4" muted loop playsinline autoplay preload="metadata" aria-label="{n}"></video>'
 BOSSV = '<video src="/assets/v2/land/raid.mp4" muted loop playsinline autoplay preload="metadata" poster="/assets/v2/land/raid.webp" aria-label="The Drowned Ninth"></video>'
 
@@ -124,11 +124,11 @@ FOOT = '''</main>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js" defer></script>
 <script src="/js/crit.js?v=1205a"></script>
-<script src="/js/os.js?v=m5a"></script>
+<script src="/js/os.js?v=m5b"></script>
 <script src="/js/vendor/dragonBones.core.min.js"></script>
 <script src="/js/dbcanvas.js?v=1204a"></script>
 <script src="/js/stage.js?v=1204a"></script>
-<script src="/js/mock3.js?v=m5a"></script>
+<script src="/js/mock3.js?v=m5b"></script>
 <script src="/js/wish.js?v=1130a"></script>
 %EXTRA%
 </body>
