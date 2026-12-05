@@ -12,6 +12,9 @@ Of what remains, the note posts at most three player-facing lines. A line is
 the commit's `Player note:` text when the body has one, otherwise the subject.
 Technical subjects (refactors, internal tooling, file renames) are left out.
 Lines are copied from the commit. They are not rewritten.
+
+The intro is Smudge's mood for that day. The mood comes from the date.
+The change lines under it stay factual.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 REPO_WEB = 'https://github.com/Thievn/OverSummoned-game'
@@ -31,11 +35,35 @@ MAX_CHANGES = 3
 MAX_SUBJECT_LEN = 220
 MAX_DESC = 1500
 
-INTROS = (
-    'New update is live.',
-    'Fresh patch just dropped.',
-    "Update's in. Here's what changed.",
-)
+MOODS = ('good', 'grumpy', 'tired', 'neutral')
+# One mood for the whole post. Four lines each, 16 total.
+# Words he would actually say. No invented phrases.
+INTROS = {
+    'good': (
+        "Good news, summoners. I'm in a great mood and the update is live.",
+        "I'm in a great mood today. Update's live. Go pull something.",
+        "Good day over here. The patch is up, and I'm not complaining for once.",
+        "Hey summoners. Good mood today. The update is live.",
+    ),
+    'grumpy': (
+        "I didn't sleep and the summoning circle is still smoking, but fine. Update's live.",
+        "I'm annoyed, the ledger is a mess, and the update is still live.",
+        "Bad day. Update's live. Don't make me read this out loud.",
+        "The summoning circle can wait. I'm grumpy and the patch is up.",
+    ),
+    'tired': (
+        'Another patch. I just finished cleaning up after the last one.',
+        "I'm tired. Update's live. That's the whole speech.",
+        'Long day of pulls and loot. The patch is up.',
+        "I was ready to sleep. Update's live anyway.",
+    ),
+    'neutral': (
+        "Update's in. This is what changed.",
+        'New update is live.',
+        'Patch is up. This is what changed.',
+        'Summoners, the update is live. Here are the changes.',
+    ),
+}
 
 # What the live site actually serves to players. docs/, .github/, source art,
 # the desktop projects, plans, and Dean's test pages are not in this set.
@@ -334,12 +362,40 @@ def player_lines(commits):
     return [text for _index, text in chosen]
 
 
-def pick_intro(run_id):
+def parse_day(stamp):
+    if not isinstance(stamp, str) or len(stamp) < 10:
+        return None
+    try:
+        return date.fromisoformat(stamp[:10])
+    except ValueError:
+        return None
+
+
+def event_day(event):
+    head = event.get('head_commit') if isinstance(event, dict) else None
+    if isinstance(head, dict):
+        day = parse_day(head.get('timestamp'))
+        if day:
+            return day
+    commits = event.get('commits') if isinstance(event, dict) else None
+    if isinstance(commits, list) and commits and isinstance(commits[-1], dict):
+        day = parse_day(commits[-1].get('timestamp'))
+        if day:
+            return day
+    return datetime.now(timezone.utc).date()
+
+
+def mood_for_day(day):
+    return MOODS[day.toordinal() % len(MOODS)]
+
+
+def pick_intro(run_id, day):
+    lines = INTROS[mood_for_day(day)]
     try:
         index = int(str(run_id).strip())
     except (TypeError, ValueError):
         index = sum(ord(char) for char in str(run_id or ''))
-    return INTROS[index % len(INTROS)]
+    return lines[index % len(lines)]
 
 
 def compare_url(event, before, after):
@@ -375,7 +431,7 @@ def clip(text):
 def build_payload(event, run_id, lines):
     before = str(event.get('before') or '')
     after = str(event.get('after') or '')
-    intro = pick_intro(run_id)
+    intro = pick_intro(run_id, event_day(event))
     link = compare_url(event, before, after)
     description = clip(intro + '\n\n' + '\n'.join(lines))
     embed = {
@@ -479,6 +535,16 @@ def self_test():
     before = '9021bafa' + ('1' * 32)
     after = 'bfc653f5' + ('2' * 32)
     assert len(before) == 40 and len(after) == 40
+    assert set(INTROS) == set(MOODS)
+    assert sum(len(lines) for lines in INTROS.values()) == 16
+    spoken = ' '.join(line for lines in INTROS.values() for line in lines)
+    assert '—' not in spoken
+    assert "Here's" not in spoken
+
+    sample_day = date(2026, 1, 1)
+    while mood_for_day(sample_day) != 'good':
+        sample_day = date.fromordinal(sample_day.toordinal() + 1)
+    stamp = sample_day.isoformat() + 'T15:00:00Z'
 
     def event(commits, **extra):
         payload = {
@@ -486,6 +552,7 @@ def self_test():
             'before': before,
             'after': after,
             'compare': f'{COMPARE_PREFIX}{before}...{after}',
+            'head_commit': {'timestamp': stamp},
             'commits': commits,
         }
         payload.update(extra)
@@ -541,11 +608,10 @@ def self_test():
         ['js/duel.js'],
     )]), '3', repo_root=None)
     assert lively.should_post is True, lively.reason
-    assert lively.payload['embeds'][0]['description'].startswith(INTROS[0])
+    assert lively.payload['embeds'][0]['description'].startswith(INTROS['good'][3])
     assert 'Choreography of the duel animation feels snappier now' in lively.payload['embeds'][0]['description']
 
-    # Run id 3 uses the first intro (3 % 3 == 0). Gameplay notes fill the three slots.
-    assert 3 % len(INTROS) == 0
+    # Run id 4 on a good-mood day uses the first good intro (4 % 4 == 0).
     mixed = event([
         one('chore: tidy a comment in the duel layout', ['js/duel.js'], sha='a' * 40),
         one('refactor: move duel math into a helper', ['js/duel.js'], sha='b' * 40),
@@ -583,7 +649,7 @@ def self_test():
             sha='6' * 40,
         ),
     ])
-    decision = decide(mixed, '3', repo_root=None)
+    decision = decide(mixed, '4', repo_root=None)
     assert decision.should_post is True, decision.reason
     embed = decision.payload['embeds'][0]
     assert decision.payload['allowed_mentions'] == {'parse': []}
@@ -593,7 +659,7 @@ def self_test():
     assert len(decision.payload['embeds']) == 1
     assert embed['title'] == TITLE
     assert embed['description'] == (
-        'New update is live.\n\n'
+        "Good news, summoners. I'm in a great mood and the update is live.\n\n"
         'Level 7 card text fits in the panel.\n'
         'Fishing pays 10% more ink.\n'
         'The home screen shows your ink before you summon.'
@@ -709,12 +775,19 @@ def self_test():
     # Same intro twice around the list length, and a different one beside it.
     plain = 'The boot screen says when the game is open.'
     first = decide(event([one(plain, ['play.html'])]), '0', repo_root=None)
-    again = decide(event([one(plain, ['play.html'])]), '3', repo_root=None)
+    again = decide(event([one(plain, ['play.html'])]), '4', repo_root=None)
     other = decide(event([one(plain, ['play.html'])]), '1', repo_root=None)
-    assert first.payload['embeds'][0]['description'].startswith(INTROS[0])
-    assert again.payload['embeds'][0]['description'].startswith(INTROS[0])
-    assert other.payload['embeds'][0]['description'].startswith(INTROS[1])
+    assert first.payload['embeds'][0]['description'].startswith(INTROS['good'][0])
+    assert again.payload['embeds'][0]['description'].startswith(INTROS['good'][0])
+    assert other.payload['embeds'][0]['description'].startswith(INTROS['good'][1])
     assert plain in first.payload['embeds'][0]['description']
+    next_day = date.fromordinal(sample_day.toordinal() + 1)
+    shifted = decide(event(
+        [one(plain, ['play.html'])],
+        head_commit={'timestamp': next_day.isoformat() + 'T15:00:00Z'},
+    ), '0', repo_root=None)
+    assert mood_for_day(next_day) != 'good'
+    assert shifted.payload['embeds'][0]['description'].startswith(INTROS[mood_for_day(next_day)][0])
 
     print('self-test ok')
     return 0
