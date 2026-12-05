@@ -418,3 +418,28 @@ big spend.
   - the fill-out scene tests (dropped, reference only): `art/scenes-full/`.
 - **Writing rules:** plain English for instructions; in-game text in Smudge's voice; never state
   a hero count on the site; closed beta, never "open" or "free".
+
+## 10. Landing page cards: what doesn't match yet (checked 5 Dec)
+
+- **Fronts** (`game-assets/characters/<id>/<id>_cutout.png`): good, on-model pixel art in normal
+  proportions. Missing: an idle animation, and action poses that scale with rarity.
+- **Backs** (`assets/v2/chibi/<id>.webp`): don't match the plan.
+  - They're chibi proportions and still images.
+  - Some are off-model: Brokk's back is a **raccoon** (mask, ringed tail), not a badger; Emu's hat
+    differs; Raspawtin's looks like a different dog.
+  - The raid sprite for Brokk (`assets/v2/pixel/raid/heroes/brokk/`) has the same raccoon problem.
+- **Steps for the landing:**
+  1. **Quick fix (free):** drop the chibis and show the hero's own front pixel art, smaller, on the
+     back, beside the gear and ability. It's a stand-in until the sprites exist.
+  2. **Sprites for the 7 landing heroes** (kevin, brokk, kenji, lola, cleocatra, emu, raspawtin):
+     full-size at Smudge's scale, with idle and special move (tap). Their front art is the
+     reference; they don't need Poppy's sheets. Do 1 or 2 first as a test, then the rest. About 40
+     to 60 generations each.
+  3. **Front idle animation** on the existing front art, about 2 to 6 generations each.
+- **Intro line and headline:** Dean is picking from these options.
+  - Recommended intro: "Smudge the otter stamped the wrong page and something tore. Now visitors
+    turn up from everywhere and everywhen, and most of them are a little bit off."
+  - Headline options: keep "Collect heroes from all the wrong centuries", or "...all the wrong
+    places", or "Collect heroes who should not be here".
+- Until the new scenes are approved, the "Out on the job" clip shows only the dock (take the
+  dropped fill-out scenes out of `data-cycle`).
