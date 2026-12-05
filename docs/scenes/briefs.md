@@ -198,3 +198,7 @@ leaves in the wind. Effects: a splash and sparkle when a fish is caught.
 pulse clip (1); light flicker for lanterns, candles and the circle in code. Dock: one base (15) and
 three clips (sea 2, far quay and boats 1, olive tree 1). Spots and walk paths in each `spots.json`.
 Pair cost 35 generations; running total about 136.
+
+Fjord stern, again (Dean): the old stern stayed painted underneath as the boat rocked, so it split off.
+The layer tool now takes the clip's water wherever the boat has moved away, and drops the clip's
+lighter water over the base water (that made a pale box). No new generations.
