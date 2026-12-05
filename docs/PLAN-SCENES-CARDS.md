@@ -48,8 +48,9 @@ This keeps the current lore (`docs/lore.md`) and loosens it:
 - **Locals (human).** People of Aldermere and the towns that were already there before the tear:
   shopkeepers, guards, thieves, rival crews. Most of the Thievn's Den ideas fit here, with the
   den as a district of Aldermere.
-- **Thin ink (optional, Dean to decide).** At the edges of the spill the ink was faint, so the
-  person is only partly changed (ears, a tail).
+- **Thin ink (kept, Dean 5 Dec).** At the edges of the spill the ink was faint, so the person
+  came through only partly changed: a human with animal features (ears, a tail, whiskers, paws).
+  A full card type alongside clean, mixed up and joined.
 
 **Rarity no longer depends on being human.** Rarity comes from the hero, not their form.
 
