@@ -189,3 +189,7 @@ body.m3{background:#120b08}
 .cardrow{perspective:1400px;gap:1.4rem}
 .pxstage canvas.smooth{image-rendering:auto}
 .dsc .dlogo{height:22px}
+
+/* landing cards are small: let the gear labels and headings shrink so nothing is cut off (5 Dec) */
+.lcard .vbox.gear .gs u{font-size:max(5.5px,3cqw);letter-spacing:0;top:.6cqw}
+.lcard .vg-h{font-size:max(6.5px,2.9cqw);letter-spacing:.04em;line-height:1.15}

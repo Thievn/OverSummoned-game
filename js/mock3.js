@@ -7,7 +7,7 @@
 // - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
 //   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
 (async function () {
-  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6b', $ = s => document.querySelector(s);
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6g', $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
   const SAMPLE = Object.keys(CARDS);
@@ -39,8 +39,54 @@
     });
     c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
   }
+  // Pixel hero animations (Pixel Lab, 5 Dec). Each sheet holds 192x192 frames: an idle loop for the front, and the
+  // special move, which plays by itself every time the card is turned to the back. Heroes not listed stay still.
+  const PX = {
+    kevin: { src: 'heroes/kevin_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 6, fm: 10 },  // move: Circling Back
+    brokk: { src: 'heroes/brokk_px.webp', cols: 8, idle: [0, 15], move: [16, 43], fi: 8, fm: 10 },     // Stick, Mostly: throws the spear, finds another
+    kenji: { src: 'heroes/kenji_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 12 },     // Single Strike: one quick draw and slash
+    lola: { src: 'heroes/lola_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 10 },       // Encore, Monsieur: fan twirl, stolen watch
+    cleocatra: { src: 'heroes/cleocatra_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 6, fm: 9 }, // Royal Audience: staff up, gold sparkles
+    emu: { src: 'heroes/emu_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 12 },         // Never Lost a War: flapping lap, salute
+    raspawtin: { src: 'heroes/raspawtin_px.webp', cols: 8, idle: [0, 15], move: [16, 44], fi: 7, fm: 10 }, // Seconds, Please: eats the cake, keels, wants more
+    vesper: { src: 'heroes/vesper_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 7, fm: 10 }    // Not on the List: no, wings out, screech
+  };
+  const pxRuns = [];
+  function animate(c, id) {
+    const P = PX[id]; if (!P) return;
+    const sheet = new Image(); sheet.src = B + P.src + V;
+    const frontFig = c.querySelector('.front .sprite.figure'), frontCss = frontFig ? frontFig.style.cssText : '';
+    c.querySelectorAll('.sprite.figure').forEach(im => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 192;
+      // the back uses the front's size too, so the special move is as big as the idle
+      cv.className = im.className + ' pxanim'; cv.style.cssText = (frontCss || im.style.cssText).replace(/translateX\([^)]*\)/, 'translateX(-50%)');
+      cv.style.imageRendering = 'pixelated'; im.replaceWith(cv);
+      const back = !!cv.closest('.back');
+      pxRuns.push({ c, cv, ctx: cv.getContext('2d'), sheet, P, back, clip: 'idle', f: Math.floor(Math.random() * (P.idle[1] - P.idle[0])), acc: 0 });
+    });
+    new MutationObserver(() => {
+      const on = c.classList.contains('flip');
+      pxRuns.forEach(r => { if (r.c === c && r.back && on && !r.wasOn) { r.clip = 'move'; r.f = 0; r.acc = 0; } if (r.c === c && r.back) r.wasOn = on; });
+    }).observe(c, { attributes: true, attributeFilter: ['class'] });
+  }
+  let pxLast = 0;
+  (function pxTick(t) {
+    const dt = Math.min(0.1, (t - (pxLast || t)) / 1000); pxLast = t;
+    pxRuns.forEach(r => {
+      const R = r.P[r.clip], fps = r.clip === 'move' ? r.P.fm : r.P.fi;
+      r.acc += dt * fps;
+      while (r.acc >= 1) { r.acc -= 1; r.f++; if (r.f > R[1] - R[0]) { if (r.clip === 'move') r.clip = 'idle'; r.f = 0; } }
+      const g = r.P[r.clip][0] + r.f;
+      r.ctx.clearRect(0, 0, 192, 192);
+      if (r.sheet.complete && r.sheet.naturalWidth) { r.ctx.imageSmoothingEnabled = false; r.ctx.drawImage(r.sheet, (g % r.P.cols) * 192, Math.floor(g / r.P.cols) * 192, 192, 192, 0, 0, 192, 192); }
+    });
+    requestAnimationFrame(pxTick);
+  })(0);
   function card(id) {
     const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
+    animate(c, id);
+    // small landing cards: a short word for the weapon slot in the five-slot row, so every label fits
+    c.querySelectorAll('.vg-row.five .gs[data-slot="weapon"] u').forEach(u => { u.textContent = 'Wpn'; });
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
     c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });

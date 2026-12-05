@@ -486,3 +486,40 @@ real hit, an ink mark, more expression, and the ring filling in time with the hi
   On his own he mostly stamps and sometimes does an idle bit.
 - **Still to make:** rarity reactions and a talking loop, if Dean wants them.
 - Spent: 25 generations.
+
+## 12. Landing card animations (5 Dec 2026)
+
+Dean: front shows a pixel idle; the back plays the hero's special move by itself every time the card is
+turned over (landing page at least), then idles. Props don't have to stay in hand. The move follows
+the hero's skills in Poppy's roster (`docs/ideas/card-abilities-roster.md`).
+
+- Code: `PX` table in `js/mock3.js`. One sheet per hero, `assets/v2/mock3/heroes/<id>_px.webp`
+  (192x192 frames, lossless), raw frames in `art2/pixel/heroes/<id>/`.
+- **Kevin (done):** idle = slow sleepy sip (16 frames). Move = **Circling Back**: puts the mug aside,
+  folds a memo into a paper plane, it loops round like a boomerang and he catches it (24 frames).
+  The Fresh Pot shield try came out as a solid orange ball and was dropped. 6 generations.
+- The back now shows the figure at the same size as the front. The gear labels on the small landing
+  cards fit now (landing-only CSS in `css/mock3.css`, and "Wpn" for the weapon slot in the five-slot
+  row). The game's own card (`js/os.js`, `css/os.css`) is unchanged.
+- **Speed (Dean, 5 Dec):** normal speeds, never sped up; slow heroes slower. Kevin idle 6 fps
+  (16 frames, about 2.7 s), move 10 fps. Default for others: idle 8 fps, move 10 to 12 fps.
+- **The other seven (done, 5 Dec):** a 16-frame idle and a 24-frame move each, 2 generations a clip
+  (36 generations, with retries for Kenji, Brokk and Raspawtin: Kenji's first slash was a big solid crescent
+  that hid him, Brokk kept his spear, Raspawtin only leaned back). Speeds: idle 8 fps (Cleocatra 6, Raspawtin and Vesper 7),
+  move 10 fps (Kenji and Emu 12, Cleocatra 9). Preview of all eight: `art2/pixel/heroes/landing_moves.mp4`.
+  - Brokk, *Stick, Mostly*: throws the spear away, looks at his empty paws, pulls a stick from behind
+    his back, then ties a sharp stone on the tip so it's a spear again (28 frames: an 8-frame
+    clip spliced on the end).
+  - Kenji, *Single Strike*: crouch, fast draw-slash (a bright streak for two frames), sheathes, rice
+    ball back.
+  - Lola, *Encore, Monsieur*: full fan twirl, wink, holds up the stolen pocket watch.
+  - Cleocatra, *Royal Audience*: staff up, gold sparkles, grand arm sweep.
+  - General Emu, *Never Lost a War*: frantic flapping lap, turns round, salutes.
+  - Raspawtin, *Seconds, Please*: eats the cake, falls flat, then jolts awake, sits up and scrambles to his
+    feet (29 frames: an 8-frame get-up clip spliced on). The cake is back on the plate at the end,
+    because the clip ends on his normal pose.
+  - Vesper, *Not on the List*: "no" hand, wings out, sound rings. Not on the landing row yet
+    (`data/landing-cards.json` has seven heroes); her sheet is ready if she's added.
+
+**No human Vesper, and no two-image cards (Dean, 5 Dec 2026).** Human forms are their own cards,
+not a second image on an animal card. Vesper stays the bat; there will be no human Vesper card.
