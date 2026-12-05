@@ -341,3 +341,17 @@ Fixes from Dean's round-3 notes. Everything here is raw material on the preview,
   rules.json where missing. Is that the right mix?
 - Pixel Lab spend this round: 17 generations (fishing 2, dock 15).
 - Screenshots: `docs/mockups-2026-12-05/round4/`.
+
+## 5 Dec 2026 (later): full scenes done; cards and lore waiting on Dean
+
+- **All nine places are now full scenes** (Pixel Lab fill-out, 15 generations each, 150 in all
+  including two redos), with their existing animation layers on top. Saved in `art/scenes-full/`,
+  clips in `assets/v2/mock3/scenes/`. The "Out on the job" clip cycles through them.
+  Flaws: the speakeasy has human patrons in one corner and a small smudge on the floor; the
+  archive and Black Forest still sit on a visible raised edge.
+- **Card plan (waiting for Dean's OK):** stats front or back, chibi animations on the back,
+  idle animation on the front. This changes the rule "hero cards are still art".
+- **Lore question from Dean:** do we keep animals only? The lore already has humans (untouched
+  names, the rarest arrivals). Options sent to Dean; waiting on his pick.
+- **Permissions:** `.claude/settings.json` allows Pixel Lab without a prompt. It's on the work
+  branch only. A new session reads it only if it starts on that branch and has one repo.
