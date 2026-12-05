@@ -166,10 +166,18 @@ save_meta('outback', L, {'size': [456, 256]})
 
 # ---------- bondi (busy in the water) ----------
 bd = load(f'{G}/bondi_a.png')
-surf = frames('bosurf3'); flag = frames('boflag')   # origins (272,64) 176x132 and (40,40) 132x132
-# (bosurf, the first bigger surf clip, recoloured the whole sea and was not used)
-sy_ = np.mgrid[0:132, 0:176][0]
-L = [write_layer('bondi', 'surf', bd, 272, 64, surf, sy_ > 14, 8),           # not the town strip at the top
+surf = frames('bosea2'); flag = frames('boflag')   # origins (228,50) 228x206 (the whole sea) and (40,40) 132x132
+# bosea2 = the whole-sea clip (bosea) with each frame's colours fitted back to the scene. Earlier tries
+# (bosurf: recoloured sea; bosurf3: only part of the sea, which left a visible box) are not used.
+def wetish(a):  # water or foam, not dry sand
+    a = a[..., :3].astype(int); r, g, bl = a[..., 0], a[..., 1], a[..., 2]
+    return (bl > r + 10) | ((a.min(2) > 200) & (bl >= r - 8))
+from scipy import ndimage as _nd
+sb2 = bd[50:256, 228:456]
+near_sea = _nd.binary_dilation(wetish(sb2), np.ones((3, 3)), iterations=5)
+sea_allow = near_sea & (np.mgrid[0:206, 0:228][0] > 14)     # not the town strip at the top
+def dry_sand(fr, b): return ~wetish(fr) & ~wetish(b)         # never darken or redraw dry sand
+L = [write_layer('bondi', 'surf', bd, 228, 50, surf, sea_allow, 8, dry_sand),
      write_layer('bondi', 'flag', bd, 40, 40, flag, boxes_mask((132, 132), [(52, 40, 100, 86)]), 8)]
 save_meta('bondi', L, {'size': [456, 256]})
 

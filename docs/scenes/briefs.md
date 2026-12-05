@@ -297,3 +297,8 @@ curtains moving a little; glints on the gold. Effects: the lock-pick sparkle at 
 flag (1). Vault: canal window clip (1), candle and door light in code. Pair cost 35 generations;
 running total about 213. To do: candle flames, curtain sway and gold glints in the vault with the
 free effects tool.
+
+Bondi box (Dean): the surf clip only covered part of the sea, so its edges showed as a square. Redone
+as one clip of the whole sea (2 generations), colours fitted back to the scene on the water only, and
+only water and foam may change (dry sand never does), so the only edge is the real shoreline.
+Running total about 215.
