@@ -1003,7 +1003,7 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .card .vframe{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;pointer-events:none}
 .card .vwin{position:absolute;left:15%;right:15%;top:10.2%;height:44.2%;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .card .vwin .bgi{position:absolute;inset:0;background-size:cover;background-position:center 40%;z-index:0}
-.card .vwin .sprite{position:relative;z-index:1;max-width:86%;max-height:94%;width:auto;height:auto;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.card .vwin .sprite{position:relative;z-index:1;max-width:96%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:center bottom;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;align-self:flex-end}
 .card .vwin .still{display:none}
 .card .vwin .nosprite{position:relative;z-index:1;align-self:center;font:800 3.2cqw/1.2 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9bba8;text-align:center;padding:0 1cqw}
 .card .vname{position:absolute;left:20%;right:20%;top:59.2%;height:8.6%;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.2cqw;pointer-events:none;text-align:center}
@@ -1012,24 +1012,24 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .card .vlv{flex:none;font:800 2.6cqw/1 Nunito,sans-serif;color:#fff6ea;background:#140c04;border-radius:99px;padding:.28em .55em}
 .card .vname .ib{pointer-events:auto;position:absolute;right:-1.5cqw;top:50%;transform:translateY(-50%);width:6.2cqw;height:6.2cqw;border-radius:50%;border:0;background:#140c04;color:#fff6ea;font:700 3.4cqw/1 "Cinzel",Georgia,serif;cursor:pointer;padding:0}
 .card .vbox{position:absolute;left:16.2%;right:16.2%;top:71.4%;height:17.8%;z-index:3;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:.2cqw}
-.card .vmeta{font:800 2.9cqw/1.1 Nunito,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#f0e2c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .vmeta em{font-style:normal;color:#fff6ea;margin-left:.6cqw}
-.card .vstats{display:grid;grid-template-columns:repeat(6,1fr);gap:.7cqw}
-.card .vstats div{background:rgba(8,6,12,.55);border-radius:1.2cqw;text-align:center;padding:.35cqw 0 .25cqw;min-width:0}
-.card .vstats b{display:block;font:700 4.15cqw/1 "Cinzel",Georgia,serif;color:#fff}
-.card .vstats span{display:block;font:800 2.15cqw/1.1 Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#d9c7a2;white-space:nowrap;overflow:hidden}
-.card .vstats div.good{background:rgba(46,120,72,.55)}.card .vstats div.bad{background:rgba(140,42,36,.55)}
+.card .vmeta{font:800 max(10px,3.2cqw)/1.15 Nunito,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px #000}
+.card .vmeta em{font-style:normal;color:#fff;margin-left:.6cqw}
+.card .vstats{display:grid;grid-template-columns:repeat(6,1fr);gap:.5cqw}
+.card .vstats div{background:rgba(6,4,8,.78);border-radius:1.2cqw;text-align:center;padding:.3cqw 0 .2cqw;min-width:0}
+.card .vstats b{display:block;font:700 max(13px,4.8cqw)/1 "Cinzel",Georgia,serif;color:#fff;text-shadow:0 1px 1px #000}
+.card .vstats span{display:block;font:800 max(8px,2.35cqw)/1.1 Nunito,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#ffe7b8;white-space:nowrap;overflow:hidden}
+.card .vstats div.good{background:rgba(18,72,40,.88)}.card .vstats div.good b{color:#e9ffe8}.card .vstats div.bad{background:rgba(92,22,18,.9)}.card .vstats div.bad b{color:#ffe4dc}
 .card .vabil{min-height:0;overflow:hidden}
-.card .vabil b{font:700 3.15cqw/1.1 "Cinzel",Georgia,serif;color:#fff}
-.card .vabil i{font:800 2.2cqw/1 Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#e7c98a;font-style:normal;margin-left:.45cqw}
-.card .vabil p{margin:0;font:600 2.55cqw/1.2 Nunito,sans-serif;color:#f6edd8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .vabil .lv7{color:#e7c98a;-webkit-line-clamp:1}
-.card .vbox.gear{justify-content:stretch;gap:.3cqw}
-.card .vg-h{font:800 2.15cqw/1 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e7c98a}
+.card .vabil b{font:700 max(11px,3.5cqw)/1.15 "Cinzel",Georgia,serif;color:#fff;text-shadow:0 1px 1px #000}
+.card .vabil i{font:800 max(8px,2.3cqw)/1 Nunito,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#ffe08a;font-style:normal;margin-left:.4cqw}
+.card .vabil p{margin:0;font:700 max(10px,3cqw)/1.25 Nunito,sans-serif;color:#fff8ee;text-shadow:0 1px 1px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .vabil .lv7{color:#ffe08a;-webkit-line-clamp:1}
+.card .vbox.gear{justify-content:stretch;gap:.25cqw}
+.card .vg-h{font:800 max(9px,2.5cqw)/1 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffe7b8;text-shadow:0 1px 1px #000}
 .card .vg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw;flex:1;min-height:0}
 .card .vg-row.five{grid-template-columns:repeat(5,1fr)}
-.card .vbox.gear .gs{height:100%;min-height:0;background:rgba(8,6,12,.62);border-radius:1.2cqw;box-shadow:inset 0 0 0 1px rgba(231,201,138,.35)}
-.card .vbox.gear .gs u{color:#f0e2c4;font-size:max(6px,2cqw)}
+.card .vbox.gear .gs{height:100%;min-height:0;background:rgba(6,4,8,.82);border-radius:1.2cqw;box-shadow:inset 0 0 0 1px rgba(255,231,184,.55)}
+.card .vbox.gear .gs u{color:#fff6ea;font-size:max(8px,2.4cqw);text-shadow:0 1px 1px #000}
 .card .vbox.gear .gs img{max-width:70%;max-height:62%}
 .card .vault .story{display:none;position:absolute;left:16%;right:16%;top:71.4%;height:17.8%;z-index:4;overflow:auto;background:#140e16;color:#f6edd8;border-radius:4px;padding:1.4cqw 1.8cqw;font:600 3.1cqw/1.35 Nunito,sans-serif}
 .card .vault.info .story{display:block}

@@ -38,16 +38,29 @@ def badge_ink(bg):
     """Dark ink on a light rarity chip, light ink when the chip is blood-dark."""
     return "#141c33" if _contrast(bg, "#141c33") >= 4.5 else "#fff8ee"
 
-def chibi(hid):
-    """Looping pixel sprite. Front view when that loop exists, otherwise the side view."""
+def sprite_record(hid):
+    """One lookup for both surfaces.
+    card: full-proportion pixel cutout (about 192px tall). Not the chibi.
+    chibi: the small looping Pixel form on the hero page only.
+    """
+    rec = {"card": "", "chibi": "", "chibiStill": ""}
+    cut = "game-assets/characters/%s/%s_cutout.png" % (hid, hid)
+    if os.path.exists(cut):
+        rec["card"] = "/" + cut
     webp = "assets/v2/chibi/%s.webp" % hid
     for face in ("south", "east"):
         gif = "game-assets/characters/%s/raid/%s_idle_%s.gif" % (hid, hid, face)
         still = "game-assets/characters/%s/raid/%s_raid_%s.png" % (hid, hid, face)
         if os.path.exists(gif):
-            src = "/" + webp if os.path.exists(webp) else "/" + gif
-            return src, ("/" + still if os.path.exists(still) else "")
-    return "", ""
+            rec["chibi"] = "/" + webp if os.path.exists(webp) else "/" + gif
+            if os.path.exists(still):
+                rec["chibiStill"] = "/" + still
+            break
+    return rec
+
+def chibi(hid):
+    rec = SPRITES.get(hid) or sprite_record(hid)
+    return rec.get("chibi") or "", rec.get("chibiStill") or ""
 SLOT = {'weapon': 'Weapon', 'armor': 'Armour', 'trinket': 'Trinket'}
 STATN = [('attack', 'Attack'), ('defense', 'Defence'), ('health', 'Health'),
          ('speed', 'Speed'), ('luck', 'Luck')]
@@ -88,7 +101,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07060f">
-<link rel="stylesheet" href="/css/os.css?v=1204e">
+<link rel="stylesheet" href="/css/os.css?v=1204f">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -324,6 +337,10 @@ def thumbs():
         cv = Image.new('RGBA', (S, S), (0, 0, 0, 0)); cv.alpha_composite(im, ((S - im.width) // 2, S - pad - im.height))
         cv.save(dst, 'WEBP', quality=88, method=6)
 thumbs()
+
+SPRITES = {h['id']: sprite_record(h['id']) for h in HEROES}
+json.dump(SPRITES, open('data/sprites.json', 'w'), ensure_ascii=False, indent=1)
+open('data/sprites.json', 'a').write('\n')
 
 n = 0
 for h in HEROES:

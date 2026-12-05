@@ -3,13 +3,15 @@ window.OS = (function () {
   const A = '/assets/v2/';
   const OS = { R: null, rig: null, voice: null, items: {}, heroes: {} };
 
-  OS.VER = '?v=1204d';   // bump when art or data changes, so browsers drop their cached copies
+  OS.VER = '?v=1204f';   // bump when art or data changes, so browsers drop their cached copies
   OS.load = async function () {
     const [R, rig, voice] = await Promise.all(['rules', 'rig', 'voice'].map(n => fetch('/data/' + n + '.json' + OS.VER).then(r => r.json())));
     OS.R = R; OS.rig = rig; OS.voice = voice; OS.items = R.items;
     R.heroes.forEach(h => OS.heroes[h.id] = h);
     OS.faces = {};
+    OS.sprites = {};
     try { const fr = await fetch('/data/card-faces.json' + OS.VER); if (fr.ok) OS.faces = await fr.json(); } catch (e) {}
+    try { const sr = await fetch('/data/sprites.json' + OS.VER); if (sr.ok) OS.sprites = await sr.json(); } catch (e) {}
     return OS;
   };
   OS.img = (kind, id) => A + kind + '/' + id + '.webp' + OS.VER;
@@ -192,10 +194,12 @@ window.OS = (function () {
     const hi = opt.hi || (owned ? OS.spread(stats) : null);
     const col = id => id && OS.items[id] ? R.rarity_color[OS.items[id].rarity] : '';
     const face = (OS.faces && OS.faces[h.id]) || {};
+    const spr = (OS.sprites && OS.sprites[h.id]) || {};
     const frameSrc = '/art/frames/relic-vault/' + (VAULT[h.rarity] || VAULT.common);
-    const sprite = face.gif
-      ? `<img class="sprite anim" src="${face.gif}" alt="">${face.still ? `<img class="sprite still" src="${face.still}" alt="">` : ''}`
-      : `<span class="nosprite">No pixel sprite yet</span>`;
+    // Full-proportion cutout. The chibi loop is only the hero-page corner.
+    const sprite = spr.card
+      ? `<img class="sprite" src="${spr.card}" alt="">`
+      : `<span class="nosprite">No full-size sprite yet</span>`;
     const lv = opt.level > 1 ? `<span class="vlv">Lv ${opt.level}</span>` : '';
     const statTile = (k, lab, v, title) => `<div class="${(hi && hi[k]) || ''}${k === 'crit' ? ' crit' : ''}"${title ? ` title="${esc(title)}"` : ''}><b>${v}</b><span>${lab}</span></div>`;
     const critLuck = stats.luck;
