@@ -161,6 +161,13 @@ same character.
 
 ## 5c. Hero pages and the painted art (Dean, 5 Dec)
 
+**Update (later on 5 Dec):** Dean is remaking all 50 heroes for the new lore. Poppy makes a
+reference sheet and a finished painting for each one in **Holopix** (not Grok). Her
+instructions are in `docs/POPPY-HERO-REMAKE-BRIEF.md`: the roster sheet first, then 3 sample
+heroes, then batches of 10. The next 50 are only planned as a list for now. Where the notes below
+say Grok, read Holopix.
+
+
 - **Hero pages keep painted art** and all the facts. Add the pixel card (front and back, with
   tap-for-special-move) to each page too.
 - **Changed heroes get new painted art.** If a hero's form changes (animal, human or thin ink), the
