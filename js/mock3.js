@@ -7,7 +7,7 @@
 // - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
 //   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
 (async function () {
-  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m4a', $ = s => document.querySelector(s);
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6a', $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
   const SAMPLE = Object.keys(CARDS);
@@ -160,10 +160,65 @@
   }
   fit(); addEventListener('resize', fit);
 
-  const pup = new DBCanvas.Puppet(host, 'stamp', 0.25, { base: A + 'db/', px: S.foot, ver: '?v=m2a' });
-  const ctx = pup.cv.getContext('2d'), st = ctx.setTransform.bind(ctx);
-  ctx.setTransform = (...a) => { st(...a); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; };
-  pup.cv.classList.add('smooth');
+  // Smudge: one pixel animation (Pixel Lab, Dean's pick C, 5 Dec). 25 frames of 192x192 in one strip:
+  // 0 raised, 1-6 wind-up, 7 the hit, 8-16 holds the stamp down and looks up, 17-24 lifts back to 0.
+  // The ring fills and the ink mark lands on frame 7, the moment the stamp touches the page.
+  const FW = 192, HIT = 7, HOLD = [8, 16], LIFT = 17, LAST = 24, FPS = 20;
+  const pcv = document.createElement('canvas'); pcv.width = FW; pcv.height = FW; pcv.className = 'pxsmudge';
+  Object.assign(pcv.style, { position: 'absolute', left: (S.foot[0] - 100) + 'px', top: (S.foot[1] + 12 - 171) + 'px', width: FW + 'px', height: FW + 'px', imageRendering: 'pixelated' });
+  host.appendChild(pcv);
+  const pctx = pcv.getContext('2d'); pctx.imageSmoothingEnabled = false;
+  const sheet = img(B + 'smudge_stamp_px.png'), marksImg = img(B + 'stamp_marks_px.png');
+  const STAMP = [111, 128, 134, 149];   // where the stamp block sits on the page while it is pressed down
+  let marks = [], fr = 0, playing = false, fast = false, hold = false, onHit = null, acc = 0, last = 0;
+  function drawSmudge() {
+    pctx.clearRect(0, 0, FW, FW);
+    if (sheet.complete) pctx.drawImage(sheet, fr * FW, 0, FW, FW, 0, 0, FW, FW);
+    if (!marksImg.complete) return;
+    const covered = fr >= HIT && fr < LIFT + 2;
+    marks.forEach((m, i) => {
+      if (m.fresh && fr >= HIT && fr < LIFT + 2) return;   // the newest mark shows once the stamp comes up
+      if (covered && m.x + 15 > STAMP[0] && m.x < STAMP[2] && m.y + 15 > STAMP[1] && m.y < STAMP[3]) return;
+      pctx.globalAlpha = m.a; pctx.drawImage(marksImg, m.k * 15, 0, 15, 15, m.x, m.y, 15, 15);
+    });
+    pctx.globalAlpha = 1;
+  }
+  function tick(t) {
+    const dt = Math.min(0.1, (t - (last || t)) / 1000); last = t;
+    if (playing) {
+      acc += dt * FPS * (fast ? 1.6 : 1);
+      while (acc >= 1 && playing) {
+        acc -= 1;
+        if (hold && fr === HOLD[1]) { acc = 0; break; }                       // summon: stay on the proud look
+        fr = fast && fr >= HIT + 2 && fr < LIFT ? LIFT : fr + 1;               // fast stamping skips the hold
+        if (fr === HIT && onHit) { onHit(); onHit = null; }
+        if (fr >= LIFT + 2) marks.forEach(m => m.fresh = false);
+        if (fr > LAST) { fr = 0; playing = false; }
+      }
+    }
+    drawSmudge(); requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  sheet.onload = drawSmudge;
+  const pup = {
+    // one press: restart from the wind-up if he is already partway through, then call hit() on contact
+    act(hit) {
+      const quick = playing && performance.now() - pup.t < 900; pup.t = performance.now();
+      fast = quick; if (onHit) onHit();
+      onHit = () => {
+        marks.forEach(m => { m.a = Math.max(0.35, m.a - 0.06); });
+        marks.push({ k: Math.floor(Math.random() * 6), x: 113 + Math.round(Math.random() * 14 - 7), y: 133 + Math.round(Math.random() * 6 - 3), a: 0.92, fresh: true });
+        if (marks.length > 9) marks.shift();
+        hit && hit();
+      };
+      if (!playing || fr >= HIT) { fr = playing ? 2 : 0; acc = 0; }
+      playing = true; hold = false;
+    },
+    cheer() { hold = true; fast = false; if (!playing) { fr = HIT; playing = true; } },
+    rest() { hold = false; marks = []; },
+    say() {}
+  };
+  pup.t = 0;
 
   const NEED = 24;
   let ink = 0, busy = false, taps = 0, lastTap = 0, lastAct = 0, bubble = null;
@@ -191,20 +246,22 @@
     Object.assign(wrap.style, { width: w + 'px', left: Math.round(Math.min(left, box.clientWidth - w - 8)) + 'px', top: Math.max(8, Math.round(top)) + 'px' });
     box.appendChild(wrap);
     requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on')));
-    pup.cheer(2);
+    pup.cheer();
     const line = OS.heroes && OS.heroes[id] && OS.heroes[id].lines ? OS.heroes[id].lines[1] : h.flavor;
     const L0 = parseFloat(wrap.style.left), T0 = parseFloat(wrap.style.top);   // where the card ends up, not where it starts
     say(line, { x0: L0 - 12, y0: T0 - 12, x1: L0 + w + 12, y1: T0 + hgt + 12 });
     setTimeout(() => { c.classList.add('flip'); }, 3800);   // shows the back once by itself
     setTimeout(() => { wrap.classList.add('off'); }, 7600);
-    setTimeout(() => { wrap.remove(); ink = 0; setFill(0); busy = false; }, 8600);
+    setTimeout(() => { wrap.remove(); ink = 0; setFill(0); pup.rest(); busy = false; }, 8600);
   }
   function stamp(byHand) {
     const now = performance.now(); if (busy || now - lastTap < 70) return; lastTap = now; lastAct = now;
-    pup.act(); ink++;
     if (byHand) { taps++; if (taps === 1) hint.classList.add('gone'); if (taps === 6) say("Oh! You're helping! Stamp harder. No, not that hard."); }
-    setFill(Math.min(1, ink / NEED));
-    if (ink >= NEED) setTimeout(summon, 300);
+    pup.act(() => {
+      if (busy || ink >= NEED) return;
+      ink++; setFill(Math.min(1, ink / NEED));
+      if (ink >= NEED) setTimeout(summon, 300);
+    });
   }
   addEventListener('keydown', e => { if (!e.repeat && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest('input,textarea,.lcard'))) stamp(true); });
   box.addEventListener('pointerdown', e => { if (!e.target.closest('.pop')) stamp(true); });
