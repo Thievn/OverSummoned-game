@@ -1,0 +1,20 @@
+{
+ "scene": "fjord",
+ "size": [456, 256],
+ "note": "Version C (the longship floats clear of the cliff, moored to a jetty). All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 56, "smudge_px": 40},
+ "smudge": {"x": 392, "y": 174, "face": "east", "activity": "ice_fish", "fx": {"catch": "splash (to make)", "at": [420, 168]}},
+ "helpers": [
+  {"id": "fire_left",  "x": 46,  "y": 197, "face": "east",  "activity": "sit_warm_hands", "options": ["sit", "eat_drink", "stretch"]},
+  {"id": "fire_front", "x": 58,  "y": 227, "face": "north", "activity": "sit_warm_hands", "options": ["sit", "eat_drink"]},
+  {"id": "chop",       "x": 12,  "y": 197, "face": "south", "activity": "chop_wood", "options": ["kneel_work", "carry"]},
+  {"id": "sled",       "x": 322, "y": 192, "face": "east",  "activity": "haul_sled", "options": ["carry", "point"]},
+  {"id": "jetty",      "x": 178, "y": 165, "face": "east",  "activity": "coil_rope", "options": ["carry", "sit", "wave"]}
+ ],
+ "walk": {
+  "points": {"path_top": [25, 75], "path_mid": [60, 140], "fire": [110, 205], "shore": [150, 185], "jetty": [178, 165], "ramp": [240, 195], "ice": [330, 182], "hole": [392, 174]},
+  "links": [["path_top", "path_mid"], ["path_mid", "fire"], ["fire", "shore"], ["shore", "jetty"], ["shore", "ramp"], ["ramp", "ice"], ["ice", "hole"]],
+  "enter_from": "path_top"
+ },
+ "crowd": "none (quiet place)"
+}

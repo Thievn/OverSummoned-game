@@ -1,0 +1,859 @@
+{
+ "frames": [
+  {
+   "filename": "fjord-snowfall 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 1.png",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 2.png",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 3.png",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 4.png",
+   "frame": {
+    "x": 640,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 5.png",
+   "frame": {
+    "x": 800,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 6.png",
+   "frame": {
+    "x": 0,
+    "y": 120,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 7.png",
+   "frame": {
+    "x": 160,
+    "y": 120,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 8.png",
+   "frame": {
+    "x": 320,
+    "y": 120,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 9.png",
+   "frame": {
+    "x": 480,
+    "y": 120,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 10.png",
+   "frame": {
+    "x": 640,
+    "y": 120,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 11.png",
+   "frame": {
+    "x": 800,
+    "y": 120,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 12.png",
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 13.png",
+   "frame": {
+    "x": 160,
+    "y": 240,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 14.png",
+   "frame": {
+    "x": 320,
+    "y": 240,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 15.png",
+   "frame": {
+    "x": 480,
+    "y": 240,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 16.png",
+   "frame": {
+    "x": 640,
+    "y": 240,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 17.png",
+   "frame": {
+    "x": 800,
+    "y": 240,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 18.png",
+   "frame": {
+    "x": 0,
+    "y": 360,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 19.png",
+   "frame": {
+    "x": 160,
+    "y": 360,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 20.png",
+   "frame": {
+    "x": 320,
+    "y": 360,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 21.png",
+   "frame": {
+    "x": 480,
+    "y": 360,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 22.png",
+   "frame": {
+    "x": 640,
+    "y": 360,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 23.png",
+   "frame": {
+    "x": 800,
+    "y": 360,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 24.png",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 25.png",
+   "frame": {
+    "x": 160,
+    "y": 480,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 26.png",
+   "frame": {
+    "x": 320,
+    "y": 480,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 27.png",
+   "frame": {
+    "x": 480,
+    "y": 480,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 28.png",
+   "frame": {
+    "x": 640,
+    "y": 480,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 29.png",
+   "frame": {
+    "x": 800,
+    "y": 480,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 30.png",
+   "frame": {
+    "x": 0,
+    "y": 600,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  },
+  {
+   "filename": "fjord-snowfall 31.png",
+   "frame": {
+    "x": 160,
+    "y": 600,
+    "w": 160,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "fjord-snowfall.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 960,
+   "h": 720
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 80,
+   "y": 115
+  },
+  "frameTags": [
+   {
+    "name": "fjord-snowfall",
+    "from": 0,
+    "to": 31,
+    "direction": "forward"
+   }
+  ]
+ }
+}

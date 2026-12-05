@@ -206,3 +206,159 @@ Dean asked to see everything live, with a backup first. Backup of the old `main`
 - `/raid-test` now has idle, hurt and death clips for all 50 heroes.
 - Not done: the game (`/play`) still uses the painted cards and scenes. Wiring pixel art in needs its own plan.
 - Lore draft 3 is still waiting on Dean's approval.
+
+## 4 Dec 2026 (later): dark pixel landing page, story book, darker theme (on the branch, not live)
+
+Built on branch `ccr-d1176aa0-3f4s5d`, build `1204b` (0.5.17). Waiting for Dean's OK before `main`.
+
+- **Landing page** (`index.html`, `css/land2.css`, `js/land.js`): night scene from Pixel Lab with embers,
+  flickering lights and the tear pulsing, gold Cinzel logo plaque, the earlier pixel Smudge test on the
+  rooftop, email sign-up unchanged (`js/wish.js`), five tiles, flipping pixel card row (Poppy's cards),
+  four steps, nine looping pixel places, raid clip, questions, closing sign-up. Art in `assets/v2/land/`.
+  The old DragonBones desk demo is off this page only; its files stay.
+- **Story book** (`story.html`, `css/book.css`, `js/book.js`): Part One of `docs/lore.md`, paged, with a
+  page-turn, a curled corner, swipe and arrow keys. Rebuild with `python3 tools/build_story.py` after
+  editing the lore. The lore text is still draft 3 and not approved. Appendices never go in.
+- **Theme:** darker colour tokens in `css/os.css`, gold brand and kickers, dark gold-edged toast.
+  `/play` is recoloured only, not redesigned.
+- **Raid test:** the quay stones now run to the bottom of the stage, so nothing shows under it when the
+  boss sinks.
+
+Open threads: Dean's OK to go live (backup first as `backup-pre-dark-pixel-2026-12-04`); the master pixel
+plan is written (`docs/PLAN-PIXEL-MASTER.md` and `.pdf`) and waits for Dean to read it; top-quality pixel Smudge; the logo is
+font lettering, close to the reference but not the same; no news section (no news system); lore approval.
+
+Later the same day: fixes after my own review. Smudge on the landing page is now candidate C from
+`art2/pixel/smudge/v2/` (converted from his real front drawing; a still with a slow breathing move, since
+no clips exist yet). The sign-up form was tested end to end with a stand-in for the waitlist function
+(no real email sent). The boss sinking behind the quay was checked on a screenshot. Bell heading now
+reads "Alerts and notes". Not fixable: the night scene is already at Pixel Lab's largest size (688 by
+384); the logo stays font lettering until a drawn one is made.
+
+### 4 Dec, later: pixel Smudge C approved
+
+- Dean approved candidate C ("C is beautiful"). C is the pixel Smudge to build on.
+- Made from C (raw material, in `art2/pixel/smudge/v2/`): arms-down standing pose, 8-frame idle with a blink,
+  a rod-holding pose. The idle is on the landing page rooftop on the branch.
+- The first fishing test and its rod pose are scrapped (Dean: the rod goes through his shoulder).
+  Next try: separate short clips for cast, wait and reel, from a side view, with C's head pixels pasted back per frame.
+- Pixel Lab spend for all Smudge work so far: 69 generations (side still added).
+- Still waiting on Dean: go live, lore draft 3, card size fix, Godot answer.
+
+### 4 Dec: live, and Dean's logo
+
+- Dean said go live. Backup of the old `main`: `backup-pre-dark-pixel-2026-12-04` in Thievn/oversummoned.
+- Dean sent the real logo (drawn gold lettering on a dark plaque). Source kept at
+  `art2/logo_oversummoned_dean_2026-12-04.png`; the site uses `assets/v2/land/logo.webp` and `logo_sm.webp`.
+  It replaces the Cinzel lettering on the landing page and in the top bar of every page (rule at the end of `css/os.css`).
+  Not yet replaced: the share picture `assets/og-share.jpg`, favicons, and the desktop pet.
+- Build 1204c, version 0.5.18.
+
+### 4 Dec, evening: landing page redo, round 2
+
+- The 1204c landing page is off the live site (rolled back to 1204a). All that work stays on the branch.
+- Dean picked mock-up A (`/mock/a`) as the base. Round 2 is three pixel mock-ups (`/mock/d`, `/mock/e`, `/mock/f`):
+  pixel Smudge stamping at the new summoning circle, relic-vault frames behind him with an embossed Smudge
+  silhouette (no heroes), a pixel filigree frame round the sign-up, darker leather-and-brass colours.
+- Card frames: Poppy's Set 4 relic-vault frames (`art/frames/relic-vault/`) are the ones. The older bright gold
+  pixel frames on the `card-frames` branch are not used.
+- Summoning circle: Poppy's Holopix circle (`art2/circle/`) is right. Teal by default; fades to the rarity colour
+  of the card that comes out.
+
+Later, after the landing page (Dean, 4 Dec):
+- Pixel Smudge in the game, same as the landing page.
+- Every work place redone in pixel, high quality, lots of movement (water, plants, lights, sand, wind), sized
+  for computer and phone.
+- Chibi heroes on each place, each with their own idle actions.
+- Signature details per hero, especially when knocked out (Kevin Latham the sloth drops his cup and it breaks),
+  and a signature power-up per hero.
+- Dock boss: more visual effects; it should read as a boat that turned into a monster.
+- Copy pass: more voice and better jokes, especially for fights. Plain English only for instructions.
+- Poppy's Holopix housing and movement references, to turn into pixel art with Pixel Lab.
+
+### 5 Dec: landing page, round 3 (Dean's notes of 4 Dec; newer than "Landing page v2" in PLAN-LANDING.md)
+
+Mock-ups only until Dean picks one. Backup of `main` first: `backup-pre-landing-v3-2026-12-05` in Thievn/oversummoned.
+
+- Redo mock-ups A, B, C with the changes, each with a phone version; plus three new, different ones.
+- Smudge in the summoning circle is the main thing. Behind him: the approved blank base rarity cards
+  (`assets/cards/base/`), bigger and higher.
+- Circle: big intricate pixel design (Pixel Lab, price first), glowing blue before any tap; the outer ring fills
+  slowly like the original ring (not a clock wipe); brighter toward the middle as it fills; on a summon a burst
+  with many fine particles. The summoned card comes from a small sample set.
+- Cards: pixel art from Poppy's kit. Front = normal-size pixel character on its era background in the relic-vault
+  frame, feet planted. Back = same background, animated chibi and stats, laid out like a trading card. Click to
+  flip. Old silver-frame cards are reference only. Silhouettes for the heroes not shown.
+- Card stats come from `game-assets/characters/<hero>/character.json` (Dean, 5 Dec). Never change
+  `data/rules.json` for this; it is live game balance.
+- Clips along the bottom (Dean chose): raid fights, the little rooms, Smudge fishing. Keep the boat boss for now
+  (to-do: a better, more animated one).
+- Words: "a new game is coming", the playable part is a demo / "try it". No Steam. Never "free to play".
+  Remove "Free" lines (Dean, 5 Dec). Closed beta, wishlist / beta invite stays, players still make an account.
+  Plain line inviting people to help test and build the game.
+- Discord button (https://discord.gg/xbA7hshK2D): real Pixel Lab asset, price first; show one with the logo
+  pixelated and one with the official logo unchanged.
+- Parked, not part of this: the open world, the Godot build, Steam.
+
+#### 5 Dec: round 3 built (mock-ups only, not live)
+- Pages: `/mock/a2`, `/mock/b2`, `/mock/c2` (A, B, C redone) and three new ones: `/mock/g` (card table),
+  `/mock/h` (story scroll), `/mock/i` (try-it cabinet). Code in `js/mock3.js` and `css/mock3.css`; art in
+  `assets/v2/mock3/`; sheets in `docs/mockups-2026-12-05/round3/`.
+- Circle: new Pixel Lab circle (256x144), glowing blue from the start. Each stamp lights more of the outer
+  rune ring, going round it like the old ring; the middle glows brighter as it fills. Summon burst is a
+  24-frame Pixel Lab clip. Behind Smudge: Grok's blank base rarity cards (epic, legendary, unhinged).
+- Cards: the game's own relic-vault card (`OS.card`): stats and crit on the front, chibi and gear on the
+  back (Dean, 5 Dec). Numbers are Poppy's `character.json`; where she left Speed or Luck out, the live
+  game's value fills in (open question for Dean). Sample set: kevin, brokk, kenji, lola, cleocatra, emu,
+  raspawtin. Silhouettes for a few more.
+- Discord button: Pixel Lab button art; version 1 has Pixel Lab's pixel logo, version 2 the official logo.
+- Pixel Lab spend this round: 33 generations (circle 10, two buttons 20, logo 1, burst 2).
+- Open: the raid clips still show test captions burned in; the fishing GIF is 2.5 MB.
+
+## 5 Dec 2026: landing mock-ups, round 4 (on the branch, not live)
+
+Fixes from Dean's round-3 notes. Everything here is raw material on the preview, not live.
+
+- **Cards:** now use Poppy's transparent relic-vault frames (`art/frames/relic-vault-alpha/`), so
+  there's no black box around them. The flip is faster and smoother, cards lean toward the mouse,
+  and each row sits in a slight fan.
+- **Smudge:** the shimmer came from drawing him at low resolution with no smoothing. He's now drawn
+  at double size with smoothing, so he moves smoothly but looks a little softer. He is still the
+  earlier stamping rig. A stamp mark on the book is a wish for later.
+- **Discord:** official logo only. The button was lopsided, so the left half is now mirrored onto
+  the right.
+- **Fishing clip:** remade in Pixel Lab in a full harbour scene, with his mouth closed. Flaws: a few
+  fast frames smear while he casts, and a second float sometimes shows near his hand.
+- **Chat bubbles:** kept, but they now move out of the way of the card that pops out. On phones
+  there's no bubble during a summon.
+- **"The little rooms" is gone.** That clip is now "Out on the job": the dock scene filled out by
+  Pixel Lab into a full harbour (no cut-out edge), with its water, mist, dragonflies and olive tree
+  moving. Flaw: the olive tree's outline is slightly smudged where the old edge was cleaned.
+- **Next, if Dean wants it:** fill out the other places the same way (archive, black forest, Bondi,
+  closet, fjord, outback, speakeasy, vault). About 15 Pixel Lab generations each, so roughly 120 for
+  all eight.
+- **Open question:** card stats come from character.json, with speed and luck filled in from
+  rules.json where missing. Is that the right mix?
+- Pixel Lab spend this round: 17 generations (fishing 2, dock 15).
+- Screenshots: `docs/mockups-2026-12-05/round4/`.
+
+## 5 Dec 2026 (later): full scenes done; cards and lore waiting on Dean
+
+- **All nine places are now full scenes** (Pixel Lab fill-out, 15 generations each, 150 in all
+  including two redos), with their existing animation layers on top. Saved in `art/scenes-full/`,
+  clips in `assets/v2/mock3/scenes/`. The "Out on the job" clip cycles through them.
+  Flaws: the speakeasy has human patrons in one corner and a small smudge on the floor; the
+  archive and Black Forest still sit on a visible raised edge.
+- **Next: `docs/PLAN-SCENES-CARDS.md`** is the plan for redoing scenes, characters and cards. Waiting for Dean's OK.
+- **Dean's decisions (5 Dec, later):** all scenes redone from scratch; Smudge does the job and
+  helpers do other things nearby; everyone to scale with Smudge; no chibis (one full-scale pixel
+  sprite per hero); both card sides are pixel; animated card fronts; humans don't have to be
+  rare; the roster can be re-split. Details are in `docs/PLAN-SCENES-CARDS.md` sections 1 and 2.
+- **Permissions:** `.claude/settings.json` allows Pixel Lab without a prompt. It's on the work
+  branch only. A new session reads it only if it starts on that branch and has one repo.
+
+### 5 Dec: standing art rule (Dean)
+
+Use every Pixel Lab tool that helps, not just the first generator: clean-up tools for really
+clean edges, the animation tools for really smooth motion, and `vfx_workbench` for flashy
+effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` section 5d.

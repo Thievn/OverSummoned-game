@@ -1,0 +1,18 @@
+{
+ "layers": [
+  {
+   "name": "bar_crowd",
+   "frames": 16,
+   "fps": 8
+  },
+  {
+   "name": "fox_lady",
+   "frames": 16,
+   "fps": 8
+  }
+ ],
+ "size": [
+  456,
+  256
+ ]
+}

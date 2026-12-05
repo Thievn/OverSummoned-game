@@ -1,0 +1,28 @@
+{
+ "layers": [
+  {
+   "name": "water",
+   "frames": 16,
+   "fps": 8
+  },
+  {
+   "name": "boat",
+   "frames": 40,
+   "fps": 10
+  },
+  {
+   "name": "aurora",
+   "frames": 16,
+   "fps": 4
+  },
+  {
+   "name": "fire",
+   "frames": 8,
+   "fps": 12
+  }
+ ],
+ "size": [
+  456,
+  256
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "layers": [
+  {
+   "name": "quay",
+   "frames": 16,
+   "fps": 8
+  },
+  {
+   "name": "sea",
+   "frames": 40,
+   "fps": 10
+  },
+  {
+   "name": "tree",
+   "frames": 16,
+   "fps": 4
+  }
+ ],
+ "size": [
+  456,
+  256
+ ]
+}

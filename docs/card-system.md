@@ -42,8 +42,8 @@ Never write the human form as a fix for a wrong animal. The animals are the hook
 The seven tiers stay as they are: Common, Uncommon, Rare, Epic, Legendary, Absurd, Unhinged.
 
 **Human cards are their own card at the top of the ladder, whatever the character's own rarity
-is.** Vesper is Epic; Vesper's human card is an anomaly. Kevin is Common; a human Kevin would be
-an anomaly too.
+is.** Kevin is Common; a human Kevin would still be an anomaly. (Vesper has no human card: Dean,
+5 Dec 2026. She stays as the bat.)
 
 That means rarity stops describing the character on these and starts describing how unlikely it
 was that the book coughed that page up. Which is the right meaning for them.

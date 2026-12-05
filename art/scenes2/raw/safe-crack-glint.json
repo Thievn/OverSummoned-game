@@ -1,0 +1,859 @@
+{
+ "frames": [
+  {
+   "filename": "safe-crack-glint 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 1.png",
+   "frame": {
+    "x": 59,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 2.png",
+   "frame": {
+    "x": 118,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 3.png",
+   "frame": {
+    "x": 177,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 4.png",
+   "frame": {
+    "x": 236,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 5.png",
+   "frame": {
+    "x": 295,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 6.png",
+   "frame": {
+    "x": 0,
+    "y": 46,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 7.png",
+   "frame": {
+    "x": 59,
+    "y": 46,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 8.png",
+   "frame": {
+    "x": 118,
+    "y": 46,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 9.png",
+   "frame": {
+    "x": 177,
+    "y": 46,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 10.png",
+   "frame": {
+    "x": 236,
+    "y": 46,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 11.png",
+   "frame": {
+    "x": 295,
+    "y": 46,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 12.png",
+   "frame": {
+    "x": 0,
+    "y": 92,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 13.png",
+   "frame": {
+    "x": 59,
+    "y": 92,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 14.png",
+   "frame": {
+    "x": 118,
+    "y": 92,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 15.png",
+   "frame": {
+    "x": 177,
+    "y": 92,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 16.png",
+   "frame": {
+    "x": 236,
+    "y": 92,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 17.png",
+   "frame": {
+    "x": 295,
+    "y": 92,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 18.png",
+   "frame": {
+    "x": 0,
+    "y": 138,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 19.png",
+   "frame": {
+    "x": 59,
+    "y": 138,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 20.png",
+   "frame": {
+    "x": 118,
+    "y": 138,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 21.png",
+   "frame": {
+    "x": 177,
+    "y": 138,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 22.png",
+   "frame": {
+    "x": 236,
+    "y": 138,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 23.png",
+   "frame": {
+    "x": 295,
+    "y": 138,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 24.png",
+   "frame": {
+    "x": 0,
+    "y": 184,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 25.png",
+   "frame": {
+    "x": 59,
+    "y": 184,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 26.png",
+   "frame": {
+    "x": 118,
+    "y": 184,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 27.png",
+   "frame": {
+    "x": 177,
+    "y": 184,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 28.png",
+   "frame": {
+    "x": 236,
+    "y": 184,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 29.png",
+   "frame": {
+    "x": 295,
+    "y": 184,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 30.png",
+   "frame": {
+    "x": 0,
+    "y": 230,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  },
+  {
+   "filename": "safe-crack-glint 31.png",
+   "frame": {
+    "x": 59,
+    "y": 230,
+    "w": 59,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 59,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 59,
+    "h": 46
+   },
+   "pivot": {
+    "x": 0.4745762711864407,
+    "y": 0.4782608695652174
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "safe-crack-glint.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 354,
+   "h": 276
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 28,
+   "y": 22
+  },
+  "frameTags": [
+   {
+    "name": "safe-crack-glint",
+    "from": 0,
+    "to": 31,
+    "direction": "forward"
+   }
+  ]
+ }
+}
