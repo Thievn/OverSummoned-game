@@ -62,3 +62,5 @@ for bad in ('free to play', 'free in your browser', 'a free idle'):
     assert bad not in low, bad
 open(R + 'index.html', 'w').write(head + '</head>\n' + body)
 print('index.html written')
+# then tidy the hidden search data the same way (no 'free', the pet is coming soon)
+exec(open(R + 'tools/fix_index_ld.py').read())
