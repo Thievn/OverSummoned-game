@@ -54,8 +54,7 @@ every era, bent a little by the ink.
   - sexy characters are fine, men and women, mixed with regular ones;
   - **no nudity**, though revealing outfits are OK, more on rarer cards and only where it suits the
     character;
-  - **every sexy character must clearly be an adult**, and child characters (like Tutankhamoose,
-    the nine-year-old boy king) never are.
+  - **only clearly adult characters are drawn sexy**.
 - **Card front poses get bigger and cooler as rarity rises.** Use your pose references for
   everyone.
 - **Proper character design, not generic AI looks.** A clear shape, details that tell their story,

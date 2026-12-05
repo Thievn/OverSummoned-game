@@ -100,8 +100,7 @@ nothing else in the set. Use Poppy's pose references for everyone.
 - The game is rated 16+. Sexy characters are fine, men and women, mixed in with regular ones.
 - **No nudity.** Skimpy or revealing outfits are allowed, more often on rarer cards and only where
   it suits the character.
-- **Adults only:** every character drawn sexy must be clearly an adult. Child characters (for
-  example Tutankhamoose, "Boy King", age nine in his bio) are never sexualised.
+- **Adults only:** only clearly adult characters are ever drawn sexy.
 - Dean wants body physics in the game (including breasts) later. Note it for the engine; it
   isn't part of this art job.
 - Before launch, check what 16+ means for each place the game goes:
