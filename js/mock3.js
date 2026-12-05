@@ -320,6 +320,7 @@
   }
   addEventListener('keydown', e => { if (!e.repeat && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest('input,textarea,.lcard'))) stamp(true); });
   box.addEventListener('pointerdown', e => { if (!e.target.closest('.pop')) stamp(true); });
+  box.addEventListener('mousedown', e => { if (e.detail > 1 && !e.target.closest('.pop')) e.preventDefault(); });   // fast clicks: no text selection
   // on his own: mostly stamps, and every so often does an idle bit (polishing the stamp, reading)
   (function self() {
     if (!busy && !pup.busy() && performance.now() - lastAct > 1500) { if (Math.random() < 0.35) { pup.idle(); lastAct = performance.now() + 1200; } else stamp(false); }
