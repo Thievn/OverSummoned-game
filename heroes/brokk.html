@@ -30,8 +30,8 @@
 <!-- analytics:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07060f">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<meta name="theme-color" content="#080c1a">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +50,12 @@
 <article class="hero-pg" style="--c:#3ecf6b">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>Brokk</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="/assets/v2/heroes/brokk.webp" alt="Brokk, Badger, Ice Age Hunter" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:#3ecf6b">uncommon</span>
+  <div class="hstage">
+    <img class="hpaint" src="/assets/v2/heroes/brokk.webp" alt="Brokk, Badger, Ice Age Hunter" width="640" height="640">
+    <figure class="hchibi"><img class="anim" src="/assets/v2/chibi/brokk.webp" alt="Pixel form of Brokk" width="84" height="84"><img class="still" src="/game-assets/characters/brokk/raid/brokk_raid_south.png" alt="" width="84" height="84"><figcaption>Pixel form</figcaption></figure>
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:#3ecf6b;color:#141c33">uncommon</span>
       <h1>Brokk</h1>
       <p class="htitle">Ice Age Hunter</p>
       <ul class="facts">
@@ -66,7 +68,6 @@
       <blockquote class="say">A big strong hunter from the Ice Age!</blockquote><blockquote class="say">Brokk. From the Ice Age. He&#x27;s going to hate the thermostat.</blockquote>
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with Brokk</h2>
     <p class="factbox">Badger families dig setts that can stay in use for generations.</p></section>
@@ -74,8 +75,8 @@
   <section class="hsec"><h2>The history behind Brokk</h2><p>The last Ice Age ended around 11,700 years ago, and for much of it Europe was steppe and tundra rather than forest. Sea levels were low enough that Britain was joined to the continent by a landmass archaeologists call Doggerland, now under the North Sea, where trawlers still occasionally bring up tools and bone.</p><p>Ice Age people were not merely surviving. The cave paintings at Chauvet and Lascaux, the carved figurines, the bone flutes — the oldest known instruments are over 40,000 years old. Art is roughly as old as we are.</p></section>
 
   <section class="hsec"><h2>The numbers</h2>
-    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:23%;background:#3ecf6b"></i></div><b>15</b></li><li><span>Defence</span><div class="bar"><i style="width:11%;background:#3ecf6b"></i></div><b>7</b></li><li><span>Health</span><div class="bar"><i style="width:31%;background:#3ecf6b"></i></div><b>20</b></li><li><span>Speed</span><div class="bar"><i style="width:14%;background:#3ecf6b"></i></div><b>9</b></li><li><span>Luck</span><div class="bar"><i style="width:8%;background:#3ecf6b"></i></div><b>5</b></li></ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:23%;background:#3ecf6b"></i></div><b>15</b></li><li><span>Defence</span><div class="bar"><i style="width:11%;background:#3ecf6b"></i></div><b>7</b></li><li><span>Health</span><div class="bar"><i style="width:31%;background:#3ecf6b"></i></div><b>20</b></li><li><span>Speed</span><div class="bar"><i style="width:14%;background:#3ecf6b"></i></div><b>9</b></li><li><span>Luck</span><div class="bar"><i style="width:8%;background:#3ecf6b"></i></div><b>5</b></li><li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:#3ecf6b"></i></div><b data-crit-luck="5" title="Crit hits for 2x">—</b></li></ul>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things Brokk lost on the way</h2>
@@ -105,6 +106,7 @@
   </section>
 </div>
 </article>
+<script src="/js/crit.js?v=1205a"></script>
 </main>
 <footer><div class="wrap">
   <span>OverSummoned. Made by one human and one very patient otter.</span>

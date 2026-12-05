@@ -30,8 +30,8 @@
 <!-- analytics:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07060f">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<meta name="theme-color" content="#080c1a">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +50,12 @@
 <article class="hero-pg" style="--c:#4a8dff">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>Edith Crane</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="/assets/v2/heroes/edith.webp" alt="Edith Crane, Beaver, Engineer" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:#4a8dff">rare</span>
+  <div class="hstage">
+    <img class="hpaint" src="/assets/v2/heroes/edith.webp" alt="Edith Crane, Beaver, Engineer" width="640" height="640">
+    <figure class="hchibi"><img class="anim" src="/assets/v2/chibi/edith.webp" alt="Pixel form of Edith Crane" width="84" height="84"><img class="still" src="/game-assets/characters/edith/raid/edith_raid_south.png" alt="" width="84" height="84"><figcaption>Pixel form</figcaption></figure>
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:#4a8dff;color:#141c33">rare</span>
       <h1>Edith Crane</h1>
       <p class="htitle">Engineer</p>
       <ul class="facts">
@@ -66,7 +68,6 @@
       <blockquote class="say">An engineer! She can fix the ledger!</blockquote><blockquote class="say">Edith. Victorian engineer. Already judging our wiring.</blockquote>
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with Edith Crane</h2>
     <p class="factbox">A beaver&#x27;s front teeth never stop growing, and they are orange because of the iron in them.</p></section>
@@ -74,8 +75,8 @@
   <section class="hsec"><h2>The history behind Edith Crane</h2><p>Victorian London&#x27;s great engineering achievement was not a railway but a sewer. After the Great Stink of 1858 made Parliament itself unusable, Joseph Bazalgette was authorised to build some 1,100 miles of sewers beneath the city.</p><p>He sized the pipes for the largest population he could imagine, then doubled the diameter, reasoning that this was the sort of thing one only gets to do once. That decision kept the system working for over a century longer than it had any right to.</p></section>
 
   <section class="hsec"><h2>The numbers</h2>
-    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:16%;background:#4a8dff"></i></div><b>10</b></li><li><span>Defence</span><div class="bar"><i style="width:27%;background:#4a8dff"></i></div><b>17</b></li><li><span>Health</span><div class="bar"><i style="width:38%;background:#4a8dff"></i></div><b>24</b></li><li><span>Speed</span><div class="bar"><i style="width:30%;background:#4a8dff"></i></div><b>19</b></li><li><span>Luck</span><div class="bar"><i style="width:12%;background:#4a8dff"></i></div><b>8</b></li></ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:16%;background:#4a8dff"></i></div><b>10</b></li><li><span>Defence</span><div class="bar"><i style="width:27%;background:#4a8dff"></i></div><b>17</b></li><li><span>Health</span><div class="bar"><i style="width:38%;background:#4a8dff"></i></div><b>24</b></li><li><span>Speed</span><div class="bar"><i style="width:30%;background:#4a8dff"></i></div><b>19</b></li><li><span>Luck</span><div class="bar"><i style="width:12%;background:#4a8dff"></i></div><b>8</b></li><li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:#4a8dff"></i></div><b data-crit-luck="8" title="Crit hits for 2x">—</b></li></ul>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things Edith Crane lost on the way</h2>
@@ -105,6 +106,7 @@
   </section>
 </div>
 </article>
+<script src="/js/crit.js?v=1205a"></script>
 </main>
 <footer><div class="wrap">
   <span>OverSummoned. Made by one human and one very patient otter.</span>

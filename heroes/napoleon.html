@@ -30,8 +30,8 @@
 <!-- analytics:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07060f">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<meta name="theme-color" content="#080c1a">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +50,12 @@
 <article class="hero-pg" style="--c:#b06bff">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>Napoleon Bone-apart</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="/assets/v2/heroes/napoleon.webp" alt="Napoleon Bone-apart, Corgi, Emperor" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:#b06bff">epic</span>
+  <div class="hstage">
+    <img class="hpaint" src="/assets/v2/heroes/napoleon.webp" alt="Napoleon Bone-apart, Corgi, Emperor" width="640" height="640">
+    <figure class="hchibi"><img class="anim" src="/assets/v2/chibi/napoleon.webp" alt="Pixel form of Napoleon Bone-apart" width="84" height="84"><img class="still" src="/game-assets/characters/napoleon/raid/napoleon_raid_south.png" alt="" width="84" height="84"><figcaption>Pixel form</figcaption></figure>
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:#b06bff;color:#141c33">epic</span>
       <h1>Napoleon Bone-apart</h1>
       <p class="htitle">Emperor</p>
       <ul class="facts">
@@ -66,7 +68,6 @@
       <blockquote class="say">A tiny emperor! Look at his little hat!</blockquote><blockquote class="say">Napoleon. Conquered Europe. Defeated by a kitchen counter.</blockquote>
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with Napoleon Bone-apart</h2>
     <p class="factbox">Corgis were bred to herd cattle by nipping at their heels.</p></section>
@@ -74,8 +75,8 @@
   <section class="hsec"><h2>The history behind Napoleon Bone-apart</h2><p>Napoleon Bonaparte was not short. He stood somewhere around 5 foot 6 or 7 in modern measurements, which was unremarkable for a Frenchman of his day. The myth comes partly from French inches being longer than English ones, and mostly from British caricaturists who found a tiny ranting emperor funnier than an average-sized one.</p><p>1805 was his best year and his worst. In October the Royal Navy destroyed the combined French and Spanish fleets at Trafalgar, ending any hope of invading Britain. Six weeks later he won at Austerlitz, generally considered his finest battle, by deliberately weakening his own right flank to bait an attack.</p></section>
 
   <section class="hsec"><h2>The numbers</h2>
-    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:31%;background:#b06bff"></i></div><b>20</b></li><li><span>Defence</span><div class="bar"><i style="width:39%;background:#b06bff"></i></div><b>25</b></li><li><span>Health</span><div class="bar"><i style="width:44%;background:#b06bff"></i></div><b>28</b></li><li><span>Speed</span><div class="bar"><i style="width:9%;background:#b06bff"></i></div><b>6</b></li><li><span>Luck</span><div class="bar"><i style="width:27%;background:#b06bff"></i></div><b>17</b></li></ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:31%;background:#b06bff"></i></div><b>20</b></li><li><span>Defence</span><div class="bar"><i style="width:39%;background:#b06bff"></i></div><b>25</b></li><li><span>Health</span><div class="bar"><i style="width:44%;background:#b06bff"></i></div><b>28</b></li><li><span>Speed</span><div class="bar"><i style="width:9%;background:#b06bff"></i></div><b>6</b></li><li><span>Luck</span><div class="bar"><i style="width:27%;background:#b06bff"></i></div><b>17</b></li><li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:#b06bff"></i></div><b data-crit-luck="17" title="Crit hits for 2x">—</b></li></ul>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things Napoleon Bone-apart lost on the way</h2>
@@ -105,6 +106,7 @@
   </section>
 </div>
 </article>
+<script src="/js/crit.js?v=1205a"></script>
 </main>
 <footer><div class="wrap">
   <span>OverSummoned. Made by one human and one very patient otter.</span>

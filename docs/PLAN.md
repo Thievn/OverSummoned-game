@@ -275,3 +275,27 @@ Later, after the landing page (Dean, 4 Dec):
 - Dock boss: more visual effects; it should read as a boat that turned into a monster.
 - Copy pass: more voice and better jokes, especially for fights. Plain English only for instructions.
 - Poppy's Holopix housing and movement references, to turn into pixel art with Pixel Lab.
+
+### 5 Dec: landing page, round 3 (Dean's notes of 4 Dec; newer than "Landing page v2" in PLAN-LANDING.md)
+
+Mock-ups only until Dean picks one. Backup of `main` first: `backup-pre-landing-v3-2026-12-05` in Thievn/oversummoned.
+
+- Redo mock-ups A, B, C with the changes, each with a phone version; plus three new, different ones.
+- Smudge in the summoning circle is the main thing. Behind him: the approved blank base rarity cards
+  (`assets/cards/base/`), bigger and higher.
+- Circle: big intricate pixel design (Pixel Lab, price first), glowing blue before any tap; the outer ring fills
+  slowly like the original ring (not a clock wipe); brighter toward the middle as it fills; on a summon a burst
+  with many fine particles. The summoned card comes from a small sample set.
+- Cards: pixel art from Poppy's kit. Front = normal-size pixel character on its era background in the relic-vault
+  frame, feet planted. Back = same background, animated chibi and stats, laid out like a trading card. Click to
+  flip. Old silver-frame cards are reference only. Silhouettes for the heroes not shown.
+- Card stats come from `game-assets/characters/<hero>/character.json` (Dean, 5 Dec). Never change
+  `data/rules.json` for this; it is live game balance.
+- Clips along the bottom (Dean chose): raid fights, the little rooms, Smudge fishing. Keep the boat boss for now
+  (to-do: a better, more animated one).
+- Words: "a new game is coming", the playable part is a demo / "try it". No Steam. Never "free to play".
+  Remove "Free" lines (Dean, 5 Dec). Closed beta, wishlist / beta invite stays, players still make an account.
+  Plain line inviting people to help test and build the game.
+- Discord button (https://discord.gg/xbA7hshK2D): real Pixel Lab asset, price first; show one with the logo
+  pixelated and one with the official logo unchanged.
+- Parked, not part of this: the open world, the Godot build, Steam.

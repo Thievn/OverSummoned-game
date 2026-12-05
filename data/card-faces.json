@@ -1,0 +1,492 @@
+{
+ "kevin": {
+  "gif": "/assets/v2/chibi/kevin.webp",
+  "still": "/game-assets/characters/kevin/raid/kevin_raid_south.png",
+  "facing": "south",
+  "name": "Circling Back",
+  "kind": "Triggered",
+  "keys": "Boomerang · Surge",
+  "line": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Health).",
+  "lv7": "Fresh Pot. Kevin gains Guard. The mug is never empty, so neither is his patience."
+ },
+ "marco": {
+  "gif": "/assets/v2/chibi/marco.webp",
+  "still": "/game-assets/characters/marco/raid/marco_raid_south.png",
+  "facing": "south",
+  "name": "Out for Delivery",
+  "kind": "Triggered",
+  "keys": "Spark",
+  "line": "Spark 1. Gain 1 extra energy next turn.",
+  "lv7": "Five Stars. Marco gains Spark 1 when he is drawn, so he pays for himself."
+ },
+ "maya": {
+  "gif": "/assets/v2/chibi/maya.webp",
+  "still": "/game-assets/characters/maya/raid/maya_raid_south.png",
+  "facing": "south",
+  "name": "Triage",
+  "kind": "Triggered",
+  "keys": "Mend",
+  "line": "Mend 3. Remove Burn from your side. Your other cards this turn get +3.",
+  "lv7": "Steady Hands. When you play Maya, remove Burn from your side and draw a card if you were behind."
+ },
+ "brokk": {
+  "gif": "/assets/v2/chibi/brokk.webp",
+  "still": "/game-assets/characters/brokk/raid/brokk_raid_south.png",
+  "facing": "south",
+  "name": "Stick, Mostly",
+  "kind": "Triggered",
+  "keys": "Surge",
+  "line": "Surge 5 (Attack). +5 points when the turn calls Attack.",
+  "lv7": "First Fire. When you play Brokk with another Frost card, both get +3 points."
+ },
+ "gaius": {
+  "gif": "/assets/v2/chibi/gaius.webp",
+  "still": "/game-assets/characters/gaius/raid/gaius_raid_south.png",
+  "facing": "south",
+  "name": "Hold the Line",
+  "kind": "Triggered",
+  "keys": "Guard",
+  "line": "Guard. Your side ignores the other player's Sap and Burn this turn.",
+  "lv7": "Tortoise Formation. Spend ◆2: a Warrior you play this turn gets Guard too."
+ },
+ "edith": {
+  "gif": "/assets/v2/chibi/edith.webp",
+  "still": "/game-assets/characters/edith/raid/edith_raid_south.png",
+  "facing": "south",
+  "name": "Before Breakfast",
+  "kind": "Triggered",
+  "keys": "Lift",
+  "line": "Lift 2. Your other cards this turn get +2.",
+  "lv7": "Rigged Up. When you play Edith, the next gear piece you equip costs 10% less gold to upgrade."
+ },
+ "albrecht": {
+  "gif": "/assets/v2/chibi/albrecht.webp",
+  "still": "/game-assets/characters/albrecht/raid/albrecht_raid_south.png",
+  "facing": "south",
+  "name": "More Leeches",
+  "kind": "Triggered",
+  "keys": "Burn",
+  "line": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
+  "lv7": "Plague Mask. Spend ◆2: the other player loses 2 more points from Burn this turn."
+ },
+ "vincenzo": {
+  "gif": "/assets/v2/chibi/vincenzo.webp",
+  "still": "/game-assets/characters/vincenzo/raid/vincenzo_raid_south.png",
+  "facing": "south",
+  "name": "A Friendly Word",
+  "kind": "Triggered",
+  "keys": "Tax",
+  "line": "Tax 2. The other player's most expensive card costs 2 more energy next turn.",
+  "lv7": "Make an Offer. Spend ◆3: pick a card in their hand. It costs 2 more next turn."
+ },
+ "slapton": {
+  "gif": "/assets/v2/chibi/slapton.webp",
+  "still": "/game-assets/characters/slapton/raid/slapton_raid_south.png",
+  "facing": "south",
+  "name": "Top Billing",
+  "kind": "Triggered",
+  "keys": "Rally",
+  "line": "Rally 8 (Wartime). Your other Wartime cards this turn get +8.",
+  "lv7": "Roll Camera. Spend ◆3: your Wartime cards this turn get +4 more."
+ },
+ "napoleon": {
+  "gif": "/assets/v2/chibi/napoleon.webp",
+  "still": "/game-assets/characters/napoleon/raid/napoleon_raid_south.png",
+  "facing": "south",
+  "name": "Top Shelf",
+  "kind": "Triggered",
+  "keys": "Comeback",
+  "line": "Comeback 8. +8 points if you are losing the round when you play it.",
+  "lv7": "Stand on the Stepladder. When you play Napoleon while losing, you also draw a card."
+ },
+ "cleocatra": {
+  "gif": "/assets/v2/chibi/cleocatra.webp",
+  "still": "/game-assets/characters/cleocatra/raid/cleocatra_raid_east.png",
+  "facing": "east",
+  "name": "Royal Audience",
+  "kind": "Triggered",
+  "keys": "Lift",
+  "line": "Lift 4. Your other cards this turn get +4.",
+  "lv7": "The Court Rises. Spend ◆3: Royal cards you play this turn get Lift 3 too."
+ },
+ "blackbear": {
+  "gif": "/assets/v2/chibi/blackbear.webp",
+  "still": "/game-assets/characters/blackbear/raid/blackbear_raid_south.png",
+  "facing": "south",
+  "name": "Lit Fuse",
+  "kind": "Triggered",
+  "keys": "Sap",
+  "line": "Sap 8. The other player's best card this turn loses 8 points.",
+  "lv7": "Light the Fuse. Spend ◆2: Sap hits their best card for 4 more."
+ },
+ "astrid": {
+  "gif": "/assets/v2/chibi/astrid.webp",
+  "still": "/game-assets/characters/astrid/raid/astrid_raid_south.png",
+  "facing": "south",
+  "name": "Bored of Winning",
+  "kind": "Triggered",
+  "keys": "Rally",
+  "line": "Rally 4 (Old World). Your other Old World cards this turn get +4.",
+  "lv7": "Shield Maiden's Oath. When your side would lose points to Sap, Astrid gives that card +3 instead."
+ },
+ "kenji": {
+  "gif": "/assets/v2/chibi/kenji.webp",
+  "still": "/game-assets/characters/kenji/raid/kenji_raid_south.png",
+  "facing": "south",
+  "name": "For the Biscuit",
+  "kind": "Triggered",
+  "keys": "Surge",
+  "line": "Surge 4 (Speed). +4 points when the turn calls Speed.",
+  "lv7": "Honorable Rice Ball. When you play Kenji on a Speed turn, draw a card."
+ },
+ "emu": {
+  "gif": "/assets/v2/chibi/emu.webp",
+  "still": "/game-assets/characters/emu/raid/emu_raid_south.png",
+  "facing": "south",
+  "name": "Never Lost a War",
+  "kind": "Triggered",
+  "keys": "Spark",
+  "line": "Spark 2. Gain 2 extra energy next turn.",
+  "lv7": "Victory Lap. Spend ◆3: Spark 2 more. If you win the turn, draw a card."
+ },
+ "troffea": {
+  "gif": "/assets/v2/chibi/troffea.webp",
+  "still": "/game-assets/characters/troffea/raid/troffea_raid_south.png",
+  "facing": "south",
+  "name": "Catching",
+  "kind": "Triggered",
+  "keys": "Lift",
+  "line": "Lift 2. Your other cards this turn get +2.",
+  "lv7": "Contagious Rhythm. Troffea's Lift now also reaches cards you play next turn."
+ },
+ "joost": {
+  "gif": "/assets/v2/chibi/joost.webp",
+  "still": "/game-assets/characters/joost/raid/joost_raid_south.png",
+  "facing": "south",
+  "name": "One More Bulb",
+  "kind": "Passive",
+  "keys": "Gamble",
+  "line": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+  "lv7": "Hold the Bulb. When Joost is drawn, you may keep him in hand. Gamble gets +10% chance."
+ },
+ "chad": {
+  "gif": "/assets/v2/chibi/chad.webp",
+  "still": "/game-assets/characters/chad/raid/chad_raid_south.png",
+  "facing": "south",
+  "name": "Buying the Dip",
+  "kind": "Passive",
+  "keys": "Gamble",
+  "line": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+  "lv7": "Iron Grip. Chad cannot be Locked or Taxed."
+ },
+ "bella": {
+  "gif": "/assets/v2/chibi/bella.webp",
+  "still": "/game-assets/characters/bella/raid/bella_raid_south.png",
+  "facing": "south",
+  "name": "Do It for the Feed",
+  "kind": "Triggered",
+  "keys": "Rally",
+  "line": "Rally 6 (Bird). Your other Bird cards this turn get +6.",
+  "lv7": "Verified. When you play Bella with another Bird or Florida card, both get +2."
+ },
+ "florida": {
+  "gif": "/assets/v2/chibi/florida.webp",
+  "still": "/game-assets/characters/florida/raid/florida_raid_south.png",
+  "facing": "south",
+  "name": "Hold My Drink",
+  "kind": "Triggered",
+  "keys": "Swagger",
+  "line": "Swagger 10. +10 points if you are winning the round when you play it.",
+  "lv7": "Hold My Other Drink. Spend ◆3: Swagger doubles this turn. If you were not ahead, it still gets half."
+ },
+ "lola": {
+  "gif": "/assets/v2/chibi/lola.webp",
+  "still": "/game-assets/characters/lola/raid/lola_raid_south.png",
+  "facing": "south",
+  "name": "Encore, Monsieur",
+  "kind": "Triggered",
+  "keys": "Sap",
+  "line": "Sap 6. The other player's best card this turn loses 6 points.",
+  "lv7": "Fan Dance. Spend ◆2: Sap hits again for half."
+ },
+ "morwenna": {
+  "gif": "/assets/v2/chibi/morwenna.webp",
+  "still": "/game-assets/characters/morwenna/raid/morwenna_raid_south.png",
+  "facing": "south",
+  "name": "Wrong Candle",
+  "kind": "Passive",
+  "keys": "Twist",
+  "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
+  "lv7": "Curse and Counter-Curse. When a Sap hits your side, Morwenna turns 2 points of it into Twist."
+ },
+ "jacko": {
+  "gif": "/assets/v2/chibi/jacko.webp",
+  "still": "/game-assets/characters/jacko/raid/jacko_raid_south.png",
+  "facing": "south",
+  "name": "Between the Flags",
+  "kind": "Triggered",
+  "keys": "Mend",
+  "line": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
+  "lv7": "Rip Current. When you play Jacko, remove Burn from your side and give a Water Folk card +3."
+ },
+ "raspawtin": {
+  "gif": "/assets/v2/chibi/raspawtin.webp",
+  "still": "/game-assets/characters/raspawtin/raid/raspawtin_raid_south.png",
+  "facing": "south",
+  "name": "Seconds, Please",
+  "kind": "Triggered",
+  "keys": "Comeback",
+  "line": "Comeback 10. +10 points if you are losing the round when you play it.",
+  "lv7": "Another Cup, Thank You. Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked."
+ },
+ "madjack": {
+  "gif": "/assets/v2/chibi/madjack.webp",
+  "still": "/game-assets/characters/madjack/raid/madjack_raid_south.png",
+  "facing": "south",
+  "name": "Longbow, 1944",
+  "kind": "Triggered",
+  "keys": "Surge",
+  "line": "Surge 12 (Attack). +12 points when the turn calls Attack.",
+  "lv7": "Longbow, Fully Drawn. Spend ◆3: Surge 8 more, but this card scores 0 on the next turn."
+ },
+ "vesper": {
+  "gif": "/assets/v2/chibi/vesper.webp",
+  "still": "/game-assets/characters/vesper/raid/vesper_raid_south.png",
+  "facing": "south",
+  "name": "Not on the List",
+  "kind": "Triggered",
+  "keys": "Sap",
+  "line": "Sap 5. The other player's best card this turn loses 5 points.",
+  "lv7": "Wall of Sound. When you play Vesper with another Punk, Sap hits for 3 more."
+ },
+ "roxy": {
+  "gif": "/assets/v2/chibi/roxy.webp",
+  "still": "/game-assets/characters/roxy/raid/roxy_raid_south.png",
+  "facing": "south",
+  "name": "Soundcheck",
+  "kind": "Triggered",
+  "keys": "Sap",
+  "line": "Sap 6. The other player's best card this turn loses 6 points.",
+  "lv7": "Mosh Pit. When you play Roxy with another Punk, both Sap for 3."
+ },
+ "jazzmin": {
+  "gif": "/assets/v2/chibi/jazzmin.webp",
+  "still": "/game-assets/characters/jazzmin/raid/jazzmin_raid_south.png",
+  "facing": "south",
+  "name": "And Again!",
+  "kind": "Triggered",
+  "keys": "Spark",
+  "line": "Spark 1. Gain 1 extra energy next turn as soon as you draw this card.",
+  "lv7": "Warm-Up Set. Jazzmin gains Spark 1 if you played another Showbiz card last turn."
+ },
+ "stella": {
+  "gif": "/assets/v2/chibi/stella.webp",
+  "still": "/game-assets/characters/stella/raid/stella_raid_south.png",
+  "facing": "south",
+  "name": "Next Week's Episode",
+  "kind": "Triggered",
+  "keys": "Rally",
+  "line": "Rally 4 (Neon). Your other Neon cards this turn get +4.",
+  "lv7": "Cliffhanger. When you play Stella, Neon cards in your hand cost 1 less next turn."
+ },
+ "pam": {
+  "gif": "/assets/v2/chibi/pam.webp",
+  "still": "/game-assets/characters/pam/raid/pam_raid_south.png",
+  "facing": "south",
+  "name": "Extra Life",
+  "kind": "Triggered",
+  "keys": "Boomerang · Surge",
+  "line": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Luck).",
+  "lv7": "Insert Coin. When Pam returns with Boomerang, you gain 1 energy."
+ },
+ "gorm": {
+  "gif": "/assets/v2/chibi/gorm.webp",
+  "still": "/game-assets/characters/gorm/raid/gorm_raid_south.png",
+  "facing": "south",
+  "name": "Immediate Area",
+  "kind": "Passive",
+  "keys": "Crescendo",
+  "line": "Crescendo 3. +3 points for each time you have already played this card in this duel.",
+  "lv7": "Mail-In Offer. Spend ◆3: Crescendo triggers twice this turn."
+ },
+ "flap": {
+  "gif": "/assets/v2/chibi/flap.webp",
+  "still": "/game-assets/characters/flap/raid/flap_raid_south.png",
+  "facing": "south",
+  "name": "Thirty Years Late",
+  "kind": "Triggered",
+  "keys": "Comeback",
+  "line": "Comeback 5. +5 points if you are losing the round when you play it.",
+  "lv7": "Altimeter. When you play Flap while losing, Comeback is 3 higher."
+ },
+ "max": {
+  "gif": "/assets/v2/chibi/max.webp",
+  "still": "/game-assets/characters/max/raid/max_raid_south.png",
+  "facing": "south",
+  "name": "Out of Retirement",
+  "kind": "Passive",
+  "keys": "Crescendo",
+  "line": "Crescendo 4. +4 points for each time you have already played this card in this duel.",
+  "lv7": "Reservist Call-Up. When you play Max a second time in a duel, draw a card."
+ },
+ "rex": {
+  "gif": "/assets/v2/chibi/rex.webp",
+  "still": "/game-assets/characters/rex/raid/rex_raid_south.png",
+  "facing": "south",
+  "name": "Power Ballad",
+  "kind": "Triggered",
+  "keys": "Rally",
+  "line": "Rally 3 (Dog and Wolf). Your other Dog and Wolf cards this turn get +3.",
+  "lv7": "Encore Chorus. When you play Rex with another Dog or Wolf card, both get +2."
+ },
+ "ajolote": {
+  "gif": "/assets/v2/chibi/ajolote.webp",
+  "still": "/game-assets/characters/ajolote/raid/ajolote_raid_south.png",
+  "facing": "south",
+  "name": "Grows Back",
+  "kind": "Triggered",
+  "keys": "Mend",
+  "line": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
+  "lv7": "Cape of Entrances. When you play Ajolote, remove Burn from your side and give a Showbiz card +3."
+ },
+ "doug": {
+  "gif": "/assets/v2/chibi/doug.webp",
+  "still": "/game-assets/characters/doug/raid/doug_raid_south.png",
+  "facing": "south",
+  "name": "Denied",
+  "kind": "Triggered",
+  "keys": "Guard",
+  "line": "Guard. Your side ignores the other player's Sap and Burn this turn.",
+  "lv7": "Paper Trail. Doug gains Surge 2 on every turn, but only if you have not played another Day Job."
+ },
+ "bjorn": {
+  "gif": "/assets/v2/chibi/bjorn.webp",
+  "still": "/game-assets/characters/bjorn/raid/bjorn_raid_south.png",
+  "facing": "south",
+  "name": "Declared Dead",
+  "kind": "Triggered",
+  "keys": "Surge",
+  "line": "Surge 6 (Health). +6 points when the turn calls Health.",
+  "lv7": "Third Time Lucky. Spend ◆2: Surge 3 more on a Health turn."
+ },
+ "mona": {
+  "gif": "/assets/v2/chibi/mona.webp",
+  "still": "/game-assets/characters/mona/raid/mona_raid_south.png",
+  "facing": "south",
+  "name": "Whatever You See",
+  "kind": "Passive",
+  "keys": "Twist",
+  "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
+  "lv7": "Unfinished Smile. When you play Mona, copy a Twist card's effect from your hand."
+ },
+ "dusty": {
+  "gif": "/assets/v2/chibi/dusty.webp",
+  "still": "/game-assets/characters/dusty/raid/dusty_raid_south.png",
+  "facing": "south",
+  "name": "Eleven Years of Opinions",
+  "kind": "Triggered",
+  "keys": "Burn",
+  "line": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
+  "lv7": "The One Nugget. When you play Dusty, gain 5 gold."
+ },
+ "hootsworth": {
+  "gif": "/assets/v2/chibi/hootsworth.webp",
+  "still": "/game-assets/characters/hootsworth/raid/hootsworth_raid_south.png",
+  "facing": "south",
+  "name": "The Stare",
+  "kind": "Triggered",
+  "keys": "Peek · Lift",
+  "line": "Peek. See 2 cards in the other player's hand. Lift 3: your other cards this turn get +3.",
+  "lv7": "Second Glance. When you play Hootsworth, Peek again after the first card flips."
+ },
+ "sterling": {
+  "gif": "/assets/v2/chibi/sterling.webp",
+  "still": "/game-assets/characters/sterling/raid/sterling_raid_south.png",
+  "facing": "south",
+  "name": "Whose Side",
+  "kind": "Triggered",
+  "keys": "Peek · Surge",
+  "line": "Peek. See 2 cards in the other player's hand. Surge 3 (Speed): +3 points on a Speed turn.",
+  "lv7": "Cufflink Camera. When you play Sterling, Peek one more card."
+ },
+ "dolly": {
+  "gif": "/assets/v2/chibi/dolly.webp",
+  "still": "/game-assets/characters/dolly/raid/dolly_raid_east.png",
+  "facing": "east",
+  "name": "Singing to You",
+  "kind": "Triggered",
+  "keys": "Lift",
+  "line": "Lift 3. Your other cards this turn get +3.",
+  "lv7": "Box of Forty-One Rings. When you play Dolly, give another Aussie or Showbiz card +3."
+ },
+ "gladius": {
+  "gif": "/assets/v2/chibi/gladius.webp",
+  "still": "/game-assets/characters/gladius/raid/gladius_raid_east.png",
+  "facing": "east",
+  "name": "No Shirt Required",
+  "kind": "Triggered",
+  "keys": "Rally",
+  "line": "Rally 4 (Ancient). Your other Ancient cards this turn get +4.",
+  "lv7": "Thumbs Up. Spend ◆2: Rally goes up by 3 and affects Showbiz cards too."
+ },
+ "quack": {
+  "gif": "/assets/v2/chibi/quack.webp",
+  "still": "/game-assets/characters/quack/raid/quack_raid_east.png",
+  "facing": "east",
+  "name": "More Lightning",
+  "kind": "Triggered",
+  "keys": "Tax",
+  "line": "Tax 1. The other player's most expensive card costs 1 more energy next turn.",
+  "lv7": "More Power!. Spend ◆3: Tax 1 more, and the taxed card also scores 3 less."
+ },
+ "selene": {
+  "gif": "/assets/v2/chibi/selene.webp",
+  "still": "/game-assets/characters/selene/raid/selene_raid_east.png",
+  "facing": "east",
+  "name": "Invited Back",
+  "kind": "Triggered",
+  "keys": "Lock",
+  "line": "Lock 2. The other player cannot play 2 of their cards next turn.",
+  "lv7": "Hidden Exit. When you play Selene, you may keep one locked card out of the lock."
+ },
+ "beep": {
+  "gif": "/assets/v2/chibi/beep.webp",
+  "still": "/game-assets/characters/beep/raid/beep_raid_east.png",
+  "facing": "east",
+  "name": "Slightly On Fire",
+  "kind": "Passive",
+  "keys": "Twist",
+  "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
+  "lv7": "Silver Service. Spend ◆2: your next card this turn is Twist."
+ },
+ "tut": {
+  "gif": "/assets/v2/chibi/tut.webp",
+  "still": "/game-assets/characters/tut/raid/tut_raid_east.png",
+  "facing": "east",
+  "name": "Wrong Continent",
+  "kind": "Triggered",
+  "keys": "Burn",
+  "line": "Burn 4. The other player loses 4 points at the start of each of the next 2 turns.",
+  "lv7": "Crook and Flail. Spend ◆3: Burn 2 more for 2 more turns."
+ },
+ "eagleton": {
+  "gif": "/assets/v2/chibi/eagleton.webp",
+  "still": "/game-assets/characters/eagleton/raid/eagleton_raid_east.png",
+  "facing": "east",
+  "name": "Recount",
+  "kind": "Passive",
+  "keys": "Gamble",
+  "line": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+  "lv7": "Concession Speech. When Eagleton's Gamble fails, he returns to your hand."
+ },
+ "zorp": {
+  "gif": "/assets/v2/chibi/zorp.webp",
+  "still": "/game-assets/characters/zorp/raid/zorp_raid_east.png",
+  "facing": "east",
+  "name": "Definitely a Human",
+  "kind": "Passive",
+  "keys": "Twist",
+  "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
+  "lv7": "Universal Translator. Zorp always plays as if the turn is calling his best stat."
+ }
+}

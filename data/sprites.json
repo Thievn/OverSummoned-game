@@ -1,0 +1,1478 @@
+{
+ "kevin": {
+  "card": "/game-assets/characters/kevin/kevin_cutout.png",
+  "chibi": "/assets/v2/chibi/kevin.webp",
+  "chibiStill": "/game-assets/characters/kevin/raid/kevin_raid_south.png",
+  "bg": "/assets/v2/bg/office.webp",
+  "cardBox": {
+   "x": 5,
+   "y": 3,
+   "w": 98,
+   "h": 186,
+   "iw": 107,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 0,
+   "w": 188,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 6,
+   "y": 1,
+   "w": 48,
+   "h": 62,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "marco": {
+  "card": "/game-assets/characters/marco/marco_cutout.png",
+  "chibi": "/assets/v2/chibi/marco.webp",
+  "chibiStill": "/game-assets/characters/marco/raid/marco_raid_south.png",
+  "bg": "/assets/v2/bg/city.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 142,
+   "h": 186,
+   "iw": 142,
+   "ih": 186
+  },
+  "chibiBox": {
+   "x": 92,
+   "y": 16,
+   "w": 120,
+   "h": 220,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 9,
+   "y": 2,
+   "w": 48,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "maya": {
+  "card": "/game-assets/characters/maya/maya_cutout.png",
+  "chibi": "/assets/v2/chibi/maya.webp",
+  "chibiStill": "/game-assets/characters/maya/raid/maya_raid_south.png",
+  "bg": "/assets/v2/bg/city.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 122,
+   "h": 186,
+   "iw": 122,
+   "ih": 186
+  },
+  "chibiBox": {
+   "x": 48,
+   "y": 20,
+   "w": 148,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 10,
+   "y": 5,
+   "w": 41,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "brokk": {
+  "card": "/game-assets/characters/brokk/brokk_cutout.png",
+  "chibi": "/assets/v2/chibi/brokk.webp",
+  "chibiStill": "/game-assets/characters/brokk/raid/brokk_raid_south.png",
+  "bg": "/assets/v2/bg/iceage.webp",
+  "cardBox": {
+   "x": 4,
+   "y": 3,
+   "w": 142,
+   "h": 186,
+   "iw": 150,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 28,
+   "y": 0,
+   "w": 228,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 3,
+   "y": 1,
+   "w": 60,
+   "h": 62,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "gaius": {
+  "card": "/game-assets/characters/gaius/gaius_cutout.png",
+  "chibi": "/assets/v2/chibi/gaius.webp",
+  "chibiStill": "/game-assets/characters/gaius/raid/gaius_raid_south.png",
+  "bg": "/assets/v2/bg/rome.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 126,
+   "h": 186,
+   "iw": 126,
+   "ih": 186
+  },
+  "chibiBox": {
+   "x": 60,
+   "y": 12,
+   "w": 172,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 5,
+   "y": 3,
+   "w": 52,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "edith": {
+  "card": "/game-assets/characters/edith/edith_cutout.png",
+  "chibi": "/assets/v2/chibi/edith.webp",
+  "chibiStill": "/game-assets/characters/edith/raid/edith_raid_south.png",
+  "bg": "/assets/v2/bg/london.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 126,
+   "h": 185,
+   "iw": 126,
+   "ih": 185
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 8,
+   "w": 212,
+   "h": 220,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 2,
+   "y": 3,
+   "w": 58,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "albrecht": {
+  "card": "/game-assets/characters/albrecht/albrecht_cutout.png",
+  "chibi": "/assets/v2/chibi/albrecht.webp",
+  "chibiStill": "/game-assets/characters/albrecht/raid/albrecht_raid_south.png",
+  "bg": "/assets/v2/bg/medieval.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 114,
+   "h": 186,
+   "iw": 114,
+   "ih": 186
+  },
+  "chibiBox": {
+   "x": 12,
+   "y": 4,
+   "w": 236,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 0,
+   "y": 1,
+   "w": 63,
+   "h": 63,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "vincenzo": {
+  "card": "/game-assets/characters/vincenzo/vincenzo_cutout.png",
+  "chibi": "/assets/v2/chibi/vincenzo.webp",
+  "chibiStill": "/game-assets/characters/vincenzo/raid/vincenzo_raid_south.png",
+  "bg": "/assets/v2/bg/chicago.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 83,
+   "h": 186,
+   "iw": 83,
+   "ih": 186
+  },
+  "chibiBox": {
+   "x": 68,
+   "y": 4,
+   "w": 164,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 14,
+   "y": 2,
+   "w": 43,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "slapton": {
+  "card": "/game-assets/characters/slapton/slapton_cutout.png",
+  "chibi": "/assets/v2/chibi/slapton.webp",
+  "chibiStill": "/game-assets/characters/slapton/raid/slapton_raid_south.png",
+  "bg": "/assets/v2/bg/hollywood.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 146,
+   "h": 186,
+   "iw": 146,
+   "ih": 186
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 0,
+   "w": 184,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 4,
+   "y": 1,
+   "w": 54,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "napoleon": {
+  "card": "/game-assets/characters/napoleon/napoleon_cutout.png",
+  "chibi": "/assets/v2/chibi/napoleon.webp",
+  "chibiStill": "/game-assets/characters/napoleon/raid/napoleon_raid_south.png",
+  "bg": "/assets/v2/bg/france.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 104,
+   "h": 188,
+   "iw": 104,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 56,
+   "y": 8,
+   "w": 140,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 2,
+   "w": 36,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "cleocatra": {
+  "card": "/game-assets/characters/cleocatra/cleocatra_cutout.png",
+  "chibi": "/assets/v2/chibi/cleocatra.webp",
+  "chibiStill": "/game-assets/characters/cleocatra/raid/cleocatra_raid_east.png",
+  "bg": "/assets/v2/bg/egypt.webp",
+  "cardBox": {
+   "x": 3,
+   "y": 2,
+   "w": 92,
+   "h": 188,
+   "iw": 98,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 8,
+   "w": 140,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 10,
+   "y": 2,
+   "w": 37,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "blackbear": {
+  "card": "/game-assets/characters/blackbear/blackbear_cutout.png",
+  "chibi": "/assets/v2/chibi/blackbear.webp",
+  "chibiStill": "/game-assets/characters/blackbear/raid/blackbear_raid_south.png",
+  "bg": "/assets/v2/bg/caribbean.webp",
+  "cardBox": {
+   "x": 2,
+   "y": 2,
+   "w": 136,
+   "h": 188,
+   "iw": 140,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 48,
+   "y": 0,
+   "w": 184,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 8,
+   "y": 1,
+   "w": 52,
+   "h": 62,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "astrid": {
+  "card": "/game-assets/characters/astrid/astrid_cutout.png",
+  "chibi": "/assets/v2/chibi/astrid.webp",
+  "chibiStill": "/game-assets/characters/astrid/raid/astrid_raid_south.png",
+  "bg": "/assets/v2/bg/norway.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 128,
+   "h": 188,
+   "iw": 128,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 8,
+   "y": 12,
+   "w": 228,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 1,
+   "y": 2,
+   "w": 62,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "kenji": {
+  "card": "/game-assets/characters/kenji/kenji_cutout.png",
+  "chibi": "/assets/v2/chibi/kenji.webp",
+  "chibiStill": "/game-assets/characters/kenji/raid/kenji_raid_south.png",
+  "bg": "/assets/v2/bg/japan.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 108,
+   "h": 188,
+   "iw": 108,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 12,
+   "w": 180,
+   "h": 208,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 5,
+   "y": 4,
+   "w": 52,
+   "h": 56,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "emu": {
+  "card": "/game-assets/characters/emu/emu_cutout.png",
+  "chibi": "/assets/v2/chibi/emu.webp",
+  "chibiStill": "/game-assets/characters/emu/raid/emu_raid_south.png",
+  "bg": "/assets/v2/bg/outback.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 92,
+   "h": 188,
+   "iw": 92,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 64,
+   "y": 12,
+   "w": 108,
+   "h": 240,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 15,
+   "y": 4,
+   "w": 31,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "troffea": {
+  "card": "/game-assets/characters/troffea/troffea_cutout.png",
+  "chibi": "/assets/v2/chibi/troffea.webp",
+  "chibiStill": "/game-assets/characters/troffea/raid/troffea_raid_south.png",
+  "bg": "/assets/v2/bg/medieval.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 120,
+   "h": 188,
+   "iw": 120,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 52,
+   "y": 0,
+   "w": 176,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 11,
+   "y": 1,
+   "w": 47,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "joost": {
+  "card": "/game-assets/characters/joost/joost_cutout.png",
+  "chibi": "/assets/v2/chibi/joost.webp",
+  "chibiStill": "/game-assets/characters/joost/raid/joost_raid_south.png",
+  "bg": "/assets/v2/bg/amsterdam.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 124,
+   "h": 188,
+   "iw": 124,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 56,
+   "y": 0,
+   "w": 148,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 10,
+   "y": 2,
+   "w": 41,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "chad": {
+  "card": "/game-assets/characters/chad/chad_cutout.png",
+  "chibi": "/assets/v2/chibi/chad.webp",
+  "chibiStill": "/game-assets/characters/chad/raid/chad_raid_south.png",
+  "bg": "/assets/v2/bg/office.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 128,
+   "h": 188,
+   "iw": 128,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 0,
+   "w": 192,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 8,
+   "y": 2,
+   "w": 48,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "bella": {
+  "card": "/game-assets/characters/bella/bella_cutout.png",
+  "chibi": "/assets/v2/chibi/bella.webp",
+  "chibiStill": "/game-assets/characters/bella/raid/bella_raid_south.png",
+  "bg": "/assets/v2/bg/beach.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 80,
+   "h": 189,
+   "iw": 80,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 44,
+   "y": 20,
+   "w": 144,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 3,
+   "w": 37,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "florida": {
+  "card": "/game-assets/characters/florida/florida_cutout.png",
+  "chibi": "/assets/v2/chibi/florida.webp",
+  "chibiStill": "/game-assets/characters/florida/raid/florida_raid_south.png",
+  "bg": "/assets/v2/bg/beach.webp",
+  "cardBox": {
+   "x": 4,
+   "y": 2,
+   "w": 116,
+   "h": 188,
+   "iw": 123,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 28,
+   "y": 4,
+   "w": 208,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 6,
+   "y": 2,
+   "w": 52,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "lola": {
+  "card": "/game-assets/characters/lola/lola_cutout.png",
+  "chibi": "/assets/v2/chibi/lola.webp",
+  "chibiStill": "/game-assets/characters/lola/raid/lola_raid_south.png",
+  "bg": "/assets/v2/bg/paris.webp",
+  "cardBox": {
+   "x": 2,
+   "y": 2,
+   "w": 145,
+   "h": 188,
+   "iw": 150,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 40,
+   "y": 8,
+   "w": 188,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 7,
+   "y": 2,
+   "w": 50,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "morwenna": {
+  "card": "/game-assets/characters/morwenna/morwenna_cutout.png",
+  "chibi": "/assets/v2/chibi/morwenna.webp",
+  "chibiStill": "/game-assets/characters/morwenna/raid/morwenna_raid_south.png",
+  "bg": "/assets/v2/bg/forest.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 144,
+   "h": 189,
+   "iw": 144,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 8,
+   "y": 0,
+   "w": 240,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 1,
+   "y": 3,
+   "w": 62,
+   "h": 56,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "sable": {
+  "card": "",
+  "chibi": "",
+  "chibiStill": "",
+  "bg": "/assets/v2/bg/venice.webp"
+ },
+ "jacko": {
+  "card": "/game-assets/characters/jacko/jacko_cutout.png",
+  "chibi": "/assets/v2/chibi/jacko.webp",
+  "chibiStill": "/game-assets/characters/jacko/raid/jacko_raid_south.png",
+  "bg": "/assets/v2/bg/beach.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 112,
+   "h": 188,
+   "iw": 112,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 72,
+   "y": 20,
+   "w": 132,
+   "h": 204,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 2,
+   "w": 42,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "raspawtin": {
+  "card": "/game-assets/characters/raspawtin/raspawtin_cutout.png",
+  "chibi": "/assets/v2/chibi/raspawtin.webp",
+  "chibiStill": "/game-assets/characters/raspawtin/raid/raspawtin_raid_south.png",
+  "bg": "/assets/v2/bg/russia.webp",
+  "cardBox": {
+   "x": 3,
+   "y": 2,
+   "w": 108,
+   "h": 188,
+   "iw": 114,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 4,
+   "w": 188,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 8,
+   "y": 3,
+   "w": 48,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "madjack": {
+  "card": "/game-assets/characters/madjack/madjack_cutout.png",
+  "chibi": "/assets/v2/chibi/madjack.webp",
+  "chibiStill": "/game-assets/characters/madjack/raid/madjack_raid_south.png",
+  "bg": "/assets/v2/bg/normandy.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 156,
+   "h": 188,
+   "iw": 156,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 60,
+   "y": 12,
+   "w": 140,
+   "h": 212,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 12,
+   "y": 1,
+   "w": 42,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "vesper": {
+  "card": "/game-assets/characters/vesper/vesper_cutout.png",
+  "chibi": "/assets/v2/chibi/vesper.webp",
+  "chibiStill": "/game-assets/characters/vesper/raid/vesper_raid_south.png",
+  "bg": "/assets/v2/bg/gothclub.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 84,
+   "h": 188,
+   "iw": 84,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 28,
+   "y": 16,
+   "w": 200,
+   "h": 212,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 4,
+   "y": 5,
+   "w": 56,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "roxy": {
+  "card": "/game-assets/characters/roxy/roxy_cutout.png",
+  "chibi": "/assets/v2/chibi/roxy.webp",
+  "chibiStill": "/game-assets/characters/roxy/raid/roxy_raid_south.png",
+  "bg": "/assets/v2/bg/punkclub.webp",
+  "cardBox": {
+   "x": 2,
+   "y": 2,
+   "w": 108,
+   "h": 188,
+   "iw": 113,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 20,
+   "y": 4,
+   "w": 216,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 3,
+   "y": 1,
+   "w": 57,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "jazzmin": {
+  "card": "/game-assets/characters/jazzmin/jazzmin_cutout.png",
+  "chibi": "/assets/v2/chibi/jazzmin.webp",
+  "chibiStill": "/game-assets/characters/jazzmin/raid/jazzmin_raid_south.png",
+  "bg": "/assets/v2/bg/gym.webp",
+  "cardBox": {
+   "x": 2,
+   "y": 1,
+   "w": 104,
+   "h": 189,
+   "iw": 108,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 56,
+   "y": 8,
+   "w": 144,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 2,
+   "w": 37,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "stella": {
+  "card": "/game-assets/characters/stella/stella_cutout.png",
+  "chibi": "/assets/v2/chibi/stella.webp",
+  "chibiStill": "/game-assets/characters/stella/raid/stella_raid_south.png",
+  "bg": "/assets/v2/bg/rocketship.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 97,
+   "h": 188,
+   "iw": 97,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 32,
+   "y": 8,
+   "w": 196,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 7,
+   "y": 2,
+   "w": 51,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "pam": {
+  "card": "/game-assets/characters/pam/pam_cutout.png",
+  "chibi": "/assets/v2/chibi/pam.webp",
+  "chibiStill": "/game-assets/characters/pam/raid/pam_raid_south.png",
+  "bg": "/assets/v2/bg/arcade.webp",
+  "cardBox": {
+   "x": 4,
+   "y": 1,
+   "w": 105,
+   "h": 189,
+   "iw": 111,
+   "ih": 192
+  },
+  "chibiBox": {
+   "x": 56,
+   "y": 8,
+   "w": 180,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 11,
+   "y": 3,
+   "w": 47,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "gorm": {
+  "card": "/game-assets/characters/gorm/gorm_cutout.png",
+  "chibi": "/assets/v2/chibi/gorm.webp",
+  "chibiStill": "/game-assets/characters/gorm/raid/gorm_raid_south.png",
+  "bg": "/assets/v2/bg/castle.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 124,
+   "h": 188,
+   "iw": 124,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 20,
+   "y": 4,
+   "w": 204,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 2,
+   "y": 2,
+   "w": 60,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "flap": {
+  "card": "/game-assets/characters/flap/flap_cutout.png",
+  "chibi": "/assets/v2/chibi/flap.webp",
+  "chibiStill": "/game-assets/characters/flap/raid/flap_raid_south.png",
+  "bg": "/assets/v2/bg/skyline.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 124,
+   "h": 188,
+   "iw": 124,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 44,
+   "y": 0,
+   "w": 168,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 9,
+   "y": 3,
+   "w": 45,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "max": {
+  "card": "/game-assets/characters/max/max_cutout.png",
+  "chibi": "/assets/v2/chibi/max.webp",
+  "chibiStill": "/game-assets/characters/max/raid/max_raid_south.png",
+  "bg": "/assets/v2/bg/jungle.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 136,
+   "h": 188,
+   "iw": 136,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 16,
+   "y": 0,
+   "w": 236,
+   "h": 252,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 3,
+   "y": 2,
+   "w": 59,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "rex": {
+  "card": "/game-assets/characters/rex/rex_cutout.png",
+  "chibi": "/assets/v2/chibi/rex.webp",
+  "chibiStill": "/game-assets/characters/rex/raid/rex_raid_south.png",
+  "bg": "/assets/v2/bg/stage.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 116,
+   "h": 187,
+   "iw": 116,
+   "ih": 187
+  },
+  "chibiBox": {
+   "x": 16,
+   "y": 8,
+   "w": 232,
+   "h": 240,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 3,
+   "y": 2,
+   "w": 58,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "ajolote": {
+  "card": "/game-assets/characters/ajolote/ajolote_cutout.png",
+  "chibi": "/assets/v2/chibi/ajolote.webp",
+  "chibiStill": "/game-assets/characters/ajolote/raid/ajolote_raid_south.png",
+  "bg": "/assets/v2/bg/ring.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 132,
+   "h": 188,
+   "iw": 132,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 48,
+   "y": 4,
+   "w": 172,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 5,
+   "y": 2,
+   "w": 55,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "doug": {
+  "card": "/game-assets/characters/doug/doug_cutout.png",
+  "chibi": "/assets/v2/chibi/doug.webp",
+  "chibiStill": "/game-assets/characters/doug/raid/doug_raid_south.png",
+  "bg": "/assets/v2/bg/office.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 132,
+   "h": 188,
+   "iw": 132,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 52,
+   "y": 8,
+   "w": 156,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 10,
+   "y": 3,
+   "w": 40,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "bjorn": {
+  "card": "/game-assets/characters/bjorn/bjorn_cutout.png",
+  "chibi": "/assets/v2/chibi/bjorn.webp",
+  "chibiStill": "/game-assets/characters/bjorn/raid/bjorn_raid_south.png",
+  "bg": "/assets/v2/bg/norway.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 148,
+   "h": 188,
+   "iw": 148,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 8,
+   "y": 0,
+   "w": 244,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 2,
+   "y": 2,
+   "w": 61,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "mona": {
+  "card": "/game-assets/characters/mona/mona_cutout.png",
+  "chibi": "/assets/v2/chibi/mona.webp",
+  "chibiStill": "/game-assets/characters/mona/raid/mona_raid_south.png",
+  "bg": "/assets/v2/bg/venice.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 114,
+   "h": 189,
+   "iw": 114,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 32,
+   "y": 0,
+   "w": 196,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 7,
+   "y": 3,
+   "w": 50,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "dusty": {
+  "card": "/game-assets/characters/dusty/dusty_cutout.png",
+  "chibi": "/assets/v2/chibi/dusty.webp",
+  "chibiStill": "/game-assets/characters/dusty/raid/dusty_raid_south.png",
+  "bg": "/assets/v2/bg/outback.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 138,
+   "h": 189,
+   "iw": 138,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 52,
+   "y": 0,
+   "w": 176,
+   "h": 224,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 2,
+   "y": 2,
+   "w": 57,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "hootsworth": {
+  "card": "/game-assets/characters/hootsworth/hootsworth_cutout.png",
+  "chibi": "/assets/v2/chibi/hootsworth.webp",
+  "chibiStill": "/game-assets/characters/hootsworth/raid/hootsworth_raid_south.png",
+  "bg": "/assets/v2/bg/london.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 128,
+   "h": 189,
+   "iw": 128,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 32,
+   "y": 0,
+   "w": 188,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 7,
+   "y": 1,
+   "w": 49,
+   "h": 62,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "sterling": {
+  "card": "/game-assets/characters/sterling/sterling_cutout.png",
+  "chibi": "/assets/v2/chibi/sterling.webp",
+  "chibiStill": "/game-assets/characters/sterling/raid/sterling_raid_south.png",
+  "bg": "/assets/v2/bg/chicago.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 112,
+   "h": 188,
+   "iw": 112,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 44,
+   "y": 12,
+   "w": 196,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 5,
+   "y": 3,
+   "w": 53,
+   "h": 58,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "dolly": {
+  "card": "/game-assets/characters/dolly/dolly_cutout.png",
+  "chibi": "/assets/v2/chibi/dolly.webp",
+  "chibiStill": "/game-assets/characters/dolly/raid/dolly_raid_east.png",
+  "bg": "/assets/v2/bg/beach.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 76,
+   "h": 189,
+   "iw": 76,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 52,
+   "y": 12,
+   "w": 132,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 4,
+   "w": 34,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "gladius": {
+  "card": "/game-assets/characters/gladius/gladius_cutout.png",
+  "chibi": "/assets/v2/chibi/gladius.webp",
+  "chibiStill": "/game-assets/characters/gladius/raid/gladius_raid_east.png",
+  "bg": "/assets/v2/bg/rome.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 133,
+   "h": 189,
+   "iw": 133,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 64,
+   "y": 8,
+   "w": 144,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 16,
+   "y": 3,
+   "w": 38,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "quack": {
+  "card": "/game-assets/characters/quack/quack_cutout.png",
+  "chibi": "/assets/v2/chibi/quack.webp",
+  "chibiStill": "/game-assets/characters/quack/raid/quack_raid_east.png",
+  "bg": "/assets/v2/bg/castle.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 116,
+   "h": 188,
+   "iw": 116,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 56,
+   "y": 12,
+   "w": 136,
+   "h": 220,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 14,
+   "y": 3,
+   "w": 34,
+   "h": 59,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "selene": {
+  "card": "/game-assets/characters/selene/selene_cutout.png",
+  "chibi": "/assets/v2/chibi/selene.webp",
+  "chibiStill": "/game-assets/characters/selene/raid/selene_raid_east.png",
+  "bg": "/assets/v2/bg/venice.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 88,
+   "h": 189,
+   "iw": 88,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 80,
+   "y": 16,
+   "w": 96,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 17,
+   "y": 0,
+   "w": 30,
+   "h": 63,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "beep": {
+  "card": "/game-assets/characters/beep/beep_cutout.png",
+  "chibi": "/assets/v2/chibi/beep.webp",
+  "chibiStill": "/game-assets/characters/beep/raid/beep_raid_east.png",
+  "bg": "/assets/v2/bg/beyond.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 116,
+   "h": 189,
+   "iw": 116,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 52,
+   "y": 12,
+   "w": 148,
+   "h": 228,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 5,
+   "w": 36,
+   "h": 56,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "tut": {
+  "card": "/game-assets/characters/tut/tut_cutout.png",
+  "chibi": "/assets/v2/chibi/tut.webp",
+  "chibiStill": "/game-assets/characters/tut/raid/tut_raid_east.png",
+  "bg": "/assets/v2/bg/egypt.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 112,
+   "h": 189,
+   "iw": 112,
+   "ih": 189
+  },
+  "chibiBox": {
+   "x": 56,
+   "y": 4,
+   "w": 124,
+   "h": 236,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 14,
+   "y": 1,
+   "w": 34,
+   "h": 61,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "eagleton": {
+  "card": "/game-assets/characters/eagleton/eagleton_cutout.png",
+  "chibi": "/assets/v2/chibi/eagleton.webp",
+  "chibiStill": "/game-assets/characters/eagleton/raid/eagleton_raid_east.png",
+  "bg": "/assets/v2/bg/stage.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 124,
+   "h": 188,
+   "iw": 124,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 52,
+   "y": 8,
+   "w": 128,
+   "h": 232,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 13,
+   "y": 2,
+   "w": 41,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ },
+ "zorp": {
+  "card": "/game-assets/characters/zorp/zorp_cutout.png",
+  "chibi": "/assets/v2/chibi/zorp.webp",
+  "chibiStill": "/game-assets/characters/zorp/raid/zorp_raid_east.png",
+  "bg": "/assets/v2/bg/beyond.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 129,
+   "h": 188,
+   "iw": 129,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 68,
+   "y": 8,
+   "w": 108,
+   "h": 216,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 14,
+   "y": 2,
+   "w": 33,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
+ }
+}

@@ -182,9 +182,7 @@
         if (b.flash > 0) white(imgs[def.src], def, f, b.x + b.ox + tx - cam, b.y + b.oy, { alpha: Math.min(0.85, b.flash / 150) });
         else if (b.angry) white(imgs[def.src], def, f, b.x + b.ox + tx - cam, b.y + b.oy, { color: '#35e0cf', alpha: 0.10 + 0.08 * Math.sin(S.t / 180) }); }
       // the quay
-      const gy = GROUND_Y - gr.top; const gi = imgs[gr.src], gb = gy + gi.height; for (let x = -(cam % gr.w) - gr.w; x < W + gr.w; x += gr.w) { g.drawImage(gi, x, gy);
-        // the stones carry on to the bottom of the stage, so nothing in the river shows under the quay
-        if (gb < H) g.drawImage(gi, 0, gi.height - 1, gi.width, 1, x, gb, gi.width, H - gb); }
+      const gy = GROUND_Y - gr.top; for (let x = -(cam % gr.w) - gr.w; x < W + gr.w; x += gr.w) g.drawImage(imgs[gr.src], x, gy);
       // things standing on the quay
       S.props.forEach(p => { const d = M.stage.props[p.n], x = Math.round(p.x - cam - d.w / 2); if (x > W || x + d.w < 0) return; g.drawImage(imgs[d.src], x, GROUND_Y + 3 - d.h); });
       // heroes, back of the line first

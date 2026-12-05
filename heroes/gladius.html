@@ -30,8 +30,8 @@
 <!-- analytics:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07060f">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<meta name="theme-color" content="#080c1a">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +50,12 @@
 <article class="hero-pg" style="--c:#4a8dff">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>Gladius Maximus</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="/assets/v2/heroes/gladius.webp" alt="Gladius Maximus, Lion, People&#x27;s Champion" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:#4a8dff">rare</span>
+  <div class="hstage">
+    <img class="hpaint" src="/assets/v2/heroes/gladius.webp" alt="Gladius Maximus, Lion, People&#x27;s Champion" width="640" height="640">
+    <figure class="hchibi"><img class="anim" src="/assets/v2/chibi/gladius.webp" alt="Pixel form of Gladius Maximus" width="84" height="84"><img class="still" src="/game-assets/characters/gladius/raid/gladius_raid_east.png" alt="" width="84" height="84"><figcaption>Pixel form</figcaption></figure>
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:#4a8dff;color:#141c33">rare</span>
       <h1>Gladius Maximus</h1>
       <p class="htitle">People&#x27;s Champion</p>
       <ul class="facts">
@@ -66,7 +68,6 @@
       <blockquote class="say">A big strong lion! Look at his fluffy mane!</blockquote><blockquote class="say">Gladius Maximus. Undefeated. Mostly by posing.</blockquote>
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with Gladius Maximus</h2>
     <p class="factbox">A lion&#x27;s roar can be heard from five miles away.</p></section>
@@ -74,8 +75,8 @@
   <section class="hsec"><h2>The history behind Gladius Maximus</h2><p>The Colosseum opened in 80 AD under the emperor Titus, with a hundred days of games. It could seat around fifty thousand people and had a canvas awning, worked by sailors, to keep the sun off them.</p><p>Gladiators were the celebrities of their day. Graffiti scratched on a wall in Pompeii calls a fighter named Celadus &#x27;the sigh of the girls&#x27;, and another, Crescens, &#x27;lord of the maidens&#x27;. Most gladiators were slaves, and the famous ones were worth far too much to waste, so many fights ended with both men walking out.</p></section>
 
   <section class="hsec"><h2>The numbers</h2>
-    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:45%;background:#4a8dff"></i></div><b>29</b></li><li><span>Defence</span><div class="bar"><i style="width:25%;background:#4a8dff"></i></div><b>16</b></li><li><span>Health</span><div class="bar"><i style="width:22%;background:#4a8dff"></i></div><b>14</b></li><li><span>Speed</span><div class="bar"><i style="width:23%;background:#4a8dff"></i></div><b>15</b></li><li><span>Luck</span><div class="bar"><i style="width:9%;background:#4a8dff"></i></div><b>6</b></li></ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:45%;background:#4a8dff"></i></div><b>29</b></li><li><span>Defence</span><div class="bar"><i style="width:25%;background:#4a8dff"></i></div><b>16</b></li><li><span>Health</span><div class="bar"><i style="width:22%;background:#4a8dff"></i></div><b>14</b></li><li><span>Speed</span><div class="bar"><i style="width:23%;background:#4a8dff"></i></div><b>15</b></li><li><span>Luck</span><div class="bar"><i style="width:9%;background:#4a8dff"></i></div><b>6</b></li><li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:#4a8dff"></i></div><b data-crit-luck="6" title="Crit hits for 2x">—</b></li></ul>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things Gladius Maximus lost on the way</h2>
@@ -105,6 +106,7 @@
   </section>
 </div>
 </article>
+<script src="/js/crit.js?v=1205a"></script>
 </main>
 <footer><div class="wrap">
   <span>OverSummoned. Made by one human and one very patient otter.</span>
