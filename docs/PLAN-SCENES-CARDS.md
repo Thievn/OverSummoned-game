@@ -168,6 +168,12 @@ Each of the nine places is drawn fresh as one whole scene that makes sense.
 - **Size line-ups:** a few heroes standing next to Smudge, to agree the scale.
 - Her stat card samples, if there's a newer set than `all_cards.png`.
 
+**Status (5 Dec):** Poppy is making a large set of reference art now, and Dean will send it all
+when she's done. Where it should go: `art/ref/poppy-2026-12/`, sorted into `poses/`,
+`expressions/`, `scale/` and `cards/`, with a short `README.md` saying what each file is for.
+Steps 1 and 2 in section 8 wait for these references. Step 4 (the roster sheet) doesn't need
+them and can start any time.
+
 ## 8. Order of work and cost
 
 Pixel Lab: 3,040 generations left this month, refilling 2 Jan. The full roster is bigger than
