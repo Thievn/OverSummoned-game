@@ -97,4 +97,26 @@ L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
      write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
      write_layer('fjord', 'fire', fj, 56, 162, fire, fire_allow, 12)]
 save_meta('fjord', L, {'size': [456, 256]})
+
+# ---------- archive (quiet) ----------
+ar = load(f'{G}/archive_a.png')
+circ = frames('acircle')  # pulse with rising teal light; crop origin 142,150
+circ_allow = boxes_mask(circ[0].shape, [(0, 0, 150, 106)])  # not the desk or the book pile on the right
+L = [write_layer('archive', 'circle', ar, 142, 150, circ, circ_allow, 6)]
+save_meta('archive', L, {'size': [456, 256]})
+
+# ---------- dock (busy across the bay) ----------
+dk = load(f'{G}/dock_a.png')
+def teal(b):  # sea pixels only, so the jetty, posts and rocks never move
+    r, g, bl = b[..., 0].astype(int), b[..., 1].astype(int), b[..., 2].astype(int)
+    return (bl > r + 15) & (g > r)
+sea = frames('dwater'); quay = frames('dquay'); tree = frames('dtree')
+sb_ = dk[110:110+sea[0].shape[0], 232:232+sea[0].shape[1]]
+qb = dk[40:40+quay[0].shape[0], 220:220+quay[0].shape[1]]
+qy = np.mgrid[0:qb.shape[0], 0:qb.shape[1]][0]
+tb = dk[20:20+tree[0].shape[0], 10:10+tree[0].shape[1]]
+L = [write_layer('dock', 'quay', dk, 220, 40, quay, (qy < 70) | teal(qb), 8),
+     write_layer('dock', 'sea', dk, 232, 110, sea, teal(sb_), 10),
+     write_layer('dock', 'tree', dk, 10, 20, tree, np.mgrid[0:tb.shape[0], 0:tb.shape[1]][0] < 100, 4)]
+save_meta('dock', L, {'size': [456, 256]})
 print('ok')

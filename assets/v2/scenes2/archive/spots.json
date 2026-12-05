@@ -1,0 +1,19 @@
+{
+ "scene": "archive",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 296, "y": 222, "face": "east", "activity": "stamp_ledger", "fx": {"stamp": "stamp puff (to make)", "at": [350, 168]}},
+ "helpers": [
+  {"id": "armchair", "x": 42,  "y": 190, "face": "east",  "activity": "sit_read",    "options": ["sit", "eat_drink"]},
+  {"id": "sweep",    "x": 168, "y": 166, "face": "south", "activity": "sweep",       "options": ["carry", "stretch"]},
+  {"id": "shelves",  "x": 250, "y": 154, "face": "north", "activity": "carry_books", "options": ["carry", "point"]},
+  {"id": "circle",   "x": 152, "y": 214, "face": "east",  "activity": "study_circle","options": ["point", "kneel_work"]}
+ ],
+ "walk": {
+  "points": {"door": [140, 95], "stair_foot": [128, 162], "middle": [205, 172], "shelves": [250, 154], "armchair": [72, 196], "circle_edge": [152, 214], "desk": [296, 222]},
+  "links": [["door", "stair_foot"], ["stair_foot", "middle"], ["middle", "shelves"], ["stair_foot", "armchair"], ["middle", "circle_edge"], ["circle_edge", "desk"], ["shelves", "desk"]],
+  "enter_from": "door"
+ },
+ "crowd": "none (quiet place)"
+}
