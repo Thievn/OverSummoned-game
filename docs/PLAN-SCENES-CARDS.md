@@ -3,6 +3,11 @@
 **Status: waiting for Dean's OK.** Nothing here is built yet. This replaces the earlier
 version of this file from the same day.
 
+**Start here (Dean, 5 Dec):** Dean OK'd starting on the **scenes** while Poppy makes the hero
+references. Do the scene briefs and art from section 6 now, beginning with the speakeasy and the
+fjord, and show Dean before doing the rest. Hero work (steps 1 and 2 of section 8) waits for
+Poppy's sheets.
+
 **For a new session:** read `docs/PLAN.md` first, then this file. Work on branch
 `ccr-d1176aa0-3f4s5d` (see section 9). Start with section 8, step 1, and show Dean before
 going further.
