@@ -136,3 +136,65 @@ boat into version A left seams and pale boxes (three tries, 23 generations, all 
 whole scene was redone: a big longship afloat, tied to a jetty, clear of the cliff, with a 24-frame
 rocking loop. Version C cost 20 generations (15 scene, 5 clips). Older tries are kept in
 `art/scenes2/fjord/` for reference only. Running total for both scenes: about 93 generations.
+
+**Fixes (5 Dec, Dean's notes).** Boat: the stern didn't move, there were pink specks and the loop was
+too fast. New 40-frame clip (2 generations) at 10 fps, so one slow 4-second rock, with the whole boat
+allowed to move except the jetty. The clip came back with every colour shifted pink, so each frame was
+colour-corrected and snapped to the scene's own palette (`fr/frock4`); the hull's grain now shimmers a
+little. Speakeasy: the leftover chair shadow by the safe was painted out with one inpaint (5
+generations); that floor is Smudge's lock-picking spot. Running total: about 100 generations.
+Then (Dean): the "flames" by the safe were the safe-crack sparkle firing every loop with nobody
+there; it now only plays during Smudge's lock-picking (`SHOW_GLINT=1` to preview it). The fox lady's
+head morphed human when she drank, so her head is held still; her glass stops at her shoulder.
+Fox lady redone (Dean said yes): her own 16-frame sip loop (1 generation), layer `fox_lady`; she
+lifts the glass to her snout and stays a fox. Running total: about 101 generations.
+
+---
+
+## Next scenes, two at a time (Dean, 5 Dec)
+
+Order: Archive and Dock, then Black Forest and Outback, then Bondi and Vault, then Closet. Scale for
+all of them: adults about 58 px, Smudge about 40 px, doors about 72 px (the speakeasy is the size
+guide and goes in as a reference image).
+
+## Archive (quiet)
+
+**What it is.** Smudge's archive under Aldermere: a round stone cellar lined with tall bookshelves,
+candles and lanterns, scroll racks and potion niches. In the middle of the floor is the glowing
+summoning circle where the botched summoning happened. Keeps the look of the old archive.
+
+**How you get in.** A stone stair on the left curves up to a wooden door with daylight round its
+edges: the way up to town.
+
+**Where Smudge works.** At a big standing desk front-right with an open ledger, stamping it.
+
+**Helpers.** Carry a stack of books by the shelves; sweep near the stair foot; sit and read in an
+armchair by a reading lamp; (optional) dust a high shelf from a rolling ladder.
+
+**What moves.** The circle's slow glow and drifting runes; candle and lantern flames; dust in the
+light from the door; a page turning now and then. Effects: a stamp puff when Smudge stamps.
+
+## Dock (busy)
+
+**What it is.** The liked dock, redrawn whole at the new scale: an old Greek harbour at sunset.
+A wooden jetty on stone piers runs out from a rocky, grassy shore with an olive tree, clay amphoras
+and coiled rope. Across the bay: a white hillside town with a temple, and little sailing boats.
+
+**How you get in.** A stone path comes down through the grass from the left to the jetty.
+
+**Where Smudge works.** Sitting on the end of the jetty, fishing.
+
+**Helpers.** Coil rope by the amphoras; carry a crate along the jetty; sit on the jetty edge with
+feet over the water; (optional) mend a net on the shore.
+
+**The crowd (harbour side only).** Chronoshade locals in ancient Greek dress on a busy quay across
+part of the water: a fisherman unloading a boat, a merchant with a donkey, someone rowing a small
+boat. They never come onto Smudge's jetty.
+
+**What moves.** Water and waves on the piers; boats bobbing; gulls; sails; the crowd loops; olive
+leaves in the wind. Effects: a splash and sparkle when a fish is caught.
+
+**Built (5 Dec, raw material): Archive and Dock.** Archive: one base (15 generations) and the circle
+pulse clip (1); light flicker for lanterns, candles and the circle in code. Dock: one base (15) and
+three clips (sea 2, far quay and boats 1, olive tree 1). Spots and walk paths in each `spots.json`.
+Pair cost 35 generations; running total about 136.

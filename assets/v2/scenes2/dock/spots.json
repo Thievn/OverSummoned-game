@@ -1,0 +1,19 @@
+{
+ "scene": "dock",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 395, "y": 162, "face": "east", "activity": "fish", "fx": {"catch": "splash (to make)", "at": [430, 175]}},
+ "helpers": [
+  {"id": "rope",       "x": 100, "y": 168, "face": "south", "activity": "coil_rope",  "options": ["kneel_work", "sit"]},
+  {"id": "crates",     "x": 215, "y": 170, "face": "east",  "activity": "carry_crate","options": ["carry", "stretch"]},
+  {"id": "jetty_edge", "x": 300, "y": 186, "face": "south", "activity": "sit_feet_over_water", "options": ["sit", "eat_drink", "wave"]},
+  {"id": "shore",      "x": 52,  "y": 214, "face": "east",  "activity": "mend_net",   "options": ["kneel_work", "sit"]}
+ ],
+ "walk": {
+  "points": {"path_in": [0, 160], "shore": [70, 190], "rope": [100, 168], "jetty_start": [160, 162], "jetty_mid": [262, 160], "jetty_end": [395, 162], "net": [52, 214]},
+  "links": [["path_in", "shore"], ["shore", "rope"], ["shore", "net"], ["rope", "jetty_start"], ["jetty_start", "jetty_mid"], ["jetty_mid", "jetty_end"]],
+  "enter_from": "path_in"
+ },
+ "crowd": "harbour folk across the bay are part of the 'quay' layer; they never come onto the jetty"
+}

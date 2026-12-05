@@ -56,10 +56,13 @@ def save_meta(scene, layers, extra):
 sp = load(f'{G}/speak_fixed.png')
 bar = frames('bar')
 # boxes (crop coords, crop origin 276,0): only the people may move
-people = [(22, 82, 52, 124), (3, 98, 37, 162), (35, 98, 67, 162), (68, 92, 100, 162),
+people = [(22, 82, 52, 124), (3, 98, 37, 162), (35, 98, 67, 162),  # fox lady has her own layer below
+         
           (122, 100, 168, 170), (68, 165, 168, 252)]
 L = [write_layer('speakeasy', 'bar_crowd', sp, 276, 0, bar,
                  boxes_mask(bar[0].shape, people), 8, bright_yellow)]
+fox = frames('fox')  # her own sip loop; the crowd clip turned her head human (crop origin 294,40)
+L.append(write_layer('speakeasy', 'fox_lady', sp, 294, 40, fox, boxes_mask(fox[0].shape, [(44, 44, 90, 128)]), 8))
 save_meta('speakeasy', L, {'size': [456, 256]})
 
 # ---------- fjord (version C: the longship floats clear of the cliff, moored to a jetty) ----------
@@ -82,11 +85,38 @@ waterish = (lum < 95) & (wb[..., 2] >= wb[..., 0])
 excl = boxes_mask(water[0].shape, [(0, 0, 116, 82)])          # the boat (its own layer)
 hole = boxes_mask(water[0].shape, [(201, 68, 244, 90)]) & (lum < 120)
 water_allow = (waterish & ~excl) | hole
-rock = frames('frock')
-boat_allow = boxes_mask(rock[0].shape, [(0, 0, 176, 116)]) & ~boxes_mask(rock[0].shape, [(0, 0, 25, 116)])
+rock = frames('frock4')  # frock2 colour-corrected and snapped to the base palette   # 40-frame slow rock; the whole boat moves, stern included
+boat_allow = boxes_mask(rock[0].shape, [(2, 0, 176, 118)]) & ~boxes_mask(rock[0].shape, [(0, 94, 70, 120)])  # jetty stays put
+def boat_reject(fr, b):  # pink specks the clip leaves on the water
+    pink = (fr[..., 0] > fr[..., 1] + 35) & (fr[..., 0] > 140)
+    water = b[..., :3].mean(2) < 90
+    low = np.mgrid[0:fr.shape[0], 0:fr.shape[1]][0] > 50
+    return pink & water & low
 L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
-     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 12),
+     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 10, boat_reject),
      write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
      write_layer('fjord', 'fire', fj, 56, 162, fire, fire_allow, 12)]
 save_meta('fjord', L, {'size': [456, 256]})
+
+# ---------- archive (quiet) ----------
+ar = load(f'{G}/archive_a.png')
+circ = frames('acircle')  # pulse with rising teal light; crop origin 142,150
+circ_allow = boxes_mask(circ[0].shape, [(0, 0, 150, 106)])  # not the desk or the book pile on the right
+L = [write_layer('archive', 'circle', ar, 142, 150, circ, circ_allow, 6)]
+save_meta('archive', L, {'size': [456, 256]})
+
+# ---------- dock (busy across the bay) ----------
+dk = load(f'{G}/dock_a.png')
+def teal(b):  # sea pixels only, so the jetty, posts and rocks never move
+    r, g, bl = b[..., 0].astype(int), b[..., 1].astype(int), b[..., 2].astype(int)
+    return (bl > r + 15) & (g > r)
+sea = frames('dwater'); quay = frames('dquay'); tree = frames('dtree')
+sb_ = dk[110:110+sea[0].shape[0], 232:232+sea[0].shape[1]]
+qb = dk[40:40+quay[0].shape[0], 220:220+quay[0].shape[1]]
+qy = np.mgrid[0:qb.shape[0], 0:qb.shape[1]][0]
+tb = dk[20:20+tree[0].shape[0], 10:10+tree[0].shape[1]]
+L = [write_layer('dock', 'quay', dk, 220, 40, quay, (qy < 70) | teal(qb), 8),
+     write_layer('dock', 'sea', dk, 232, 110, sea, teal(sb_), 10),
+     write_layer('dock', 'tree', dk, 10, 20, tree, np.mgrid[0:tb.shape[0], 0:tb.shape[1]][0] < 100, 4)]
+save_meta('dock', L, {'size': [456, 256]})
 print('ok')

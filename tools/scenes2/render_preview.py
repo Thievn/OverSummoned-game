@@ -34,12 +34,19 @@ if scene == 'fjord':
     vfx.append(lambda t: [(snow[int(t * 8) % len(snow)], (x, y)) for x in (0, 160, 320) for y in (0, 120, 240)])
     vfx.append(lambda t: [(emb[int(t * 8) % len(emb)], (90 - 24, 204 - 79))])
     lights = [(90, 198, 46, (60, 30, 5), 0.5, 7.0)]
+elif scene == 'archive':
+    lights = [(151, 30, 26, (70, 45, 10), 0.6, 6.0), (229, 28, 26, (70, 45, 10), 0.6, 7.7), (331, 28, 26, (70, 45, 10), 0.6, 8.9),
+              (93, 80, 16, (60, 35, 8), 0.6, 9.4), (210, 120, 14, (60, 35, 8), 0.6, 10.1), (79, 186, 14, (60, 35, 8), 0.6, 8.3),
+              (230, 188, 70, (0, 45, 40), 0.5, 1.57)]
+elif scene == 'dock':
+    lights = []
 else:
     gl = sheet('safe-crack-glint')
     def g(t):
         k = int((t - 0.3) * 10)
         return [(gl[k], (172 - 28, 128 - 22))] if 0 <= k < len(gl) else []
-    vfx.append(g)
+    # the safe glint is Smudge's tumbler click; it only plays while he's picking the lock, so not in the empty-scene preview
+    if os.environ.get('SHOW_GLINT'): vfx.append(g)
     lights = [(214, 130, 38, (20, 60, 10), 0.5, 5.0), (303, 58, 22, (70, 45, 10), 0.6, 9.0),
               (370, 50, 22, (70, 45, 10), 0.6, 7.3), (428, 62, 24, (70, 45, 10), 0.6, 8.1)]
 
