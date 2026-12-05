@@ -97,6 +97,7 @@ window.PxStage = function (box) {
     world.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
   }
   fit(); addEventListener('resize', fit);
+  box.addEventListener('mousedown', e => { if (e.detail > 1 && !e.target.closest('.card')) e.preventDefault(); });   // fast clicks: no text selection
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
 
   // Smudge: one Pixel Lab sheet, 192x192 frames, 10 to a row (see js/mock3.js for the frame list)

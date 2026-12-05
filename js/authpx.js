@@ -5,6 +5,7 @@
   const cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
   cv.style.cssText = 'width:100%;height:100%;image-rendering:pixelated;display:block';
   box.innerHTML = ''; box.appendChild(cv);
+  box.addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefault(); });
   const x = cv.getContext('2d'), sheet = new Image(); sheet.src = '/assets/v2/mock3/smudge_px.webp?v=m6g';
   const CLIPS = [[0, 24], [0, 24], [25, 48], [0, 24], [49, 72]];
   let k = 0, f = 0, wait = 0;

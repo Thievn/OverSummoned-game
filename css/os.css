@@ -1072,3 +1072,10 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
   .hero-pg .hchibi .still{display:block}
 }
 @media(max-width:640px){.hero-pg .hchibi{width:76px;right:8px;bottom:8px}.hero-pg .hchibi img{height:58px}}
+
+/* No blue highlight when you click or tap fast (Dean, 5 Dec 2026). Fast clicks count as double and triple clicks,
+   which select whatever is next to Smudge; phones flash their own blue tap highlight. Applies on every page. */
+html{-webkit-tap-highlight-color:transparent}
+.pxstage,.pxstage *,#stage,#stage *,#sstage,#sstage *,.authart,.authart *,.petpx,.lcard,.lcard *,.card,.card *,.tile,.tile *,.btn,button,.gnav,.gnav *,.dpair,.dsc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pxstage ::selection,.lcard ::selection,.card ::selection{background:transparent}
+.pxstage .world,.pxstage .world *{pointer-events:none}
