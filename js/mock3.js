@@ -7,7 +7,7 @@
 // - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
 //   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
 (async function () {
-  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6c', $ = s => document.querySelector(s);
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6d', $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
   const SAMPLE = Object.keys(CARDS);
@@ -42,7 +42,7 @@
   // Pixel hero animations (Pixel Lab, 5 Dec). Each sheet holds 192x192 frames: an idle loop for the front, and the
   // special move, which plays by itself every time the card is turned to the back. Heroes not listed stay still.
   const PX = {
-    kevin: { src: 'heroes/kevin_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 10, fm: 14 }   // move: Circling Back
+    kevin: { src: 'heroes/kevin_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 6, fm: 10 }   // move: Circling Back
   };
   const pxRuns = [];
   function animate(c, id) {

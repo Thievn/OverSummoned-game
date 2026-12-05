@@ -500,4 +500,6 @@ the hero's skills in Poppy's roster (`docs/ideas/card-abilities-roster.md`).
   The Fresh Pot shield try came out as a solid orange ball and was dropped. 6 generations.
 - For now the back uses the same figure as the front at a smaller size. The gear box on the back is
   still cramped (labels cut off); fixed with the new card layout.
+- **Speed (Dean, 5 Dec):** normal speeds, never sped up; slow heroes slower. Kevin idle 6 fps
+  (16 frames, about 2.7 s), move 10 fps. Default for others: idle 8 fps, move 10 to 12 fps.
 - Next: Brokk, Kenji, Lola, Cleocatra, Emu, Raspawtin, Vesper (bat, as she is).
