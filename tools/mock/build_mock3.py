@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the round-3 landing mock-ups: mock/a2, b2, c2, g, h, i (5 Dec 2026)."""
+"""Build the landing mock-ups: mock/a2, b2, c2, g, h, i (5 Dec 2026), and a3 (A2, longer, with the features)."""
 import os
 R = '/home/user/OverSummoned-game/'
 
@@ -15,7 +15,7 @@ def head(title, cls):
 <link rel="preload" href="/assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/os.css?v=m5b">
 <link rel="stylesheet" href="/css/mock2.css?v=m5b">
-<link rel="stylesheet" href="/css/mock3.css?v=m6f">
+<link rel="stylesheet" href="/css/mock3.css?v=m6i">
 </head>
 <body class="mock m2 m3 {cls}">
 <header class="top"><div class="wrap">
@@ -232,4 +232,148 @@ page('i', 'Mock-up I: The try-it cabinet', 'i', f'''<section class="hero">
 </div></section>
 ''' + help_sec(False) + CLOSING,
      '<script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button,.tabview>*").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.querySelectorAll(".tabview>*")[+b.dataset.t].classList.add("on")});</script>')
+
+# A3: A2 made longer with the game's features, the phone companion, the open world, now / coming soon.
+IC = lambda n: f'<img class="ic" src="/assets/v2/land/icons/{n}.png" alt="" width="64" height="64">'
+def hd(h): return f'<i class="hd" style="background-image:url(/assets/v2/mock3/heroes/{h}_px.webp?v=m6g)"></i>'
+FEAT = [
+  ('ink', 'Summon', "Stamp the ledger, fill the circle, and see who falls out. I never know who it'll be. That's half the fun and all of the paperwork."),
+  ('rod', 'Send them to work', "Fishing, lock-picking and digging in places from every era. Your heroes keep at it while you're away and come home with loot. And sand. So much sand."),
+  ('anvil', 'Gear up', "Eight gear slots, three pieces only that hero can wear, and sets from their own corner of history. Matching outfits win fights. Probably."),
+  ('cards', 'Duels', "Your cards against someone else's. Pick your team, play your moves, and try not to gloat. I always gloat."),
+  ('lantern', 'The city', "Friends, gifts, a mailbox, and a peek at anyone's crew. Nosy? Me? It's called research."),
+  ('paw', 'Guilds', "Up to thirty players, one shared goal a week, and crates when you hit it. Many paws make light work."),
+  ('coins', 'The market', "Trade with other players. Put your spare gear on your stall and name your price. Haggling is encouraged. Biting isn't."),
+  ('portal', 'Rebirth', "Hit level 99, start the skill again, and keep a bonus for good. Ten times over, if you're stubborn. I am."),
+]
+TILES = ''.join(f'<div class="ft">{IC(i)}<b>{t}</b><p>{d}</p></div>' for i, t, d in FEAT)
+FEAT_SEC = f'''<section class="blk"><div class="wrap">
+  <p class="kick">In the game</p>
+  <h2>What you do</h2>
+  <p class="sub">Collect them, put them to work, gear them up, and pick fights. Here's what's waiting in the beta.</p>
+  <div class="fgrid">
+    <div class="ft wide">{BOSSV}<div><b>Raids</b><p>Bosses too big for one team. Like the Drowned Ninth: a ship that sank, sulked for a few hundred years and came back as a monster. Bring your best team. Bring a bucket.</p></div></div>
+    {TILES}
+  </div>
+</div></section>
+'''
+
+def mis(place, title, job, team, left, pct, done=False):
+    btn = '<em class="go">Collect</em>' if done else f'<em>{left}</em>'
+    return (f'<div class="mi{" done" if done else ""}"><div class="pic" style="background-image:url(/assets/v2/mock3/scenes/{place}.webp?v=m5b)"></div>'
+            f'<div class="inf"><b>{title}</b><span>{job}</span><div class="team">{"".join(hd(h) for h in team)}{btn}</div>'
+            f'<div class="pb"><i style="--p:{pct}%"></i></div></div></div>')
+
+APP = f'''<div class="cphone" aria-label="A mock-up of the phone companion"><div class="scr app">
+  <div class="sb"><span>9:41</span><span>OverSummoned</span></div>
+  <div class="ah"><b>Out on the job</b><span>{IC('ink')}1,240</span></div>
+  <div class="lootnote">{IC('chest')}<span><b>Smudge is back with loot!</b>3 fish, a lock and a boot.</span></div>
+  {mis('speakeasy', 'The Speakeasy', 'Lock-picking the safe', ['lola', 'kevin'], '', 100, True)}
+  {mis('dock', 'The Roman Dock', 'Fishing', ['kenji', 'emu'], '1h 12m', 58)}
+  {mis('outback', 'The Outback', 'Digging · long trip', ['brokk', 'raspawtin', 'cleocatra'], '7h 40m', 22)}
+  <div class="duel">{IC('swords')}<span><b>Pemberton wants a duel</b>Best of three, no take-backs.</span><em>Play</em></div>
+  <div class="send">+ Send a team</div>
+  <div class="tb"><span class="on">{IC('map')}Jobs</span><span>{IC('swords')}Duels</span><span>{IC('cards')}Cards</span><span>{IC('chest')}Loot</span></div>
+</div></div>'''
+
+PHONE_SEC = f'''<section class="blk alt"><div class="wrap phonerow">
+  {APP}
+  <div>
+    <p class="kick l">Coming to phones</p>
+    <h2 class="l">Smudge in your pocket</h2>
+    <p class="lede">The full game lives on your computer. The phone is the companion: it links to your account so you can keep up with everything that runs while you're away.</p>
+    <ul class="ticks">
+      <li>Check on jobs and collect the loot</li>
+      <li>Send Smudge and a team out, long trips too</li>
+      <li>Play duels</li>
+      <li>Look through and sort your cards</li>
+      <li>Later: a nudge when Smudge is back with loot</li>
+    </ul>
+    <p class="note">The phone screen is a mock-up. It will change as we build it.</p>
+  </div>
+</div></section>
+'''
+
+WORLD_SEC = f'''<section class="blk"><div class="wrap world">
+  <div class="bigic">{IC('map')}</div>
+  <div>
+    <p class="kick l">Coming later</p>
+    <h2 class="l">ChronoShade</h2>
+    <p class="lede">When I botched the summoning, it wasn't only people who came through. Whole bits of history landed on top of each other, and now there's a city made of every era at once. One day you'll walk it with your heroes beside you.</p>
+    <ul class="ticks">
+      <li>A big open world with things to do all over it</li>
+      <li>Other players out and about: bump into them, meet up, trade and team up</li>
+      <li>Light MMO, not a grind</li>
+    </ul>
+  </div>
+</div></section>
+'''
+
+PET_SEC = '''<section class="blk alt"><div class="wrap world pet">
+  <canvas class="petpx" width="192" height="192" aria-label="Smudge stamping"></canvas>
+  <div>
+    <p class="kick l">Coming soon</p>
+    <h2 class="l">Smudge on your desktop</h2>
+    <p class="lede">I'll sit just above your taskbar and stamp along while you type. Every key helps, and it all counts for the same account as the game. You work, I work. Mostly I stamp.</p>
+  </div>
+</div></section>
+'''
+
+def col(kick, title, items):
+    return f'<div class="rc"><p class="kick">{kick}</p><h3>{title}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul></div>'
+
+ROAD_SEC = f'''<section class="blk"><div class="wrap">
+  <p class="kick">Now and next</p>
+  <h2>What's in, and what's coming</h2>
+  <p class="sub">No dates. I can't be trusted with a calendar.</p>
+  <div class="road">
+    {col('In the beta now', 'Stamped', ['Summoning', 'Jobs in places from every era', 'Gear, signature pieces and era sets', 'Duels', 'Raids', 'The city: friends, gifts and mail', 'Guilds', 'The trading market', 'Rebirth'])}
+    {col('Being built', 'Ink still drying', ['Fair rolls, checked by the server', 'Mastery: get better at finding things', 'A feed of what happened while you were away', 'Live guild chat'])}
+    {col('Coming later', 'Pencilled in', ['ChronoShade, the open world', 'The phone companion', 'The desktop pet', 'New heroes every month', 'Guild raids', 'Seasons and events', 'A daily stamp', 'Titles to wear in the city'])}
+  </div>
+  <p style="margin-top:1.2rem;text-align:center"><a class="more" href="/roadmap">The full roadmap</a></p>
+</div></section>
+'''
+
+FAIR_SEC = f'''<section class="blk alt"><div class="wrap">
+  <p class="kick">Fair play</p>
+  <h2>No funny business</h2>
+  <div class="fair">
+    <div class="fi">{IC('shield')}<b>Every hero is earned</b><p>You summon them, find them or trade for them. That's it.</p></div>
+    <div class="fi">{IC('book')}<b>Odds on the page</b><p>The chances for every rarity are shown openly. No guessing.</p></div>
+    <div class="fi">{IC('coins')}<b>Trade with players</b><p>Swap and sell with other players on the market.</p></div>
+  </div>
+</div></section>
+'''
+
+FEEDBACK = ("I'm not building this alone. Honestly, I'd make a mess of it. Every idea, every “this broke” and every "
+            "“what if the badger had a bigger stick” goes in the ledger, and a lot of them end up in the game. "
+            "So tell me things. I'm listening. I'm also holding a stamp, so be nice.")
+
+HELP3 = f'''<section class="blk helpbox"><div class="wrap"><div class="pf">
+  <p class="kick">Built with you</p>
+  <h2>The ledger takes suggestions</h2>
+  <p class="smudge">“{FEEDBACK}” <span>— Smudge</span></p>
+  <p>We read the feedback from the beta and the Discord, and it shapes what we build next. Join either one to test it and tell us what you think.</p>
+  <div class="center">{dpair(False)}</div>
+</div></div></section>
+'''
+
+PET_JS = ('<script>(function(){const c=document.querySelector(".petpx");if(!c)return;const x=c.getContext("2d"),s=new Image();'
+          's.src="/assets/v2/mock3/smudge_px.webp?v=m6g";let f=0;setInterval(()=>{if(!s.complete||!s.naturalWidth)return;x.clearRect(0,0,192,192);'
+          'x.imageSmoothingEnabled=false;x.drawImage(s,(f%10)*192,Math.floor(f/10)*192,192,192,0,0,192,192);f=(f+1)%25},1000/12)})();</script>')
+
+page('a3', 'Mock-up A3: The Archive, longer', 'a2 a3', f'''<section class="hero"><div class="wrap">
+  <div class="copy">
+    {NEW}
+    <div style="margin-top:1rem">{LOGO}</div>
+    <h1>{TAG}</h1>
+    <p class="lede">{LEDE}</p>
+    {sform('hero')}
+    {dpair()}
+  </div>
+  <div class="stageframe">{stage('134,40,420,344', '0,150,384,538')}{TRY}</div>
+</div></section>
+''' + CARDS_SEC + FEAT_SEC + PHONE_SEC + WORLD_SEC + PET_SEC + CLIPS_SEC + ROAD_SEC + FAIR_SEC + HELP3 + CLOSING, PET_JS)
+
 print('ok')

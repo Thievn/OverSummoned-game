@@ -4,7 +4,7 @@ Dean picked mock-up **A2**. He wants it longer, showing more of the game's featu
 companion, what's in the game now and what's coming soon. The rest of the site will get the same
 look later; that's a separate job, not this one.
 
-**Status: plan only. Waiting for Dean's OK.** Built on the branch as `/mock/a3`, so A2 stays as it is
+**Status: built as `/mock/a3` on the branch (5 Dec). Not live.** Built on the branch as `/mock/a3`, so A2 stays as it is
 to compare. Nothing goes live until Dean says so.
 
 ## The page, top to bottom
@@ -100,3 +100,21 @@ under its text.
 2. Phone companion: say "coming to phones" without naming app stores? (Suggested: yes, for now.)
 3. Keep the raid boss as its own section, or fold it into the raid tile?
 4. Which feedback snippet: A, B or C?
+
+## Built (5 Dec, evening)
+
+Dean's answers: most of "in the beta now" is playable; "coming to phones" (the companion links to
+the account for the idle and auto stuff, not a full PWA); the Drowned Ninth goes inside the Raids
+tile; the open world gets an icon only, no Thievn's Den screenshots; build a mock companion app from
+what we have. Feedback snippet A used (Dean didn't pick; easy to swap).
+
+- `/mock/a3`. Code in `tools/mock/build_mock3.py` (the A3 block), styles under `.a3` in
+  `css/mock3.css`. Screenshots: `docs/mockups-2026-12-05/a3/`.
+- The phone companion is HTML built from real game art: place scenes as job tiles, the heroes'
+  pixel sprites, the landing icons. A loot note slides in, bars fill, "Collect" pulses. Labelled
+  on the page as a mock-up.
+- No new art and no generations spent. ChronoShade uses the map icon; the desktop pet section
+  plays the pixel stamping Smudge.
+- Flaws: on phones the eight feature tiles stack in one long column (the page is long on a phone);
+  the hero faces in the phone app are whole tiny sprites, not face crops; "Pemberton" in the duel
+  invite is a made-up player name.
