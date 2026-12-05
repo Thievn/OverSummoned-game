@@ -1,0 +1,252 @@
+{
+ "kevin": {
+  "card": "/game-assets/characters/kevin/kevin_cutout.png",
+  "chibi": "/assets/v2/chibi/kevin.webp",
+  "chibiStill": "/game-assets/characters/kevin/raid/kevin_raid_south.png"
+ },
+ "marco": {
+  "card": "/game-assets/characters/marco/marco_cutout.png",
+  "chibi": "/assets/v2/chibi/marco.webp",
+  "chibiStill": "/game-assets/characters/marco/raid/marco_raid_south.png"
+ },
+ "maya": {
+  "card": "/game-assets/characters/maya/maya_cutout.png",
+  "chibi": "/assets/v2/chibi/maya.webp",
+  "chibiStill": "/game-assets/characters/maya/raid/maya_raid_south.png"
+ },
+ "brokk": {
+  "card": "/game-assets/characters/brokk/brokk_cutout.png",
+  "chibi": "/assets/v2/chibi/brokk.webp",
+  "chibiStill": "/game-assets/characters/brokk/raid/brokk_raid_south.png"
+ },
+ "gaius": {
+  "card": "/game-assets/characters/gaius/gaius_cutout.png",
+  "chibi": "/assets/v2/chibi/gaius.webp",
+  "chibiStill": "/game-assets/characters/gaius/raid/gaius_raid_south.png"
+ },
+ "edith": {
+  "card": "/game-assets/characters/edith/edith_cutout.png",
+  "chibi": "/assets/v2/chibi/edith.webp",
+  "chibiStill": "/game-assets/characters/edith/raid/edith_raid_south.png"
+ },
+ "albrecht": {
+  "card": "/game-assets/characters/albrecht/albrecht_cutout.png",
+  "chibi": "/assets/v2/chibi/albrecht.webp",
+  "chibiStill": "/game-assets/characters/albrecht/raid/albrecht_raid_south.png"
+ },
+ "vincenzo": {
+  "card": "/game-assets/characters/vincenzo/vincenzo_cutout.png",
+  "chibi": "/assets/v2/chibi/vincenzo.webp",
+  "chibiStill": "/game-assets/characters/vincenzo/raid/vincenzo_raid_south.png"
+ },
+ "slapton": {
+  "card": "/game-assets/characters/slapton/slapton_cutout.png",
+  "chibi": "/assets/v2/chibi/slapton.webp",
+  "chibiStill": "/game-assets/characters/slapton/raid/slapton_raid_south.png"
+ },
+ "napoleon": {
+  "card": "/game-assets/characters/napoleon/napoleon_cutout.png",
+  "chibi": "/assets/v2/chibi/napoleon.webp",
+  "chibiStill": "/game-assets/characters/napoleon/raid/napoleon_raid_south.png"
+ },
+ "cleocatra": {
+  "card": "/game-assets/characters/cleocatra/cleocatra_cutout.png",
+  "chibi": "/assets/v2/chibi/cleocatra.webp",
+  "chibiStill": "/game-assets/characters/cleocatra/raid/cleocatra_raid_east.png"
+ },
+ "blackbear": {
+  "card": "/game-assets/characters/blackbear/blackbear_cutout.png",
+  "chibi": "/assets/v2/chibi/blackbear.webp",
+  "chibiStill": "/game-assets/characters/blackbear/raid/blackbear_raid_south.png"
+ },
+ "astrid": {
+  "card": "/game-assets/characters/astrid/astrid_cutout.png",
+  "chibi": "/assets/v2/chibi/astrid.webp",
+  "chibiStill": "/game-assets/characters/astrid/raid/astrid_raid_south.png"
+ },
+ "kenji": {
+  "card": "/game-assets/characters/kenji/kenji_cutout.png",
+  "chibi": "/assets/v2/chibi/kenji.webp",
+  "chibiStill": "/game-assets/characters/kenji/raid/kenji_raid_south.png"
+ },
+ "emu": {
+  "card": "/game-assets/characters/emu/emu_cutout.png",
+  "chibi": "/assets/v2/chibi/emu.webp",
+  "chibiStill": "/game-assets/characters/emu/raid/emu_raid_south.png"
+ },
+ "troffea": {
+  "card": "/game-assets/characters/troffea/troffea_cutout.png",
+  "chibi": "/assets/v2/chibi/troffea.webp",
+  "chibiStill": "/game-assets/characters/troffea/raid/troffea_raid_south.png"
+ },
+ "joost": {
+  "card": "/game-assets/characters/joost/joost_cutout.png",
+  "chibi": "/assets/v2/chibi/joost.webp",
+  "chibiStill": "/game-assets/characters/joost/raid/joost_raid_south.png"
+ },
+ "chad": {
+  "card": "/game-assets/characters/chad/chad_cutout.png",
+  "chibi": "/assets/v2/chibi/chad.webp",
+  "chibiStill": "/game-assets/characters/chad/raid/chad_raid_south.png"
+ },
+ "bella": {
+  "card": "/game-assets/characters/bella/bella_cutout.png",
+  "chibi": "/assets/v2/chibi/bella.webp",
+  "chibiStill": "/game-assets/characters/bella/raid/bella_raid_south.png"
+ },
+ "florida": {
+  "card": "/game-assets/characters/florida/florida_cutout.png",
+  "chibi": "/assets/v2/chibi/florida.webp",
+  "chibiStill": "/game-assets/characters/florida/raid/florida_raid_south.png"
+ },
+ "lola": {
+  "card": "/game-assets/characters/lola/lola_cutout.png",
+  "chibi": "/assets/v2/chibi/lola.webp",
+  "chibiStill": "/game-assets/characters/lola/raid/lola_raid_south.png"
+ },
+ "morwenna": {
+  "card": "/game-assets/characters/morwenna/morwenna_cutout.png",
+  "chibi": "/assets/v2/chibi/morwenna.webp",
+  "chibiStill": "/game-assets/characters/morwenna/raid/morwenna_raid_south.png"
+ },
+ "sable": {
+  "card": "",
+  "chibi": "",
+  "chibiStill": ""
+ },
+ "jacko": {
+  "card": "/game-assets/characters/jacko/jacko_cutout.png",
+  "chibi": "/assets/v2/chibi/jacko.webp",
+  "chibiStill": "/game-assets/characters/jacko/raid/jacko_raid_south.png"
+ },
+ "raspawtin": {
+  "card": "/game-assets/characters/raspawtin/raspawtin_cutout.png",
+  "chibi": "/assets/v2/chibi/raspawtin.webp",
+  "chibiStill": "/game-assets/characters/raspawtin/raid/raspawtin_raid_south.png"
+ },
+ "madjack": {
+  "card": "/game-assets/characters/madjack/madjack_cutout.png",
+  "chibi": "/assets/v2/chibi/madjack.webp",
+  "chibiStill": "/game-assets/characters/madjack/raid/madjack_raid_south.png"
+ },
+ "vesper": {
+  "card": "/game-assets/characters/vesper/vesper_cutout.png",
+  "chibi": "/assets/v2/chibi/vesper.webp",
+  "chibiStill": "/game-assets/characters/vesper/raid/vesper_raid_south.png"
+ },
+ "roxy": {
+  "card": "/game-assets/characters/roxy/roxy_cutout.png",
+  "chibi": "/assets/v2/chibi/roxy.webp",
+  "chibiStill": "/game-assets/characters/roxy/raid/roxy_raid_south.png"
+ },
+ "jazzmin": {
+  "card": "/game-assets/characters/jazzmin/jazzmin_cutout.png",
+  "chibi": "/assets/v2/chibi/jazzmin.webp",
+  "chibiStill": "/game-assets/characters/jazzmin/raid/jazzmin_raid_south.png"
+ },
+ "stella": {
+  "card": "/game-assets/characters/stella/stella_cutout.png",
+  "chibi": "/assets/v2/chibi/stella.webp",
+  "chibiStill": "/game-assets/characters/stella/raid/stella_raid_south.png"
+ },
+ "pam": {
+  "card": "/game-assets/characters/pam/pam_cutout.png",
+  "chibi": "/assets/v2/chibi/pam.webp",
+  "chibiStill": "/game-assets/characters/pam/raid/pam_raid_south.png"
+ },
+ "gorm": {
+  "card": "/game-assets/characters/gorm/gorm_cutout.png",
+  "chibi": "/assets/v2/chibi/gorm.webp",
+  "chibiStill": "/game-assets/characters/gorm/raid/gorm_raid_south.png"
+ },
+ "flap": {
+  "card": "/game-assets/characters/flap/flap_cutout.png",
+  "chibi": "/assets/v2/chibi/flap.webp",
+  "chibiStill": "/game-assets/characters/flap/raid/flap_raid_south.png"
+ },
+ "max": {
+  "card": "/game-assets/characters/max/max_cutout.png",
+  "chibi": "/assets/v2/chibi/max.webp",
+  "chibiStill": "/game-assets/characters/max/raid/max_raid_south.png"
+ },
+ "rex": {
+  "card": "/game-assets/characters/rex/rex_cutout.png",
+  "chibi": "/assets/v2/chibi/rex.webp",
+  "chibiStill": "/game-assets/characters/rex/raid/rex_raid_south.png"
+ },
+ "ajolote": {
+  "card": "/game-assets/characters/ajolote/ajolote_cutout.png",
+  "chibi": "/assets/v2/chibi/ajolote.webp",
+  "chibiStill": "/game-assets/characters/ajolote/raid/ajolote_raid_south.png"
+ },
+ "doug": {
+  "card": "/game-assets/characters/doug/doug_cutout.png",
+  "chibi": "/assets/v2/chibi/doug.webp",
+  "chibiStill": "/game-assets/characters/doug/raid/doug_raid_south.png"
+ },
+ "bjorn": {
+  "card": "/game-assets/characters/bjorn/bjorn_cutout.png",
+  "chibi": "/assets/v2/chibi/bjorn.webp",
+  "chibiStill": "/game-assets/characters/bjorn/raid/bjorn_raid_south.png"
+ },
+ "mona": {
+  "card": "/game-assets/characters/mona/mona_cutout.png",
+  "chibi": "/assets/v2/chibi/mona.webp",
+  "chibiStill": "/game-assets/characters/mona/raid/mona_raid_south.png"
+ },
+ "dusty": {
+  "card": "/game-assets/characters/dusty/dusty_cutout.png",
+  "chibi": "/assets/v2/chibi/dusty.webp",
+  "chibiStill": "/game-assets/characters/dusty/raid/dusty_raid_south.png"
+ },
+ "hootsworth": {
+  "card": "/game-assets/characters/hootsworth/hootsworth_cutout.png",
+  "chibi": "/assets/v2/chibi/hootsworth.webp",
+  "chibiStill": "/game-assets/characters/hootsworth/raid/hootsworth_raid_south.png"
+ },
+ "sterling": {
+  "card": "/game-assets/characters/sterling/sterling_cutout.png",
+  "chibi": "/assets/v2/chibi/sterling.webp",
+  "chibiStill": "/game-assets/characters/sterling/raid/sterling_raid_south.png"
+ },
+ "dolly": {
+  "card": "/game-assets/characters/dolly/dolly_cutout.png",
+  "chibi": "/assets/v2/chibi/dolly.webp",
+  "chibiStill": "/game-assets/characters/dolly/raid/dolly_raid_east.png"
+ },
+ "gladius": {
+  "card": "/game-assets/characters/gladius/gladius_cutout.png",
+  "chibi": "/assets/v2/chibi/gladius.webp",
+  "chibiStill": "/game-assets/characters/gladius/raid/gladius_raid_east.png"
+ },
+ "quack": {
+  "card": "/game-assets/characters/quack/quack_cutout.png",
+  "chibi": "/assets/v2/chibi/quack.webp",
+  "chibiStill": "/game-assets/characters/quack/raid/quack_raid_east.png"
+ },
+ "selene": {
+  "card": "/game-assets/characters/selene/selene_cutout.png",
+  "chibi": "/assets/v2/chibi/selene.webp",
+  "chibiStill": "/game-assets/characters/selene/raid/selene_raid_east.png"
+ },
+ "beep": {
+  "card": "/game-assets/characters/beep/beep_cutout.png",
+  "chibi": "/assets/v2/chibi/beep.webp",
+  "chibiStill": "/game-assets/characters/beep/raid/beep_raid_east.png"
+ },
+ "tut": {
+  "card": "/game-assets/characters/tut/tut_cutout.png",
+  "chibi": "/assets/v2/chibi/tut.webp",
+  "chibiStill": "/game-assets/characters/tut/raid/tut_raid_east.png"
+ },
+ "eagleton": {
+  "card": "/game-assets/characters/eagleton/eagleton_cutout.png",
+  "chibi": "/assets/v2/chibi/eagleton.webp",
+  "chibiStill": "/game-assets/characters/eagleton/raid/eagleton_raid_east.png"
+ },
+ "zorp": {
+  "card": "/game-assets/characters/zorp/zorp_cutout.png",
+  "chibi": "/assets/v2/chibi/zorp.webp",
+  "chibiStill": "/game-assets/characters/zorp/raid/zorp_raid_east.png"
+ }
+}

@@ -3,7 +3,7 @@ window.OS = (function () {
   const A = '/assets/v2/';
   const OS = { R: null, rig: null, voice: null, items: {}, heroes: {} };
 
-  OS.VER = '?v=1205a';   // bump when art or data changes, so browsers drop their cached copies
+  OS.VER = '?v=1205c';   // bump when art or data changes, so browsers drop their cached copies
   OS.load = async function () {
     const [R, rig, voice] = await Promise.all(['rules', 'rig', 'voice'].map(n => fetch('/data/' + n + '.json' + OS.VER).then(r => r.json())));
     OS.R = R; OS.rig = rig; OS.voice = voice; OS.items = R.items;
@@ -186,6 +186,21 @@ window.OS = (function () {
 
   const VAULT = {common:'set4-relicvault_1common.png', uncommon:'set4-relicvault_2uncommon.png', rare:'set4-relicvault_3rare.png', epic:'set4-relicvault_4epic.png', legendary:'set4-relicvault_5legendary.png', absurd:'set4-relicvault_6absurd.png', unhinged:'set4-relicvault_7unhinged.png'};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Window is 70% of the card width and 44.2% of the card height. Card ratio is 5:7.2.
+  const WIN_HW = (0.442 * 7.2 / 5) / 0.70;
+  // Scale the opaque figure to `target` of the window height, then pull it back if it would crop sideways.
+  // Feet sit on a ground line just above the bottom of the window. The box is the non-transparent pixels.
+  function place(box, target) {
+    if (!box || !box.h || !box.ih || !box.iw) return '';
+    let t = target;
+    const widthFrac = t * WIN_HW * (box.iw / box.h);
+    if (widthFrac > 0.94) t *= 0.94 / widthFrac;
+    const imgH = t * (box.ih / box.h) * 100;
+    const padBottom = (box.ih - (box.y + box.h)) / box.ih;
+    const bottom = 3.5 - padBottom * imgH;
+    const cx = (box.x + box.w / 2) / box.iw;
+    return 'height:' + imgH.toFixed(2) + '%;bottom:' + bottom.toFixed(2) + '%;left:50%;transform:translateX(' + (-cx * 100).toFixed(2) + '%)';
+  }
   OS.card = function (h, opt) {
     opt = opt || {}; const owned = opt.owned !== false, R = OS.R, L = opt.load || {}, g = L.g || {}, own = L.own || [null, null, null];
     const bought = owned ? (opt.frame !== undefined ? opt.frame : (OS.frameOf ? OS.frameOf(h.id) : null)) : null;
@@ -196,10 +211,17 @@ window.OS = (function () {
     const face = (OS.faces && OS.faces[h.id]) || {};
     const spr = (OS.sprites && OS.sprites[h.id]) || {};
     const frameSrc = '/art/frames/relic-vault/' + (VAULT[h.rarity] || VAULT.common);
-    // Full-proportion cutout. The chibi loop is only the hero-page corner.
-    const sprite = spr.card
-      ? `<img class="sprite" src="${spr.card}" alt="">`
+    const bg = spr.bg || ('/assets/v2/bg/' + (h.bg || 'city') + '.webp');
+    const bgi = `<div class="bgi" style="background-image:url(${esc(bg)})"></div>`;
+    // Front: full-proportion cutout, scaled from its opaque pixels. Back: the same looping chibi as the hero page.
+    const figure = spr.card
+      ? `<img class="sprite figure" src="${spr.card}" alt="" style="${place(spr.cardBox, 0.88)}">`
       : `<span class="nosprite">No full-size sprite yet</span>`;
+    const chibi = spr.chibi
+      ? `<img class="sprite chibi anim" src="${spr.chibi}" alt="" style="${place(spr.chibiBox, 0.76)}">${spr.chibiStill ? `<img class="sprite chibi still" src="${spr.chibiStill}" alt="" style="${place(spr.chibiStillBox || spr.chibiBox, 0.76)}">` : ''}`
+      : (spr.card
+        ? `<img class="sprite figure" src="${spr.card}" alt="" style="${place(spr.cardBox, 0.72)}">`
+        : `<span class="nosprite">No pixel form yet</span>`);
     const lv = opt.level > 1 ? `<span class="vlv">Lv ${opt.level}</span>` : '';
     const statTile = (k, lab, v, title) => `<div class="${(hi && hi[k]) || ''}${k === 'crit' ? ' crit' : ''}"${title ? ` title="${esc(title)}"` : ''}><b>${v}</b><span>${lab}</span></div>`;
     const critLuck = stats.luck;
@@ -211,7 +233,7 @@ window.OS = (function () {
     const abil = (!opt.mini && owned && face.name) ? `<div class="vabil"><b>${esc(face.name)}</b>${face.kind ? `<i>${esc(face.kind)}${face.keys ? ' · ' + esc(face.keys) : ''}</i>` : ''}${face.line ? `<p>${esc(face.line)}</p>` : ''}${face.lv7 ? `<p class="lv7">Lv 7 · ${esc(face.lv7)}</p>` : ''}</div>` : '';
     let front = `<div class="face front vault">
       <img class="vframe" src="${frameSrc}" alt="">
-      <div class="vwin">${sprite}</div>
+      <div class="vwin">${bgi}${figure}</div>
       <div class="vname"><span class="vnm">${owned ? esc(h.name) : '???'}</span>${lv}</div>
       <div class="vbox"><div class="vmeta">${esc(meta)}</div><div class="vstats">${nums}</div>${abil}</div></div>`;
     let back = '';
@@ -228,7 +250,7 @@ window.OS = (function () {
       const cp = L.copies ? `Level ${opt.level || 1}. ${L.copies[0]} of ${L.copies[1]} copies toward the next level.` : `Level ${opt.level || 1}.`;
       back = `<div class="face back vault">
         <img class="vframe" src="${frameSrc}" alt="">
-        <div class="vwin era"><div class="bgi" style="background-image:url(/assets/v2/bg/${esc(h.bg)}.webp)"></div>${sprite}</div>
+        <div class="vwin era">${bgi}${chibi}</div>
         <div class="vname"><span class="vnm">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
         <div class="vbox gear"><div class="vg-h">Signature</div><div class="vg-row">${sig}</div><div class="vg-h">Found gear</div><div class="vg-row five">${found}</div></div>
         <div class="story"><h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(esc).join(' ')}</p>` : ''}${window.OSCrit ? `<p>${esc(OSCrit.note)}.</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
