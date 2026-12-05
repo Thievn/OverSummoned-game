@@ -39,7 +39,9 @@ New sections are marked **new**. The rest are already on A2.
    fine to draw in code.
 5. **new: "ChronoShade" (coming later, Dean 5 Dec):** the big open world. One city where every era
    landed at once, because of Smudge's botched summoning. You walk it with Smudge and your heroes
-   beside him, and there are things to do all over it. Kept general on purpose: which parts come
+   beside him, and there are things to do all over it. **Light MMO features (Dean, 5 Dec):** other
+   players are out in the city too, so you can bump into them, meet up, trade and team up. It's
+   "light", not a full MMO: no promise of huge crowds or a grind. Kept general on purpose: which parts come
    over from the Thievn's Den ideas is still open, so the page doesn't promise specifics. Picture:
    one of the full place scenes we already have, or the ChronoShade reference art, labelled as an
    early look.
