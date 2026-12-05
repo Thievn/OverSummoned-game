@@ -175,12 +175,29 @@ Each of the nine places is drawn fresh as one whole scene that makes sense.
     each.
 - **Made with** `create_image_pro` at 456x256 (15 generations each, one image per call), shown
   at 3x. Use the old room plus the dock as style references.
-- **Phone version:** 256x456, the same place reframed.
+- **No phone version of scenes.** Scenes are for the computer only (see section 6b).
 - **Movement:** new animation layers for each scene (water, flames, fog, lamps, dust). The old
   layers won't line up with new art, so remake them. Use Pixel Lab's free pixel tools first,
   and price any AI animation before running it.
 - **Marked spots:** each scene stores Smudge's spot and the helper spots, so code can place
   whichever heroes are sent.
+
+## 6b. Phone and computer do different jobs (Dean, 5 Dec)
+
+- **Computer: the full game.** Live scenes with Smudge and the crew at work, busy crowds, raids,
+  and later the open world. This is where the big things happen.
+- **Phone: the companion.** A clean, simple way to keep up when away from the computer:
+  - check on missions and collect loot;
+  - send Smudge and a chosen team to work, including long missions;
+  - play duels;
+  - look at and manage cards.
+- **On the phone, places show small.** A mission is a card-sized tile: the place's picture with a
+  little movement, plus the heroes' cards or faces. No full scenes, and no squeezing raids onto a
+  phone.
+- **Later:** a "Smudge is back with loot" alert on the phone.
+- **The landing page still has to look great on phones.** It keeps a phone layout with a smaller
+  stage.
+- This also drops the phone version of every scene, saving about 135 to 270 generations.
 
 ## 7. Ask Poppy for
 
@@ -208,9 +225,7 @@ one month's allowance, so it runs over about two months. Price every job before 
 
    About 40 to 60 each, so about 150 in total.
    - **Scale and angle test:** put one sample hero next to Smudge on the dock raid stage (side-on)
-     and in one sample scene, on computer and phone. Check it looks right in both. On phones,
-     decide whether raids show at 1x or the camera follows the action (pixel art only stays sharp
-     at whole-number zoom).
+     and in one sample scene, on a computer screen. Raids and scenes are computer-only (see 6b).
 
    Show Dean.
 3. **Two sample scenes** (speakeasy and fjord, the hardest) with Smudge and two helpers at work.
