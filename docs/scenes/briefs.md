@@ -130,3 +130,9 @@ speakeasy door as the size guide so they all match.
 **Liveliness (Dean, 5 Dec):** helpers sit in the chairs and do things, and can walk between spots so
 the scene feels alive. Each `spots.json` has the spots, what each spot can do, and a walk path
 (points and links, plus where the crew comes in).
+
+**Fjord redone (5 Dec, later), version C.** Dean wanted a bigger boat that rocks. Patching a bigger
+boat into version A left seams and pale boxes (three tries, 23 generations, all thrown away), so the
+whole scene was redone: a big longship afloat, tied to a jetty, clear of the cliff, with a 24-frame
+rocking loop. Version C cost 20 generations (15 scene, 5 clips). Older tries are kept in
+`art/scenes2/fjord/` for reference only. Running total for both scenes: about 93 generations.

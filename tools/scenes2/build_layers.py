@@ -62,29 +62,31 @@ L = [write_layer('speakeasy', 'bar_crowd', sp, 276, 0, bar,
                  boxes_mask(bar[0].shape, people), 8, bright_yellow)]
 save_meta('speakeasy', L, {'size': [456, 256]})
 
-# ---------- fjord ----------
-fj = load(f'{G}/fjord_a.png')
-fire = frames('fire'); h, w = fire[0].shape[:2]
+# ---------- fjord (version C: the longship floats clear of the cliff, moored to a jetty) ----------
+fj = load(f'{G}/fjord_c.png')
+fire = frames('ffire'); h, w = fire[0].shape[:2]
 yy, xx = np.mgrid[0:h, 0:w]
-fire_allow = ((xx - 34) ** 2 + ((yy - 40) * 1.2) ** 2) < 26 ** 2
-sky = frames('sky')
+fire_allow = ((xx - 34) ** 2 + ((yy - 38) * 1.2) ** 2) < 26 ** 2
+sky = frames('fsky')
 def sky_reject(fr, b):  # keep aurora greens and small shifts, drop odd blobs
     d = np.abs(fr[..., :3] - b[..., :3]).sum(2)
     green = fr[..., 1] > fr[..., 0] + 8
     return ~(green | (d < 60))
 sh, sw = sky[0].shape[:2]
 sb = fj[0:sh, 200:200+sw]
-sky_allow = (sb[..., :3].mean(2) > 75) & (np.mgrid[0:sh, 0:sw][0] < 72)
-water = frames('water'); wh, ww = water[0].shape[:2]
+sky_allow = (sb[..., :3].mean(2) > 75) & (np.mgrid[0:sh, 0:sw][0] < 60)
+water = frames('fwater'); wh, ww = water[0].shape[:2]
 wb = fj[90:90+wh, 200:200+ww].astype(int)
 lum = wb[..., :3].mean(2)
 waterish = (lum < 95) & (wb[..., 2] >= wb[..., 0])
-excl = boxes_mask(water[0].shape, [(0, 0, 45, 92), (0, 100, 75, wh)])
-# the fishing hole (inside the ice) is allowed even though the ice is excluded around it
-hole = boxes_mask(water[0].shape, [(137, 63, 178, 82)]) & (lum < 120)
+excl = boxes_mask(water[0].shape, [(0, 0, 116, 82)])          # the boat (its own layer)
+hole = boxes_mask(water[0].shape, [(201, 68, 244, 90)]) & (lum < 120)
 water_allow = (waterish & ~excl) | hole
+rock = frames('frock')
+boat_allow = boxes_mask(rock[0].shape, [(0, 0, 176, 116)]) & ~boxes_mask(rock[0].shape, [(0, 0, 25, 116)])
 L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
+     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 12),
      write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
-     write_layer('fjord', 'fire', fj, 98, 148, fire, fire_allow, 12)]
+     write_layer('fjord', 'fire', fj, 56, 162, fire, fire_allow, 12)]
 save_meta('fjord', L, {'size': [456, 256]})
 print('ok')
