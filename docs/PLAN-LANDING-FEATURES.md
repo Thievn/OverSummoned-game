@@ -53,7 +53,18 @@ New sections are marked **new**. The rest are already on A2.
    No dates. Links to the full roadmap page.
 9. **new: "Fair play":** nothing that gives power is for sale; the shop is looks only (outfits for
    Smudge, card frames); odds are shown openly; extras like bag space can also be earned.
-10. **Come and test it with us** and the **closing sign-up**. As now.
+10. **Come and test it with us**, now with a **new** snippet in Smudge's voice about the game being
+    built from players' feedback (Dean, 5 Dec), and the **closing sign-up**. Options shown to Dean:
+    - A (my pick): "I'm not building this alone. Honestly, I'd make a mess of it. Every idea, every
+      'this broke' and every 'what if the badger had a bigger stick' goes in the ledger, and a lot of
+      them end up in the game. So tell me things. I'm listening. I'm also holding a stamp, so be nice."
+    - B: "Half the best bits of this game came from players poking at it and telling me what they
+      found. The other half were accidents. Join the beta, hop in the Discord, and help me decide what
+      gets stamped next. Your idea could be the next thing I summon by mistake."
+    - C (short strip): "This game gets built the way I do summonings: you shout suggestions, I stamp
+      the book, and we see what comes through. Come and shout."
+    - Plain line beside it: "We read every bit of feedback from the beta and the Discord, and it
+      shapes what we build next."
 
 Every section gets a phone layout: tiles stack into one or two columns, and the phone picture sits
 under its text.
@@ -78,3 +89,4 @@ under its text.
    rebirth)? The roadmap page says so, but I'll check the game before the page claims it.
 2. Phone companion: say "coming to phones" without naming app stores? (Suggested: yes, for now.)
 3. Keep the raid boss as its own section, or fold it into the raid tile?
+4. Which feedback snippet: A, B or C?
