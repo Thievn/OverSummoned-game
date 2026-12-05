@@ -2,6 +2,12 @@
 
 **Status: plan only. Nothing is built. Waiting for Dean's OK.**
 
+**Dean's answers (5 Dec):**
+- **Cards come later.** Step 4 (heroes and cards, and the 5 by 7 size fix) is taken out of this pass.
+- **The hero section keeps its painted art as it is,** shown with its pixel counterpart.
+- **Shop tile becomes "The market"** and points to the city's market. Gold's tooltip changes to match.
+- He asked what the pixel/painted split and "5 by 7" meant; explained in chat, waiting on his answer.
+
 Dean, 5 Dec: "start working on everything past login to match the aesthetics and remember we're
 doing a combo of pixel and painted art."
 
