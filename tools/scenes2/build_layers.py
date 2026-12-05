@@ -24,7 +24,7 @@ def boxes_mask(shape, boxes):
     for x0, y0, x1, y1 in boxes: m[y0:y1, x0:x1] = True
     return m
 
-def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, force=None):
+def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, force=None, fade=None):
     H, W = base.shape[:2]
     out = os.path.join(ROOT, scene, 'layers', name); os.makedirs(out, exist_ok=True)
     for f in glob.glob(out + '/*.png'): os.remove(f)
@@ -38,6 +38,7 @@ def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, 
         lay = np.zeros((H, W, 4), np.uint8)
         sub = lay[oy:oy+h, ox:ox+w]
         sub[keep, :3] = fr[keep, :3]; sub[keep, 3] = 255
+        if fade is not None: sub[..., 3] = (sub[..., 3] * fade).astype(np.uint8)  # soft edge where the crop cuts open water
         if name == 'water':  # ripple rings in the hole came out beige; make them icy blue
             warm = keep & (fr[..., 0] > fr[..., 2])
             sub[warm, :3] = (150, 190, 232)
@@ -164,21 +165,33 @@ L = [write_layer('outback', 'gum', ob, 0, 0, ot, ty < 80, 4, trunk)]
 # the horizon clip (ohoriz) recoloured the big rock, so it isn't used
 save_meta('outback', L, {'size': [456, 256]})
 
-# ---------- bondi (busy in the water) ----------
-bd = load(f'{G}/bondi_a.png')
-surf = frames('bosea2'); flag = frames('boflag')   # origins (228,50) 228x206 (the whole sea) and (40,40) 132x132
-# bosea2 = the whole-sea clip (bosea) with each frame's colours fitted back to the scene. Earlier tries
-# (bosurf: recoloured sea; bosurf3: only part of the sea, which left a visible box) are not used.
+# ---------- bondi (version B: rebuilt so the beach jobs make sense) ----------
+bd = load(f'{G}/bondi_b.png')
+sea_raw = frames('bbsea'); flag = frames('bbflag')   # origins (240,64) 216x144 and (200,50) 132x132
+# The sea clip turns murky green in its second half (frames 8-14), and fitting the colours back
+# tinted the tower. So only its clean first half is used, played forward then back (a slosh).
+sea = sea_raw[:8] + sea_raw[6:0:-1]
+# Version A (bondi_a: bosurf, bosurf3, bosea2) left a box and then a line, so it is retired.
 def wetish(a):  # water or foam, not dry sand
     a = a[..., :3].astype(int); r, g, bl = a[..., 0], a[..., 1], a[..., 2]
     return (bl > r + 10) | ((a.min(2) > 200) & (bl >= r - 8))
 from scipy import ndimage as _nd
-sb2 = bd[50:256, 228:456]
-near_sea = _nd.binary_dilation(wetish(sb2), np.ones((3, 3)), iterations=5)
-sea_allow = near_sea & (np.mgrid[0:206, 0:228][0] > 14)     # not the town strip at the top
-def dry_sand(fr, b): return ~wetish(fr) & ~wetish(b)         # never darken or redraw dry sand
-L = [write_layer('bondi', 'surf', bd, 228, 50, surf, sea_allow, 8, dry_sand),
-     write_layer('bondi', 'flag', bd, 40, 40, flag, boxes_mask((132, 132), [(52, 40, 100, 86)]), 8)]
+sy, sx = np.mgrid[0:144, 0:216]
+_w = _nd.binary_fill_holes(_nd.binary_closing(wetish(bd[64:208, 240:456]), np.ones((3, 3)), iterations=2))
+_lab, _ = _nd.label(_w)
+the_sea = _lab == (np.bincount(_lab.ravel())[1:].argmax() + 1)   # one body of water, swimmers and surfer included
+sea_allow = _nd.binary_dilation(the_sea, np.ones((3, 3)), iterations=2) & (sy > 8)
+def dry_sand(fr, b):  # never redraw dry sand or the tower
+    out = ~wetish(fr) & ~wetish(b)
+    # bottom-right corner: the sea runs on below the crop there, so the tide may not pull back
+    # off it (that left wet sand with sea showing again just below the crop)
+    out |= ~wetish(fr) & wetish(b) & (sx + 2 * sy > 380)
+    return out
+# the sea runs past the crop's bottom and left edges, so fade the layer out there (no hard line)
+fade = np.clip(np.minimum((143 - sy) / 14, sx / 12), 0, 1) * np.clip((sy - 8) / 8, 0, 1)
+def water_only(fr, b): return wetish(fr) & wetish(b) & (np.abs(fr[..., :3] - b[..., :3]).sum(2) < 120)
+L = [write_layer('bondi', 'sea', bd, 240, 64, sea, sea_allow, 7, dry_sand, fade=fade),
+     write_layer('bondi', 'flag', bd, 200, 50, flag, boxes_mask((132, 132), [(50, 40, 80, 68)]), 8, water_only)]
 save_meta('bondi', L, {'size': [456, 256]})
 
 # ---------- vault (busy outside the window) ----------
