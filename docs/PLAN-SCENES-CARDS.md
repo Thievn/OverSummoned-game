@@ -82,8 +82,8 @@ real stats, skills and crit math.
 better. Dean approves each one.
 - **Absurd and unhinged must actually be absurd and unhinged.** Any hero at those rarities can be
   swapped or redesigned if they aren't wild enough, as long as the stats and math still work.
-- **Vesper Nightshade** (the goth one, Batcave London 1982) becomes **thin ink**: a goth human with
-  bat features, and sexy.
+- **Vesper Nightshade stays as she is** (Dean, 5 Dec: "we aren't touching the current 50", "vesper
+  stays"). She keeps her bat design. The earlier idea of making her thin ink is dropped.
 
 **Card fronts get cooler as rarity goes up.** Common cards have simple, strong poses. Rarer cards
 get bigger poses, more effects and more spectacle. Absurd and unhinged cards should look like
@@ -453,10 +453,8 @@ big spend.
 - **Backs must animate when clicked, for launch.** Visitors tap the hero on the back of a card and
   see their special move, so they understand what the game offers. Each of the landing heroes
   needs an idle loop and a special move.
-- **Add Vesper Nightshade (the goth one) to the landing cards.** She's the new thin-ink version: a
-  sexy goth human with bat features (section 2b). She needs a new design, so ask Poppy to do
-  Vesper's sheet **first**. If it isn't ready, write her look as text for Dean to approve and make
-  her from that.
+- **Add Vesper Nightshade (the goth one) to the landing cards**, in her current bat design (Dean,
+  5 Dec: the current 50 aren't touched). Her sprite is made from her existing art.
 - **Clean art, every frame, every time:**
   - no white specks, halos, fringes, stray pixels or half-see-through edge pixels;
   - check every frame with a script: alpha must be fully on or fully off, isolated pixels removed,
@@ -464,3 +462,27 @@ big spend.
   - then look at it by eye on a dark and a light background before showing Dean.
 - **High frame rate:** idles and special moves at 16 to 40 frames, played at 12 to 24 frames per
   second. No choppy 4-frame loops.
+
+
+## 11. Smudge's pixel stamp (5 Dec 2026)
+
+Dean asked for a better stamp: Smudge and the book as one pixel animation, scribbles in the book, a
+real hit, an ink mark, more expression, and the ring filling in time with the hit.
+
+- **Base frame:** made from the cleaned stamp art (`assets/v2/smudge/stamp.webp`, the green-screen
+  clean one, not `art2/smudge/stamp.png`, which has dirty edges). Converted on a magenta key so no
+  light fringe is baked in (`tools/mock/key_magenta.py`). Scribbles added to the book with Pixel Lab
+  edit; only the book was kept from that edit because it also removed his cheeks.
+  `art2/pixel/smudge-stamp/base_192.png`.
+- **Stamp clip:** Dean picked try C (5 Dec). 17 frames plus an 8-frame lift back up, 25 in all,
+  strip at `assets/v2/mock3/smudge_stamp_px.png`. Frame 7 is the hit. The ring fills and an ink mark
+  appears on that frame. Quick tapping skips the hold. The hood sliding on the hit stays (Dean: it
+  looks natural).
+- **Ink marks:** the six sit-rig marks as 15 px pixel art in dark ink,
+  `assets/v2/mock3/stamp_marks_px.png`. They build up on the right page and clear after a summon.
+- **Idle and summon (5 Dec):** idle B (blows on the stamp and polishes it, smug look) and idle A
+  (reads, taps his chin, glances at you), 24 frames each; summon reaction (gasp with wide eyes,
+  then laughs and claps), 22 frames. All in one sheet, `assets/v2/mock3/smudge_px.webp` (lossless).
+  On his own he mostly stamps and sometimes does an idle bit.
+- **Still to make:** rarity reactions and a talking loop, if Dean wants them.
+- Spent: 25 generations.

@@ -128,7 +128,7 @@ FOOT = '''</main>
 <script src="/js/vendor/dragonBones.core.min.js"></script>
 <script src="/js/dbcanvas.js?v=1204a"></script>
 <script src="/js/stage.js?v=1204a"></script>
-<script src="/js/mock3.js?v=m5b"></script>
+<script src="/js/mock3.js?v=m6b"></script>
 <script src="/js/wish.js?v=1130a"></script>
 %EXTRA%
 </body>
