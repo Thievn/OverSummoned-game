@@ -1,6 +1,6 @@
 # Everything past login: the new look (plan, 5 Dec 2026)
 
-**Status: plan only. Nothing is built. Waiting for Dean's OK.**
+**Status: steps 1, 2, 3, 6, 7 and 8 built on the branch (5 Dec), not live. Dean said "run with it". Cards (step 4) and the work screen's scenes (step 5) wait.**
 
 **Dean's answers (5 Dec):**
 - **Cards come later.** Step 4 (heroes and cards, and the 5 by 7 size fix) is taken out of this pass.
@@ -92,3 +92,36 @@ first.
    made, should their cards show the painted art inside the new frame, or a "being redrawn" back?
    (Suggested: painted art inside the new frame, so nothing looks broken.)
 5. **Order.** Shell first, then home and summon, as above? Or a different screen first?
+
+## Built (5 Dec, evening)
+
+- **`css/game2.css`**, made by `tools/theme_game.py` (run it again whenever `os.css` or `duel.css` changes).
+  It copies every rule in those two files that sets a navy colour, turns the navy into leather brown of
+  the same lightness, then adds the landing page's brass buttons, panels, gold headings and the pixel
+  frame on pop-ups. Rarity colours and card frames are left alone. Only the game and site pages load it;
+  the landing page doesn't, so it can't change.
+- **Loaded on:** `/play`, login, roadmap, story, privacy, terms, offline, desktop pet, Steam, and the hero
+  and place pages (through the template in `tools/build_pages.py`, then the rebuild). Lore and `/new` have
+  their own styles and were not touched.
+- **Menu icons:** the landing's pixel icons on the side menu and home tiles. Two new ones from Pixel Lab:
+  a dumbbell (Training) and a key (Account), 20 generations (10 each, 16 candidates per call). The
+  candidates are in `art2/pixel/icons/`. Loot and resource icons stay painted.
+- **The market:** the Shop tile and the Shop menu button now say "The market" and open the city on the
+  Market tab. Gold's tooltip says "Spend it at the market". The shop screen still exists but nothing
+  links to it.
+- **Summon:** the landing's pixel archive (`js/pxstage.js`, `css/pxstage.css`): pixel Smudge stamps when you
+  tap or type, the rune ring lights up with your ink, and a summon plays the burst and his gasp-and-clap
+  while the card rises out of the circle. He never stamps by himself here, because stamps are ink. The
+  landing keeps its own copy of this code, so the live page can't break.
+- **Login:** the pixel Smudge (stamping, polishing, reading) instead of the DragonBones one, and the real
+  logo.
+- **Bug fixed on the way:** the summon odds were squashed into one line because a raid rule reused the
+  `.odds` name. They show as a table with bars again.
+
+Flaws:
+- Colours were converted by a formula, so a few spots may still look off. I checked every game screen at
+  computer and phone size, but not every pop-up.
+- The circle doesn't take the rarity colour on a summon yet. The card and the reveal show the colour.
+- The work screen still uses the painted places and the DragonBones Smudge (step 5).
+- The story page's big picture is the old painted archive with the star circle (the no-star rule).
+- The duel table (`duel.css`) was recoloured by the formula only. Not checked in a real duel.

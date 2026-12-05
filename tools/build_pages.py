@@ -188,8 +188,9 @@ def head(title, desc, path, image, ld, extra_css=""):
 <!-- analytics:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080c1a">
+<meta name="theme-color" content="#140d0a">
 <link rel="stylesheet" href="/css/os.css?v=1205c">
+<link rel="stylesheet" href="/css/game2.css?v=g1">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
