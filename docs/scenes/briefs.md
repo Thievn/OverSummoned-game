@@ -297,3 +297,27 @@ curtains moving a little; glints on the gold. Effects: the lock-pick sparkle at 
 flag (1). Vault: canal window clip (1), candle and door light in code. Pair cost 35 generations;
 running total about 213. To do: candle flames, curtain sway and gold glints in the vault with the
 free effects tool.
+
+Bondi box (Dean): the surf clip only covered part of the sea, so its edges showed as a square. Redone
+as one clip of the whole sea (2 generations), colours fitted back to the scene on the water only, and
+only water and foam may change (dry sand never does), so the only edge is the real shoreline.
+Running total about 215.
+
+## Bondi, version B (Dean: rebuild so the activities make sense)
+
+Laid out around the jobs: Smudge digs on open dry sand front-left (spade, sand pile, a treasure map
+held down by a rock), away from the water. Umbrella, towel and esky in the middle (sit). A lifeguard
+tower with the red-and-yellow flag (wave from its foot) and a surfboard rack beside it (carry a board
+to the water). Wet sand at the waterline front-right with a half-built sandcastle (build). Way in:
+steps down the sandstone cliff on the left. Crowd stays in the water between two flags, a surfer
+further out, sunbathers far down the beach.
+
+**Built (5 Dec, raw material): Bondi version B.** New base `bondi_b.png` (15). Two clips (1 each): the
+whole sea, crop (240,64) 216x144 reaching the right edge, and the tower flag at (200,50). The sea
+clip turned murky green from frame 8, and fitting the colours back tinted the tower green, so only
+frames 1-7 are used, played forward then back at 7 fps (a 2 s slosh). The layer is masked to the one
+body of water (holes filled so swimmers and surfer come along), fades out over a few pixels where
+the crop cuts open water (bottom and left), and the tide may not pull back in the bottom-right corner,
+where the sea runs on below the crop. New spots.json: Smudge at the hole, helpers on the towel, at
+the tower foot, at the board rack and at the sandcastle; the crew enters down the cliff steps.
+Version A (bondi_a) is retired.

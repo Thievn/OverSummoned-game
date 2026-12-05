@@ -1,9 +1,9 @@
 {
  "layers": [
   {
-   "name": "surf",
-   "frames": 16,
-   "fps": 8
+   "name": "sea",
+   "frames": 14,
+   "fps": 7
   },
   {
    "name": "flag",
