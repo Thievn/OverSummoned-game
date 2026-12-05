@@ -99,3 +99,34 @@ now and then.
 - Animation layers: free tools first (pixelart and vfx workbenches). Crowd loops in the speakeasy
   with Pixel Lab's animation tools, priced first, likely 10 to 30.
 - Total for both scenes: about 70 to 90 generations.
+
+---
+
+## Built (5 Dec, raw material)
+
+Preview: `/mock/scenes`. Files: `assets/v2/scenes2/<scene>/` (base.png, layers/, spots.json,
+preview mp4). Tools: `tools/scenes2/build_layers.py` (keeps only the parts meant to move, so
+glitches outside them never show) and `tools/scenes2/render_preview.py`. Raw Pixel Lab outputs and
+effect sheets: `art/scenes2/`.
+
+Pixel Lab spend: 50 generations (two base scenes 30, five animation clips 8, two inpaint fixes 12).
+Effects (snow, embers, safe glint) were made with the free effects tool and saved to Dean's
+"My effects" on pixellab.ai.
+
+**Speakeasy:** as briefed. The desk chair in front of the safe was removed (Smudge kneels there) and a
+third chair added to the card table, so three helpers can sit. The front chair's back is its own layer
+(`front_chairback.png`) and draws over whoever sits in it. Moving: bar crowd, lamps, safe glint.
+A second crowd clip came out with all colours shifted red and was not used; the first one had yellow
+streaks, which the layer tool removes.
+
+**Fjord:** as briefed, except: the boat came out small (a rowing boat with a mast, not a longship), and
+the ice shelf still reads a little like a floe. Moving: fire, embers, aurora, water, hole ripples, snow.
+
+**Scale finding (needs Dean):** the scenes set the scale more than the plan's 64 px Smudge did. In the
+speakeasy an adult is about 60 px (door 72 px, chairs to match); in the fjord about 52 px. Proposal:
+adults about 56 to 60 px and Smudge about 40 to 42 px, and future scenes are prompted with the
+speakeasy door as the size guide so they all match.
+
+**Liveliness (Dean, 5 Dec):** helpers sit in the chairs and do things, and can walk between spots so
+the scene feels alive. Each `spots.json` has the spots, what each spot can do, and a walk path
+(points and links, plus where the crew comes in).

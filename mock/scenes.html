@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>New scenes: speakeasy and fjord (preview) · OverSummoned</title>
+<style>
+  body{margin:0;background:#120b08;color:#efe2c8;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:1400px;margin:0 auto;padding:24px}
+  h1{font-size:1.5rem;margin:0 0 .3rem} h2{font-size:1.2rem;margin:2rem 0 .4rem}
+  p{margin:.3rem 0;max-width:70ch;color:#cdbb9a}
+  .stage{position:relative;width:100%;max-width:1368px;aspect-ratio:456/256;background:#000;border:2px solid #4a3522}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+  .stage.marks svg{display:block}
+  button{background:#3a281a;color:#efe2c8;border:1px solid #8a6a3a;padding:.4rem .8rem;border-radius:6px;cursor:pointer;margin:.5rem 0}
+  .flaws{color:#e8a87c}
+  ul{margin:.3rem 0 0 1.1rem;padding:0;color:#cdbb9a;max-width:80ch}
+</style>
+</head>
+<body>
+<main>
+<h1>New scenes: speakeasy and fjord</h1>
+<p><b>Raw material, not finished.</b> Base art and moving layers from Pixel Lab; snow, embers and the safe glint from Pixel Lab's effects tool. No heroes or Smudge yet: their sprites come after Poppy's references. Press "Show spots" to see where Smudge and the helpers will go, how tall they'll be, and the paths they can walk.</p>
+
+<h2>Speakeasy (busy)</h2>
+<div class="stage" id="speakeasy"><video src="/assets/v2/scenes2/speakeasy/speakeasy_preview.mp4" poster="/assets/v2/scenes2/speakeasy/speakeasy_poster.webp" autoplay loop muted playsinline></video><svg viewBox="0 0 456 256"></svg></div>
+<button data-for="speakeasy">Show spots</button>
+<ul>
+  <li>Moving: the bar crowd (bartender, drinkers, piano player, the couple), the green desk lamp and the bar lamps flicker, a gold glint on the safe dial (where Smudge's tumbler click goes).</li>
+  <li>Three chairs at the card table for three helpers. The front chair's back is a separate layer so it draws over whoever sits there.</li>
+  <li class="flaws">Flaws: the crowd's movements are small; the chair by the safe was removed and the floor there repainted; the drinkers are mostly human (one fox lady at the bar).</li>
+</ul>
+
+<h2>Fjord (quiet)</h2>
+<div class="stage" id="fjord"><video src="/assets/v2/scenes2/fjord/fjord_preview.mp4" poster="/assets/v2/scenes2/fjord/fjord_poster.webp" autoplay loop muted playsinline></video><svg viewBox="0 0 456 256"></svg></div>
+<button data-for="fjord">Show spots</button>
+<ul>
+  <li>Moving: campfire with embers, aurora, water lapping at the ice, ripples in the fishing hole, snowfall in three depths.</li>
+  <li>Helpers: two seats on the logs by the fire, one chopping wood, one hauling the sled, one sitting at the boat.</li>
+  <li class="flaws">Flaws: the boat is too small (more of a rowing boat than a longship); the props here are drawn a bit smaller than in the speakeasy, so people would be about 52 px tall here against 60 there; the ice shelf still reads a little like a floe, though the snow ramp joins it to the shore.</li>
+</ul>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+async function marks(id){
+  const s=await (await fetch(`/assets/v2/scenes2/${id}/spots.json`)).json();
+  const svg=document.querySelector(`#${id} svg`);
+  for(const [a,b] of s.walk.links){const p=s.walk.points[a],q=s.walk.points[b];
+    el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#7fd1ff','stroke-width':.8,'stroke-dasharray':'2 2'},svg)}
+  const box=(x,y,h,col,label)=>{const w=h*.45;
+    el('rect',{x:x-w/2,y:y-h,width:w,height:h,fill:'none',stroke:col,'stroke-width':.8},svg);
+    el('circle',{cx:x,cy:y,r:1.5,fill:col},svg);
+    const t=el('text',{x:x,y:y-h-2,fill:col,'font-size':6,'text-anchor':'middle','font-family':'sans-serif'},svg);t.textContent=label}
+  box(s.smudge.x,s.smudge.y,s.scale.smudge_px,'#ffd34d','Smudge: '+s.smudge.activity.replace('_',' '));
+  for(const h of s.helpers) box(h.x,h.y,s.scale.adult_human_px,'#9cff8a',h.activity.replace(/_/g,' '));
+}
+for(const b of document.querySelectorAll('button[data-for]')){
+  const id=b.dataset.for; marks(id);
+  b.onclick=()=>{const st=document.getElementById(id);st.classList.toggle('marks');b.textContent=st.classList.contains('marks')?'Hide spots':'Show spots'}
+}
+</script>
+</body>
+</html>

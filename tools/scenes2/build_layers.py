@@ -1,0 +1,90 @@
+"""Turn Pixel Lab clips into clean scene layers (only the parts meant to move).
+
+Each layer = the changed pixels of a clip, kept only inside its allowed mask,
+so drift and glitches outside it never reach the scene. Output: per-layer
+frame folders under assets/v2/scenes2/<scene>/layers/<name>/NN.png (full canvas,
+transparent), plus layers.json with fps and frame count.
+Usage: python3 tools/scenes2/build_layers.py <gen_dir>
+"""
+import sys, os, glob, json
+import numpy as np
+from PIL import Image
+
+G = sys.argv[1]
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'v2', 'scenes2')
+
+def load(p): return np.asarray(Image.open(p).convert('RGBA')).astype(np.int16)
+
+def frames(prefix):
+    fs = sorted(glob.glob(f'{G}/fr/{prefix}_*.png'))
+    return [load(f) for f in fs[1:]]  # index 0 is the unchanged input
+
+def boxes_mask(shape, boxes):
+    m = np.zeros(shape[:2], bool)
+    for x0, y0, x1, y1 in boxes: m[y0:y1, x0:x1] = True
+    return m
+
+def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None):
+    H, W = base.shape[:2]
+    out = os.path.join(ROOT, scene, 'layers', name); os.makedirs(out, exist_ok=True)
+    for f in glob.glob(out + '/*.png'): os.remove(f)
+    h, w = clip[0].shape[:2]
+    bcrop = base[oy:oy+h, ox:ox+w]
+    for i, fr in enumerate(clip):
+        diff = np.abs(fr[..., :3] - bcrop[..., :3]).sum(2)
+        keep = allow & (diff > 24)
+        if extra_reject is not None: keep &= ~extra_reject(fr, bcrop)
+        lay = np.zeros((H, W, 4), np.uint8)
+        sub = lay[oy:oy+h, ox:ox+w]
+        sub[keep, :3] = fr[keep, :3]; sub[keep, 3] = 255
+        if name == 'water':  # ripple rings in the hole came out beige; make them icy blue
+            warm = keep & (fr[..., 0] > fr[..., 2])
+            sub[warm, :3] = (150, 190, 232)
+        Image.fromarray(lay).save(f'{out}/{i:02d}.png')
+    return {'name': name, 'frames': len(clip), 'fps': fps}
+
+def bright_yellow(fr, b):
+    r, g, bl = fr[..., 0], fr[..., 1], fr[..., 2]
+    nr, ng, nb = b[..., 0], b[..., 1], b[..., 2]
+    return (r > 190) & (g > 140) & (bl < 130) & ~((nr > 170) & (ng > 120))
+
+def save_meta(scene, layers, extra):
+    d = os.path.join(ROOT, scene); os.makedirs(d, exist_ok=True)
+    json.dump({'layers': layers, **extra}, open(f'{d}/layers.json', 'w'), indent=1)
+
+# ---------- speakeasy ----------
+sp = load(f'{G}/speak_fixed.png')
+bar = frames('bar')
+# boxes (crop coords, crop origin 276,0): only the people may move
+people = [(22, 82, 52, 124), (3, 98, 37, 162), (35, 98, 67, 162), (68, 92, 100, 162),
+          (122, 100, 168, 170), (68, 165, 168, 252)]
+L = [write_layer('speakeasy', 'bar_crowd', sp, 276, 0, bar,
+                 boxes_mask(bar[0].shape, people), 8, bright_yellow)]
+save_meta('speakeasy', L, {'size': [456, 256]})
+
+# ---------- fjord ----------
+fj = load(f'{G}/fjord_a.png')
+fire = frames('fire'); h, w = fire[0].shape[:2]
+yy, xx = np.mgrid[0:h, 0:w]
+fire_allow = ((xx - 34) ** 2 + ((yy - 40) * 1.2) ** 2) < 26 ** 2
+sky = frames('sky')
+def sky_reject(fr, b):  # keep aurora greens and small shifts, drop odd blobs
+    d = np.abs(fr[..., :3] - b[..., :3]).sum(2)
+    green = fr[..., 1] > fr[..., 0] + 8
+    return ~(green | (d < 60))
+sh, sw = sky[0].shape[:2]
+sb = fj[0:sh, 200:200+sw]
+sky_allow = (sb[..., :3].mean(2) > 75) & (np.mgrid[0:sh, 0:sw][0] < 72)
+water = frames('water'); wh, ww = water[0].shape[:2]
+wb = fj[90:90+wh, 200:200+ww].astype(int)
+lum = wb[..., :3].mean(2)
+waterish = (lum < 95) & (wb[..., 2] >= wb[..., 0])
+excl = boxes_mask(water[0].shape, [(0, 0, 45, 92), (0, 100, 75, wh)])
+# the fishing hole (inside the ice) is allowed even though the ice is excluded around it
+hole = boxes_mask(water[0].shape, [(137, 63, 178, 82)]) & (lum < 120)
+water_allow = (waterish & ~excl) | hole
+L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
+     write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
+     write_layer('fjord', 'fire', fj, 98, 148, fire, fire_allow, 12)]
+save_meta('fjord', L, {'size': [456, 256]})
+print('ok')
