@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Decide whether a push to main deserves a Smudge patch note, and build the embed.
+"""Decide whether a push to main deserves a patch note, and build the embed.
 
 The push event (github.event.commits) is the source of commit messages and
 changed files. This script never sees the Discord webhook and never calls out.
 
 A commit is noise when it is a merge, the subject starts with "chore",
 the message contains [skip discord], or every path it touches is outside
-the live game. The job posts only when at least one commit is not noise
-and at least one changed path is a game file.
+the live game. Noise commits never appear in the note.
+
+Of what remains, the note posts at most three player-facing lines. A line is
+the commit's `Player note:` text when the body has one, otherwise the subject.
+Technical subjects (refactors, internal tooling, file renames) are left out.
+Lines are copied from the commit. They are not rewritten.
 """
 
 from __future__ import annotations
@@ -21,19 +25,16 @@ from pathlib import Path
 
 REPO_WEB = 'https://github.com/Thievn/OverSummoned-game'
 COMPARE_PREFIX = REPO_WEB + '/compare/'
-TITLE = 'Ledger update'
-FALLBACK = "The game just got a fresh drop. Jump in and see what's new."
+TITLE = 'Patch notes'
 COLOR = 0x1F7A6B  # deep teal, close to his hood
-MAX_SUBJECTS = 4
+MAX_CHANGES = 3
 MAX_SUBJECT_LEN = 220
 MAX_DESC = 1500
 
 INTROS = (
-    'Alright, listen up. Ledger update.',
-    "The ink's still wet. Come see what fell out.",
-    'I stamped the page. You get the short version.',
-    "The book changed while I wasn't looking. Typical. Here's what I caught.",
-    "Three hundred years of this book and it still won't sit still. Here's the page.",
+    'New update is live.',
+    'Fresh patch just dropped.',
+    "Update's in. Here's what changed.",
 )
 
 # What the live site actually serves to players. docs/, .github/, source art,
@@ -76,6 +77,16 @@ CONVENTIONAL = re.compile(
     re.IGNORECASE,
 )
 SKIP_TAG = re.compile(r'\[skip discord\]', re.IGNORECASE)
+PLAYER_NOTE = re.compile(r'^player note:\s*(.*)$', re.IGNORECASE)
+# These conventional types are internal. A Player note on the same commit can still post.
+TECH_TYPE = re.compile(
+    r'^(refactor|test|build|ci)(\([^)]+\))?!?:\s+',
+    re.IGNORECASE,
+)
+TECH_WORDS = re.compile(
+    r'\b(refactor(?:ing|ed|s)?|renames?|renamed|tooling|internal)\b',
+    re.IGNORECASE,
+)
 RAW_LEAD = re.compile(r'^(wip|tmp|asdf|xxx|todo|fixup|squash)\b', re.IGNORECASE)
 FILEISH = re.compile(
     r'\.(js|mjs|css|html|json|webp|png|gif|py|md|yml|yaml|ts|tsx)\b',
@@ -246,20 +257,81 @@ def too_raw(text):
     return letters < 8
 
 
-def clean_subject(message):
-    text = neutralize(subject_of(message))
+def extract_player_note(message):
+    text = message.replace('\r\n', '\n').replace('\r', '\n')
+    for line in text.split('\n'):
+        match = PLAYER_NOTE.match(line.strip())
+        if not match:
+            continue
+        note = match.group(1).strip()
+        if note:
+            return note
+    return None
+
+
+def is_technical_subject(message):
+    subject = subject_of(message)
+    if TECH_TYPE.match(subject):
+        return True
+    return bool(TECH_WORDS.search(subject))
+
+
+def finish(text):
+    """Trim a line for Discord. Do not capitalize, punctuate, or rephrase it."""
+    text = neutralize(text)
+    if not text:
+        return None
+    if len(text) > MAX_SUBJECT_LEN:
+        text = text[: MAX_SUBJECT_LEN - 3].rstrip() + '...'
+    return text
+
+
+def line_for(commit):
+    note = extract_player_note(commit.message)
+    if note:
+        finished = finish(note)
+        if finished and not too_raw(finished):
+            return finished
+    if is_technical_subject(commit.message):
+        return None
+    text = neutralize(subject_of(commit.message))
     text = CONVENTIONAL.sub('', text).strip()
     text = SKIP_TAG.sub('', text).strip(' -:')
     text = neutralize(text)
-    if too_raw(text):
+    if not text or too_raw(text) or TECH_WORDS.search(text):
         return None
-    if text[0].isalpha() and text[0].islower():
-        text = text[0].upper() + text[1:]
-    if len(text) > MAX_SUBJECT_LEN:
-        text = text[: MAX_SUBJECT_LEN - 3].rstrip() + '...'
-    if text[-1] not in '.!?':
-        text += '.'
-    return text
+    return finish(text)
+
+
+def is_gameplay(commit):
+    for path in commit.files:
+        if path == 'play.html' or path.startswith('js/') or path.startswith('data/'):
+            return True
+    return False
+
+
+def player_lines(commits):
+    """Up to three lines, gameplay commits ahead of styling and asset tweaks."""
+    candidates = []
+    for index, commit in enumerate(commits):
+        text = line_for(commit)
+        if not text:
+            continue
+        score = 2 if is_gameplay(commit) else 1
+        candidates.append((score, index, text))
+    candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    chosen = []
+    seen = set()
+    for _score, index, text in candidates:
+        key = text.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        chosen.append((index, text))
+        if len(chosen) == MAX_CHANGES:
+            break
+    chosen.sort()
+    return [text for _index, text in chosen]
 
 
 def pick_intro(run_id):
@@ -300,38 +372,12 @@ def clip(text):
     return text[: MAX_DESC - 1].rstrip() + '…'
 
 
-def build_payload(event, run_id, real_commits):
+def build_payload(event, run_id, lines):
     before = str(event.get('before') or '')
     after = str(event.get('after') or '')
     intro = pick_intro(run_id)
-    subjects = []
-    seen = set()
-    for commit in real_commits:
-        cleaned = clean_subject(commit.message)
-        if not cleaned:
-            continue
-        key = cleaned.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        subjects.append(cleaned)
-
     link = compare_url(event, before, after)
-    if subjects:
-        shown = subjects[:MAX_SUBJECTS]
-        if len(subjects) > MAX_SUBJECTS:
-            if link:
-                shown.append("And a few more changes I haven't sorted. The link has the rest.")
-            else:
-                shown.append("And a few more changes I haven't sorted.")
-        body = '\n'.join(shown)
-    else:
-        sha = short_sha(after)
-        if not sha and real_commits:
-            sha = short_sha(real_commits[-1].sha)
-        body = FALLBACK if not sha else f'{FALLBACK}\n\n{sha}'
-
-    description = clip(intro + '\n\n' + body)
+    description = clip(intro + '\n\n' + '\n'.join(lines))
     embed = {
         'title': TITLE,
         'description': description,
@@ -369,9 +415,13 @@ def decide(event, run_id, repo_root=None):
     if not real:
         return Decision(False, 'skip: every commit is noise')
 
-    payload = build_payload(event, run_id, real)
-    count = len(real)
-    noun = 'subject' if count == 1 else 'subjects'
+    lines = player_lines(real)
+    if not lines:
+        return Decision(False, 'skip: nothing player-facing')
+
+    payload = build_payload(event, run_id, lines)
+    count = len(lines)
+    noun = 'change' if count == 1 else 'changes'
     return Decision(True, f'post: {count} {noun}', payload)
 
 
@@ -485,36 +535,55 @@ def self_test():
     skipped(event([one('Live cards', ['js/os.js'])], deleted=True), 'deleted')
     skipped(event([one('Live cards', ['js/os.js'])], ref='refs/heads/experiment'), 'not a push')
 
-    # "choreography" is a word, not a chore commit.
+    # "choreography" is a word, not a chore commit. The subject is posted as written.
     lively = decide(event([one(
         'Choreography of the duel animation feels snappier now',
         ['js/duel.js'],
-    )]), '48215', repo_root=None)
+    )]), '3', repo_root=None)
     assert lively.should_post is True, lively.reason
+    assert lively.payload['embeds'][0]['description'].startswith(INTROS[0])
+    assert 'Choreography of the duel animation feels snappier now' in lively.payload['embeds'][0]['description']
 
+    # Run id 3 uses the first intro (3 % 3 == 0). Gameplay notes fill the three slots.
+    assert 3 % len(INTROS) == 0
     mixed = event([
         one('chore: tidy a comment in the duel layout', ['js/duel.js'], sha='a' * 40),
+        one('refactor: move duel math into a helper', ['js/duel.js'], sha='b' * 40),
+        one('rename the duel stylesheet', ['css/duel.css'], sha='c' * 40),
         one(
-            'Fit relic-vault card text so level-7 lines stay readable',
+            'Adjust card text fitting\n\nPlayer note: Level 7 card text fits in the panel.',
             ['js/os.js', 'css/os.css'],
-            sha='b' * 40,
+            sha='d' * 40,
+        ),
+        one(
+            'Tweak frame spacing\n\nPlayer note: The card frame has more room for the name.',
+            ['css/os.css'],
+            sha='e' * 40,
         ),
         one(
             'Note the frame measurements for later\n\n[skip discord]',
             ['docs/ideas/frames.md', 'play.html'],
-            sha='c' * 40,
+            sha='1' * 40,
         ),
-        one('Merge pull request #88 from Thievn/card-text', ['js/os.js'], sha='d' * 40),
-        one('docs: where the new card text sits', ['docs/ideas/card-text.md'], sha='e' * 40),
+        one('Merge pull request #88 from Thievn/card-text', ['js/os.js'], sha='2' * 40),
+        one('docs: where the new card text sits', ['docs/ideas/card-text.md'], sha='3' * 40),
         one(
-            'feat(fishing): the river pays a little more ink when you stick with it',
-            ['js/game.js', 'data/rules.json'],
-            sha='f' * 40,
+            'feat(fishing): update the payout table\n\nPlayer note: Fishing pays 10% more ink.',
+            ['data/rules.json'],
+            sha='4' * 40,
+        ),
+        one(
+            'New hero portrait\n\nPlayer note: A new hero portrait is on the card.',
+            ['assets/v2/heroes/cleocatra.webp'],
+            sha='5' * 40,
+        ),
+        one(
+            'Show ink on the home screen\n\nPlayer note: The home screen shows your ink before you summon.',
+            ['play.html'],
+            sha='6' * 40,
         ),
     ])
-    # 48215 % 5 == 0, so the first intro is the one Dean can read in the PR.
-    assert 48215 % len(INTROS) == 0
-    decision = decide(mixed, '48215', repo_root=None)
+    decision = decide(mixed, '3', repo_root=None)
     assert decision.should_post is True, decision.reason
     embed = decision.payload['embeds'][0]
     assert decision.payload['allowed_mentions'] == {'parse': []}
@@ -524,10 +593,14 @@ def self_test():
     assert len(decision.payload['embeds']) == 1
     assert embed['title'] == TITLE
     assert embed['description'] == (
-        'Alright, listen up. Ledger update.\n\n'
-        'Fit relic-vault card text so level-7 lines stay readable.\n'
-        'The river pays a little more ink when you stick with it.'
+        'New update is live.\n\n'
+        'Level 7 card text fits in the panel.\n'
+        'Fishing pays 10% more ink.\n'
+        'The home screen shows your ink before you summon.'
     )
+    assert 'card frame' not in embed['description']
+    assert 'hero portrait' not in embed['description']
+    assert 'helper' not in embed['description']
     assert embed['footer']['text'] == '9021baf...bfc653f'
     assert embed['url'] == f'{COMPARE_PREFIX}{before}...{after}'
     assert embed['color'] == COLOR
@@ -536,10 +609,8 @@ def self_test():
         one('wip', ['js/os.js']),
         one('update js/os.js', ['js/os.js']),
     ]), '1', repo_root=None)
-    assert raw.should_post is True
-    assert FALLBACK in raw.payload['embeds'][0]['description']
-    assert 'bfc653f' in raw.payload['embeds'][0]['description']
-    assert INTROS[1] in raw.payload['embeds'][0]['description']
+    assert raw.should_post is False
+    assert 'player-facing' in raw.reason
 
     shout = decide(event([one(
         'feat: fishing pays more and @everyone should see @here',
@@ -547,18 +618,18 @@ def self_test():
     )]), '2', repo_root=None)
     text = shout.payload['embeds'][0]['description']
     assert '@everyone' not in text and '@here' not in text
-    assert 'everyone' in text and 'Fishing pays more' in text
+    assert 'everyone' in text and 'fishing pays more' in text
 
     quoted = decide(event([one(
-        'feat: say "hello" to the ledger, & keep the comma',
-        ['data/voice.json'],
+        'Shop button copy\n\nPlayer note: The shop button says "Soon".',
+        ['play.html'],
     )]), '3', repo_root=None)
     encoded = json.dumps(quoted.payload)
-    assert '\\"hello\\"' in encoded
+    assert '\\"Soon\\"' in encoded
     json.loads(encoded)
 
     evil = event([one(
-        'Bring the relic-vault cards onto the live game at last',
+        'Relic-vault cards are on the live game\n\nPlayer note: Relic-vault cards are on the live game.',
         ['play.html', 'docs/ideas/note.md'],
     )])
     evil['compare'] = 'https://evil.example/not-the-compare'
@@ -572,41 +643,78 @@ def self_test():
         ['play.html', 'docs/ideas/help.md'],
     )]), '6', repo_root=None)
     assert both.should_post is True
-    assert 'The help line on the play page is clearer now.' in both.payload['embeds'][0]['description']
+    assert 'the help line on the play page is clearer now' in both.payload['embeds'][0]['description']
 
     bang = decide(event([one(
-        'feat!: fishing pays a fairer rate on short sessions',
+        'feat!: fishing pays 10% more ink on trips under five minutes',
         ['js/game.js'],
     )]), '8', repo_root=None)
-    assert 'Fishing pays a fairer rate on short sessions.' in bang.payload['embeds'][0]['description']
+    assert 'fishing pays 10% more ink on trips under five minutes' in bang.payload['embeds'][0]['description']
     scoped = decide(event([one(
         'feat(cards)!: level seven text stays inside the panel',
         ['css/os.css'],
     )]), '9', repo_root=None)
-    assert 'Level seven text stays inside the panel.' in scoped.payload['embeds'][0]['description']
+    assert 'level seven text stays inside the panel' in scoped.payload['embeds'][0]['description']
     route = decide(event([one(
         'Add the Ostia/Bondi fishing route for players',
         ['js/game.js'],
     )]), '11', repo_root=None)
-    assert 'Add the Ostia/Bondi fishing route for players.' in route.payload['embeds'][0]['description']
+    assert 'Add the Ostia/Bondi fishing route for players' in route.payload['embeds'][0]['description']
 
     many = decide(event([
-        one(f'feat: change number {n} lands in the ledger for players today', ['js/game.js'], sha=f'{n:040x}')
+        one(
+            f'feat: add change {n}\n\nPlayer note: Change {n} is now in the game.',
+            ['js/game.js'],
+            sha=f'{n:040x}',
+        )
         for n in range(1, 7)
     ]), '7', repo_root=None)
     description = many.payload['embeds'][0]['description']
-    assert 'Change number 1 lands' in description
-    assert 'Change number 4 lands' in description
-    assert 'Change number 5 lands' not in description
-    assert "haven't sorted" in description
+    assert 'Change 1 is now' not in description
+    assert 'Change 3 is now' not in description
+    assert 'Change 4 is now in the game.' in description
+    assert 'Change 5 is now in the game.' in description
+    assert 'Change 6 is now in the game.' in description
+    assert description.index('Change 4') < description.index('Change 5') < description.index('Change 6')
+
+    # One gameplay change leaves room for a styling note. Three gameplay notes do not.
+    both_kinds = decide(event([
+        one(
+            'Frame spacing\n\nPlayer note: The card frame has more room for the name.',
+            ['css/os.css'],
+            sha='a' * 40,
+        ),
+        one(
+            'Payout\n\nPlayer note: Fishing pays 10% more ink.',
+            ['data/rules.json'],
+            sha='b' * 40,
+        ),
+    ]), '4', repo_root=None)
+    both_text = both_kinds.payload['embeds'][0]['description']
+    assert 'Fishing pays 10% more ink.' in both_text
+    assert 'The card frame has more room for the name.' in both_text
+
+    noted_refactor = decide(event([one(
+        'refactor: extract the payout helper\n\nPlayer note: Fishing pays 10% more ink.',
+        ['js/game.js'],
+    )]), '5', repo_root=None)
+    assert 'Fishing pays 10% more ink.' in noted_refactor.payload['embeds'][0]['description']
+    assert 'helper' not in noted_refactor.payload['embeds'][0]['description']
+    assert 'refactor' not in noted_refactor.payload['embeds'][0]['description'].lower()
+
+    skipped(event([one('refactor: move duel math into a helper', ['js/duel.js'])]), 'player-facing')
+    skipped(event([one('fix internal loot table indexing', ['js/game.js'])]), 'player-facing')
+    skipped(event([one('rename os.js to game.js', ['js/os.js'])]), 'player-facing')
 
     # Same intro twice around the list length, and a different one beside it.
-    first = decide(event([one('Add a clearer boot line for the ledger', ['play.html'])]), '0', repo_root=None)
-    again = decide(event([one('Add a clearer boot line for the ledger', ['play.html'])]), '5', repo_root=None)
-    other = decide(event([one('Add a clearer boot line for the ledger', ['play.html'])]), '1', repo_root=None)
+    plain = 'The boot screen says when the game is open.'
+    first = decide(event([one(plain, ['play.html'])]), '0', repo_root=None)
+    again = decide(event([one(plain, ['play.html'])]), '3', repo_root=None)
+    other = decide(event([one(plain, ['play.html'])]), '1', repo_root=None)
     assert first.payload['embeds'][0]['description'].startswith(INTROS[0])
     assert again.payload['embeds'][0]['description'].startswith(INTROS[0])
     assert other.payload['embeds'][0]['description'].startswith(INTROS[1])
+    assert plain in first.payload['embeds'][0]['description']
 
     print('self-test ok')
     return 0

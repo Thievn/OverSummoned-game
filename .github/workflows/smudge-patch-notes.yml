@@ -1,4 +1,5 @@
-# Posts one Smudge patch note when a push to main changes the live game.
+# Posts one patch note when a push to main changes the live game.
+# At most three player-facing lines, gameplay files before styling and assets.
 # Messages and changed files come from the push event. A full clone is not
 # needed, and this file does not call Discord unless there is a real update.
 # The webhook URL stays in DISCORD_PATCH_WEBHOOK. Never echo it, and never

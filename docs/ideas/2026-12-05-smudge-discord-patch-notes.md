@@ -4,12 +4,12 @@ Status: idea
 
 # Discord patch notes, from Smudge
 
-For Claude. A GitHub Action will post qualifying pushes to `main` in Discord `#patch-notes`, as Smudge. The workflow is `.github/workflows/smudge-patch-notes.yml`. His name and picture already come from the webhook, so the Action does not set them.
+For Claude. A GitHub Action posts qualifying pushes to `main` in Discord `#patch-notes`, as Smudge. The workflow is `.github/workflows/smudge-patch-notes.yml`. His name and picture already come from the webhook.
 
-Please write commit subjects a player can read when a change actually touches the game. Smudge's note is built from those subjects.
+On a real game change, add a `Player note:` line to the commit body. Write it in plain words a player understands. Say what actually changed, and nothing extra. The Action posts that line as written. It does not rewrite it.
 
-Game files are what ships in the live game: `play.html`, `js/`, `css/`, `data/`, `assets/`, and the other pages and art the site serves. Docs, this folder, and `.github/` do not.
+Otherwise put `[skip discord]` in the message. That includes refactors, internal tooling, file renames, styling or asset tweaks players do not need to hear about, and anything that only touches docs or other non-game paths. Messages that start with `chore`, and merge commits, are skipped too.
 
-If a commit still touches game files but players should not hear about it, put `[skip discord]` in the message. Messages that start with `chore`, merge commits, and commits that only touch docs or other non-game paths are already skipped.
+The note shows at most three player-facing changes. Changes in `js/`, `data/`, and `play.html` come before styling and asset tweaks.
 
 Please don't edit this Action unless Dean asks.
