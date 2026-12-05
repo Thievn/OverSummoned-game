@@ -23,7 +23,7 @@ New sections are marked **new**. The rest are already on A2.
    - **Raids:** bosses too big for one team (the Drowned Ninth clip).
    - **The city:** friends, gifts, a mailbox, and a look at anyone's crew.
    - **Guilds:** up to thirty players, one shared goal a week.
-   - **The market:** put spare gear on your stall and name your price.
+   - **The market:** trade with other players. Put spare gear on your stall and name your price.
    - **Rebirth:** reach level 99, start the skill again, keep a bonus.
 4. **new: "Smudge on your phone" (coming soon):** the phone companion, for keeping up when you're
    away from the computer:
@@ -37,23 +37,29 @@ New sections are marked **new**. The rest are already on A2.
    phone outline holding a mock phone screen built from real game art (mission tiles with a place
    picture and the heroes' cards). The outline is a plain device shape, not a character, so it's
    fine to draw in code.
-5. **new: "Smudge on your desktop" (coming soon):** the desktop pet. He sits above your taskbar
+5. **new: "ChronoShade" (coming later, Dean 5 Dec):** the big open world. One city where every era
+   landed at once, because of Smudge's botched summoning. You walk it with Smudge and your heroes
+   beside him, and there are things to do all over it. Kept general on purpose: which parts come
+   over from the Thievn's Den ideas is still open, so the page doesn't promise specifics. Picture:
+   one of the full place scenes we already have, or the ChronoShade reference art, labelled as an
+   early look.
+6. **new: "Smudge on your desktop" (coming soon):** the desktop pet. He sits above your taskbar
    and stamps while you type, earning for the same account. Uses the pixel stamping Smudge we
    already have.
-6. **What Smudge gets up to:** the three clips. As now.
-7. **Raid boss:** the Drowned Ninth. As now (it may move into the raid tile instead, to avoid
+7. **What Smudge gets up to:** the three clips. As now.
+8. **Raid boss:** the Drowned Ninth. As now (it may move into the raid tile instead, to avoid
    showing it twice; I'll show both).
-8. **new: "In the game now / coming soon":** three short columns, taken from the roadmap page:
+9. **new: "In the game now / coming soon":** three short columns, taken from the roadmap page:
    - **In the beta now:** summoning, work and places, gear, duels, the city, guilds, the market,
      rebirth.
    - **Being built:** fair server rolls, mastery, the town crier feed, live guild chat.
-   - **Coming later:** the phone companion, the desktop pet, new heroes every month, guild raids,
-     seasons, events, daily stamp, titles, the looks-only shop.
+   - **Coming later:** the ChronoShade open world, the phone companion, the desktop pet, new heroes
+     every month, guild raids, seasons, events, daily stamp, titles.
 
    No dates. Links to the full roadmap page.
-9. **new: "Fair play":** nothing that gives power is for sale; the shop is looks only (outfits for
-   Smudge, card frames); odds are shown openly; extras like bag space can also be earned.
-10. **Come and test it with us**, now with a **new** snippet in Smudge's voice about the game being
+10. **new: "Fair play":** every hero is earned, odds are shown openly, and players trade with each
+    other on the market. **No mention of a shop** anywhere on the page (Dean, 5 Dec).
+11. **Come and test it with us**, now with a **new** snippet in Smudge's voice about the game being
     built from players' feedback (Dean, 5 Dec), and the **closing sign-up**. Options shown to Dean:
     - A (my pick): "I'm not building this alone. Honestly, I'd make a mess of it. Every idea, every
       'this broke' and every 'what if the badger had a bigger stick' goes in the ledger, and a lot of
@@ -78,6 +84,8 @@ under its text.
 - No Scenario, ElevenLabs or Grok spend.
 
 ## Words
+
+- **No shop.** Mention the trading market and the coming open world instead (Dean, 5 Dec).
 
 - Feature lines in Smudge's voice, fun but clear. The sign-up note stays plain.
 - Closed beta wording. No hero count. No "free". No Steam on the landing page (Dean's rule for the
