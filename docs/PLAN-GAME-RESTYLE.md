@@ -125,3 +125,11 @@ Flaws:
 - The work screen still uses the painted places and the DragonBones Smudge (step 5).
 - The story page's big picture is the old painted archive with the star circle (the no-star rule).
 - The duel table (`duel.css`) was recoloured by the formula only. Not checked in a real duel.
+
+## Fix: blue highlight on fast clicks (Dean, 5 Dec)
+
+Clicking Smudge fast on the landing page showed a blue overlay. Fast clicks count as double and triple
+clicks, which select text and pictures, and phones add their own blue tap highlight. Fixed on every page:
+`css/os.css` (end of file) turns off the tap highlight and text selection on the stages, cards, tiles and
+buttons, and the stages (`js/mock3.js`, `js/pxstage.js`, `js/authpx.js`) block the double-click selection.
+On the branch; the live landing page still has it until this goes live.
