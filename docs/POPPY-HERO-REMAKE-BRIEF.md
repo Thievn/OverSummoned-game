@@ -1,36 +1,47 @@
-# Brief for Poppy: remaking the heroes (5 Dec 2026)
+# Brief for Poppy: hero reference sheets and new heroes (5 Dec 2026)
 
-Hi Poppy! Dean has changed the lore, so we're remaking every hero. This sheet says what we need
-from you and how to send it. Claude turns your sheets into the pixel art for the cards, the game
-and the scenes. The better and more consistent the sheets, the better the pixel art.
+Hi Poppy! This sheet says what we need from you and how to send it. Claude turns your sheets into
+the pixel art for the cards, the game and the scenes. The better and more consistent the sheets,
+the better the pixel art.
+
+There are two jobs:
+- **Part A:** reference sheets for the **current 50 heroes**. They stay as they are, so this isn't
+  a redesign.
+- **Part B:** design **new heroes** in waves. The game launches with about 100 to 150 heroes in
+  total.
 
 ## 1. The new lore in short
 
-The summoning ripped a hole in space and time. How each person came through decides what they
-look like now:
+The summoning ripped a hole in space and time, and not only in time: it reaches other worlds too.
+How each person came through decides what they look like now:
 
 | Type | What they look like | Name |
 |---|---|---|
+| **Mixed up** | Fully an animal, still themselves inside. **Almost all of the current 50 are this type.** | A bent pun name |
 | **Clean** | A normal human. The ink missed their name. | Their real name, or close to it |
 | **Thin ink** | A human with some animal features: ears, a tail, whiskers, paws, spots | Name slightly bent |
-| **Mixed up** | Fully an animal, still themselves inside | A bent pun name (like today) |
+| **Beyond** | From out of this world: aliens, beings from other worlds and dimensions, things nobody can explain. They come from the blank margins of the ledger (Zorp and Unit B33-P are already from there) | Anything that fits |
 
-The big monsters in raids are a fourth type ("joined"), but they aren't heroes and aren't part of
+The big monsters in raids are another type ("joined"), but they aren't heroes and aren't part of
 this job.
 
-Humans aren't rare any more. Any type can be any rarity.
+Any type can be any rarity. Humans aren't rare any more.
 
-## 2. Step one: the roster sheet (with Dean)
+## 2. Part A: the current 50 (no redesign)
 
-Before drawing anything, go through all 50 heroes with Dean and decide for each one:
+The current 50 keep their look, names, facts and paintings. Each one only needs the
+**reference sheet** and **note** from section 3, made from their existing art so they stay
+on-model. **Skip the finished painting**; they already have one.
 
-- **Type:** clean, thin ink or mixed up.
-- **Animal**, if thin ink or mixed up. It can change from today's.
-- **Name**, if it changes.
-- **Keep:** their facts, era, job, personality and rarity stay the same unless Dean says otherwise.
+## 2b. Part B: new heroes (with Dean)
 
-Fill in the table at the end of this file (or a copy of it) and send it first. Aim for a good mix
-of all three types.
+The new heroes are a mix of **clean humans, thin ink and Beyond**. Plan them as a list with Dean
+first: name, type, animal (thin ink only), where and when they're from (or which world, for
+Beyond), job, rarity guess, a one-line idea and their special move. Once Dean picks, each new hero
+gets a reference sheet, a finished painting and a note (section 3).
+
+Give them the same kind of humour and puns as the current 50: real people and pop culture from
+every era, bent a little by the ink.
 
 ## 3. Step two: one reference sheet per hero (Holopix)
 
@@ -90,79 +101,73 @@ Push it to a branch named `poppy/hero-refs` in the game repo, or send Dean a zip
 folders.
 
 **Please send in batches:**
-1. **First the roster sheet.**
-2. **Then 3 sample heroes:** one small animal, one clean human and one big hero. Claude makes the
-   pixel versions of these first, and Dean checks the whole look before anything else.
-3. **Then batches of 10**, so any style drift gets caught early.
+1. **First, 3 sample heroes from the current 50:** one small, one medium and one big. Claude makes
+   the pixel versions of these first, and Dean checks the whole look before anything else.
+2. **Then the rest of the current 50, in batches of 10**, so any style drift gets caught early.
+3. **The new-hero list** whenever it's ready, then their sheets in batches of 10.
 
 ## 5. Checklist before sending a hero
 
 - [ ] Turnaround (4 views), 6 expressions, 2 or 3 action poses, signature items, height next to
       Smudge, colour swatches
 - [ ] The same style as the approved sample heroes
-- [ ] The painting has a fully transparent background with no leftover white
+- [ ] New heroes only: the painting has a fully transparent background with no leftover white
 - [ ] `notes.md` filled in, including the special move
 - [ ] File names and folder match the hero's id
 
-## 6. Optional: the next 50
+## 6. The current 50 (for reference; they stay as they are)
 
-Not to draw yet, just a list. For each new hero: name (with the pun if mixed up), type, animal,
-era and place, job, rarity guess, and a one-line idea. That way the next wave is ready when we
-want it.
-
-## 7. The current 50 (fill in the right-hand columns)
-
-| id | Current name | Current animal | Title | Rarity | New type | New animal | New name |
-|---|---|---|---|---|---|---|---|
-| kevin | Kevin Latham | Sloth | Office Worker | common | | | |
-| marco | Marco Reyes | Greyhound | Delivery Rider | common | | | |
-| maya | Maya Washington | Golden Retriever | Paramedic | uncommon | | | |
-| brokk | Brokk | Badger | Ice Age Hunter | uncommon | | | |
-| gaius | Gaius Marcellus | Bulldog | Legionary | rare | | | |
-| edith | Edith Crane | Beaver | Engineer | rare | | | |
-| albrecht | Doctor Albrecht | Crow | Plague Doctor | rare | | | |
-| vincenzo | Vincenzo Moretti | Weasel | Gangster | epic | | | |
-| slapton | Will Slapton | Peacock | Leading Man | legendary | | | |
-| napoleon | Napoleon Bone-apart | Corgi | Emperor | epic | | | |
-| cleocatra | Cleocatra | Egyptian Cat | Queen of the Nile | legendary | | | |
-| blackbear | Captain Blackbear | Black Bear | Pirate Captain | epic | | | |
-| astrid | Astrid Ironhowl | Wolf | Shield-Maiden | rare | | | |
-| kenji | Kenji Shibata | Shiba Inu | Ronin | rare | | | |
-| emu | General Emu | Emu | Undefeated Commander | absurd | | | |
-| troffea | Frau Troffea | Hare | The Dancing Plague | uncommon | | | |
-| joost | Joost van der Bloem | Hamster | Tulip Speculator | uncommon | | | |
-| chad | Chad Hodler | Lemming | Crypto Visionary | common | | | |
-| bella | Bella Pawsworth | Flamingo | Influencer | rare | | | |
-| florida | Florida Man | Alligator | Local Legend | absurd | | | |
-| lola | Lola Vixen | Fox | Cabaret Star | epic | | | |
-| morwenna | Morwenna Duskwing | Moth | Hedge Witch | rare | | | |
-| sable | Sable Quickpaw | Raccoon | Master Thief | rare | | | |
-| jacko | Jacko Riley | Kangaroo | Surf Lifeguard | uncommon | | | |
-| raspawtin | Raspawtin | Borzoi | Unkillable Mystic | unhinged | | | |
-| madjack | Mad Jack Ramsbottom | Ram | Officer and Lunatic | unhinged | | | |
-| vesper | Vesper Nightshade | Bat | Queen of the Batcave | epic | | | |
-| roxy | Roxy Riot | Skunk | Three Chords and a Grudge | rare | | | |
-| jazzmin | Jazzmin Sweat | Poodle | Feel the Burn | uncommon | | | |
-| stella | Captain Stella Comet | Snow Leopard | Ace of the Rocket Patrol | legendary | | | |
-| pam | Pixel Pam | Red Panda | Three Letters, Top of Every Board | common | | | |
-| gorm | Gorm the Mighty | Bison | Master of the Immediate Area | absurd | | | |
-| flap | Commander Flap | Penguin | The Bird Who Finally Flew | rare | | | |
-| max | Sgt. Max Carnage | Rhino | One-Rhino Army | epic | | | |
-| rex | Rex Sizzle | Afghan Hound | Voice of a Generation, He Says | uncommon | | | |
-| ajolote | El Ajolote Dorado | Axolotl | The Golden One | legendary | | | |
-| doug | Doug from Accounts | Capybara | Expense Auditor | common | | | |
-| bjorn | Bjorn the Twice-Dead | Walrus | Ice Fisherman | common | | | |
-| mona | Mona Lisard | Chameleon | Portrait Painter | uncommon | | | |
-| dusty | Dusty Belle | Echidna | Gold Prospector | uncommon | | | |
-| hootsworth | Inspector Hootsworth | Tawny Owl | Consulting Detective | rare | | | |
-| sterling | Agent Sterling Stoat | Stoat | Gentleman Spy | rare | | | |
-| dolly | Dolly LaRue | Fallow Deer | Canteen Sweetheart | rare | | | |
-| gladius | Gladius Maximus | Lion | People's Champion | rare | | | |
-| quack | Dr. Quackenstein | Pekin Duck | Galvanic Physician | epic | | | |
-| selene | Selene Nightbloom | Black Panther | Jewel Thief | epic | | | |
-| beep | Unit B33-P | Robot | Butler, Slightly On Fire | epic | | | |
-| tut | Pharaoh Tutankhamoose | Moose | Boy King, Wrong Continent | legendary | | | |
-| eagleton | President Baldwin Eagleton | Bald Eagle | Candidate for Everything | absurd | | | |
-| zorp | Zorp, Destroyer of Tuesdays | Alien | Definitely a Human | unhinged | | | |
+| id | Name | Animal | Title | Rarity |
+|---|---|---|---|---|
+| kevin | Kevin Latham | Sloth | Office Worker | common |
+| marco | Marco Reyes | Greyhound | Delivery Rider | common |
+| maya | Maya Washington | Golden Retriever | Paramedic | uncommon |
+| brokk | Brokk | Badger | Ice Age Hunter | uncommon |
+| gaius | Gaius Marcellus | Bulldog | Legionary | rare |
+| edith | Edith Crane | Beaver | Engineer | rare |
+| albrecht | Doctor Albrecht | Crow | Plague Doctor | rare |
+| vincenzo | Vincenzo Moretti | Weasel | Gangster | epic |
+| slapton | Will Slapton | Peacock | Leading Man | legendary |
+| napoleon | Napoleon Bone-apart | Corgi | Emperor | epic |
+| cleocatra | Cleocatra | Egyptian Cat | Queen of the Nile | legendary |
+| blackbear | Captain Blackbear | Black Bear | Pirate Captain | epic |
+| astrid | Astrid Ironhowl | Wolf | Shield-Maiden | rare |
+| kenji | Kenji Shibata | Shiba Inu | Ronin | rare |
+| emu | General Emu | Emu | Undefeated Commander | absurd |
+| troffea | Frau Troffea | Hare | The Dancing Plague | uncommon |
+| joost | Joost van der Bloem | Hamster | Tulip Speculator | uncommon |
+| chad | Chad Hodler | Lemming | Crypto Visionary | common |
+| bella | Bella Pawsworth | Flamingo | Influencer | rare |
+| florida | Florida Man | Alligator | Local Legend | absurd |
+| lola | Lola Vixen | Fox | Cabaret Star | epic |
+| morwenna | Morwenna Duskwing | Moth | Hedge Witch | rare |
+| sable | Sable Quickpaw | Raccoon | Master Thief | rare |
+| jacko | Jacko Riley | Kangaroo | Surf Lifeguard | uncommon |
+| raspawtin | Raspawtin | Borzoi | Unkillable Mystic | unhinged |
+| madjack | Mad Jack Ramsbottom | Ram | Officer and Lunatic | unhinged |
+| vesper | Vesper Nightshade | Bat | Queen of the Batcave | epic |
+| roxy | Roxy Riot | Skunk | Three Chords and a Grudge | rare |
+| jazzmin | Jazzmin Sweat | Poodle | Feel the Burn | uncommon |
+| stella | Captain Stella Comet | Snow Leopard | Ace of the Rocket Patrol | legendary |
+| pam | Pixel Pam | Red Panda | Three Letters, Top of Every Board | common |
+| gorm | Gorm the Mighty | Bison | Master of the Immediate Area | absurd |
+| flap | Commander Flap | Penguin | The Bird Who Finally Flew | rare |
+| max | Sgt. Max Carnage | Rhino | One-Rhino Army | epic |
+| rex | Rex Sizzle | Afghan Hound | Voice of a Generation, He Says | uncommon |
+| ajolote | El Ajolote Dorado | Axolotl | The Golden One | legendary |
+| doug | Doug from Accounts | Capybara | Expense Auditor | common |
+| bjorn | Bjorn the Twice-Dead | Walrus | Ice Fisherman | common |
+| mona | Mona Lisard | Chameleon | Portrait Painter | uncommon |
+| dusty | Dusty Belle | Echidna | Gold Prospector | uncommon |
+| hootsworth | Inspector Hootsworth | Tawny Owl | Consulting Detective | rare |
+| sterling | Agent Sterling Stoat | Stoat | Gentleman Spy | rare |
+| dolly | Dolly LaRue | Fallow Deer | Canteen Sweetheart | rare |
+| gladius | Gladius Maximus | Lion | People's Champion | rare |
+| quack | Dr. Quackenstein | Pekin Duck | Galvanic Physician | epic |
+| selene | Selene Nightbloom | Black Panther | Jewel Thief | epic |
+| beep | Unit B33-P | Robot | Butler, Slightly On Fire | epic |
+| tut | Pharaoh Tutankhamoose | Moose | Boy King, Wrong Continent | legendary |
+| eagleton | President Baldwin Eagleton | Bald Eagle | Candidate for Everything | absurd |
+| zorp | Zorp, Destroyer of Tuesdays | Alien | Definitely a Human | unhinged |
 
 Thank you! Any questions, ask Dean, and he'll pass them on.

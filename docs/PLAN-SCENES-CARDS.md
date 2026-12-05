@@ -53,6 +53,9 @@ This keeps the current lore (`docs/lore.md`) and loosens it:
 - **Locals (human).** People of Aldermere and the towns that were already there before the tear:
   shopkeepers, guards, thieves, rival crews. Most of the Thievn's Den ideas fit here, with the
   den as a district of Aldermere.
+- **Beyond (Dean, 5 Dec).** The tear reaches other worlds too: aliens and beings from other
+  worlds and dimensions, from the blank margins of the ledger. Zorp and B33-P are already from
+  there.
 - **Thin ink (kept, Dean 5 Dec).** At the edges of the spill the ink was faint, so the person
   came through only partly changed: a human with animal features (ears, a tail, whiskers, paws).
   A full card type alongside clean, mixed up and joined.
@@ -166,7 +169,19 @@ same character.
 
 ## 5c. Hero pages and the painted art (Dean, 5 Dec)
 
-**Update (later on 5 Dec):** Dean is remaking all 50 heroes for the new lore. Poppy makes a
+**Update 2 (later on 5 Dec), replacing update 1 below:**
+- The current 50 heroes **stay as they are** (mixed-up animals, plus Zorp and B33-P from Beyond).
+  They keep their paintings, facts and pages.
+- New heroes come in waves as a mix of **clean humans, thin ink and Beyond** (aliens and beings
+  from other worlds; the tear reaches other worlds as well as other times). The game launches with
+  about 100 to 150 heroes in all.
+- Poppy makes reference sheets for the current 50, and sheets plus paintings for the new ones.
+  See `docs/POPPY-HERO-REMAKE-BRIEF.md`.
+- There's no roster re-split any more. Section 2's roster sheet is replaced by Part B of the brief.
+- Cost: 100 more heroes at about 40 to 60 generations each is about 4,000 to 6,000. That's several
+  months of Pixel Lab, so plan it in waves.
+
+**Update 1 (earlier, replaced):** Dean is remaking all 50 heroes for the new lore. Poppy makes a
 reference sheet and a finished painting for each one in **Holopix** (not Grok). Her
 instructions are in `docs/POPPY-HERO-REMAKE-BRIEF.md`: the roster sheet first, then 3 sample
 heroes, then batches of 10. The next 50 are only planned as a list for now. Where the notes below
