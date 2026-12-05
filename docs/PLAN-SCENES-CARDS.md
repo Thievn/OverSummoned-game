@@ -99,6 +99,10 @@ later in the open world.
     eat, wave, point).
 - **Smoothness:** use longer clips (16 to 40 frames) where it shows: the card back, special
   moves and idles.
+- **One sprite for scenes and side-on raids.** The left and right facings are the raid sprites.
+  Pick Pixel Lab's "low top-down" view for every character: it reads well side-on and in the
+  three-quarter rooms. Pure side view looks wrong in rooms, and high top-down looks wrong in raids.
+  Test it in step 2 before making the roster.
 - **Clean edges:** every frame is checked for leftover white or dark fringe. Only real
   transparency is allowed.
 
@@ -202,7 +206,13 @@ one month's allowance, so it runs over about two months. Price every job before 
    - a card front illustration with idle animation;
    - the new card front and back layout.
 
-   About 40 to 60 each, so about 150 in total. Show Dean.
+   About 40 to 60 each, so about 150 in total.
+   - **Scale and angle test:** put one sample hero next to Smudge on the dock raid stage (side-on)
+     and in one sample scene, on computer and phone. Check it looks right in both. On phones,
+     decide whether raids show at 1x or the camera follows the action (pixel art only stays sharp
+     at whole-number zoom).
+
+   Show Dean.
 3. **Two sample scenes** (speakeasy and fjord, the hardest) with Smudge and two helpers at work.
    About 60 to 80. Show Dean.
 4. **The roster re-split sheet** (no cost). Dean picks.
