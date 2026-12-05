@@ -38,23 +38,111 @@ def badge_ink(bg):
     """Dark ink on a light rarity chip, light ink when the chip is blood-dark."""
     return "#141c33" if _contrast(bg, "#141c33") >= 4.5 else "#fff8ee"
 
+def _opaque_box(im, thr=12):
+    """Bounds of the drawn pixels, so padding around a cutout does not shrink the figure."""
+    im = im.convert("RGBA")
+    bb = im.getchannel("A").point(lambda a: 255 if a > thr else 0).getbbox()
+    if not bb:
+        return None
+    x, y, r, b = bb
+    return {"x": x, "y": y, "w": r - x, "h": b - y, "iw": im.size[0], "ih": im.size[1]}
+
+def _anim_box(path, thr=12):
+    """Union of every frame, so a looping chibi is not cropped when it bobs."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    im = Image.open(path)
+    n = getattr(im, "n_frames", 1)
+    union = None
+    iw = ih = None
+    for i in range(n):
+        im.seek(i)
+        fr = im.convert("RGBA")
+        iw, ih = fr.size
+        bb = fr.getchannel("A").point(lambda a: 255 if a > thr else 0).getbbox()
+        if not bb:
+            continue
+        if union is None:
+            union = list(bb)
+        else:
+            union[0] = min(union[0], bb[0]); union[1] = min(union[1], bb[1])
+            union[2] = max(union[2], bb[2]); union[3] = max(union[3], bb[3])
+    if not union:
+        return None
+    return {"x": union[0], "y": union[1], "w": union[2] - union[0], "h": union[3] - union[1], "iw": iw, "ih": ih}
+
+def _still_box(path):
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    if not os.path.exists(path):
+        return None
+    return _opaque_box(Image.open(path))
+
+def resolve_bg(hero):
+    """Era backdrop for the card window. A missing file borrows one from the same era."""
+    def ok(name):
+        return bool(name) and os.path.exists("assets/v2/bg/%s.webp" % name)
+    if ok(hero.get("bg")):
+        return "/assets/v2/bg/%s.webp" % hero["bg"]
+    era = hero.get("era")
+    for other in HEROES:
+        if other.get("era") == era and other["id"] != hero["id"] and ok(other.get("bg")):
+            return "/assets/v2/bg/%s.webp" % other["bg"]
+    era_l = (era or "").lower()
+    guesses = []
+    if "egypt" in era_l or "alexandria" in era_l: guesses.append("egypt")
+    if "rome" in era_l: guesses.append("rome")
+    if "japan" in era_l: guesses.append("japan")
+    if "london" in era_l: guesses.append("london")
+    if any(k in era_l for k in ("beach", "miami", "bondi", "florida")): guesses.append("beach")
+    if "forest" in era_l: guesses.append("forest")
+    if "norway" in era_l: guesses.append("norway")
+    if "future" in era_l or "beyond" in era_l: guesses.append("beyond")
+    guesses += ["city", "castle", "forest"]
+    for name in guesses:
+        if ok(name):
+            return "/assets/v2/bg/%s.webp" % name
+    return ""
+
 def sprite_record(hid):
     """One lookup for both surfaces.
-    card: full-proportion pixel cutout (about 192px tall). Not the chibi.
-    chibi: the small looping Pixel form on the hero page only.
+    card: full-proportion pixel cutout on the card front.
+    chibi: the looping Pixel form, on the hero page and on the card back.
+    cardBox / chibiBox: opaque-pixel bounds, so each sprite scales to the same window.
+    bg: the era backdrop behind both sides.
     """
-    rec = {"card": "", "chibi": "", "chibiStill": ""}
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    hero = BY_ID.get(hid) or {}
+    rec = {"card": "", "chibi": "", "chibiStill": "", "bg": resolve_bg(hero)}
     cut = "game-assets/characters/%s/%s_cutout.png" % (hid, hid)
     if os.path.exists(cut):
         rec["card"] = "/" + cut
+        if Image is not None:
+            box = _opaque_box(Image.open(cut))
+            if box:
+                rec["cardBox"] = box
     webp = "assets/v2/chibi/%s.webp" % hid
     for face in ("south", "east"):
         gif = "game-assets/characters/%s/raid/%s_idle_%s.gif" % (hid, hid, face)
         still = "game-assets/characters/%s/raid/%s_raid_%s.png" % (hid, hid, face)
         if os.path.exists(gif):
             rec["chibi"] = "/" + webp if os.path.exists(webp) else "/" + gif
+            if os.path.exists(webp):
+                box = _anim_box(webp)
+                if box:
+                    rec["chibiBox"] = box
             if os.path.exists(still):
                 rec["chibiStill"] = "/" + still
+                box = _still_box(still)
+                if box:
+                    rec["chibiStillBox"] = box
             break
     return rec
 
@@ -101,7 +189,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080c1a">
-<link rel="stylesheet" href="/css/os.css?v=1205b">
+<link rel="stylesheet" href="/css/os.css?v=1205c">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">

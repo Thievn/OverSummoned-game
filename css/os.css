@@ -997,9 +997,9 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .card .vframe{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;pointer-events:none}
 .card .vwin{position:absolute;left:15%;right:15%;top:10.2%;height:44.2%;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .card .vwin .bgi{position:absolute;inset:0;background-size:cover;background-position:center 40%;z-index:0}
-.card .vwin .sprite{position:relative;z-index:1;max-width:96%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:center bottom;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;align-self:flex-end}
+.card .vwin .sprite{position:absolute;z-index:1;width:auto;max-width:none;max-height:none;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
 .card .vwin .still{display:none}
-.card .vwin .nosprite{position:relative;z-index:1;align-self:center;font:800 3.2cqw/1.2 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9bba8;text-align:center;padding:0 1cqw}
+.card .vwin .nosprite{position:relative;z-index:1;align-self:center;font:800 3.2cqw/1.2 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f6edd8;text-align:center;padding:.45em .7em;background:rgba(8,6,10,.78);border-radius:4px}
 .card .vname{position:absolute;left:20%;right:20%;top:59.2%;height:8.6%;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.2cqw;pointer-events:none;text-align:center}
 .card .vnm{font:700 5.6cqw/1.05 "Cinzel",Georgia,serif;color:#fff6ea;text-shadow:0 1px 0 #120804,0 2px 3px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.r-legendary .vnm{color:#140c04;text-shadow:0 1px 0 rgba(255,236,190,.35)}
@@ -1034,7 +1034,7 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .card.mini .vmeta,.card.mini .vabil,.card.mini .vlv{display:none}
 .card.mini:not(.showstats) .vbox{display:none}
 .card.mini .vnm{font-size:8cqw}
-.card.locked .vwin .sprite{filter:grayscale(1) brightness(.4)}
+.card.locked .vwin .sprite,.card.locked .vwin .bgi{filter:grayscale(1) brightness(.4)}
 .card.locked .vname{opacity:.7}
 .card.framed .face.vault{box-shadow:0 0 0 2px #f2c14e,0 0 16px rgba(242,193,78,.45),0 12px 28px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){
