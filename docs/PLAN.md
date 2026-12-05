@@ -370,3 +370,11 @@ effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` se
 - `.claude/settings.json` stays on the branch only.
 - Next: the game and the other pages get the same look, mixing pixel and painted art. The plan is
   `docs/PLAN-GAME-RESTYLE.md` and waits for Dean's OK and answers.
+
+## 5 Dec 2026 (later): landing fixes live, game restyle on the preview
+
+- Live (commit d45c75dd, deployed by hand): no blue highlight when clicking Smudge fast (every page), and the
+  landing page's hidden search data no longer says "free" (`tools/fix_index_ld.py`). Backup of `main` before
+  this: `backup-pre-landing-fixes-2026-12-05` in Thievn/oversummoned.
+- The game and site pages restyled in the landing look are on the branch and the preview link, not live.
+  Details and flaws: `docs/PLAN-GAME-RESTYLE.md`. Waiting for Dean's OK to go live.
