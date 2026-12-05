@@ -1,0 +1,132 @@
+# Scene briefs (5 Dec 2026)
+
+Status: **draft, for Dean.** Briefs for the first two scenes (speakeasy and fjord), per
+`docs/PLAN-SCENES-CARDS.md` section 6. The other seven follow once Dean has seen these two.
+
+## Shared rules for every scene
+
+- **Canvas:** 456 x 256 px, shown at 3x on a computer. Scenes are computer-only.
+- **Scale:** Smudge is about 64 px tall. An adult human is about 96 px. Doors are about 110 px tall,
+  tables come to Smudge's chest, and chairs fit a human. Everything is drawn to that scale so
+  heroes can be dropped in later.
+- **View:** the same low three-quarter view for every scene, so the "low top-down" hero sprites sit
+  right in it.
+- **Light** from the top-left unless a lamp or fire in the scene says otherwise. Dark coloured
+  outlines, not black. The liked dock scene is the style reference.
+- **Empty spots:** the art leaves floor space clear where Smudge and the helpers will stand. They are
+  separate layers placed by code, never painted into the scene.
+- **Marked spots** are stored per scene in `assets/v2/scenes2/<scene>/spots.json` once the art exists.
+- **Clean-up:** every layer is checked for stray pixels and fringes (plan section 5d).
+
+---
+
+## Speakeasy (busy)
+
+**What it is.** A 1920s speakeasy in Aldermere, hidden behind a shop front. We see the **back
+office** on the left two thirds: brick walls, a desk with a green banker's lamp, crates of bottles,
+a coat stand, and a big black iron safe with a brass dial set against the back wall. On the right
+third, a **wide open doorway** shows the busy bar beyond: a long wooden bar with a mirror and
+bottle shelves, round tables, a small stage with an upright piano.
+
+**How you get in.** The crew came down a narrow back stair in the top-left corner of the office
+(a door at the top, half open, a sliver of alley light). The doorway to the bar is how the drinkers
+would come in, if they ever looked round.
+
+**Where Smudge works.** Kneeling at the safe, back-centre of the office, ear to the door,
+picking the lock. A small pool of lamp light on him.
+
+**Helpers (2 to 4 spots).**
+1. Keep watch at the doorway: standing just inside the office, peeking round the door frame.
+2. Polish glasses: at a side shelf of glasses on the left wall.
+3. Sit at a table: a small card table in the front-left corner, counting what's in the bag.
+4. (Optional) Carry: by the crates near the stair, lifting a crate.
+
+**The crowd (bar side only, never in the office).** Chronoshade locals, human, thin ink and animal,
+in 1920s dress. They haven't noticed anyone. Each is a small loop of a few frames, part of the scene
+art:
+- a bartender shaking a cocktail;
+- two or three drinkers on stools, lifting glasses, laughing;
+- a couple at a round table, one leaning in to talk;
+- a piano player, hands moving and head nodding;
+- one dancer doing a small step by the stage.
+
+**What moves.** Banker's lamp flicker and glow; ceiling lights in the bar flicker; smoky haze drifting
+through the doorway; dust in the lamp light; glints on the safe dial and bottles; the crowd loops; a
+sliver of alley light from the stair door; maybe a candle on each bar table.
+
+**Effects (vfx).** A small spark or glint burst at the safe dial when Smudge clicks a tumbler. A gold
+shimmer when the safe opens (for when a job finishes).
+
+---
+
+## Fjord (quiet)
+
+**What it is.** A Norse fjord at dusk. On the left, a **stony shore** under steep snowy cliffs and dark
+pines, with a Viking **longboat pulled up onto the shingle**, its dragon prow facing the water and its
+sail furled. Out from the shore, joined to it with no gap, a flat **ice shelf** stretches across the
+right half over dark still water. Mountains across the water, a pink-and-violet sky, and a faint green
+aurora starting.
+
+**How you get in.** A snowy **path winds down** the cliff from the top-left between the pines, past a
+wooden marker post, to the shore. The ice joins the shore at a low, packed-snow ramp, so it's clear you
+can walk from the boat to the ice.
+
+**Where Smudge works.** On the ice shelf, centre-right, sitting on an upturned bucket by a round
+fishing hole in the ice, with a little windbreak of hide on poles beside him.
+
+**Helpers (2 to 4 spots).**
+1. Warm hands at the fire: a campfire on the shore between the boat and the ice ramp, with log
+   seats round it.
+2. Chop wood: by a stump and a log pile at the foot of the cliff.
+3. Haul the sled: a wooden sled with a bundle on it, on the ice ramp.
+4. (Optional) Sit on the edge of the beached boat.
+
+**No crowd.** It's a quiet place. At most, a tiny fishing village far across the water with a few lit
+windows and chimney smoke.
+
+**What moves.** Campfire flame, glow on the snow, embers and smoke; gentle snowfall; the aurora
+slowly rippling; water lapping at the edge of the ice and inside the fishing hole; pines swaying a
+little; mist low over the water; far-off chimney smoke; ice glints.
+
+**Effects (vfx).** A splash and sparkle at the hole when a fish is caught. Embers that pop off the fire
+now and then.
+
+---
+
+## Cost estimate (to confirm before running)
+
+- Base art: `create_image_pro` 456 x 256 = 15 generations per try. Two tries each = 60.
+- Animation layers: free tools first (pixelart and vfx workbenches). Crowd loops in the speakeasy
+  with Pixel Lab's animation tools, priced first, likely 10 to 30.
+- Total for both scenes: about 70 to 90 generations.
+
+---
+
+## Built (5 Dec, raw material)
+
+Preview: `/mock/scenes`. Files: `assets/v2/scenes2/<scene>/` (base.png, layers/, spots.json,
+preview mp4). Tools: `tools/scenes2/build_layers.py` (keeps only the parts meant to move, so
+glitches outside them never show) and `tools/scenes2/render_preview.py`. Raw Pixel Lab outputs and
+effect sheets: `art/scenes2/`.
+
+Pixel Lab spend: 50 generations (two base scenes 30, five animation clips 8, two inpaint fixes 12).
+Effects (snow, embers, safe glint) were made with the free effects tool and saved to Dean's
+"My effects" on pixellab.ai.
+
+**Speakeasy:** as briefed. The desk chair in front of the safe was removed (Smudge kneels there) and a
+third chair added to the card table, so three helpers can sit. The front chair's back is its own layer
+(`front_chairback.png`) and draws over whoever sits in it. Moving: bar crowd, lamps, safe glint.
+A second crowd clip came out with all colours shifted red and was not used; the first one had yellow
+streaks, which the layer tool removes.
+
+**Fjord:** as briefed, except: the boat came out small (a rowing boat with a mast, not a longship), and
+the ice shelf still reads a little like a floe. Moving: fire, embers, aurora, water, hole ripples, snow.
+
+**Scale finding (needs Dean):** the scenes set the scale more than the plan's 64 px Smudge did. In the
+speakeasy an adult is about 60 px (door 72 px, chairs to match); in the fjord about 52 px. Proposal:
+adults about 56 to 60 px and Smudge about 40 to 42 px, and future scenes are prompted with the
+speakeasy door as the size guide so they all match.
+
+**Liveliness (Dean, 5 Dec):** helpers sit in the chairs and do things, and can walk between spots so
+the scene feels alive. Each `spots.json` has the spots, what each spot can do, and a walk path
+(points and links, plus where the crew comes in).

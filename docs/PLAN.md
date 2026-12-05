@@ -356,3 +356,9 @@ Fixes from Dean's round-3 notes. Everything here is raw material on the preview,
   rare; the roster can be re-split. Details are in `docs/PLAN-SCENES-CARDS.md` sections 1 and 2.
 - **Permissions:** `.claude/settings.json` allows Pixel Lab without a prompt. It's on the work
   branch only. A new session reads it only if it starts on that branch and has one repo.
+
+### 5 Dec: standing art rule (Dean)
+
+Use every Pixel Lab tool that helps, not just the first generator: clean-up tools for really
+clean edges, the animation tools for really smooth motion, and `vfx_workbench` for flashy
+effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` section 5d.

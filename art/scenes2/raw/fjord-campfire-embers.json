@@ -1,0 +1,859 @@
+{
+ "frames": [
+  {
+   "filename": "fjord-campfire-embers 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 1.png",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 2.png",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 3.png",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 4.png",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 5.png",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 6.png",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 7.png",
+   "frame": {
+    "x": 48,
+    "y": 80,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 8.png",
+   "frame": {
+    "x": 96,
+    "y": 80,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 9.png",
+   "frame": {
+    "x": 144,
+    "y": 80,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 10.png",
+   "frame": {
+    "x": 192,
+    "y": 80,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 11.png",
+   "frame": {
+    "x": 240,
+    "y": 80,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 12.png",
+   "frame": {
+    "x": 0,
+    "y": 160,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 13.png",
+   "frame": {
+    "x": 48,
+    "y": 160,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 14.png",
+   "frame": {
+    "x": 96,
+    "y": 160,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 15.png",
+   "frame": {
+    "x": 144,
+    "y": 160,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 16.png",
+   "frame": {
+    "x": 192,
+    "y": 160,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 17.png",
+   "frame": {
+    "x": 240,
+    "y": 160,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 18.png",
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 19.png",
+   "frame": {
+    "x": 48,
+    "y": 240,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 20.png",
+   "frame": {
+    "x": 96,
+    "y": 240,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 21.png",
+   "frame": {
+    "x": 144,
+    "y": 240,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 22.png",
+   "frame": {
+    "x": 192,
+    "y": 240,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 23.png",
+   "frame": {
+    "x": 240,
+    "y": 240,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 24.png",
+   "frame": {
+    "x": 0,
+    "y": 320,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 25.png",
+   "frame": {
+    "x": 48,
+    "y": 320,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 26.png",
+   "frame": {
+    "x": 96,
+    "y": 320,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 27.png",
+   "frame": {
+    "x": 144,
+    "y": 320,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 28.png",
+   "frame": {
+    "x": 192,
+    "y": 320,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 29.png",
+   "frame": {
+    "x": 240,
+    "y": 320,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 30.png",
+   "frame": {
+    "x": 0,
+    "y": 400,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  },
+  {
+   "filename": "fjord-campfire-embers 31.png",
+   "frame": {
+    "x": 48,
+    "y": 400,
+    "w": 48,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9875
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "fjord-campfire-embers.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 288,
+   "h": 480
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 24,
+   "y": 79
+  },
+  "frameTags": [
+   {
+    "name": "fjord-campfire-embers",
+    "from": 0,
+    "to": 31,
+    "direction": "forward"
+   }
+  ]
+ }
+}

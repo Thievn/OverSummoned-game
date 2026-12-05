@@ -1,0 +1,21 @@
+{
+ "scene": "speakeasy",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x. Heights are the proposed scale for this scene; see docs/scenes/briefs.md.",
+ "scale": {"adult_human_px": 60, "smudge_px": 42},
+ "smudge": {"x": 175, "y": 174, "face": "north", "activity": "pick_lock", "fx": {"tumbler_click": "safe-crack-glint", "at": [172, 128]}},
+ "helpers": [
+  {"id": "seat_left",  "x": 32,  "y": 222, "face": "east",  "activity": "sit", "options": ["sit", "eat_drink", "cheer"]},
+  {"id": "seat_right", "x": 117, "y": 221, "face": "west",  "activity": "sit", "options": ["sit", "eat_drink", "point"]},
+  {"id": "seat_front", "x": 75,  "y": 240, "face": "north", "activity": "sit", "options": ["sit", "eat_drink"], "drawn_behind": "front_chairback.png"},
+  {"id": "watch",      "x": 248, "y": 205, "face": "east",  "activity": "keep_watch", "options": ["keep_watch", "point", "wave"]},
+  {"id": "crates",     "x": 120, "y": 172, "face": "south", "activity": "carry", "options": ["carry", "sweep"]}
+ ],
+ "walk": {
+  "points": {"stair_top": [98, 80], "stair_foot": [60, 178], "middle": [130, 195], "safe": [175, 182], "desk": [215, 200], "doorway": [248, 205], "table": [75, 205]},
+  "links": [["stair_top", "stair_foot"], ["stair_foot", "middle"], ["middle", "safe"], ["safe", "desk"], ["desk", "doorway"], ["middle", "table"], ["stair_foot", "table"]],
+  "enter_from": "stair_top"
+ },
+ "front_layers": ["front_chairback.png"],
+ "crowd": "bar_crowd layer (bar side only, never in the office)"
+}
