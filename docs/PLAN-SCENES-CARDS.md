@@ -486,3 +486,18 @@ real hit, an ink mark, more expression, and the ring filling in time with the hi
   On his own he mostly stamps and sometimes does an idle bit.
 - **Still to make:** rarity reactions and a talking loop, if Dean wants them.
 - Spent: 25 generations.
+
+## 12. Landing card animations (5 Dec 2026)
+
+Dean: front shows a pixel idle; the back plays the hero's special move by itself every time the card is
+turned over (landing page at least), then idles. Props don't have to stay in hand. The move follows
+the hero's skills in Poppy's roster (`docs/ideas/card-abilities-roster.md`).
+
+- Code: `PX` table in `js/mock3.js`. One sheet per hero, `assets/v2/mock3/heroes/<id>_px.webp`
+  (192x192 frames, lossless), raw frames in `art2/pixel/heroes/<id>/`.
+- **Kevin (done):** idle = slow sleepy sip (16 frames). Move = **Circling Back**: puts the mug aside,
+  folds a memo into a paper plane, it loops round like a boomerang and he catches it (24 frames).
+  The Fresh Pot shield try came out as a solid orange ball and was dropped. 6 generations.
+- For now the back uses the same figure as the front at a smaller size. The gear box on the back is
+  still cramped (labels cut off); fixed with the new card layout.
+- Next: Brokk, Kenji, Lola, Cleocatra, Emu, Raspawtin, Vesper (bat, as she is).
