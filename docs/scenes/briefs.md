@@ -321,3 +321,13 @@ the crop cuts open water (bottom and left), and the tide may not pull back in th
 where the sea runs on below the crop. New spots.json: Smudge at the hole, helpers on the towel, at
 the tower foot, at the board rack and at the sandcastle; the crew enters down the cliff steps.
 Version A (bondi_a) is retired.
+
+**Bondi flaws fixed (5 Dec, Dean: "nothing half-assed").** New base `bondi_b2.png`: the swimmers, surfer
+and tower flag were painted out with Pixel Lab (6 + 5), so open water sits under them. Sea: single clips
+pinned start = end (bbseaA, B, C) all pulled the tide right out in their second half, so the loop is
+two chained clips, base -> wave state (bbseaD1) -> base (bbseaD2), 16 frames played one way. Separate
+Pixel Lab animations (1 each): the surfer (crouch, moved along the wave face in a short carve), the waving
+pair, the freestyle swimmer. Two far heads bob 1 px. The flag layer keeps only flag and pole pixels.
+The far-crowd clip (bbcrowd) is masked to the people, umbrellas and beach flag; its paint smears (any
+change bigger than 70 px) are dropped. Dark blue-black outlines no longer count as water, which had let
+foam onto the tower. Total for this round: about 21 generations.
