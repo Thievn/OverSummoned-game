@@ -32,8 +32,8 @@ vfx = []
 if scene == 'fjord':
     snow = sheet('fjord-snowfall'); emb = sheet('fjord-campfire-embers')
     vfx.append(lambda t: [(snow[int(t * 8) % len(snow)], (x, y)) for x in (0, 160, 320) for y in (0, 120, 240)])
-    vfx.append(lambda t: [(emb[int(t * 8) % len(emb)], (130 - 24, 196 - 79))])
-    lights = [(130, 192, 46, (60, 30, 5), 0.5, 7.0)]
+    vfx.append(lambda t: [(emb[int(t * 8) % len(emb)], (90 - 24, 204 - 79))])
+    lights = [(90, 198, 46, (60, 30, 5), 0.5, 7.0)]
 else:
     gl = sheet('safe-crack-glint')
     def g(t):

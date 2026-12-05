@@ -6,6 +6,11 @@
    "fps": 8
   },
   {
+   "name": "boat",
+   "frames": 24,
+   "fps": 12
+  },
+  {
    "name": "aurora",
    "frames": 16,
    "fps": 4
