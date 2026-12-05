@@ -480,6 +480,9 @@ real hit, an ink mark, more expression, and the ring filling in time with the hi
   looks natural).
 - **Ink marks:** the six sit-rig marks as 15 px pixel art in dark ink,
   `assets/v2/mock3/stamp_marks_px.png`. They build up on the right page and clear after a summon.
-- **Still to make:** idle loop, summon reaction, rarity reactions, and a 32-frame smoother stamp if
-  Dean wants it.
-- Spent: 16 generations.
+- **Idle and summon (5 Dec):** idle B (blows on the stamp and polishes it, smug look) and idle A
+  (reads, taps his chin, glances at you), 24 frames each; summon reaction (gasp with wide eyes,
+  then laughs and claps), 22 frames. All in one sheet, `assets/v2/mock3/smudge_px.webp` (lossless).
+  On his own he mostly stamps and sometimes does an idle bit.
+- **Still to make:** rarity reactions and a talking loop, if Dean wants them.
+- Spent: 25 generations.
