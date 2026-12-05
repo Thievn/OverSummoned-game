@@ -44,6 +44,10 @@ elif scene == 'blackforest':
     lights = [(107, 106, 18, (70, 40, 8), 0.6, 7.1), (370, 104, 22, (70, 45, 10), 0.7, 9.3)]
 elif scene == 'outback':
     lights = []
+elif scene == 'bondi':
+    lights = []
+elif scene == 'vault':
+    lights = [(160, 86, 30, (70, 45, 10), 0.6, 7.4), (426, 196, 30, (70, 45, 10), 0.6, 8.6), (92, 140, 26, (60, 38, 8), 0.5, 5.9)]
 else:
     gl = sheet('safe-crack-glint')
     def g(t):

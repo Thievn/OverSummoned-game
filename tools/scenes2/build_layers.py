@@ -163,4 +163,19 @@ hy, hx = np.mgrid[0:90, 0:200]
 L = [write_layer('outback', 'gum', ob, 0, 0, ot, ty < 80, 4, trunk)]
 # the horizon clip (ohoriz) recoloured the big rock, so it isn't used
 save_meta('outback', L, {'size': [456, 256]})
+
+# ---------- bondi (busy in the water) ----------
+bd = load(f'{G}/bondi_a.png')
+surf = frames('bosurf3'); flag = frames('boflag')   # origins (272,64) 176x132 and (40,40) 132x132
+# (bosurf, the first bigger surf clip, recoloured the whole sea and was not used)
+sy_ = np.mgrid[0:132, 0:176][0]
+L = [write_layer('bondi', 'surf', bd, 272, 64, surf, sy_ > 14, 8),           # not the town strip at the top
+     write_layer('bondi', 'flag', bd, 40, 40, flag, boxes_mask((132, 132), [(52, 40, 100, 86)]), 8)]
+save_meta('bondi', L, {'size': [456, 256]})
+
+# ---------- vault (busy outside the window) ----------
+vt = load(f'{G}/vault_a.png')
+win = frames('vawin')   # origin (170,30) 132x132
+L = [write_layer('vault', 'canal', vt, 170, 30, win, boxes_mask((132, 132), [(27, 21, 99, 110)]), 6)]
+save_meta('vault', L, {'size': [456, 256]})
 print('ok')

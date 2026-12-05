@@ -253,3 +253,47 @@ Then (Dean): the boat's dark outline stood still while the boat moved. The cut-o
 outline and rope pixels that are close to the dark water, and those stayed in the background. Now the
 whole painted-out area uses the boat-free plate, and the cut-out grows into faint pixels touching the
 boat, so the full outline and every rope move. The gangplank's top end now rides with the boat.
+
+## Bondi (busy)
+
+**What it is.** One whole Sydney beach on a sunny day: a sandstone cliff path on the left, golden
+sand in a curve, rolling surf with white foam, the red-and-yellow lifesaver flag, the town and
+Norfolk pines along the back. A surfboard stuck in the sand, an esky, a beach umbrella.
+
+**How you get in.** A path with a few steps comes down the sandstone cliff on the left to the sand.
+
+**Where Smudge works.** Digging for treasure in the sand, centre-left, a little hole and a sand pile.
+
+**Helpers.** Carry a surfboard; wave from the flag; sit under the umbrella; (optional) build a
+sandcastle.
+
+**The crowd (water and far sand only).** Swimmers bobbing in the surf, a surfer riding a wave,
+sunbathers on towels further along the beach. They never come into Smudge's corner.
+
+**What moves.** Waves rolling in and foam washing up the sand; the flag flapping; the swimmers and
+surfer; gulls; sparkles on the water. Effects: a sparkle when treasure turns up.
+
+## Vault (busy outside)
+
+**What it is.** A Venetian treasure room: stone walls, a red-and-cream checked marble floor,
+red curtains, candelabras, carnival masks on the wall, gold coins and goblets in piles, and a big
+ornate iron-banded chest against the back wall. A tall arched window shows a canal outside.
+
+**How you get in.** A heavy wooden door on the left, open a crack.
+
+**Where Smudge works.** Kneeling at the chest, picking its lock.
+
+**Helpers.** Count coins at a small table; try on a mask by the wall of masks; sweep the floor;
+(optional) keep watch at the door.
+
+**The crowd (outside the window only).** A gondolier poling past on the canal, and guards with
+lanterns doing their rounds on the far bank. They never come inside.
+
+**What moves.** Candle flames; the gondola and the water in the canal; the guards' lanterns;
+curtains moving a little; glints on the gold. Effects: the lock-pick sparkle at the chest.
+
+**Built (5 Dec, raw material): Bondi and Vault.** One base each (15 + 15). Bondi: first surf clip
+(2) recoloured the whole sea and couldn't be saved; a smaller, gentler retry (1) is used, plus the
+flag (1). Vault: canal window clip (1), candle and door light in code. Pair cost 35 generations;
+running total about 213. To do: candle flames, curtain sway and gold glints in the vault with the
+free effects tool.

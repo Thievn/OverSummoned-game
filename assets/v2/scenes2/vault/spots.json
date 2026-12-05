@@ -1,0 +1,19 @@
+{
+ "scene": "vault",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 350, "y": 212, "face": "north", "activity": "pick_lock", "fx": {"tumbler": "lock-pick glint (made: safe-crack-glint)", "at": [350, 182]}},
+ "helpers": [
+  {"id": "coins", "x": 90,  "y": 212, "face": "west",  "activity": "count_coins", "options": ["sit", "kneel_work"]},
+  {"id": "masks", "x": 292, "y": 178, "face": "north", "activity": "try_on_mask", "options": ["stretch", "wave"]},
+  {"id": "sweep", "x": 160, "y": 196, "face": "east",  "activity": "sweep",       "options": ["carry", "stretch"]},
+  {"id": "door",  "x": 104, "y": 184, "face": "west",  "activity": "keep_watch",  "options": ["point", "wave"]}
+ ],
+ "walk": {
+  "points": {"door": [104, 184], "middle": [210, 202], "table": [90, 212], "broom": [160, 196], "masks": [292, 178], "chest": [350, 212]},
+  "links": [["door", "middle"], ["door", "table"], ["middle", "broom"], ["middle", "masks"], ["masks", "chest"], ["middle", "chest"]],
+  "enter_from": "door"
+ },
+ "crowd": "the gondolier and the guards on the far bank are part of the 'canal' layer; they never come inside"
+}
