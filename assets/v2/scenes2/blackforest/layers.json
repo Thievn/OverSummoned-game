@@ -1,0 +1,18 @@
+{
+ "layers": [
+  {
+   "name": "left",
+   "frames": 40,
+   "fps": 10
+  },
+  {
+   "name": "right",
+   "frames": 40,
+   "fps": 10
+  }
+ ],
+ "size": [
+  456,
+  256
+ ]
+}

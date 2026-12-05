@@ -202,3 +202,41 @@ Pair cost 35 generations; running total about 136.
 Fjord stern, again (Dean): the old stern stayed painted underneath as the boat rocked, so it split off.
 The layer tool now takes the clip's water wherever the boat has moved away, and drops the clip's
 lighter water over the base water (that made a pale box). No new generations.
+
+## Black Forest (quiet)
+
+**What it is.** The liked mushroom-house clearing, redrawn as a whole scene (no floating island):
+a crooked mossy cottage with lit windows, red-and-white toadstools, a stone well with a lantern,
+deep dark pines all round, night with a little moonlight.
+
+**How you get in.** A dirt path winds in from the bottom-left between the trees.
+
+**Where Smudge works.** Digging a hole with a shovel, centre-right, a dirt pile beside it.
+
+**Helpers.** Gather mushrooms by the toadstool patch; draw water at the well; sit on the bench by
+the cottage door; (optional) carry firewood.
+
+**What moves.** Fireflies; lantern and window flicker; mist drifting low between the trees; pine
+tops swaying a little; smoke from the chimney. Effects: dirt flicks when Smudge digs.
+
+## Outback (quiet)
+
+**What it is.** The liked outback, redrawn whole: red earth to the horizon at sunset, a big
+ghost gum, spinifex, a rusty water tank and an army-green crate, a signpost, and the big red rock
+far away.
+
+**How you get in.** A dusty vehicle track comes in from the bottom-left.
+
+**Where Smudge works.** Digging, centre-right, with a dug trench and a dirt pile.
+
+**Helpers.** Carry the barrel; sit in the shade of the gum; point at the horizon by the signpost;
+(optional) fill a canteen at the tank.
+
+**What moves.** Heat shimmer on the horizon; the gum's leaves; spinifex in the wind; a little dust
+devil; a few birds far off. Effects: dust puffs when Smudge digs.
+
+**Built (5 Dec, raw material): Black Forest and Outback.** One base each (15 + 15). Black Forest:
+two clips (2 + 2), cottage held still because the clip streaked it red. Outback: gum clip (1) used;
+the horizon clip (1) recoloured the big rock and was thrown away. Pair cost 36 generations; running
+total about 172. To do: dust devil and heat shimmer for the outback with the free effects tool; the
+trench could be inpainted into a rougher dig.
