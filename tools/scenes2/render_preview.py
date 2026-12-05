@@ -39,7 +39,8 @@ else:
     def g(t):
         k = int((t - 0.3) * 10)
         return [(gl[k], (172 - 28, 128 - 22))] if 0 <= k < len(gl) else []
-    vfx.append(g)
+    # the safe glint is Smudge's tumbler click; it only plays while he's picking the lock, so not in the empty-scene preview
+    if os.environ.get('SHOW_GLINT'): vfx.append(g)
     lights = [(214, 130, 38, (20, 60, 10), 0.5, 5.0), (303, 58, 22, (70, 45, 10), 0.6, 9.0),
               (370, 50, 22, (70, 45, 10), 0.6, 7.3), (428, 62, 24, (70, 45, 10), 0.6, 8.1)]
 

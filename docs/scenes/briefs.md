@@ -143,3 +143,6 @@ allowed to move except the jetty. The clip came back with every colour shifted p
 colour-corrected and snapped to the scene's own palette (`fr/frock4`); the hull's grain now shimmers a
 little. Speakeasy: the leftover chair shadow by the safe was painted out with one inpaint (5
 generations); that floor is Smudge's lock-picking spot. Running total: about 100 generations.
+Then (Dean): the "flames" by the safe were the safe-crack sparkle firing every loop with nobody
+there; it now only plays during Smudge's lock-picking (`SHOW_GLINT=1` to preview it). The fox lady's
+head morphed human when she drank, so her head is held still; her glass stops at her shoulder.
