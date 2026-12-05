@@ -66,6 +66,60 @@ This keeps the current lore (`docs/lore.md`) and loosens it:
 (clean, mixed up or thin ink) and the reason. Dean picks. Then update `data/rules.json` with
 Dean's OK and rebuild the pages (`python3 tools/build_pages.py`).
 
+## 2b. Character design rules (Dean, 5 Dec)
+
+**Variety above all.** Heroes come from every era and from Beyond, of every type (mixed up,
+clean, thin ink, Beyond), male and female, sexy and regular, funny and cool.
+
+**Stats and skills always match the card.** Whatever a hero looks like, their card uses the
+real stats, skills and crit math.
+- If a current hero is redrawn or re-themed, they keep their id, stats, skill and set unless Dean
+  changes them, so the balance and math stay the same.
+- New heroes get stats and a skill made with the tuning scripts in `rules/`, so they fit the same
+  math. Check them before they go on a card.
+
+**The current 50 keep their names and facts.** Looks can be redone where it makes a card
+better. Dean approves each one.
+- **Absurd and unhinged must actually be absurd and unhinged.** Any hero at those rarities can be
+  swapped or redesigned if they aren't wild enough, as long as the stats and math still work.
+- **Vesper Nightshade** (the goth one, Batcave London 1982) becomes **thin ink**: a goth human with
+  bat features, and sexy.
+
+**Card fronts get cooler as rarity goes up.** Common cards have simple, strong poses. Rarer cards
+get bigger poses, more effects and more spectacle. Absurd and unhinged cards should look like
+nothing else in the set. Use Poppy's pose references for everyone.
+
+**Proper character design, not generic AI art.**
+- Every hero needs a clear, readable shape, specific details that tell their story, and a joke or
+  an idea behind the look.
+- Avoid the usual AI habits: glowing eyes on everyone, generic fantasy armour, the same face on
+  every character, random extra straps and pouches, and "epic" poses with no reason behind them.
+- If it could be any character, it isn't finished.
+
+**16+ content (Dean, 5 Dec).**
+- The game is rated 16+. Sexy characters are fine, men and women, mixed in with regular ones.
+- **No nudity.** Skimpy or revealing outfits are allowed, more often on rarer cards and only where
+  it suits the character.
+- **Adults only:** every character drawn sexy must be clearly an adult. Child characters (for
+  example Tutankhamoose, "Boy King", age nine in his bio) are never sexualised.
+- Dean wants body physics in the game (including breasts) later. Note it for the engine; it
+  isn't part of this art job.
+- Before launch, check what 16+ means for each place the game goes:
+  - age ratings (PEGI 16 / ESRB);
+  - Steam's content questions;
+  - the phone app stores, for the companion;
+  - a short age notice on the website.
+
+**Hero pages get redone too.** Every hero page keeps a fun, weird or funny true fact, including
+clean, thin ink and Beyond heroes. Beyond heroes get a "fact" from their own world.
+
+**Process:**
+1. Claude lists the **first 10 new heroes as text** for Dean to approve: name, type, era or world,
+   job, rarity, look, fact and skill, with stats checked against the math.
+2. Then the **3 sample heroes** (one of each hero type: clean, thin ink and Beyond, or mixed up as
+   Dean prefers) go through the full process: Poppy's sheet, then pixel art, then the card and page.
+3. Then **batches of 10**, each approved by Dean before the next.
+
 ## 3. One size chart for everyone
 
 Without a single scale, nothing will look right in scenes or the open world.

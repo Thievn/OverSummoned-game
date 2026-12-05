@@ -43,6 +43,28 @@ gets a reference sheet, a finished painting and a note (section 3).
 Give them the same kind of humour and puns as the current 50: real people and pop culture from
 every era, bent a little by the ink.
 
+## 2c. Design rules from Dean
+
+- **Variety:** every era, plus a few from Beyond; men and women; sexy and regular; funny and cool.
+- **Names, stats and skills stay** for the current 50. Their looks can be redone where it makes
+  them better, and Dean approves each one. **Absurd and unhinged heroes must actually look absurd
+  and unhinged.** They can be redesigned or swapped if they don't.
+- **Vesper Nightshade** (the goth one) becomes **thin ink**: a sexy goth human with bat features.
+- **16+ game:**
+  - sexy characters are fine, men and women, mixed with regular ones;
+  - **no nudity**, though revealing outfits are OK, more on rarer cards and only where it suits the
+    character;
+  - **every sexy character must clearly be an adult**, and child characters (like Tutankhamoose,
+    the nine-year-old boy king) never are.
+- **Card front poses get bigger and cooler as rarity rises.** Use your pose references for
+  everyone.
+- **Proper character design, not generic AI looks.** A clear shape, details that tell their story,
+  and a joke behind the look. Avoid glowing eyes on everyone, generic armour, the same face on
+  everyone, and random straps and pouches.
+- **Samples:** one hero of each type (clean, thin ink, Beyond, and mixed up if Dean wants), then
+  batches of 10 that Dean approves.
+- Claude writes the first 10 new heroes as a text list for Dean to approve before you draw them.
+
 ## 3. Step two: one reference sheet per hero (Holopix)
 
 Each hero needs **one reference sheet** and **one finished painting**.
@@ -101,8 +123,9 @@ Push it to a branch named `poppy/hero-refs` in the game repo, or send Dean a zip
 folders.
 
 **Please send in batches:**
-1. **First, 3 sample heroes from the current 50:** one small, one medium and one big. Claude makes
-   the pixel versions of these first, and Dean checks the whole look before anything else.
+1. **First, the sample heroes: one of each type** (clean, thin ink, Beyond, and a mixed-up one
+   from the current 50 if Dean wants). Claude makes the pixel versions of these first, and Dean
+   checks the whole look before anything else.
 2. **Then the rest of the current 50, in batches of 10**, so any style drift gets caught early.
 3. **The new-hero list** whenever it's ready, then their sheets in batches of 10.
 
