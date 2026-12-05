@@ -502,4 +502,19 @@ the hero's skills in Poppy's roster (`docs/ideas/card-abilities-roster.md`).
   still cramped (labels cut off); fixed with the new card layout.
 - **Speed (Dean, 5 Dec):** normal speeds, never sped up; slow heroes slower. Kevin idle 6 fps
   (16 frames, about 2.7 s), move 10 fps. Default for others: idle 8 fps, move 10 to 12 fps.
-- Next: Brokk, Kenji, Lola, Cleocatra, Emu, Raspawtin, Vesper (bat, as she is).
+- **The other seven (done, 5 Dec):** a 16-frame idle and a 24-frame move each, 2 generations a clip
+  (30 generations, including one Kenji retry: the first try had a big solid slash crescent that hid him). Speeds: idle 8 fps (Cleocatra 6, Raspawtin and Vesper 7),
+  move 10 fps (Kenji and Emu 12, Cleocatra 9). Preview of all eight: `art2/pixel/heroes/landing_moves.mp4`.
+  - Brokk, *Stick, Mostly*: roars and hurls the spear, then has his spear again (he doesn't visibly
+    pull out a new stick; the model kept the spear in hand).
+  - Kenji, *Single Strike*: crouch, fast draw-slash, sheathes, rice ball back.
+  - Lola, *Encore, Monsieur*: full fan twirl, wink, holds up the stolen pocket watch.
+  - Cleocatra, *Royal Audience*: staff up, gold sparkles, grand arm sweep.
+  - General Emu, *Never Lost a War*: frantic flapping lap, turns round, salutes.
+  - Raspawtin, *Seconds, Please*: eats the cake, keels back, comes up wanting more (the keel is a
+    lean, not a full collapse).
+  - Vesper, *Not on the List*: "no" hand, wings out, sound rings. Not on the landing row yet
+    (`data/landing-cards.json` has seven heroes); her sheet is ready if she's added.
+
+**No human Vesper, and no two-image cards (Dean, 5 Dec 2026).** Human forms are their own cards,
+not a second image on an animal card. Vesper stays the bat; there will be no human Vesper card.
