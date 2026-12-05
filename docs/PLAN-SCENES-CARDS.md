@@ -447,3 +447,20 @@ big spend.
     places", or "Collect heroes who should not be here".
 - Until the new scenes are approved, the "Out on the job" clip shows only the dock (take the
   dropped fill-out scenes out of `data-cycle`).
+
+### 10b. Dean's additions for the landing cards (5 Dec)
+
+- **Backs must animate when clicked, for launch.** Visitors tap the hero on the back of a card and
+  see their special move, so they understand what the game offers. Each of the landing heroes
+  needs an idle loop and a special move.
+- **Add Vesper Nightshade (the goth one) to the landing cards.** She's the new thin-ink version: a
+  sexy goth human with bat features (section 2b). She needs a new design, so ask Poppy to do
+  Vesper's sheet **first**. If it isn't ready, write her look as text for Dean to approve and make
+  her from that.
+- **Clean art, every frame, every time:**
+  - no white specks, halos, fringes, stray pixels or half-see-through edge pixels;
+  - check every frame with a script: alpha must be fully on or fully off, isolated pixels removed,
+    and nothing light-coloured left at the outline;
+  - then look at it by eye on a dark and a light background before showing Dean.
+- **High frame rate:** idles and special moves at 16 to 40 frames, played at 12 to 24 frames per
+  second. No choppy 4-frame loops.

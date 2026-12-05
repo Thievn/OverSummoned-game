@@ -50,6 +50,7 @@ every era, bent a little by the ink.
   them better, and Dean approves each one. **Absurd and unhinged heroes must actually look absurd
   and unhinged.** They can be redesigned or swapped if they don't.
 - **Vesper Nightshade** (the goth one) becomes **thin ink**: a sexy goth human with bat features.
+  **Please do her sheet first.** She's going on the landing page.
 - **16+ game:**
   - sexy characters are fine, men and women, mixed with regular ones;
   - **no nudity**, though revealing outfits are OK, more on rarer cards and only where it suits the
