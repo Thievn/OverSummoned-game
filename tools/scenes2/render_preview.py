@@ -40,6 +40,10 @@ elif scene == 'archive':
               (230, 188, 70, (0, 45, 40), 0.5, 1.57)]
 elif scene == 'dock':
     lights = []
+elif scene == 'blackforest':
+    lights = [(107, 106, 18, (70, 40, 8), 0.6, 7.1), (370, 104, 22, (70, 45, 10), 0.7, 9.3)]
+elif scene == 'outback':
+    lights = []
 else:
     gl = sheet('safe-crack-glint')
     def g(t):

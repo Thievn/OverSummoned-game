@@ -131,4 +131,28 @@ L = [write_layer('dock', 'quay', dk, 220, 40, quay, (qy < 70) | teal(qb), 8),
      write_layer('dock', 'sea', dk, 232, 110, sea, teal(sb_), 10),
      write_layer('dock', 'tree', dk, 10, 20, tree, np.mgrid[0:tb.shape[0], 0:tb.shape[1]][0] < 100, 4)]
 save_meta('dock', L, {'size': [456, 256]})
+
+# ---------- black forest (quiet) ----------
+bf = load(f'{G}/blackforest_a.png')
+bl = frames('bleft'); br = frames('bright')   # crop origins (60,0) and (236,0), 176x130
+yy, xx = np.mgrid[0:130, 0:176]
+def orange_streak(fr, b):  # the left clip paints red streaks on the cottage
+    fr = fr[..., :3].astype(int); b = b[..., :3].astype(int)
+    return (fr[..., 0] > fr[..., 1] + 50) & ~(b[..., 0] > b[..., 1] + 50)
+bl_allow = ((yy < 26) | (xx > 150)) & ~boxes_mask((130, 176), [(30, 26, 150, 130)])  # sky, smoke and trees; never the cottage
+br_allow = ~boxes_mask((130, 176), [(58, 70, 128, 130)])                             # everything but the well itself
+L = [write_layer('blackforest', 'left', bf, 60, 0, bl, bl_allow, 10, orange_streak),
+     write_layer('blackforest', 'right', bf, 236, 0, br, br_allow, 10, orange_streak)]
+save_meta('blackforest', L, {'size': [456, 256]})
+
+# ---------- outback (quiet) ----------
+ob = load(f'{G}/outback_a.png')
+ot = frames('otree'); oh = frames('ohoriz')   # crop origins (0,0) 236x150 and (256,40) 200x90
+def pale(a): a = a[..., :3].astype(int); return (a.min(2) > 150) & (a.max(2) - a.min(2) < 50)
+def trunk(fr, b): return pale(fr) | pale(b)      # keep the pale trunk still so it never detaches
+ty = np.mgrid[0:150, 0:236][0]
+hy, hx = np.mgrid[0:90, 0:200]
+L = [write_layer('outback', 'gum', ob, 0, 0, ot, ty < 80, 4, trunk)]
+# the horizon clip (ohoriz) recoloured the big rock, so it isn't used
+save_meta('outback', L, {'size': [456, 256]})
 print('ok')

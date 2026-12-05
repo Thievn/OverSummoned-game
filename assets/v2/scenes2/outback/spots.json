@@ -1,0 +1,19 @@
+{
+ "scene": "outback",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 232, "y": 200, "face": "east", "activity": "dig", "fx": {"dig": "dust puff (to make)", "at": [262, 196]}},
+ "helpers": [
+  {"id": "shade",  "x": 150, "y": 168, "face": "south", "activity": "sit_in_shade",   "options": ["sit", "eat_drink"]},
+  {"id": "sign",   "x": 264, "y": 155, "face": "north", "activity": "point_horizon",  "options": ["point", "wave"]},
+  {"id": "tank",   "x": 300, "y": 158, "face": "east",  "activity": "fill_canteen",   "options": ["kneel_work", "eat_drink"]},
+  {"id": "barrel", "x": 412, "y": 174, "face": "west",  "activity": "carry_barrel",   "options": ["carry", "stretch"]}
+ ],
+ "walk": {
+  "points": {"track_in": [0, 192], "track_mid": [90, 216], "shade": [150, 168], "sign": [264, 155], "tank": [300, 158], "trench": [232, 200], "barrel": [412, 174]},
+  "links": [["track_in", "track_mid"], ["track_mid", "shade"], ["track_mid", "trench"], ["shade", "sign"], ["sign", "tank"], ["tank", "barrel"], ["trench", "tank"]],
+  "enter_from": "track_in"
+ },
+ "crowd": "none (quiet place)"
+}

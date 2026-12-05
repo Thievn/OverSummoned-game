@@ -1,0 +1,19 @@
+{
+ "scene": "blackforest",
+ "size": [456, 256],
+ "note": "All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 268, "y": 196, "face": "east", "activity": "dig", "fx": {"dig": "dirt flick (to make)", "at": [300, 188]}},
+ "helpers": [
+  {"id": "bench",     "x": 145, "y": 152, "face": "south", "activity": "sit_by_door",       "options": ["sit", "eat_drink"]},
+  {"id": "well",      "x": 300, "y": 148, "face": "east",  "activity": "draw_water",        "options": ["carry", "kneel_work"]},
+  {"id": "mushrooms", "x": 90,  "y": 162, "face": "west",  "activity": "gather_mushrooms",  "options": ["kneel_work", "carry"]},
+  {"id": "firewood",  "x": 215, "y": 158, "face": "east",  "activity": "carry_firewood",    "options": ["carry", "stretch"]}
+ ],
+ "walk": {
+  "points": {"path_in": [130, 255], "path_mid": [100, 192], "clearing": [190, 172], "bench": [145, 152], "mushrooms": [90, 162], "well": [300, 148], "hole": [268, 196]},
+  "links": [["path_in", "path_mid"], ["path_mid", "clearing"], ["path_mid", "mushrooms"], ["clearing", "bench"], ["clearing", "well"], ["clearing", "hole"]],
+  "enter_from": "path_in"
+ },
+ "crowd": "none (quiet place)"
+}
