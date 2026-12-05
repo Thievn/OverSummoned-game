@@ -146,3 +146,5 @@ generations); that floor is Smudge's lock-picking spot. Running total: about 100
 Then (Dean): the "flames" by the safe were the safe-crack sparkle firing every loop with nobody
 there; it now only plays during Smudge's lock-picking (`SHOW_GLINT=1` to preview it). The fox lady's
 head morphed human when she drank, so her head is held still; her glass stops at her shoulder.
+Fox lady redone (Dean said yes): her own 16-frame sip loop (1 generation), layer `fox_lady`; she
+lifts the glass to her snout and stays a fox. Running total: about 101 generations.

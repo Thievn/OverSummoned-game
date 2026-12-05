@@ -56,11 +56,13 @@ def save_meta(scene, layers, extra):
 sp = load(f'{G}/speak_fixed.png')
 bar = frames('bar')
 # boxes (crop coords, crop origin 276,0): only the people may move
-people = [(22, 82, 52, 124), (3, 98, 37, 162), (35, 98, 67, 162), (68, 118, 100, 162),  # fox lady: head frozen, the clip turned it human when she drinks
+people = [(22, 82, 52, 124), (3, 98, 37, 162), (35, 98, 67, 162),  # fox lady has her own layer below
          
           (122, 100, 168, 170), (68, 165, 168, 252)]
 L = [write_layer('speakeasy', 'bar_crowd', sp, 276, 0, bar,
                  boxes_mask(bar[0].shape, people), 8, bright_yellow)]
+fox = frames('fox')  # her own sip loop; the crowd clip turned her head human (crop origin 294,40)
+L.append(write_layer('speakeasy', 'fox_lady', sp, 294, 40, fox, boxes_mask(fox[0].shape, [(44, 44, 90, 128)]), 8))
 save_meta('speakeasy', L, {'size': [456, 256]})
 
 # ---------- fjord (version C: the longship floats clear of the cliff, moored to a jetty) ----------
