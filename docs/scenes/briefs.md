@@ -249,3 +249,7 @@ leans). The gangplank is drawn still on top. Same idea works for any big object 
 bob in other scenes. Previews are now rendered at 4x: at 3x the video's half-size colour blocks
 straddled pixel edges and smeared the reds (the game plays PNG layers, so it never had that blur).
 Running total: about 178 generations.
+Then (Dean): the boat's dark outline stood still while the boat moved. The cut-out had missed
+outline and rope pixels that are close to the dark water, and those stayed in the background. Now the
+whole painted-out area uses the boat-free plate, and the cut-out grows into faint pixels touching the
+boat, so the full outline and every rope move. The gangplank's top end now rides with the boat.

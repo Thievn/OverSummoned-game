@@ -3,7 +3,7 @@
 Pieces (scene coords):
   base   = the fjord scene;  plate = the same area with the boat painted out (Pixel Lab inpaint)
   boat   = base pixels that differ from the plate (largest piece, hull holes filled)
-  plank  = the gangplank, drawn still on top so it stays fixed to the shore
+  plank  = the gangplank, drawn on top; its top end rides with the boat, its shore end stays put
 Each frame shifts the boat a pixel or two: the bow and stern dip in turn and the mast leans.
 Usage: python3 tools/scenes2/boat_rig.py <base.png> <plate.png> <out_dir> [frames]
 """
@@ -25,19 +25,24 @@ area = np.zeros((H, W), bool)
 for x0, y0, x1, y1 in MASK: area[y0:y1, x0:x1] = True
 full_plate = base.copy(); full_plate[OY:OY+ph, OX:OX+pw] = plate
 
-diff = np.abs(base - full_plate).sum(2) > 40
-diff &= area
-lab, n = ndimage.label(diff, structure=np.ones((3, 3)))
-sizes = ndimage.sum(diff, lab, range(1, n + 1))
+d = np.abs(base - full_plate).sum(2)
+strong = (d > 40) & area
+lab, n = ndimage.label(strong, structure=np.ones((3, 3)))
+sizes = ndimage.sum(strong, lab, range(1, n + 1))
 boat = lab == (1 + int(np.argmax(sizes)))
+# grow into faint pixels touching the boat: dark ropes over dark water differ only a little
+weak = (d > 10) & area
+for _ in range(6):
+    boat |= ndimage.binary_dilation(boat, np.ones((3, 3))) & weak
 filled = ndimage.binary_fill_holes(boat)
 yy, xx = np.mgrid[0:H, 0:W]
 boat |= filled & (yy > 100)            # fill holes in the hull only, not the sky between the ropes
 m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(PLANK, fill=255)
 plank = (np.asarray(m) > 0) & boat
 
-# background under the boat: the plate where the boat was, the base everywhere else
-bg = np.where(boat[..., None], full_plate, base)
+# background: the boat-free plate across the whole painted-out area, so no piece of the old boat
+# (a rope the cut-out missed) can stay behind standing still
+bg = np.where(area[..., None], full_plate, base)
 xs = np.where(boat.any(0))[0]; ys = np.where(boat.any(1))[0]
 cx, half = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0]) / 2
 deck, top = 150, ys[0]
@@ -55,9 +60,14 @@ for i in range(N):
     take = boat[sy, sx] & ~plank[sy, sx]
     frame = bg.copy()
     frame[take] = base[sy[take], sx[take]]
-    frame[plank] = base[plank]
+    # the gangplank's top end rides with the boat, its shore end stays on the shore
+    tip = bob + pitch * (200 - cx) / half
+    dyp = np.rint(tip * np.clip((xx - 151) / 55.0, 0, 1)).astype(int)
+    py = np.clip(yy - dyp, 0, H - 1)
+    ptake = plank[py, xx]
+    frame[ptake] = base[py[ptake], xx[ptake]]
     alpha = np.zeros((H, W), np.uint8)
-    region = area | take
+    region = area | take | ptake
     alpha[region] = 255
     img = np.dstack([frame, alpha]).astype(np.uint8)
     img[~region] = 0
