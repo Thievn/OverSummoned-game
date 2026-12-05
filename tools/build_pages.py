@@ -21,6 +21,46 @@ RC = R['rarity_color']
 BY_ID = {h['id']: h for h in HEROES}
 PLACE_BY_ID = {p['id']: p for p in PLACES}
 E = lambda s: html.escape(str(s), quote=True)
+
+def _lin(c):
+    c = c / 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+def _contrast(a, b):
+    def L(hex):
+        r, g, b = int(hex[1:3], 16), int(hex[3:5], 16), int(hex[5:7], 16)
+        return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
+    la, lb = L(a), L(b)
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+def badge_ink(bg):
+    """Dark ink on a light rarity chip, light ink when the chip is blood-dark."""
+    return "#141c33" if _contrast(bg, "#141c33") >= 4.5 else "#fff8ee"
+
+def sprite_record(hid):
+    """One lookup for both surfaces.
+    card: full-proportion pixel cutout (about 192px tall). Not the chibi.
+    chibi: the small looping Pixel form on the hero page only.
+    """
+    rec = {"card": "", "chibi": "", "chibiStill": ""}
+    cut = "game-assets/characters/%s/%s_cutout.png" % (hid, hid)
+    if os.path.exists(cut):
+        rec["card"] = "/" + cut
+    webp = "assets/v2/chibi/%s.webp" % hid
+    for face in ("south", "east"):
+        gif = "game-assets/characters/%s/raid/%s_idle_%s.gif" % (hid, hid, face)
+        still = "game-assets/characters/%s/raid/%s_raid_%s.png" % (hid, hid, face)
+        if os.path.exists(gif):
+            rec["chibi"] = "/" + webp if os.path.exists(webp) else "/" + gif
+            if os.path.exists(still):
+                rec["chibiStill"] = "/" + still
+            break
+    return rec
+
+def chibi(hid):
+    rec = SPRITES.get(hid) or sprite_record(hid)
+    return rec.get("chibi") or "", rec.get("chibiStill") or ""
 SLOT = {'weapon': 'Weapon', 'armor': 'Armour', 'trinket': 'Trinket'}
 STATN = [('attack', 'Attack'), ('defense', 'Defence'), ('health', 'Health'),
          ('speed', 'Speed'), ('luck', 'Luck')]
@@ -61,7 +101,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080c1a">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -132,6 +172,9 @@ def hero_page(h):
     bars = "".join(
         f'<li><span>{lab}</span><div class="bar"><i style="width:{round(h["stats"].get(k,0)/MAXSTAT*100)}%;background:{col}"></i></div><b>{h["stats"].get(k,0)}</b></li>'
         for k, lab in STATN)
+    luck = h['stats'].get('luck', 0)
+    bars += (f'<li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:{col}"></i></div>'
+             f'<b data-crit-luck="{luck}" title="Crit hits for 2x">—</b></li>')
     says = [l for l in h.get('lines', [])[:2] if l]
     saying = "".join('<blockquote class="say">%s</blockquote>' % E(s) for s in says)
     lore_html = ""
@@ -148,13 +191,22 @@ def hero_page(h):
     if place:
         placep = ('<p class="wherep">Their lost things wash up at <a href="/places/%s"><b>%s</b></a>. %s</p>'
                   % (place['id'], E(place['name']), E(place['blurb'])))
+    gif, still = chibi(hid)
+    chibi_html = ""
+    if gif:
+        still_img = '<img class="still" src="%s" alt="" width="84" height="84">' % still if still else ""
+        chibi_html = ('<figure class="hchibi"><img class="anim" src="%s" alt="Pixel form of %s" width="84" height="84">%s<figcaption>Pixel form</figcaption></figure>'
+                      % (gif, E(name), still_img))
+    ink = badge_ink(col)
     body = f"""<article class="hero-pg" style="--c:{col}">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>{E(name)}</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="{img}" alt="{E(name)}, {E(h['species'])}, {E(h['title'])}" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:{col}">{E(rare)}</span>
+  <div class="hstage">
+    <img class="hpaint" src="{img}" alt="{E(name)}, {E(h['species'])}, {E(h['title'])}" width="640" height="640">
+    {chibi_html}
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:{col};color:{ink}">{E(rare)}</span>
       <h1>{E(name)}</h1>
       <p class="htitle">{E(h['title'])}</p>
       <ul class="facts">
@@ -167,7 +219,6 @@ def hero_page(h):
       {saying}
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with {E(name)}</h2>
     <p class="factbox">{E(h.get('fact',''))}</p></section>
@@ -176,7 +227,7 @@ def hero_page(h):
 
   <section class="hsec"><h2>The numbers</h2>
     <ul class="statlist">{bars}</ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things {E(name)} lost on the way</h2>
@@ -195,7 +246,7 @@ def hero_page(h):
 </div>
 </article>
 """
-    return head(title, desc, "/heroes/" + hid, img, ld) + body + FOOT
+    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1205a"></script>\n' + FOOT
 
 def place_page(p):
     pid = p['id']
@@ -286,6 +337,10 @@ def thumbs():
         cv = Image.new('RGBA', (S, S), (0, 0, 0, 0)); cv.alpha_composite(im, ((S - im.width) // 2, S - pad - im.height))
         cv.save(dst, 'WEBP', quality=88, method=6)
 thumbs()
+
+SPRITES = {h['id']: sprite_record(h['id']) for h in HEROES}
+json.dump(SPRITES, open('data/sprites.json', 'w'), ensure_ascii=False, indent=1)
+open('data/sprites.json', 'a').write('\n')
 
 n = 0
 for h in HEROES:

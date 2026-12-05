@@ -31,7 +31,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080c1a">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +50,12 @@
 <article class="hero-pg" style="--c:#b06bff">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>Dr. Quackenstein</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="/assets/v2/heroes/quack.webp" alt="Dr. Quackenstein, Pekin Duck, Galvanic Physician" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:#b06bff">epic</span>
+  <div class="hstage">
+    <img class="hpaint" src="/assets/v2/heroes/quack.webp" alt="Dr. Quackenstein, Pekin Duck, Galvanic Physician" width="640" height="640">
+    <figure class="hchibi"><img class="anim" src="/assets/v2/chibi/quack.webp" alt="Pixel form of Dr. Quackenstein" width="84" height="84"><img class="still" src="/game-assets/characters/quack/raid/quack_raid_east.png" alt="" width="84" height="84"><figcaption>Pixel form</figcaption></figure>
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:#b06bff;color:#141c33">epic</span>
       <h1>Dr. Quackenstein</h1>
       <p class="htitle">Galvanic Physician</p>
       <ul class="facts">
@@ -66,7 +68,6 @@
       <blockquote class="say">A duck doctor with a lightning stick! Zap!</blockquote><blockquote class="say">Dr. Quackenstein. Fourteen lightning strikes. Learned nothing.</blockquote>
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with Dr. Quackenstein</h2>
     <p class="factbox">A duck can sleep with one eye open and half its brain awake.</p></section>
@@ -74,8 +75,8 @@
   <section class="hsec"><h2>The history behind Dr. Quackenstein</h2><p>In the 1780s an Italian doctor, Luigi Galvani, found that a dead frog&#x27;s leg kicked when he touched it with two different metals. He published in 1791 and called it &#x27;animal electricity&#x27;. His nephew took the idea on tour, wiring up the bodies of executed criminals in front of paying crowds.</p><p>A teenager named Mary Shelley grew up hearing about those shows. In 1818 she published Frankenstein. The book never says exactly how the creature is brought to life; the lightning and the laboratory came later, from the stage and the films.</p></section>
 
   <section class="hsec"><h2>The numbers</h2>
-    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:41%;background:#b06bff"></i></div><b>26</b></li><li><span>Defence</span><div class="bar"><i style="width:20%;background:#b06bff"></i></div><b>13</b></li><li><span>Health</span><div class="bar"><i style="width:27%;background:#b06bff"></i></div><b>17</b></li><li><span>Speed</span><div class="bar"><i style="width:23%;background:#b06bff"></i></div><b>15</b></li><li><span>Luck</span><div class="bar"><i style="width:38%;background:#b06bff"></i></div><b>24</b></li></ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:41%;background:#b06bff"></i></div><b>26</b></li><li><span>Defence</span><div class="bar"><i style="width:20%;background:#b06bff"></i></div><b>13</b></li><li><span>Health</span><div class="bar"><i style="width:27%;background:#b06bff"></i></div><b>17</b></li><li><span>Speed</span><div class="bar"><i style="width:23%;background:#b06bff"></i></div><b>15</b></li><li><span>Luck</span><div class="bar"><i style="width:38%;background:#b06bff"></i></div><b>24</b></li><li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:#b06bff"></i></div><b data-crit-luck="24" title="Crit hits for 2x">—</b></li></ul>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things Dr. Quackenstein lost on the way</h2>
@@ -105,6 +106,7 @@
   </section>
 </div>
 </article>
+<script src="/js/crit.js?v=1205a"></script>
 </main>
 <footer><div class="wrap">
   <span>OverSummoned. Made by one human and one very patient otter.</span>

@@ -31,7 +31,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080c1a">
-<link rel="stylesheet" href="/css/os.css?v=1126v">
+<link rel="stylesheet" href="/css/os.css?v=1205a">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -50,10 +50,12 @@
 <article class="hero-pg" style="--c:#4a8dff">
 <div class="wrap">
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>Commander Flap</span></nav>
-  <div class="htop">
-    <div class="hart"><img src="/assets/v2/heroes/flap.webp" alt="Commander Flap, Penguin, The Bird Who Finally Flew" width="420" height="420"></div>
-    <div class="hmeta">
-      <span class="rare" style="background:#4a8dff">rare</span>
+  <div class="hstage">
+    <img class="hpaint" src="/assets/v2/heroes/flap.webp" alt="Commander Flap, Penguin, The Bird Who Finally Flew" width="640" height="640">
+    <figure class="hchibi"><img class="anim" src="/assets/v2/chibi/flap.webp" alt="Pixel form of Commander Flap" width="84" height="84"><img class="still" src="/game-assets/characters/flap/raid/flap_raid_south.png" alt="" width="84" height="84"><figcaption>Pixel form</figcaption></figure>
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:#4a8dff;color:#141c33">rare</span>
       <h1>Commander Flap</h1>
       <p class="htitle">The Bird Who Finally Flew</p>
       <ul class="facts">
@@ -66,7 +68,6 @@
       <blockquote class="say">A flying penguin! He did it! Hooray!</blockquote><blockquote class="say">Commander Flap. Up is easy. Down is where the paperwork starts.</blockquote>
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
-  </div>
 
   <section class="hsec"><h2>True, and nothing to do with Commander Flap</h2>
     <p class="factbox">Emperor penguins can dive deeper than 500 metres and hold their breath for over twenty minutes.</p></section>
@@ -74,8 +75,8 @@
   <section class="hsec"><h2>The history behind Commander Flap</h2><p>Flash Gordon reached cinemas as a serial in 1936, with Buster Crabbe in the lead and a budget large enough to make it the most expensive serial of its day. Audiences watched a chapter a week, each one ending on a cliffhanger engineered to sell next week&#x27;s ticket.</p><p>Those cliffhangers were frequently cheated. A hero shown plunging to certain death would be revealed the following week to have jumped clear a moment earlier — in footage that had not been in the previous instalment at all. The serial format, and that specific trick, shaped the blockbusters that came decades later.</p></section>
 
   <section class="hsec"><h2>The numbers</h2>
-    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:20%;background:#4a8dff"></i></div><b>13</b></li><li><span>Defence</span><div class="bar"><i style="width:9%;background:#4a8dff"></i></div><b>6</b></li><li><span>Health</span><div class="bar"><i style="width:25%;background:#4a8dff"></i></div><b>16</b></li><li><span>Speed</span><div class="bar"><i style="width:39%;background:#4a8dff"></i></div><b>25</b></li><li><span>Luck</span><div class="bar"><i style="width:22%;background:#4a8dff"></i></div><b>14</b></li></ul>
-    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul.</p>
+    <ul class="statlist"><li><span>Attack</span><div class="bar"><i style="width:20%;background:#4a8dff"></i></div><b>13</b></li><li><span>Defence</span><div class="bar"><i style="width:9%;background:#4a8dff"></i></div><b>6</b></li><li><span>Health</span><div class="bar"><i style="width:25%;background:#4a8dff"></i></div><b>16</b></li><li><span>Speed</span><div class="bar"><i style="width:39%;background:#4a8dff"></i></div><b>25</b></li><li><span>Luck</span><div class="bar"><i style="width:22%;background:#4a8dff"></i></div><b>14</b></li><li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:#4a8dff"></i></div><b data-crit-luck="14" title="Crit hits for 2x">—</b></li></ul>
+    <p class="mut small">Every stat counts in a fight and on a job. Speed sets the pace, Luck picks the haul. Crit hits for 2x.</p>
   </section>
 
   <section class="hsec"><h2>The three things Commander Flap lost on the way</h2>
@@ -105,6 +106,7 @@
   </section>
 </div>
 </article>
+<script src="/js/crit.js?v=1205a"></script>
 </main>
 <footer><div class="wrap">
   <span>OverSummoned. Made by one human and one very patient otter.</span>
