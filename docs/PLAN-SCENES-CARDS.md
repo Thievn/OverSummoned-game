@@ -192,6 +192,31 @@ say Grok, read Holopix.
 - For the three sample heroes in step 2, ask Dean for their Grok paintings first. Heroes whose
   painting won't change can use their current art as the reference.
 
+## 5d. Use every Pixel Lab tool that helps (Dean, 5 Dec)
+
+**Standing rule for all art in this plan:** use whichever Pixel Lab tools the job needs, not just
+the one that makes the first image. The goal is really clean edges, really smooth animation,
+fine detail and flashy effects. A first generation is raw material, not a finished piece.
+
+- **Clean edges:**
+  - `pixelart_workbench` (free) to inspect and fix stray pixels, fringes and outlines by hand;
+  - `remove_background` for true transparency;
+  - `correct_pixelart` and `reduce_colors` to tidy colours and keep one palette;
+  - `inpaint_image` / `inpaint_image_pro_flash` to repair small bad areas.
+- **Smooth animation:**
+  - `animate_character` and `animate_with_skeleton_v3` for heroes and Smudge (longer clips where it
+    shows: 16 to 40 frames);
+  - `animate_object`, `animate_image` and `animate_image_pixminimax` for scene layers (water, fire,
+    crowds, lamps);
+  - `edit_animation` and the workbench to fix single bad frames and make loops join cleanly.
+- **Detail:** `create_image_pro` with reference and style images, `edit_image_pro_flash` for
+  touch-ups, `create_normal_map` where lighting helps (fire glow, lamps).
+- **Flashy effects:** `vfx_workbench` (free) for sparks, magic, hits, explosions, auras, summon
+  bursts and special moves. Every special move and every scene with fire, magic or light gets
+  proper effects, not just a still.
+- **Still price first.** Free tools first; price every paid job before running it. Check every
+  frame for leftover white or dark fringe before showing Dean.
+
 ## 6. Scenes
 
 Each of the nine places is drawn fresh as one whole scene that makes sense.
