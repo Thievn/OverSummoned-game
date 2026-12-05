@@ -314,3 +314,30 @@ Mock-ups only until Dean picks one. Backup of `main` first: `backup-pre-landing-
 - Discord button: Pixel Lab button art; version 1 has Pixel Lab's pixel logo, version 2 the official logo.
 - Pixel Lab spend this round: 33 generations (circle 10, two buttons 20, logo 1, burst 2).
 - Open: the raid clips still show test captions burned in; the fishing GIF is 2.5 MB.
+
+## 5 Dec 2026: landing mock-ups, round 4 (on the branch, not live)
+
+Fixes from Dean's round-3 notes. Everything here is raw material on the preview, not live.
+
+- **Cards:** now use Poppy's transparent relic-vault frames (`art/frames/relic-vault-alpha/`), so
+  there's no black box around them. The flip is faster and smoother, cards lean toward the mouse,
+  and each row sits in a slight fan.
+- **Smudge:** the shimmer came from drawing him at low resolution with no smoothing. He's now drawn
+  at double size with smoothing, so he moves smoothly but looks a little softer. He is still the
+  earlier stamping rig. A stamp mark on the book is a wish for later.
+- **Discord:** official logo only. The button was lopsided, so the left half is now mirrored onto
+  the right.
+- **Fishing clip:** remade in Pixel Lab in a full harbour scene, with his mouth closed. Flaws: a few
+  fast frames smear while he casts, and a second float sometimes shows near his hand.
+- **Chat bubbles:** kept, but they now move out of the way of the card that pops out. On phones
+  there's no bubble during a summon.
+- **"The little rooms" is gone.** That clip is now "Out on the job": the dock scene filled out by
+  Pixel Lab into a full harbour (no cut-out edge), with its water, mist, dragonflies and olive tree
+  moving. Flaw: the olive tree's outline is slightly smudged where the old edge was cleaned.
+- **Next, if Dean wants it:** fill out the other places the same way (archive, black forest, Bondi,
+  closet, fjord, outback, speakeasy, vault). About 15 Pixel Lab generations each, so roughly 120 for
+  all eight.
+- **Open question:** card stats come from character.json, with speed and luck filled in from
+  rules.json where missing. Is that the right mix?
+- Pixel Lab spend this round: 17 generations (fishing 2, dock 15).
+- Screenshots: `docs/mockups-2026-12-05/round4/`.

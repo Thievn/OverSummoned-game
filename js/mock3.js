@@ -7,7 +7,7 @@
 // - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
 //   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
 (async function () {
-  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m3a', $ = s => document.querySelector(s);
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m4a', $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
   const SAMPLE = Object.keys(CARDS);
@@ -20,37 +20,66 @@
     const live = (OS.heroes[id] && OS.heroes[id].stats) || {};
     return Object.assign({}, live, CARDS[id].stats);
   }
+  // Poppy's transparent-edge frames, put back on the full 1360x2048 canvas so the card layout is unchanged
+  const RV = { common: '1common', uncommon: '2uncommon', rare: '3rare', epic: '4epic', legendary: '5legendary', absurd: '6absurd', unhinged: '7unhinged' };
+  function dress(c, r) {
+    c.classList.add('lcard');
+    c.querySelectorAll('.vframe').forEach(i => { i.src = B + 'frames/rv_' + RV[r] + '.png' + V; });
+    tilt(c); return c;
+  }
+  // the card leans toward the pointer; a click turns it over (our own flip: smooth both ways, no snap)
+  function tilt(c) {
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.classList.add('tilting'); c.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg'); c.style.setProperty('--rx', (-y * 16).toFixed(1) + 'deg');
+    });
+    c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  }
   function card(id) {
-    const c = OS.card(OS.heroes[id], { stats: statsOf(id), level: 1 });
-    c.classList.add('lcard'); c.tabIndex = 0;
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+    const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
+    c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
+    c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });
     return c;
   }
-  function ghost(id) { const c = OS.card(OS.heroes[id], { owned: false, mini: true }); c.classList.add('lcard'); return c; }
+  function ghost(id) { return dress(OS.card(OS.heroes[id], { owned: false, mini: true }), OS.heroes[id].rarity); }
+  // a gentle arc on each line of cards: the outer cards turn in toward the middle
+  function arc(el) {
+    const lay = () => {
+      const rows = {}; [...el.children].forEach(c => { (rows[c.offsetTop] = rows[c.offsetTop] || []).push(c); });
+      Object.values(rows).forEach(cs => { const m = (cs.length - 1) / 2 || 1;
+        cs.forEach((c, i) => { const t = (i - (cs.length - 1) / 2) / m; c.style.setProperty('--by', (-t * 14).toFixed(1) + 'deg'); c.style.setProperty('--bz', (t * 3).toFixed(1) + 'deg'); c.style.animationDelay = (-i * 0.7) + 's'; }); });
+    };
+    requestAnimationFrame(lay); addEventListener('resize', lay);
+  }
   const GHOSTS = Object.keys(OS.sprites || {}).filter(k => !CARDS[k] && OS.heroes[k] && OS.sprites[k].card).slice(0, 12);
   document.querySelectorAll('[data-cards]').forEach(el => {
     const n = +el.dataset.cards || SAMPLE.length, g = +el.dataset.ghosts || 0;
     SAMPLE.slice(+el.dataset.from || 0, (+el.dataset.from || 0) + n).forEach(id => el.appendChild(card(id)));
     GHOSTS.slice(0, g).forEach(id => el.appendChild(ghost(id)));
+    if (el.classList.contains('cardrow')) arc(el);
   });
   // a hint the first time: the first sample card turns over by itself once it is on screen
   const first = document.querySelector('[data-cards] .lcard:not(.locked)');
   if (first && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { first.click(); setTimeout(() => first.click(), 2600); }, 700); } }, { threshold: 0.6 });
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { first.classList.add('flip'); setTimeout(() => first.classList.remove('flip'), 2600); }, 700); } }, { threshold: 0.6 });
     io.observe(first);
   }
 
   // ------------------------------------------------------------ Discord buttons (both versions)
   document.querySelectorAll('[data-discord]').forEach(el => {
-    const kind = el.dataset.discord; // "px" = Pixel Lab's pixel logo, "official" = the official logo unchanged
-    el.innerHTML = '<a class="dsc dsc-' + kind + '" href="https://discord.gg/xbA7hshK2D" target="_blank" rel="noopener">' +
-      '<img class="dlogo" src="' + B + (kind === 'px' ? 'discord_px.png' : 'discord_official.svg') + V + '" alt="">' +
+    // Dean's pick (5 Dec): the official Discord logo, on Pixel Lab's button art (made symmetrical)
+    el.innerHTML = '<a class="dsc" href="https://discord.gg/xbA7hshK2D" target="_blank" rel="noopener">' +
+      '<img class="dlogo" src="' + B + 'discord_official.svg' + V + '" alt="">' +
       '<span>Join our Discord</span></a>';
   });
 
   // ------------------------------------------------------------ the stage
   const box = $('#stage'); if (!box) return;
-  try { Object.defineProperty(window, 'devicePixelRatio', { get: () => 1, configurable: true }); } catch (e) {}
+  // Smudge's canvas is drawn at twice the stage's resolution with smoothing on. Drawing him at the stage's own
+  // resolution with smoothing off made his rotating pieces jump a pixel at a time (the shimmer Dean saw).
+  try { Object.defineProperty(window, 'devicePixelRatio', { get: () => 2, configurable: true }); } catch (e) {}
   const SETS = {
     wide: { bg: 'stage_wide.png', w: 688, h: 384, flames: 'flames_wide.png', cx: 344, cy: 306, foot: [344, 300],
       fan: [[-118, 60, 'epic'], [118, 60, 'unhinged'], [0, 22, 'legendary']], cw: 150 },
@@ -130,16 +159,19 @@
 
   const pup = new DBCanvas.Puppet(host, 'stamp', 0.25, { base: A + 'db/', px: S.foot, ver: '?v=m2a' });
   const ctx = pup.cv.getContext('2d'), st = ctx.setTransform.bind(ctx);
-  ctx.setTransform = (...a) => { st(...a); ctx.imageSmoothingEnabled = false; };
-  pup.cv.classList.add('px');
+  ctx.setTransform = (...a) => { st(...a); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; };
+  pup.cv.classList.add('smooth');
 
   const NEED = 24;
   let ink = 0, busy = false, taps = 0, lastTap = 0, lastAct = 0, bubble = null;
   setFill(0);
-  function say(text) {
+  // speech bubble: never over a summoned card (its box is passed in as something to keep clear of)
+  function say(text, avoid) {
     if (bubble) bubble.remove();
-    bubble = OS.Stage.say(box, { x: ox + S.foot[0] * s, top: oy + (S.foot[1] - 128) * s, h: 128 * s, name: 'Smudge' }, text);
     pup.say(Math.min(2.6, 0.5 + text.length * 0.035));
+    if (isTall && avoid) return;   // on a phone the card fills the space over him, so he just talks
+    const others = avoid ? Array(6).fill(avoid) : [];
+    bubble = OS.Stage.say(box, { x: ox + S.foot[0] * s, top: oy + (S.foot[1] - 120) * s, h: 120 * s, name: 'Smudge' }, text, 0, others);
   }
   function playBurst() {
     burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go');
@@ -158,8 +190,9 @@
     requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on')));
     pup.cheer(2);
     const line = OS.heroes && OS.heroes[id] && OS.heroes[id].lines ? OS.heroes[id].lines[1] : h.flavor;
-    if (!isTall) say(line);   // on a phone the bubble would sit on the card, so he just cheers
-    setTimeout(() => { if (!c.classList.contains('flip')) c.click(); }, 3800);   // shows the back once by itself
+    const L0 = parseFloat(wrap.style.left), T0 = parseFloat(wrap.style.top);   // where the card ends up, not where it starts
+    say(line, { x0: L0 - 12, y0: T0 - 12, x1: L0 + w + 12, y1: T0 + hgt + 12 });
+    setTimeout(() => { c.classList.add('flip'); }, 3800);   // shows the back once by itself
     setTimeout(() => { wrap.classList.add('off'); }, 7600);
     setTimeout(() => { wrap.remove(); ink = 0; setFill(0); busy = false; }, 8600);
   }

@@ -20,10 +20,10 @@ body.m3{background:#120b08}
 .pxstage .circ .core{opacity:.08;transition:opacity .5s}
 .pxstage .circ.full .ring,.pxstage .circ.full .core{animation:m3pulse .7s ease-in-out infinite alternate}
 @keyframes m3pulse{from{filter:brightness(1)}to{filter:brightness(1.45)}}
-.pxstage .circ .burst{opacity:0;background:url(/assets/v2/mock3/burst.png?v=m3a) 0 0/2500% 100% no-repeat;image-rendering:pixelated}
+.pxstage .circ .burst{opacity:0;background:url(/assets/v2/mock3/burst.png?v=m4a) 0 0/2500% 100% no-repeat;image-rendering:pixelated}
 .pxstage .circ .burst.go{animation:m3burst 2.2s steps(24) forwards}
 @keyframes m3burst{0%{opacity:1;background-position:0 0}99%{opacity:1}100%{opacity:0;background-position:100% 0}}
-.pop{position:absolute;z-index:7;opacity:0;transform:translateY(60%) scale(.25);transition:transform .9s cubic-bezier(.2,1.35,.4,1),opacity .4s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.75))}
+.pop{position:absolute;z-index:7;opacity:0;perspective:1000px;transform:translateY(55%) scale(.3) rotate(-10deg);transition:transform .75s cubic-bezier(.18,1.25,.35,1),opacity .3s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.75))}
 .pop.on{opacity:1;transform:none}
 .pop.off{opacity:0;transform:translateY(-12%) scale(.92);transition:transform .8s,opacity .8s}
 .pop .lcard{width:100%}
@@ -38,7 +38,7 @@ body.m3{background:#120b08}
 .flipnote{text-align:center;color:var(--muted);font-size:.9rem;margin:1rem 0 0}
 
 /* ---------- Discord button: Pixel Lab button art, logo laid on top, real text ---------- */
-.dsc{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:224px;height:70px;background:url(/assets/v2/mock3/discord_btn.png?v=m3a) 0 0/100% 100% no-repeat;image-rendering:pixelated;color:#fff;text-decoration:none;white-space:nowrap;font:700 .92rem "Cinzel",Georgia,serif;text-shadow:0 2px 0 #2a2f8a;padding:0 26px 2px}
+.dsc{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:224px;height:70px;background:url(/assets/v2/mock3/discord_btn_sym.png?v=m4a) 0 0/100% 100% no-repeat;image-rendering:pixelated;color:#fff;text-decoration:none;white-space:nowrap;font:700 .92rem "Cinzel",Georgia,serif;text-shadow:0 2px 0 #2a2f8a;padding:0 26px 2px}
 .dsc:hover{filter:brightness(1.12)}
 .dsc .dlogo{height:22px;width:auto;image-rendering:pixelated;flex:none}
 .dsc-official .dlogo{height:20px}
@@ -168,3 +168,24 @@ body.m3{background:#120b08}
 .dpair{gap:.8rem 1rem}
 .h .hero .wrap,.i .hero .wrap,.g .under{display:block}
 .h .hero .sform,.i .hero .sform,.g .under .sform{margin:1.2rem auto 0}
+
+/* ---------- round 4 (5 Dec): Poppy's transparent frames, smoother cards, smoother Smudge ---------- */
+.lcard .face.vault{background:transparent;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.lcard .face::before{display:none}
+.lcard.r-legendary:not(.locked) .face,.lcard.r-absurd:not(.locked) .face,.lcard.r-unhinged:not(.locked) .face{box-shadow:none}
+.lcard.r-unhinged .face{animation:none}
+/* one transform for everything: the row's angle (--by, --bz), the lean toward the pointer (--rx, --ry), the flip (--fy) */
+.lcard{--rx:0deg;--ry:0deg;--by:0deg;--bz:0deg;--fy:0deg;--lift:0px;
+  transform:perspective(1100px) translateZ(var(--lift)) rotateZ(var(--bz)) rotateX(var(--rx)) rotateY(calc(var(--fy) + var(--by) + var(--ry)))!important;
+  transition:transform .6s cubic-bezier(.2,.85,.25,1)!important;will-change:transform}
+.lcard.flip{--fy:180deg}
+.lcard.tilting{transition:transform .15s ease-out!important}
+.lcard:not(.locked):hover{--lift:30px;--bz:0deg}
+.lcard.locked{--rx:0deg}
+.lcard .back.vault{transform:rotateY(180deg)!important}
+/* a slow float, on its own property so it never fights the tilt */
+.cardrow .lcard{animation:lfloat 5s ease-in-out infinite}
+@keyframes lfloat{50%{translate:0 -7px}}
+.cardrow{perspective:1400px;gap:1.4rem}
+.pxstage canvas.smooth{image-rendering:auto}
+.dsc .dlogo{height:22px}
