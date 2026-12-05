@@ -82,10 +82,15 @@ waterish = (lum < 95) & (wb[..., 2] >= wb[..., 0])
 excl = boxes_mask(water[0].shape, [(0, 0, 116, 82)])          # the boat (its own layer)
 hole = boxes_mask(water[0].shape, [(201, 68, 244, 90)]) & (lum < 120)
 water_allow = (waterish & ~excl) | hole
-rock = frames('frock')
-boat_allow = boxes_mask(rock[0].shape, [(0, 0, 176, 116)]) & ~boxes_mask(rock[0].shape, [(0, 0, 25, 116)])
+rock = frames('frock4')  # frock2 colour-corrected and snapped to the base palette   # 40-frame slow rock; the whole boat moves, stern included
+boat_allow = boxes_mask(rock[0].shape, [(2, 0, 176, 118)]) & ~boxes_mask(rock[0].shape, [(0, 94, 70, 120)])  # jetty stays put
+def boat_reject(fr, b):  # pink specks the clip leaves on the water
+    pink = (fr[..., 0] > fr[..., 1] + 35) & (fr[..., 0] > 140)
+    water = b[..., :3].mean(2) < 90
+    low = np.mgrid[0:fr.shape[0], 0:fr.shape[1]][0] > 50
+    return pink & water & low
 L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
-     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 12),
+     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 10, boat_reject),
      write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
      write_layer('fjord', 'fire', fj, 56, 162, fire, fire_allow, 12)]
 save_meta('fjord', L, {'size': [456, 256]})

@@ -136,3 +136,10 @@ boat into version A left seams and pale boxes (three tries, 23 generations, all 
 whole scene was redone: a big longship afloat, tied to a jetty, clear of the cliff, with a 24-frame
 rocking loop. Version C cost 20 generations (15 scene, 5 clips). Older tries are kept in
 `art/scenes2/fjord/` for reference only. Running total for both scenes: about 93 generations.
+
+**Fixes (5 Dec, Dean's notes).** Boat: the stern didn't move, there were pink specks and the loop was
+too fast. New 40-frame clip (2 generations) at 10 fps, so one slow 4-second rock, with the whole boat
+allowed to move except the jetty. The clip came back with every colour shifted pink, so each frame was
+colour-corrected and snapped to the scene's own palette (`fr/frock4`); the hull's grain now shimmers a
+little. Speakeasy: the leftover chair shadow by the safe was painted out with one inpaint (5
+generations); that floor is Smudge's lock-picking spot. Running total: about 100 generations.
