@@ -149,10 +149,26 @@ Each of the nine places is drawn fresh as one whole scene that makes sense.
 | Bondi | One whole beach: cliff path, sand, surf, the flag | digging for treasure in the sand | carry a surfboard, wave, sit under an umbrella |
 | Fjord | Ice shelf against the shore, so the boat is pulled up; campfire | ice fishing | warm hands at the fire, chop wood, haul the sled |
 | Outback | Liked; redraw whole with a track leading in | digging | carry the barrel, sit in the shade, point at the horizon |
-| Speakeasy | A hidden back room with a door (a fake wall or cellar stair), bar and safe. No random people | lock-picking the safe | polish glasses, keep watch at the door, sit at a table |
+| Speakeasy | The back room with the safe, behind a door off the busy bar. Through the doorway the bar is full of animated drinkers who haven't noticed | lock-picking the safe | polish glasses, keep watch at the door, sit at a table |
 | Vault | The Venetian treasure room with a door and the canal window | lock-picking the chest | count coins, try on masks, sweep |
 | Closet | The supply closet with its door open onto the office | lock-picking the cabinet | carry boxes, use the water cooler, sit at a desk |
 
+- **Busy places, sneaky crew (Dean, 5 Dec).** Where it makes sense, a scene is a real, busy
+  place, and Smudge's crew has slipped in to do their thing.
+  - The crowd is Chronoshade locals (human, thin ink or animal). They're animated and going about
+    their business, and haven't noticed.
+  - Smudge and the helpers stay in their own part of the scene (a back room, a corner, behind the
+    counter), so the crowd never covers them.
+  - Examples:
+    - Speakeasy: drinkers at the bar, a piano player.
+    - Closet: office workers at their desks through the open door.
+    - Bondi: swimmers and sunbathers.
+    - Dock: harbour workers and boats.
+    - Vault: guards doing rounds past the window.
+  - Quiet places stay quiet: the archive, the Black Forest clearing, the fjord and the outback.
+  - The crowd is part of the scene art, with its own small loops (a few frames each), not full
+    hero sprites. That keeps it cheap. Price it per scene before running, likely about 10 to 30
+    each.
 - **Made with** `create_image_pro` at 456x256 (15 generations each, one image per call), shown
   at 3x. Use the old room plus the dock as style references.
 - **Phone version:** 256x456, the same place reframed.
