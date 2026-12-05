@@ -7,7 +7,7 @@
 // - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
 //   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
 (async function () {
-  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6f', $ = s => document.querySelector(s);
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m6g', $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
   const SAMPLE = Object.keys(CARDS);
@@ -43,12 +43,12 @@
   // special move, which plays by itself every time the card is turned to the back. Heroes not listed stay still.
   const PX = {
     kevin: { src: 'heroes/kevin_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 6, fm: 10 },  // move: Circling Back
-    brokk: { src: 'heroes/brokk_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 10 },     // Stick, Mostly: throws the spear, finds another
+    brokk: { src: 'heroes/brokk_px.webp', cols: 8, idle: [0, 15], move: [16, 43], fi: 8, fm: 10 },     // Stick, Mostly: throws the spear, finds another
     kenji: { src: 'heroes/kenji_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 12 },     // Single Strike: one quick draw and slash
     lola: { src: 'heroes/lola_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 10 },       // Encore, Monsieur: fan twirl, stolen watch
     cleocatra: { src: 'heroes/cleocatra_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 6, fm: 9 }, // Royal Audience: staff up, gold sparkles
     emu: { src: 'heroes/emu_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 8, fm: 12 },         // Never Lost a War: flapping lap, salute
-    raspawtin: { src: 'heroes/raspawtin_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 7, fm: 10 }, // Seconds, Please: eats the cake, keels, wants more
+    raspawtin: { src: 'heroes/raspawtin_px.webp', cols: 8, idle: [0, 15], move: [16, 44], fi: 7, fm: 10 }, // Seconds, Please: eats the cake, keels, wants more
     vesper: { src: 'heroes/vesper_px.webp', cols: 8, idle: [0, 15], move: [16, 39], fi: 7, fm: 10 }    // Not on the List: no, wings out, screech
   };
   const pxRuns = [];

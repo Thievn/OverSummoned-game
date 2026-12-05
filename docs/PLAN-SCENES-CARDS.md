@@ -504,17 +504,20 @@ the hero's skills in Poppy's roster (`docs/ideas/card-abilities-roster.md`).
 - **Speed (Dean, 5 Dec):** normal speeds, never sped up; slow heroes slower. Kevin idle 6 fps
   (16 frames, about 2.7 s), move 10 fps. Default for others: idle 8 fps, move 10 to 12 fps.
 - **The other seven (done, 5 Dec):** a 16-frame idle and a 24-frame move each, 2 generations a clip
-  (34 generations, with retries for Kenji, Brokk and Raspawtin: Kenji's first slash was a big solid crescent
+  (36 generations, with retries for Kenji, Brokk and Raspawtin: Kenji's first slash was a big solid crescent
   that hid him, Brokk kept his spear, Raspawtin only leaned back). Speeds: idle 8 fps (Cleocatra 6, Raspawtin and Vesper 7),
   move 10 fps (Kenji and Emu 12, Cleocatra 9). Preview of all eight: `art2/pixel/heroes/landing_moves.mp4`.
   - Brokk, *Stick, Mostly*: throws the spear away, looks at his empty paws, pulls a stick from behind
-    his back (it becomes his spear again in the last frames, where the clip meets his normal pose).
-  - Kenji, *Single Strike*: crouch, fast draw-slash, sheathes, rice ball back.
+    his back, then ties a sharp stone on the tip so it's a spear again (28 frames: an 8-frame
+    clip spliced on the end).
+  - Kenji, *Single Strike*: crouch, fast draw-slash (a bright streak for two frames), sheathes, rice
+    ball back.
   - Lola, *Encore, Monsieur*: full fan twirl, wink, holds up the stolen pocket watch.
   - Cleocatra, *Royal Audience*: staff up, gold sparkles, grand arm sweep.
   - General Emu, *Never Lost a War*: frantic flapping lap, turns round, salutes.
-  - Raspawtin, *Seconds, Please*: eats the cake, falls flat, then pops straight back up (one-frame snap,
-    on purpose for the gag) holding the plate out for more.
+  - Raspawtin, *Seconds, Please*: eats the cake, falls flat, then jolts awake, sits up and scrambles to his
+    feet (29 frames: an 8-frame get-up clip spliced on). The cake is back on the plate at the end,
+    because the clip ends on his normal pose.
   - Vesper, *Not on the List*: "no" hand, wings out, sound rings. Not on the landing row yet
     (`data/landing-cards.json` has seven heroes); her sheet is ready if she's added.
 
