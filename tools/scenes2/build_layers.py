@@ -86,6 +86,14 @@ waterish = (lum < 95) & (wb[..., 2] >= wb[..., 0])
 excl = boxes_mask(water[0].shape, [(0, 0, 116, 82)])          # the boat (its own layer)
 hole = boxes_mask(water[0].shape, [(201, 68, 244, 90)]) & (lum < 120)
 water_allow = (waterish & ~excl) | hole
+def boat_rig_layer():
+    # the boat rocks by moving the real boat art (tools/scenes2/boat_rig.py); the AI clips redrew it
+    # each frame and left ghost edges. The old clip (frock4) is no longer used.
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'boat_rig.py'),
+                    f'{G}/fjord_c.png', os.path.join(ROOT, '..', '..', '..', 'art', 'scenes2', 'fjord', 'boat_free_plate.png'),
+                    os.path.join(ROOT, 'fjord', 'layers', 'boat'), '40'], check=True)
+    return {'name': 'boat', 'frames': 40, 'fps': 10}
 rock = frames('frock4')  # frock2 colour-corrected and snapped to the base palette   # 40-frame slow rock; the whole boat moves, stern included
 boat_allow = boxes_mask(rock[0].shape, [(2, 0, 176, 118)]) & ~boxes_mask(rock[0].shape, [(0, 94, 70, 120)])  # jetty stays put
 def boat_reject(fr, b):
@@ -105,7 +113,7 @@ def boat_force(fr, b):
     low = np.mgrid[0:fr.shape[0], 0:fr.shape[1]][0] > 40
     return hull & wet & low
 L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
-     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 10, boat_reject, boat_force),
+     boat_rig_layer(),
      write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
      write_layer('fjord', 'fire', fj, 56, 162, fire, fire_allow, 12)]
 save_meta('fjord', L, {'size': [456, 256]})

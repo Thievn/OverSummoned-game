@@ -240,3 +240,16 @@ two clips (2 + 2), cottage held still because the clip streaked it red. Outback:
 the horizon clip (1) recoloured the big rock and was thrown away. Pair cost 36 generations; running
 total about 172. To do: dust devil and heat shimmer for the outback with the free effects tool; the
 trench could be inpainted into a rougher dig.
+
+**Fjord boat, final approach (Dean: ghosting).** The AI clips redraw the whole boat every frame, so its
+edges never line up and leave ghosts. Now: one inpaint paints the boat out of the scene (6 generations,
+`art/scenes2/fjord/boat_free_plate.png`), the real boat is cut from the original art, and
+`tools/scenes2/boat_rig.py` rocks it by moving it a pixel or two (bow and stern dip in turn, the mast
+leans). The gangplank is drawn still on top. Same idea works for any big object that should rock or
+bob in other scenes. Previews are now rendered at 4x: at 3x the video's half-size colour blocks
+straddled pixel edges and smeared the reds (the game plays PNG layers, so it never had that blur).
+Running total: about 178 generations.
+Then (Dean): the boat's dark outline stood still while the boat moved. The cut-out had missed
+outline and rope pixels that are close to the dark water, and those stayed in the background. Now the
+whole painted-out area uses the boat-free plate, and the cut-out grows into faint pixels touching the
+boat, so the full outline and every rope move. The gangplank's top end now rides with the boat.
