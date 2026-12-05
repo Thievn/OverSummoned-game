@@ -299,3 +299,18 @@ Mock-ups only until Dean picks one. Backup of `main` first: `backup-pre-landing-
 - Discord button (https://discord.gg/xbA7hshK2D): real Pixel Lab asset, price first; show one with the logo
   pixelated and one with the official logo unchanged.
 - Parked, not part of this: the open world, the Godot build, Steam.
+
+#### 5 Dec: round 3 built (mock-ups only, not live)
+- Pages: `/mock/a2`, `/mock/b2`, `/mock/c2` (A, B, C redone) and three new ones: `/mock/g` (card table),
+  `/mock/h` (story scroll), `/mock/i` (try-it cabinet). Code in `js/mock3.js` and `css/mock3.css`; art in
+  `assets/v2/mock3/`; sheets in `docs/mockups-2026-12-05/round3/`.
+- Circle: new Pixel Lab circle (256x144), glowing blue from the start. Each stamp lights more of the outer
+  rune ring, going round it like the old ring; the middle glows brighter as it fills. Summon burst is a
+  24-frame Pixel Lab clip. Behind Smudge: Grok's blank base rarity cards (epic, legendary, unhinged).
+- Cards: the game's own relic-vault card (`OS.card`): stats and crit on the front, chibi and gear on the
+  back (Dean, 5 Dec). Numbers are Poppy's `character.json`; where she left Speed or Luck out, the live
+  game's value fills in (open question for Dean). Sample set: kevin, brokk, kenji, lola, cleocatra, emu,
+  raspawtin. Silhouettes for a few more.
+- Discord button: Pixel Lab button art; version 1 has Pixel Lab's pixel logo, version 2 the official logo.
+- Pixel Lab spend this round: 33 generations (circle 10, two buttons 20, logo 1, burst 2).
+- Open: the raid clips still show test captions burned in; the fishing GIF is 2.5 MB.

@@ -1,0 +1,178 @@
+// Landing mock-ups, round 3 (5 Dec 2026). Shared by /mock/a2, b2, c2, g, h, i.
+// - The pixel stage: Smudge stamping in the big blue circle, base rarity cards behind him.
+//   The stage is drawn at its real pixel size and scaled up by whole numbers only, so it stays crisp.
+// - The circle glows blue from the start. Each stamp lights more of the outer rune ring, going round it
+//   like the old ring did, and the middle glows brighter as it fills. Full ring = a summon: a burst
+//   (Pixel Lab clip) and a random card from a small sample set rises over Smudge.
+// - Flip cards: the game's own relic-vault card (stats and crit on the front, chibi and gear on the back),
+//   with Poppy's numbers from game-assets/characters/<id>/character.json (via data/landing-cards.json).
+(async function () {
+  const A = '/assets/v2/mock2/', B = '/assets/v2/mock3/', V = '?v=m3a', $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CARDS = await fetch('/data/landing-cards.json' + V).then(r => r.json());
+  const SAMPLE = Object.keys(CARDS);
+
+  // ------------------------------------------------------------ flip cards
+  // The game's own card (js/os.js, OS.card): relic-vault frame, stats and crit on the front, chibi and gear on
+  // the back. The numbers are Poppy's (character.json). Where she left Speed or Luck out, the live game's value fills in.
+  const OS = await window.OS.load();
+  function statsOf(id) {
+    const live = (OS.heroes[id] && OS.heroes[id].stats) || {};
+    return Object.assign({}, live, CARDS[id].stats);
+  }
+  function card(id) {
+    const c = OS.card(OS.heroes[id], { stats: statsOf(id), level: 1 });
+    c.classList.add('lcard'); c.tabIndex = 0;
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+    return c;
+  }
+  function ghost(id) { const c = OS.card(OS.heroes[id], { owned: false, mini: true }); c.classList.add('lcard'); return c; }
+  const GHOSTS = Object.keys(OS.sprites || {}).filter(k => !CARDS[k] && OS.heroes[k] && OS.sprites[k].card).slice(0, 12);
+  document.querySelectorAll('[data-cards]').forEach(el => {
+    const n = +el.dataset.cards || SAMPLE.length, g = +el.dataset.ghosts || 0;
+    SAMPLE.slice(+el.dataset.from || 0, (+el.dataset.from || 0) + n).forEach(id => el.appendChild(card(id)));
+    GHOSTS.slice(0, g).forEach(id => el.appendChild(ghost(id)));
+  });
+  // a hint the first time: the first sample card turns over by itself once it is on screen
+  const first = document.querySelector('[data-cards] .lcard:not(.locked)');
+  if (first && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { first.click(); setTimeout(() => first.click(), 2600); }, 700); } }, { threshold: 0.6 });
+    io.observe(first);
+  }
+
+  // ------------------------------------------------------------ Discord buttons (both versions)
+  document.querySelectorAll('[data-discord]').forEach(el => {
+    const kind = el.dataset.discord; // "px" = Pixel Lab's pixel logo, "official" = the official logo unchanged
+    el.innerHTML = '<a class="dsc dsc-' + kind + '" href="https://discord.gg/xbA7hshK2D" target="_blank" rel="noopener">' +
+      '<img class="dlogo" src="' + B + (kind === 'px' ? 'discord_px.png' : 'discord_official.svg') + V + '" alt="">' +
+      '<span>Join our Discord</span></a>';
+  });
+
+  // ------------------------------------------------------------ the stage
+  const box = $('#stage'); if (!box) return;
+  try { Object.defineProperty(window, 'devicePixelRatio', { get: () => 1, configurable: true }); } catch (e) {}
+  const SETS = {
+    wide: { bg: 'stage_wide.png', w: 688, h: 384, flames: 'flames_wide.png', cx: 344, cy: 306, foot: [344, 300],
+      fan: [[-118, 60, 'epic'], [118, 60, 'unhinged'], [0, 22, 'legendary']], cw: 150 },
+    tall: { bg: 'stage_tall.png', w: 384, h: 688, flames: 'flames_tall.png', cx: 192, cy: 596, foot: [192, 590],
+      fan: [[-104, 300, 'epic'], [104, 300, 'unhinged'], [0, 268, 'legendary']], cw: 150 }
+  };
+  const S = SETS[innerWidth < 720 ? 'tall' : 'wide'], isTall = S === SETS.tall;
+  box.classList.add(isTall ? 'is-tall' : 'is-wide');
+  const VW = ((isTall ? box.dataset.viewTall : box.dataset.viewWide) || ('0,0,' + S.w + ',' + S.h)).split(',').map(Number);
+  const world = document.createElement('div'); world.className = 'world';
+  world.style.width = S.w + 'px'; world.style.height = S.h + 'px';
+  const img = (src, cls) => { const i = new Image(); i.src = src + V; i.className = cls || ''; i.alt = ''; i.draggable = false; return i; };
+  world.appendChild(img(A + S.bg, 'bg'));
+  const fl = document.createElement('div'); fl.className = 'flames'; fl.style.backgroundImage = 'url(' + A + S.flames + V + ')';
+  fl.style.setProperty('--h', S.h + 'px'); world.appendChild(fl);
+  // base rarity cards (Grok's blank inserts) standing behind him; the middle one is tallest
+  const fan = document.createElement('div'); fan.className = 'bfan';
+  const ch = Math.round(S.cw * 2048 / 1360);
+  S.fan.forEach(([dx, top, r], i) => {
+    const c = img(B + 'base_' + r + '.png', 'base b' + i);
+    Object.assign(c.style, { left: (S.foot[0] + dx - S.cw / 2) + 'px', top: top + 'px', width: S.cw + 'px', height: ch + 'px' });
+    fan.appendChild(c);
+  });
+  world.appendChild(fan);
+  // the circle: idle glow, the ring that lights up as he stamps, the core glow, and the summon burst
+  const CW = 256, CH = 144, CCX = 127.5, CCY = 75, RX = 127, RY = 56;
+  const circ = document.createElement('div'); circ.className = 'circ';
+  Object.assign(circ.style, { left: Math.round(S.cx - CCX) + 'px', top: Math.round(S.cy - CCY) + 'px', width: CW + 'px', height: CH + 'px' });
+  circ.appendChild(img(B + 'circle_idle.png', 'idle'));
+  const core = img(B + 'circle_core.png', 'core'); circ.appendChild(core);
+  const ring = document.createElement('canvas'); ring.width = CW; ring.height = CH; ring.className = 'ring'; circ.appendChild(ring);
+  const burst = document.createElement('div'); burst.className = 'burst'; circ.appendChild(burst);
+  world.appendChild(circ);
+  const host = document.createElement('div'); host.className = 'smudge'; world.appendChild(host);
+  box.appendChild(world);
+  const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'Tap Smudge or type anything to help him stamp.'; box.appendChild(hint);
+
+  // ring pixels, ordered by how far round the ellipse they sit (starts at the back, goes clockwise)
+  const rctx = ring.getContext('2d'); let ringPx = null, litData = null;
+  const lit = new Image(); lit.src = B + 'circle_lit.png' + V;
+  lit.onload = () => {
+    const t = document.createElement('canvas'); t.width = CW; t.height = CH; const tc = t.getContext('2d'); tc.drawImage(lit, 0, 0);
+    litData = tc.getImageData(0, 0, CW, CH); ringPx = [];
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+      const nx = (x + 0.5 - CCX) / RX, ny = (y + 0.5 - CCY) / RY, r = Math.hypot(nx, ny);
+      if (r < 0.72 || r > 1.04) continue;
+      let a = Math.atan2(nx, -ny) / (2 * Math.PI); if (a < 0) a += 1;   // 0 at the back, going clockwise
+      ringPx.push([a, (y * CW + x) * 4]);
+    }
+    drawRing(fillP);
+  };
+  let fillP = 0;
+  function drawRing(p) {
+    if (!ringPx) return;
+    const out = rctx.createImageData(CW, CH), d = out.data, L = litData.data;
+    for (const [a, i] of ringPx) {
+      if (a > p) continue;
+      const head = p < 1 && p - a < 0.025 ? 1.35 : 1;   // the leading edge glows a little hotter
+      d[i] = Math.min(255, L[i] * head); d[i + 1] = Math.min(255, L[i + 1] * head); d[i + 2] = Math.min(255, L[i + 2] * head); d[i + 3] = 255;
+    }
+    rctx.putImageData(out, 0, 0);
+  }
+  function setFill(p) {
+    fillP = p; drawRing(p);
+    core.style.opacity = (0.08 + 0.92 * Math.pow(p, 1.4)).toFixed(3);
+    circ.classList.toggle('full', p >= 1);
+  }
+
+  let s = 1, ox = 0, oy = 0;
+  function fit() {
+    const r = box.clientWidth / VW[2]; s = r >= 1 ? Math.floor(r) : r;
+    ox = Math.round((box.clientWidth - VW[2] * s) / 2 - VW[0] * s); oy = -VW[1] * s;
+    world.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+    box.style.height = Math.round(VW[3] * s) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+
+  const pup = new DBCanvas.Puppet(host, 'stamp', 0.25, { base: A + 'db/', px: S.foot, ver: '?v=m2a' });
+  const ctx = pup.cv.getContext('2d'), st = ctx.setTransform.bind(ctx);
+  ctx.setTransform = (...a) => { st(...a); ctx.imageSmoothingEnabled = false; };
+  pup.cv.classList.add('px');
+
+  const NEED = 24;
+  let ink = 0, busy = false, taps = 0, lastTap = 0, lastAct = 0, bubble = null;
+  setFill(0);
+  function say(text) {
+    if (bubble) bubble.remove();
+    bubble = OS.Stage.say(box, { x: ox + S.foot[0] * s, top: oy + (S.foot[1] - 128) * s, h: 128 * s, name: 'Smudge' }, text);
+    pup.say(Math.min(2.6, 0.5 + text.length * 0.035));
+  }
+  function playBurst() {
+    burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go');
+  }
+  function summon() {
+    busy = true; hint.classList.add('gone'); if (bubble) { bubble.remove(); bubble = null; }
+    const id = SAMPLE[Math.floor(Math.random() * SAMPLE.length)], h = CARDS[id];
+    playBurst();
+    const wrap = document.createElement('div'); wrap.className = 'pop';
+    const c = card(id); wrap.appendChild(c);
+    // wide stage: the card rises beside Smudge; tall (phone) stage: it rises over his head
+    const w = Math.round(isTall ? Math.min(0.58 * box.clientWidth, 250) : Math.min(0.3 * box.clientWidth, 270)), hgt = w * 1.44;
+    const left = isTall ? ox + S.cx * s - w / 2 : ox + (S.cx + 46) * s, top = isTall ? oy + (S.foot[1] - 96) * s - hgt : (box.clientHeight - hgt) / 2 - 10;
+    Object.assign(wrap.style, { width: w + 'px', left: Math.round(Math.min(left, box.clientWidth - w - 8)) + 'px', top: Math.max(8, Math.round(top)) + 'px' });
+    box.appendChild(wrap);
+    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on')));
+    pup.cheer(2);
+    const line = OS.heroes && OS.heroes[id] && OS.heroes[id].lines ? OS.heroes[id].lines[1] : h.flavor;
+    if (!isTall) say(line);   // on a phone the bubble would sit on the card, so he just cheers
+    setTimeout(() => { if (!c.classList.contains('flip')) c.click(); }, 3800);   // shows the back once by itself
+    setTimeout(() => { wrap.classList.add('off'); }, 7600);
+    setTimeout(() => { wrap.remove(); ink = 0; setFill(0); busy = false; }, 8600);
+  }
+  function stamp(byHand) {
+    const now = performance.now(); if (busy || now - lastTap < 70) return; lastTap = now; lastAct = now;
+    pup.act(); ink++;
+    if (byHand) { taps++; if (taps === 1) hint.classList.add('gone'); if (taps === 6) say("Oh! You're helping! Stamp harder. No, not that hard."); }
+    setFill(Math.min(1, ink / NEED));
+    if (ink >= NEED) setTimeout(summon, 300);
+  }
+  addEventListener('keydown', e => { if (!e.repeat && !e.metaKey && !e.ctrlKey && !(e.target.closest && e.target.closest('input,textarea,.lcard'))) stamp(true); });
+  box.addEventListener('pointerdown', e => { if (!e.target.closest('.pop')) stamp(true); });
+  (function self() { if (!busy && performance.now() - lastAct > 1500) stamp(false); setTimeout(self, 1700 + Math.random() * 900); })();
+  setTimeout(() => { if (!taps) say("Stamp, stamp, stamp. Somebody from history is about to have a very confusing day."); }, 2600);
+  window.__m3 = { stamp, summon, fill: () => ink, setFill };
+})();

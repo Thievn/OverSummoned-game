@@ -1,0 +1,170 @@
+/* Landing mock-ups, round 3 (5 Dec 2026). Builds on mock2.css (palette, filigree frames, sign-up frame). */
+body.m3{background:#120b08}
+.m3 .wrap{max-width:1280px}
+.m3 h2{margin-bottom:.4rem}
+.m3 .sub{margin-bottom:1.6rem}
+.m3 .new{display:inline-block;font:800 .74rem Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#120b08;background:var(--candle);padding:.35em .8em;border-radius:3px}
+.m3 .help{color:var(--txt);font-size:1.02rem;line-height:1.55;margin:.9rem 0 0}
+.m3 .try{font:800 .74rem Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+
+/* ---------- stage, round 3 ---------- */
+.pxstage .bfan{position:absolute;inset:0;pointer-events:none}
+.pxstage .bfan .base{position:absolute;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55));animation:m3bob 4.2s steps(4) infinite}
+.pxstage .bfan .b0{animation-delay:-1.4s;filter:brightness(.78) drop-shadow(0 4px 0 rgba(0,0,0,.55))}
+.pxstage .bfan .b1{animation-delay:-2.8s;filter:brightness(.78) drop-shadow(0 4px 0 rgba(0,0,0,.55))}
+@keyframes m3bob{50%{margin-top:-2px}}
+.pxstage .circ{position:absolute;pointer-events:none}
+.pxstage .circ>*{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:screen}
+.pxstage .circ .idle{animation:m3idle 2.6s ease-in-out infinite alternate}
+@keyframes m3idle{from{opacity:.82}to{opacity:1}}
+.pxstage .circ .core{opacity:.08;transition:opacity .5s}
+.pxstage .circ.full .ring,.pxstage .circ.full .core{animation:m3pulse .7s ease-in-out infinite alternate}
+@keyframes m3pulse{from{filter:brightness(1)}to{filter:brightness(1.45)}}
+.pxstage .circ .burst{opacity:0;background:url(/assets/v2/mock3/burst.png?v=m3a) 0 0/2500% 100% no-repeat;image-rendering:pixelated}
+.pxstage .circ .burst.go{animation:m3burst 2.2s steps(24) forwards}
+@keyframes m3burst{0%{opacity:1;background-position:0 0}99%{opacity:1}100%{opacity:0;background-position:100% 0}}
+.pop{position:absolute;z-index:7;opacity:0;transform:translateY(60%) scale(.25);transition:transform .9s cubic-bezier(.2,1.35,.4,1),opacity .4s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.75))}
+.pop.on{opacity:1;transform:none}
+.pop.off{opacity:0;transform:translateY(-12%) scale(.92);transition:transform .8s,opacity .8s}
+.pop .lcard{width:100%}
+
+/* ---------- landing flip cards (relic-vault frame, os.css geometry) ---------- */
+.lcard{width:220px}
+.lcard.locked{cursor:default}
+.lcard.locked .vwin .sprite{filter:brightness(0) drop-shadow(0 0 2px rgba(255,231,184,.35))}
+.lcard.locked:hover{transform:none}
+.cardrow{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem}
+.cardrow .lcard{width:clamp(150px,15vw,200px)}
+.flipnote{text-align:center;color:var(--muted);font-size:.9rem;margin:1rem 0 0}
+
+/* ---------- Discord button: Pixel Lab button art, logo laid on top, real text ---------- */
+.dsc{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:224px;height:70px;background:url(/assets/v2/mock3/discord_btn.png?v=m3a) 0 0/100% 100% no-repeat;image-rendering:pixelated;color:#fff;text-decoration:none;white-space:nowrap;font:700 .92rem "Cinzel",Georgia,serif;text-shadow:0 2px 0 #2a2f8a;padding:0 26px 2px}
+.dsc:hover{filter:brightness(1.12)}
+.dsc .dlogo{height:22px;width:auto;image-rendering:pixelated;flex:none}
+.dsc-official .dlogo{height:20px}
+.dpair{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:flex-start}
+.dpair figure{margin:0;text-align:center}
+.dpair figcaption{font:800 .66rem Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.center .dpair{justify-content:center}
+
+/* ---------- clips along the bottom ---------- */
+.clips{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.clips .pf{padding:32px}
+.clips video,.clips .gif{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0806;border:2px solid #3a2616;image-rendering:pixelated}
+.clips .gif{object-fit:contain}
+.clips b{display:block;font:700 .98rem "Cinzel",Georgia,serif;color:#ecc979;margin:.6rem 0 .15rem}
+.clips span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.boss{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center}
+.boss video{width:100%;display:block;border:2px solid #3a2616;image-rendering:pixelated}
+.boss h2,.boss .kick{text-align:left}
+.helpbox{text-align:center}
+.helpbox .pf{max-width:860px;margin:0 auto;padding:40px 44px}
+.helpbox p{max-width:36em;margin:.3rem auto 1.1rem;color:var(--txt);line-height:1.6}
+
+/* ======== A2: the archive, split (Dean's pick for desktop) ======== */
+.a2 .hero{padding:1.4rem 0 2rem}
+.a2 .hero .wrap{display:grid;grid-template-columns:420px minmax(0,1fr);gap:2rem;align-items:center;max-width:1440px}
+.a2 .hero .copy{text-align:left}
+.a2 .hero .logo-img{margin:0;width:min(440px,100%)}
+.a2 .hero h1{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.15;margin:.8rem 0 .5rem}
+.a2 .hero .sform{margin-left:0}
+.a2 .hero .sform .fine{text-align:left}
+.a2 .stageframe{padding:10px 10px 6px;background:#2a1a10;border:2px solid #6b4f2a;box-shadow:0 0 0 2px #120b08,0 0 0 4px #8a6a35,0 30px 70px rgba(0,0,0,.7)}
+.a2 .copy .dpair{margin-top:1.2rem}
+.a2 .copy .dpair .dsc{width:196px;height:62px;font-size:.8rem;gap:8px;padding:0 20px 2px}.a2 .copy .dpair .dlogo{height:18px}
+
+/* ======== B2: quiet night, the stage is the whole first screen with words over it ======== */
+.b2 .hero{position:relative;background:#0d0806}
+.b2 .hero .over{position:absolute;left:0;right:0;top:0;z-index:5;text-align:center;padding:1rem 1rem 3rem;background:linear-gradient(rgba(13,8,6,.9),rgba(13,8,6,0));pointer-events:none}
+.b2 .hero .over .logo-img{width:min(380px,70%)}
+.b2 .hero .over .tagline{margin:.35rem 0 0;font-size:clamp(1rem,1.8vw,1.35rem)}
+.b2 .under{text-align:center;padding:1.6rem 1rem 2.4rem;background:#120b08;border-top:2px solid #3a2616}
+.b2 .under .dpair{justify-content:center;margin-top:1.2rem}
+
+/* ======== C2: stage on top, words underneath, clips in a phone ======== */
+.c2 .hero{padding:1rem 0 0}
+.c2 .hero .head{text-align:center;margin-bottom:.8rem}
+.c2 .hero .head .logo-img{width:min(420px,80%)}
+.c2 .hero .stagewrap{max-width:1376px;margin:0 auto;border-top:2px solid #3a2616;border-bottom:2px solid #3a2616}
+.c2 .below{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;max-width:1100px;margin:0 auto;padding:2rem 1rem}
+.c2 .below .sform{margin-left:0}
+.c2 .phone{width:280px;margin:0 auto;padding:14px 12px 22px;background:#1b120c;border:2px solid #6b4f2a;border-radius:30px;box-shadow:0 0 0 3px #120b08,0 0 0 5px #8a6a35,0 24px 50px rgba(0,0,0,.7)}
+.c2 .phone .scr{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:18px;background:#0d0806}
+.c2 .phone .scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;image-rendering:pixelated}
+.c2 .phone .scr>.on{opacity:1}
+.c2 .phonerow{display:grid;grid-template-columns:auto 1fr;gap:2.6rem;align-items:center;max-width:1000px;margin:0 auto}
+.c2 .phonerow ul{list-style:none;padding:0;margin:0}
+.c2 .phonerow li{padding:.7rem 0;border-bottom:1px solid #3a2616;color:var(--muted)}
+.c2 .phonerow li b{display:block;font:700 1.05rem "Cinzel",Georgia,serif;color:#ecc979}
+
+/* ======== G: the card table, cards laid either side of the stage ======== */
+.g .hero{padding:1rem 0 1.6rem}
+.g .hero .head{text-align:center}
+.g .hero .head .logo-img{width:min(400px,80%)}
+.g .table{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:1.2rem;align-items:center;max-width:1440px;margin:.8rem auto 0;padding:0 1rem}
+.g .table .side{display:flex;flex-direction:column;gap:1rem}
+.g .table .side .lcard{width:100%}
+.g .table .side .lcard:nth-child(2){margin-left:18px}
+.g .table .side.r .lcard:nth-child(2){margin-left:-18px}
+.g .stageframe{padding:10px;background:#2a1a10;border:2px solid #6b4f2a;box-shadow:0 0 0 2px #120b08,0 0 0 4px #8a6a35}
+.g .under{text-align:center;margin-top:1.4rem}
+.g .under .dpair{justify-content:center;margin-top:1rem}
+
+/* ======== H: the story scroll, chapters down the page ======== */
+.h .hero{padding:1.2rem 0 0;text-align:center}
+.h .hero .logo-img{width:min(420px,80%)}
+.h .hero .stagewrap{max-width:1100px;margin:1rem auto 0}
+.h .chap{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.1fr);gap:1.6rem;align-items:center;max-width:1180px;margin:0 auto;padding:2.2rem 1rem;border-bottom:2px dashed #3a2616}
+.h .chap .no{font:700 3.2rem "Cinzel",Georgia,serif;color:#6b4f2a;text-align:center}
+.h .chap h2,.h .chap .kick{text-align:left}
+.h .chap p{color:var(--txt);line-height:1.6;margin:0}
+.h .chap video,.h .chap img.gif{width:100%;display:block;border:2px solid #3a2616;image-rendering:pixelated;aspect-ratio:16/9;object-fit:cover;background:#0d0806}
+.h .chap img.gif{object-fit:contain}
+.h .chap .cardrow{justify-content:flex-start}
+.h .chap .cardrow .lcard{width:clamp(120px,11vw,150px)}
+
+/* ======== I: the try-it cabinet, a framed screen with tabs underneath ======== */
+.i .hero{padding:1.2rem 0 1rem;text-align:center}
+.i .hero .logo-img{width:min(380px,80%)}
+.i .cab{max-width:1180px;margin:1rem auto 0;padding:46px}
+.i .cab .lab{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:3;background:#120b08;border:1px solid #6b4f2a;padding:.25em .9em;border-radius:3px}
+.i .tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.i .tabs button{font:700 .95rem "Cinzel",Georgia,serif;color:var(--parch);background:#1c120d;border:2px solid #3a2616;border-radius:4px;padding:.5em 1.1em;cursor:pointer}
+.i .tabs button.on{border-color:var(--brass);color:#ecc979;background:#2a1a10}
+.i .tabview{max-width:960px;margin:0 auto}
+.i .tabview>*{display:none;width:100%;border:2px solid #3a2616;image-rendering:pixelated;aspect-ratio:16/9;object-fit:cover;background:#0d0806}
+.i .tabview>img{object-fit:contain}
+.i .tabview>.on{display:block}
+.i .hand{display:flex;justify-content:center;margin-top:1rem;padding:2rem 0 3rem}
+.i .hand .lcard{width:clamp(130px,13vw,190px);margin:0 -18px;transform-origin:50% 120%}
+.i .hand .lcard:not(.flip):hover{z-index:5;transform:translateY(-16px)}
+.i .hand .lcard:nth-child(1){rotate:-12deg;translate:0 26px}.i .hand .lcard:nth-child(2){rotate:-8deg;translate:0 12px}.i .hand .lcard:nth-child(3){rotate:-4deg;translate:0 3px}
+.i .hand .lcard:nth-child(5){rotate:4deg;translate:0 3px}.i .hand .lcard:nth-child(6){rotate:8deg;translate:0 12px}.i .hand .lcard:nth-child(7){rotate:12deg;translate:0 26px}
+
+@media(max-width:1000px){
+  .a2 .hero .wrap{grid-template-columns:1fr}
+  .a2 .hero .copy{text-align:center}.a2 .hero .logo-img{margin:0 auto}.a2 .hero .sform{margin:1.2rem auto 0}.a2 .hero .sform .fine{text-align:center}
+  .a2 .copy .dpair{justify-content:center}
+  .clips{grid-template-columns:1fr}
+  .boss{grid-template-columns:1fr}
+  .g .table{grid-template-columns:1fr}.g .table .side{flex-direction:row;overflow-x:auto;padding-bottom:.5rem}.g .table .side .lcard{width:150px;flex:none;margin:0!important}
+  .h .chap{grid-template-columns:1fr;text-align:center}.h .chap h2,.h .chap .kick{text-align:center}.h .chap .no{font-size:2.2rem}.h .chap .cardrow{justify-content:center}
+  .c2 .below,.c2 .phonerow{grid-template-columns:1fr;text-align:center}.c2 .below .sform{margin:0 auto}
+}
+@media(max-width:720px){
+  /* phone: the stage comes first, the words follow it */
+  .a2 .hero .copy{order:2}.a2 .stageframe{padding:4px;order:1}
+  .a2 .hero .wrap{gap:1.2rem;padding:0 .5rem}
+  .cardrow{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 1rem 1rem;scroll-snap-type:x mandatory}
+  .cardrow .lcard{width:62vw;flex:none;scroll-snap-align:center}
+  .h .chap .cardrow .lcard{width:46vw}
+  .i .hand{overflow-x:auto;justify-content:flex-start;padding:2rem 2.4rem 3rem}
+  .i .hand .lcard{width:44vw;flex:none}
+  .i .cab{padding:38px 30px}
+  .b2 .hero .over{padding-bottom:2rem}
+}
+
+.m3 .pxstage .hint{display:none}
+.dpair{gap:.8rem 1rem}
+.h .hero .wrap,.i .hero .wrap,.g .under{display:block}
+.h .hero .sform,.i .hero .sform,.g .under .sform{margin:1.2rem auto 0}
