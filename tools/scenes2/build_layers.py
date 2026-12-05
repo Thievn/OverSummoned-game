@@ -24,7 +24,7 @@ def boxes_mask(shape, boxes):
     for x0, y0, x1, y1 in boxes: m[y0:y1, x0:x1] = True
     return m
 
-def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None):
+def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, force=None):
     H, W = base.shape[:2]
     out = os.path.join(ROOT, scene, 'layers', name); os.makedirs(out, exist_ok=True)
     for f in glob.glob(out + '/*.png'): os.remove(f)
@@ -34,6 +34,7 @@ def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None):
         diff = np.abs(fr[..., :3] - bcrop[..., :3]).sum(2)
         keep = allow & (diff > 24)
         if extra_reject is not None: keep &= ~extra_reject(fr, bcrop)
+        if force is not None: keep |= allow & force(fr, bcrop)
         lay = np.zeros((H, W, 4), np.uint8)
         sub = lay[oy:oy+h, ox:ox+w]
         sub[keep, :3] = fr[keep, :3]; sub[keep, 3] = 255
@@ -87,13 +88,24 @@ hole = boxes_mask(water[0].shape, [(201, 68, 244, 90)]) & (lum < 120)
 water_allow = (waterish & ~excl) | hole
 rock = frames('frock4')  # frock2 colour-corrected and snapped to the base palette   # 40-frame slow rock; the whole boat moves, stern included
 boat_allow = boxes_mask(rock[0].shape, [(2, 0, 176, 118)]) & ~boxes_mask(rock[0].shape, [(0, 94, 70, 120)])  # jetty stays put
-def boat_reject(fr, b):  # pink specks the clip leaves on the water
-    pink = (fr[..., 0] > fr[..., 1] + 35) & (fr[..., 0] > 140)
-    water = b[..., :3].mean(2) < 90
-    low = np.mgrid[0:fr.shape[0], 0:fr.shape[1]][0] > 50
-    return pink & water & low
+def boat_reject(fr, b):
+    """Drop clip pixels that are just water over base water (they made a pale box by the stern)
+    and the pink specks the clip leaves on the water."""
+    fr = fr[..., :3].astype(int); b = b[..., :3].astype(int)
+    pink = (fr[..., 0] > fr[..., 1] + 35) & (fr[..., 0] > 140) & (b.mean(2) < 90)
+    wet = lambda a: (a[..., 2] > a[..., 0] + 4) & (a.mean(2) < 110)
+    low = np.mgrid[0:fr.shape[0], 0:fr.shape[1]][0] > 40
+    return pink | (wet(fr) & wet(b) & low)
+def boat_force(fr, b):
+    """Where the base shows hull but the clip shows water, take the clip, so the old stern
+    doesn't stay behind as a ghost when the boat rocks away from it."""
+    fr = fr[..., :3].astype(int); b = b[..., :3].astype(int)
+    hull = (b[..., 0] >= b[..., 2] - 4) & (b.mean(2) < 120)
+    wet = (fr[..., 2] > fr[..., 0] + 4) & (fr.mean(2) < 110)
+    low = np.mgrid[0:fr.shape[0], 0:fr.shape[1]][0] > 40
+    return hull & wet & low
 L = [write_layer('fjord', 'water', fj, 200, 90, water, water_allow, 8),
-     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 10, boat_reject),
+     write_layer('fjord', 'boat', fj, 145, 55, rock, boat_allow, 10, boat_reject, boat_force),
      write_layer('fjord', 'aurora', fj, 200, 0, sky, sky_allow, 4, sky_reject),
      write_layer('fjord', 'fire', fj, 56, 162, fire, fire_allow, 12)]
 save_meta('fjord', L, {'size': [456, 256]})
