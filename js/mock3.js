@@ -209,3 +209,13 @@
   setTimeout(() => { if (!taps) say("Stamp, stamp, stamp. Somebody from history is about to have a very confusing day."); }, 2600);
   window.__m3 = { stamp, summon, fill: () => ink, setFill };
 })();
+// Places clip: show each place for 6 seconds, then fade to the next.
+document.querySelectorAll('video[data-cycle]').forEach(v => {
+  const list = v.dataset.cycle.split(','), q = '?v=m5a'; let i = 0;
+  v.style.transition = 'opacity .45s';
+  setInterval(() => {
+    if (document.hidden) return;
+    i = (i + 1) % list.length; v.style.opacity = 0;
+    setTimeout(() => { const n = list[i]; v.poster = '/assets/v2/mock3/scenes/' + n + '.webp' + q; v.src = '/assets/v2/mock3/scenes/' + n + '.mp4' + q; v.play().catch(() => {}); v.style.opacity = 1; }, 450);
+  }, 6000);
+});
