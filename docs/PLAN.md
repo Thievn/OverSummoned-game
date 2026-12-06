@@ -378,3 +378,12 @@ effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` se
   this: `backup-pre-landing-fixes-2026-12-05` in Thievn/oversummoned.
 - The game and site pages restyled in the landing look are on the branch and the preview link, not live.
   Details and flaws: `docs/PLAN-GAME-RESTYLE.md`. Waiting for Dean's OK to go live.
+
+## 6 Dec 2026: the new look is live
+
+Live on main (676bf74f, deployed by hand): the game, login, site pages, hero and place pages and the admin panel in
+the landing page's leather and brass; the pixel summon screen; new card fronts and backs everywhere (gear around the
+hero on the back, gear sets underneath); Poppy's stats and grade pop-ups on the landing cards; the job bar fix.
+Backup of main before this: `backup-pre-restyle-2026-12-06` in Thievn/oversummoned. Details: `docs/PLAN-GAME-RESTYLE.md`.
+Still to theme: lore, `/new`, the story picture, the work screen. Open question: should the game's cards use Poppy's
+stats (a game-rules change)?
