@@ -9,10 +9,10 @@ body.m3{background:#120b08}
 
 /* ---------- stage, round 3 ---------- */
 .pxstage .bfan{position:absolute;inset:0;pointer-events:none}
-.pxstage .bfan .base{position:absolute;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55));animation:m3bob 4.2s steps(4) infinite}
+.pxstage .bfan .base{position:absolute;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55));animation:m3bob 4.6s ease-in-out infinite;will-change:transform;backface-visibility:hidden}
 .pxstage .bfan .b0{animation-delay:-1.4s;filter:brightness(.78) drop-shadow(0 4px 0 rgba(0,0,0,.55))}
 .pxstage .bfan .b1{animation-delay:-2.8s;filter:brightness(.78) drop-shadow(0 4px 0 rgba(0,0,0,.55))}
-@keyframes m3bob{50%{margin-top:-2px}}
+@keyframes m3bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
 .pxstage .circ{position:absolute;pointer-events:none}
 .pxstage .circ>*{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:screen}
 .pxstage .circ .idle{animation:m3idle 2.6s ease-in-out infinite alternate}

@@ -27,9 +27,12 @@
   const RV = { common: '1common', uncommon: '2uncommon', rare: '3rare', epic: '4epic', legendary: '5legendary', absurd: '6absurd', unhinged: '7unhinged' };
   function dress(c, r) {
     c.classList.add('lcard');
-    c.querySelectorAll('.vframe').forEach(i => { i.src = B + 'frames/rv_' + RV[r] + '.png' + V; });
+    c.querySelectorAll('.vframe').forEach(i => { i.src = B + 'frames/rv_' + RV[r] + '.webp' + V; });
     tilt(c); return c;
   }
+  // load every frame up front (680x1024 WebP, about 80 KB each), so a summoned card never shows up without its frame
+  const FRAMES = {};
+  Object.entries(RV).forEach(([r, f]) => { const i = new Image(); i.src = B + 'frames/rv_' + f + '.webp' + V; FRAMES[r] = i.decode ? i.decode().catch(() => {}) : Promise.resolve(); });
   // the card leans toward the pointer; a click turns it over (our own flip: smooth both ways, no snap)
   function tilt(c) {
     c.addEventListener('pointermove', e => {
@@ -300,7 +303,9 @@
     const left = isTall ? ox + S.cx * s - w / 2 : ox + (S.cx + 46) * s, top = isTall ? oy + (S.foot[1] - 96) * s - hgt : (box.clientHeight - hgt) / 2 - 10;
     Object.assign(wrap.style, { width: w + 'px', left: Math.round(Math.min(left, box.clientWidth - w - 8)) + 'px', top: Math.max(8, Math.round(top)) + 'px' });
     box.appendChild(wrap);
-    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on')));
+    // the card rises once its frame is ready (or after 1.5 s at most, so a slow connection can't stop the summon)
+    Promise.race([FRAMES[OS.heroes[id].rarity] || Promise.resolve(), new Promise(r => setTimeout(r, 1500))])
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on'))));
     pup.cheer();
     const line = OS.heroes && OS.heroes[id] && OS.heroes[id].lines ? OS.heroes[id].lines[1] : h.flavor;
     const L0 = parseFloat(wrap.style.left), T0 = parseFloat(wrap.style.top);   // where the card ends up, not where it starts

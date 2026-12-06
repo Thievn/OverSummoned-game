@@ -133,3 +133,12 @@ clicks, which select text and pictures, and phones add their own blue tap highli
 `css/os.css` (end of file) turns off the tap highlight and text selection on the stages, cards, tiles and
 buttons, and the stages (`js/mock3.js`, `js/pxstage.js`, `js/authpx.js`) block the double-click selection.
 On the branch; the live landing page still has it until this goes live.
+
+## Fix: jittery cards behind Smudge, summoned card without its frame (Dean, 6 Dec)
+
+- **Jitter:** the three cards behind Smudge moved in four hard steps (`steps(4)` on `margin-top`). They now glide
+  (`transform`, ease-in-out, 4.6 s) in `css/mock3.css` (landing) and `css/pxstage.css` (game summon).
+- **Missing frame:** each relic-vault frame was a 1.2 to 2.4 MB PNG at 1360x2048, so on a normal connection the
+  summoned card rose before its frame had downloaded. They're now 680x1024 WebP, 55 to 139 KB each
+  (`assets/v2/mock3/frames/rv_*.webp`; the PNGs stay as the source). The landing page loads all seven when it
+  opens, and a summoned card waits for its frame before rising (1.5 s at most).
