@@ -46,14 +46,19 @@
   const setCount = id => { const c = {}; liveG(id).forEach(g => { const it = OS.items[g]; if (it.set) c[it.set] = (c[it.set] || 0) + 1; }); return c; };
   // everything a hero's gear adds of one kind: speed, luck, ink, xp, raid
   const fx = (id, kind) => { let t = 0; liveG(id).forEach(g => { const sp = OS.items[g].special; if (sp && sp.kind === kind) t += sp.amount; }); const sc = setCount(id); for (const k in sc) if (sc[k] >= 3 && R.gear_sets[k].three.kind === kind) t += R.gear_sets[k].three.amount; return t; };
-  const baseStats = id => { const h = OS.heroes[id], mult = 1 + R.card.stat_per_level * (cardLevel(S.roster[id] || 1) - 1), out = {}, tr = S.trained[id] || {}; R.stats.forEach(k => out[k] = Math.round(h.stats[k] * mult + (tr[k] || 0))); return out; };
+  const baseStats = id => { const h = OS.heroes[id], mult = 1 + R.card.stat_per_level * (cardLevel(S.roster[id] || 1) - 1), out = {}, tr = S.trained[id] || {}; R.stats.forEach(k => out[k] = h.stats[k] ? Math.round(h.stats[k] * mult + (tr[k] || 0)) : 0); return out; };
   function heroStats(id) {
     const h = OS.heroes[id], mult = 1 + R.card.stat_per_level * (cardLevel(S.roster[id] || 1) - 1), out = {}, tr = S.trained[id] || {};
     R.stats.forEach(k => out[k] = h.stats[k] * mult + (tr[k] || 0));
     (S.equip[id] || []).forEach(g => { if (!g) return; const it = OS.items[g], m = gearMult(g, id); for (const k in it.stats) out[k] += it.stats[k] * m; });
     liveG(id).forEach(g => { const it = OS.items[g], m = 1 + R.gear_up.per_level * (S.gearLv[g] || 0); for (const k in it.stats) out[k] += it.stats[k] * m; });
     const sc = setCount(id); for (const k in sc) if (sc[k] >= 2) { const two = R.gear_sets[k].two; for (const q in two) out[q] += two[q]; }
-    const kb = 1 + kitBonus(id); R.stats.forEach(k => out[k] = Math.round(out[k] * kb)); return out;
+    const kb = 1 + kitBonus(id); R.stats.forEach(k => out[k] = Math.round(out[k] * kb));
+    // Poppy's rules: a stat the card does not carry stays 0. The hero's own trinket can switch Speed on at the trinket's own
+    // value; Luck only comes alive through a trinket with "Lucky" in its name.
+    R.stats.forEach(k => { if (h.stats[k]) return; const t = (S.equip[id] || []).concat(liveG(id)).map(g => g && OS.items[g]).find(it => it && it.owner === id && it.slot === 'trinket' && it.stats[k] && (k !== 'luck' || /lucky/i.test(it.name)));
+      out[k] = t ? Math.round(t.stats[k] * ((S.equip[id] || []).includes(t.id) ? gearMult(t.id, id) : 1)) : 0; });
+    return out;
   }
   const power = id => { const s = heroStats(id); return s.attack + s.defense + s.health; };
   const mastery = (id, sk) => Math.min(R.jobs.mastery_cap, lvlOf(((S.mastery[id] || {})[sk]) || 0) - 1);
@@ -804,7 +809,7 @@
     const box = $('tr-list'); if (box.dataset.sig === Object.keys(S.roster).join() + S.energy + JSON.stringify(S.trained)) return; box.dataset.sig = Object.keys(S.roster).join() + S.energy + JSON.stringify(S.trained); box.innerHTML = '';
     Object.keys(S.roster).sort((a, b) => power(b) - power(a)).forEach(id => { const h = OS.heroes[id], st = heroStats(id), tr = S.trained[id] || {}, cap = trainCap(id), row = el('div', 'panel trow');
       row.innerHTML = `<img src="${OS.img('heroes', id)}" alt=""><div class="tname"><b>${h.name}</b><span class="mut">Trained up to +${cap} each</span></div>`; const bs = el('div', 'tbtns');
-      R.stats.forEach(s => { const b = btn('small ghost', `${OS.statWord[s]} <b>${st[s]}</b><small>+${tr[s] || 0}</small>`, () => { if (S.energy < R.energy.train_cost) return; if (S.energy >= R.energy.max) S.energyT = now(); S.energy -= R.energy.train_cost; (S.trained[id] || (S.trained[id] = {}))[s] = (tr[s] || 0) + 1; save(true); render(); }); b.disabled = S.energy < R.energy.train_cost || (tr[s] || 0) >= cap; bs.appendChild(b); }); row.appendChild(bs); box.appendChild(row); });
+      R.stats.forEach(s => { if (!h.stats[s]) return; const b = btn('small ghost', `${OS.statWord[s]} <b>${st[s]}</b><small>+${tr[s] || 0}</small>`, () => { if (S.energy < R.energy.train_cost) return; if (S.energy >= R.energy.max) S.energyT = now(); S.energy -= R.energy.train_cost; (S.trained[id] || (S.trained[id] = {}))[s] = (tr[s] || 0) + 1; save(true); render(); }); b.disabled = S.energy < R.energy.train_cost || (tr[s] || 0) >= cap; bs.appendChild(b); }); row.appendChild(bs); box.appendChild(row); });
   }
 
   // ------------------------------------------------------------------ raids

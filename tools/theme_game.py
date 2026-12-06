@@ -146,6 +146,14 @@ h1,h2,h3{color:#ecc979}
 .card .vault .vabil b{color:#f0d595;text-shadow:0 1px 0 #000}
 .card .vault .vabil i{color:#ecdcb6;background:color-mix(in srgb,var(--rc,#c9a25a) 45%,#1a110c);border-radius:99px;padding:.15cqw .9cqw}
 .card .vault .vabil p,.card .vault .vabil .lv7{color:#ecdcb6}
+.card .vault .vmeta{display:flex;align-items:center;justify-content:space-between;gap:.6cqw}
+.card .vault .vmeta>span{overflow:hidden;text-overflow:ellipsis}
+.card .vault .vmeta .cost{flex:none;margin:0;color:#14100a;background:linear-gradient(#f0d595,#c39a4c);border-radius:99px;padding:.2cqw 1.1cqw;font:900 max(7px,2cqw)/1 Nunito,sans-serif;text-shadow:none;box-shadow:0 1px 0 #000}
+.card .vault .vmodes{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;font:800 max(7px,1.9cqw)/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#d9c08a;white-space:nowrap;text-shadow:0 1px 0 #000}
+.card .vault .vmodes .gr{display:flex;align-items:center;gap:.5cqw;padding:.2cqw .4cqw;border-radius:3px;cursor:help}
+.card .vault .vmodes .gr:hover,.card .vault .vmodes .gr:focus-visible{background:rgba(240,213,149,.14);outline:none}
+.card .vault .vmodes i{display:inline-grid;place-items:center;width:max(11px,3.2cqw);height:max(11px,3.2cqw);border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:#6d6d78;text-shadow:0 1px 0 #0006;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.card .vault .vmodes i.gS{background:#d9a21b}.card .vault .vmodes i.gA{background:#2f9a4c}.card .vault .vmodes i.gB{background:#3c6fd1}.card .vault .vmodes i.gC{background:#7d7f8c}
 .card .vault .vg-h{display:flex;align-items:center;gap:1cqw;color:#d9c08a;text-shadow:0 1px 0 #000;font-size:max(6px,1.9cqw);letter-spacing:.06em}
 .card .vault .vg-h::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
 .card .vault .vg-row{gap:.8cqw}

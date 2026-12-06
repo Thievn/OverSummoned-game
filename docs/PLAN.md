@@ -397,3 +397,7 @@ stats (a game-rules change)?
   `hero_stats()`; proposed final ATK 15 / DEF 27 / HP 30 / SPD 25 / LCK 17. Needs a database change
   (give every account the card, block trade and sale) and a levelling rule. Waiting for Dean.
 - Still to theme: lore, `/new`, the story picture, the work screen.
+- 6 Dec (later): Dean said follow Poppy's rules, move Pixel Pam and Bjorn up to uncommon, and level Smudge with
+  shards. Step 1 (her stats, card faces with grades and cost) is built on the branch with a preview; duel sim
+  17/18 with a 2% duel-only trim on rares (the miss is a noisy check). Waiting: the one-line database change for
+  Pam and Bjorn, the Smudge database change, and the OK for step 2. Details in `docs/PLAN-POPPY-RULES.md`.

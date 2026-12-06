@@ -1,6 +1,6 @@
 # Plan: switch the game to Poppy's rules
 
-Date: 6 Dec 2026. Status: **waiting for Dean's OK.** Nothing in the game has changed yet.
+Date: 6 Dec 2026. Status: **step 1 built on the branch (preview only).** Steps 2 on wait their turn.
 
 ## Where Poppy's rules are
 
@@ -88,6 +88,47 @@ a new column on the server's card copies, so it's a **database change you approv
 question from Poppy, still open: whether Steam's inventory can carry a per-copy quirk. If not,
 quirks stay web-only.
 
+## Decisions (Dean, 6 Dec)
+
+- Follow Poppy's rules for the game's maths and cards.
+- **Pixel Pam and Bjorn move up to uncommon** (her rule: commons get a Passive level 7).
+- **Smudge levels through the shard points we already have.** He never gets duplicates, so each shard
+  spent on him counts as one copy toward his next level (the same table as every other card: level 10
+  after 45). One shard comes from every duplicate summon, and weekly contracts and raids pay shards too.
+
+## Step 1: done on the branch (6 Dec)
+
+- `rules/build.py` now takes each hero's stats from Poppy's `character.json`. A stat a card does not
+  carry is 0. Pam and Bjorn's numbers are scaled up from common to the uncommon budget, same shape.
+  Bjorn's era gear keeps its old rarity, so the server's item list does not change.
+- Cards in the game: cost pill, only the stats the card carries (no crit tile without Luck), and the
+  four grade chips. Point at a grade (or tap it on a phone) to see what the card does in that mode.
+  Data: `tools/poppy_faces.py` adds cost, grades and mode texts to `data/card-faces.json`.
+- Gear can't add a stat the card does not carry, except the hero's own trinket (Speed; Luck only
+  through a "Lucky" trinket). Training buttons only show the stats a card carries. In duels a missing
+  stat is 0 however much it was trained.
+- Hero pages show only the stats a card carries.
+- Fixed in passing: on phones, tapping a tooltip on a card (gear slots too) showed it and hid it at once.
+
+**Duel simulator** (10,000 duels a test, seed 12345):
+
+| | Live today | Poppy's stats | Poppy's stats + rare trim |
+|---|---|---|---|
+| Marks passed | 18 / 18 | 16 / 18 | 17 / 18 |
+| Rare-only deck vs mixed (copper) | 52.9% | 57.2% (mark 55%) | 54.7% |
+| Every stat called 15 to 25% of turns | pass | pass | pass |
+
+The rare trim: rare cards count about 2% less in duels only (`SCALE_TRIM` in `rules/duel.py`). The
+numbers printed on the cards don't change. The one remaining miss was "captaincy is even": one hero
+(Gorm) flagged. On two other seeds it passed, and today's live numbers miss the same check on seed 777
+(two heroes), so it is noise in that test, not a Poppy problem.
+
+One real, small change: swapping two cards mid-duel helps a little less (+1.6% to +3.7% across seeds,
+and +0.0% on one seed, against +2.8% to +4.1% live). Worth watching, not worth blocking on.
+
+Desktop pet: `desktop-pet2/rules.json` is an old copy (27 Nov) and was already out of date before
+this. The live pet reads the site's rules, so it gets the new stats with the site.
+
 ## Smudge, card 51 (starter legendary)
 
 Poppy's note and art are now in the repo: `docs/ideas/2026-12-05-smudge-card-51.md` and
@@ -119,9 +160,7 @@ raids (one fallen hero back at 20%), expeditions 5% sooner, Scholar helper 6% / 
 - **Database change (your approval first):** add `smudge` and his three gear pieces to the server's
   item list, give every account the card (new and existing players), and refuse any trade, sale or
   shard on it on the server, so it can't be done by editing the page.
-- **Levelling.** He never gets duplicates, so he needs another way to level. My suggestion: his
-  level follows your Summoning level (no new currency, and it grows with play). The other option is
-  paying gold.
+- **Levelling (decided):** shards. Each shard spent on him counts as one copy.
 - **Art.** The card art is a finished piece by Poppy, approved by you. The idle, open glint (once,
   when the card is opened), back idle and tap animations go in as she specced. Her GIFs are 4.6 to
   14.8 MB each, so in the game I'd use her small sprite strips (40 to 170 KB) on top of the frame.
@@ -150,8 +189,12 @@ traits and quirks after you've played with the first three.
 
 ## Questions for Dean
 
-1. OK to start with steps 1 and 2 on a preview link?
-2. Pixel Pam and Bjorn: move them up a rarity, or let commons have a Triggered level 7?
-3. Is there anything in the 66-page PDF that isn't in the card design above? If so, attach it.
-4. Smudge: OK with ATK 15 / HP 30? Level him by Summoning level or by gold? And OK to make the
-   database change (give every account the card, block trading and selling it on the server)?
+1. **Database change for Pam and Bjorn (needs your OK):** the server's summon list still has them as
+   common. One line, in `supabase/migrations/20261206090000_os2_pam_bjorn_uncommon.sql`:
+   `update public.os2_item set rarity = 'uncommon' where kind = 'hero' and id in ('pam', 'bjorn');`
+   Pam may not be on the server's list at all (only Bjorn shows up in our migration files); if so the
+   line just skips her.
+2. Step 1 is on a preview. OK to start step 2 (helper lanes)?
+3. Smudge: OK with ATK 15 / HP 30, and with the database change (every account gets the card; the
+   server refuses to trade, sell or shard it)?
+4. Is there anything in the 66-page PDF that isn't in the card design above? If so, attach it.

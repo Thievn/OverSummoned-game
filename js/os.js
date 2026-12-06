@@ -132,6 +132,7 @@ window.OS = (function () {
   let tipEl;
   OS.bindTip = function (node, html) {
     if (!tipEl) { tipEl = OS.el('div', 'tip'); document.body.appendChild(tipEl); }
+    node.dataset.tip = '1';   // a tap on it shows the tip; the page-wide tap below leaves it alone
     const show = ev => {
       tipEl.innerHTML = typeof html === 'function' ? html() : html; tipEl.style.display = 'block';
       const r = node.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
@@ -143,7 +144,7 @@ window.OS = (function () {
     node.addEventListener('mouseleave', () => tipEl.style.display = 'none'); node.addEventListener('blur', () => tipEl.style.display = 'none');
     node.addEventListener('touchstart', show, { passive: true });
   };
-  document.addEventListener('touchstart', e => { if (tipEl && !e.target.closest('.slot')) tipEl.style.display = 'none'; }, { passive: true });
+  document.addEventListener('touchstart', e => { if (tipEl && !e.target.closest('.slot,[data-tip]')) tipEl.style.display = 'none'; }, { passive: true });
   OS.slot = function (id, opt) {
     opt = opt || {};
     if (!id) return OS.el('div', 'slot empty');
@@ -229,15 +230,22 @@ window.OS = (function () {
     const critLuck = stats.luck;
     const critText = owned && window.OSCrit ? OSCrit.label(critLuck) : '?';
     const critTip = window.OSCrit ? OSCrit.note + '. Luck / 300, capped at 50%.' : '';
-    const nums = ['attack','defense','health','speed','luck'].map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?')).join('')
-      + statTile('crit', 'Crit', critText, critTip);
+    // Poppy's rules: a card shows only the stats it carries (Speed and Luck are on some cards only, or switched on by
+    // the hero's own trinket). No Luck means no crit tile.
+    const carried = ['attack','defense','health','speed','luck'].filter(k => h.stats[k] || stats[k]);
+    const nums = carried.map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?')).join('')
+      + (carried.includes('luck') ? statTile('crit', 'Crit', critText, critTip) : '');
+    const ncol = carried.length + (carried.includes('luck') ? 1 : 0);
     const meta = owned ? `${OS.cap(h.rarity)} · ${OS.cap(h.arch || '')} · ${h.species}` : 'Not yet summoned';
+    const metaHTML = face.cost ? `<span>${esc(meta)}</span><em class="cost">Cost ${face.cost}</em>` : esc(meta);
+    const GR = { duel: 'Duel', raid: 'Raid', farm: 'Farm', helper: 'Help' };
+    const grades = (!opt.mini && owned && face.grades) ? `<div class="vmodes">${Object.keys(GR).map(k => `<span class="gr" tabindex="0" data-mode="${k}"><i class="g${esc(face.grades[k])}">${esc(face.grades[k])}</i>${GR[k]}</span>`).join('')}</div>` : '';
     const abil = (!opt.mini && owned && face.name) ? `<div class="vabil"><b>${esc(face.name)}</b>${face.kind ? `<i>${esc(face.kind)}${face.keys ? ' · ' + esc(face.keys) : ''}</i>` : ''}${face.line ? `<p>${esc(face.line)}</p>` : ''}${face.lv7 ? `<p class="lv7">Lv 7 · ${esc(face.lv7)}</p>` : ''}</div>` : '';
     let front = `<div class="face front vault">
       <img class="vframe" src="${frameSrc}" alt="">
       <div class="vwin">${bgi}${figure}</div>
       <div class="vname"><span class="vnm">${owned ? esc(h.name) : '???'}</span>${lv}</div>
-      <div class="vbox"><div class="vmeta">${esc(meta)}</div><div class="vstats">${nums}</div>${abil}</div></div>`;
+      <div class="vbox"><div class="vmeta">${metaHTML}</div><div class="vstats" style="grid-template-columns:repeat(${ncol},1fr)">${nums}</div>${grades}${abil}</div></div>`;
     let back = '';
     if (!opt.mini) {
       const cell = (k, label, id, cls) => `<div class="gs ${cls || ''}${id ? ' has' : ''}${L.avail && L.avail[k] ? ' avail' : ''}" data-slot="${k}" style="${id ? '--q:' + col(id) : ''}"><u>${esc(label)}</u>${id ? `<img src="${OS.img('loot', OS.items[id].icon)}" alt="${esc(OS.items[id].name)}">` : ''}</div>`;
@@ -272,6 +280,10 @@ window.OS = (function () {
         else if (k.indexOf('own') === 0) OS.bindTip(el, () => `<div class="tn" style="color:${R.rarity_color[OS.items[id].rarity]}">???</div><div class="sub"><span>${OS.cap(OS.items[id].rarity)}</span></div><div class="src">One of ${h.name.split(' ')[0]}’s own three pieces. Not found yet.</div>`);
         if (opt.onSlot) el.addEventListener('click', e => { e.stopPropagation(); opt.onSlot(k); });
       });
+      const GN = { duel: 'Duel', raid: 'Raid', farm: 'Farm', helper: 'Smudge helper' };
+      c.querySelectorAll('.vmodes .gr').forEach(el => { const k = el.dataset.mode;
+        OS.bindTip(el, () => `<div class="tn">${GN[k]} · grade ${esc(face.grades[k])}</div><div class="sub"><span>${esc(face.name || '')}</span></div><div class="src">${esc((face.modes || {})[k] || '')}</div>`);
+        el.addEventListener('click', e => e.stopPropagation()); });
       c.querySelector('.ib').addEventListener('click', e => { e.stopPropagation(); const bk = c.querySelector('.back'); bk.classList.toggle('info'); e.currentTarget.textContent = bk.classList.contains('info') ? '×' : 'i'; });
       c.wake = () => {}; c.sleep = () => {};
       if (!opt.noflip && owned) c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; clearTimeout(c._ft);

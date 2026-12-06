@@ -176,6 +176,19 @@ def hero_stats(hid, rarity, weights):
         vals = [max(3, v) for v in vals]
     return dict(zip(C["stats"], vals))
 
+# Poppy's card rules (docs/ideas/card-abilities.md, Dec 2026): Attack, Defense and Health on every card, Speed and Luck
+# only where they fit the character. Her numbers live in game-assets/characters/<id>/character.json. A stat a card does not
+# carry is 0. If a card has since moved rarity, her numbers are scaled by the rarity budgets so the shape stays hers.
+import glob as _glob
+POPPY = {}
+for _f in _glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game-assets", "characters", "*", "character.json")):
+    _c = json.load(open(_f)); POPPY[{"raccoonthief": "sable"}.get(_c["id"], _c["id"])] = _c
+def card_stats(h):
+    c = POPPY.get(h["id"])
+    if not c: return hero_stats(h["id"], h["rarity"], ARCH[h["arch"]])
+    k = C["card"]["hero_total"][h["rarity"]] / C["card"]["hero_total"][c["rarity"]]
+    return {s: round(c["stats"].get(s, 0) * k) for s in C["stats"]}
+
 SLOT_SPREAD = {"weapon": (0.7, 0, 0, 0.3, 0), "armor": (0, 0.5, 0.5, 0, 0), "trinket": (0, 0, 0, 0.4, 0.6)}
 place_by_id = {p["id"]: p for p in PLACES}
 items, heroes = {}, []
@@ -192,7 +205,7 @@ for h in HEROES:
         items[iid] = it
         gear_ids.append(iid)
     heroes.append(dict(id=h["id"], name=h["name"], title=h["title"], era=h["era"], species=h["species"], rarity=h["rarity"],
-                       bio=h["bio"], fact=h.get("fact") or FACTS.get(h["id"], ""), rift=1 if (h["id"] in _w2.BG or h["id"] in _w3.BG) else 0, lines=h["lines"], bg=BG[h["id"]], stats=hero_stats(h["id"], h["rarity"], ARCH[h["arch"]]),
+                       bio=h["bio"], fact=h.get("fact") or FACTS.get(h["id"], ""), rift=1 if (h["id"] in _w2.BG or h["id"] in _w3.BG) else 0, lines=h["lines"], bg=BG[h["id"]], stats=card_stats(h),
                        gear=gear_ids, place=h["place"], arch=h["arch"], age=_duel.AGE[h["id"]], kin=_duel.KIN[h["id"]]))
 
 # ---- era gear: five pieces per hero's time and place, wearable by anyone (see gear2.py)

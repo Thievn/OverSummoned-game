@@ -190,7 +190,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140d0a">
 <link rel="stylesheet" href="/css/os.css?v=1205d">
-<link rel="stylesheet" href="/css/game2.css?v=g4">
+<link rel="stylesheet" href="/css/game2.css?v=g5">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -260,9 +260,9 @@ def hero_page(h):
              {"@type": "PropertyValue", "name": "Rarity", "value": rare}]}]}
     bars = "".join(
         f'<li><span>{lab}</span><div class="bar"><i style="width:{round(h["stats"].get(k,0)/MAXSTAT*100)}%;background:{col}"></i></div><b>{h["stats"].get(k,0)}</b></li>'
-        for k, lab in STATN)
+        for k, lab in STATN if h["stats"].get(k, 0))      # Poppy's rules: a stat the card does not carry is not drawn
     luck = h['stats'].get('luck', 0)
-    bars += (f'<li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:{col}"></i></div>'
+    if luck: bars += (f'<li><span>Crit</span><div class="bar"><i data-crit-bar style="width:0%;background:{col}"></i></div>'
              f'<b data-crit-luck="{luck}" title="Crit hits for 2x">—</b></li>')
     says = [l for l in h.get('lines', [])[:2] if l]
     saying = "".join('<blockquote class="say">%s</blockquote>' % E(s) for s in says)

@@ -126,7 +126,8 @@
     if (OS.R && OS.R.rarity_color) c.style.setProperty('--rc', OS.R.rarity_color[h.rarity]);
     // top line: rarity · type · animal on the left, the energy cost on the right
     const meta = f.querySelector('.vmeta');
-    if (meta) meta.innerHTML = '<span>' + ESC(meta.textContent) + '</span><em class="cost">Cost ' + h.cost + '</em>';
+    if (meta) { const mt = meta.querySelector('span') ? meta.querySelector('span').textContent : meta.textContent; meta.innerHTML = '<span>' + ESC(mt) + '</span><em class="cost">Cost ' + h.cost + '</em>'; }
+    f.querySelectorAll('.vmodes').forEach(x => x.remove());   // the shared card code adds its own grades; the landing uses its own pop-ups
     const LAB = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
     const vs = f.querySelector('.vstats');
     if (vs) {

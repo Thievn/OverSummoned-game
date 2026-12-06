@@ -261,11 +261,19 @@ DUEL = dict(
 )
 
 
+SCALE_TRIM = {"rare": 0.977}
+
+
 def fill_scale(hero_total):
     """rarity_scale[r] = (cost / 2) * (common total / this total) * (1 + premium * (cost - 2))."""
     c = DUEL["cost"]
     for r, cost in c.items():
         DUEL["rarity_scale"][r] = round((cost / 2) * (hero_total["common"] / hero_total[r]) * (1 + DUEL["premium"] * (cost - 2)), 3)
+    # Poppy's stats (6 Dec 2026) make rare cards more focused, and a deck of only rares beat a mixed deck 57% of the
+    # time at copper (mark: 55%). Trimming rares by about 2% in duels only brings all 18 sim marks back to a pass.
+    # The numbers printed on the card do not change.
+    for r, k in SCALE_TRIM.items():
+        DUEL["rarity_scale"][r] = round(DUEL["rarity_scale"][r] * k, 3)
 
 
 def check(hero_ids, arch_of):

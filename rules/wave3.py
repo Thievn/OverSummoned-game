@@ -162,7 +162,10 @@ HEROES = [dict(id=i, name=a['name'], title=a['title'], era=a['era'], species=a['
                gear=[(g['name'], SLOTMAP[g['slot']], ART[f"{i}_{g['slot']}"], g['flavor']) for g in a['gear']])
           for i, a in A.items()]
 # era sets: three pieces only (head, body, feet), the shape O6 is moving the older sets to
+# Bjorn moved from common to uncommon on 6 Dec 2026 (Poppy's level 7 rule). His era gear keeps its old rarity so the
+# server's item list does not change.
+ERA_RARITY = {'bjorn': 'common'}
 ERA = {i: (A[i]['set']['name'], ARCHSET[i][1], ARCHSET[i][2], None, None,
-           [(p['slot'], p['name'], {'common': 'c', 'uncommon': 'u', 'rare': 'r', 'epic': 'e', 'legendary': 'l', 'absurd': 'a', 'unhinged': 'x'}[A[i]['rarity']],
+           [(p['slot'], p['name'], {'common': 'c', 'uncommon': 'u', 'rare': 'r', 'epic': 'e', 'legendary': 'l', 'absurd': 'a', 'unhinged': 'x'}[ERA_RARITY.get(i, A[i]['rarity'])],
              ART[f"e_{i}_{p['slot']}"], SETFLAV[f"{i}_{p['slot']}"]) for p in A[i]['set']['pieces']])
        for i in A}

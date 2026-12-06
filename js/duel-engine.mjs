@@ -20,7 +20,8 @@ export function makeCard(R, heroId, own, bracketId) {
   const rs = D.rarity_scale[h.rarity] || 1, cost = D.cost[h.rarity];
   const soft = D.train_soft || 1e9, after = D.train_after == null ? 1 : D.train_after;
   const eff = t => { t = Math.min(t || 0, br.train); return Math.min(t, soft) + Math.max(0, t - soft) * after; };   // points past `soft` count less
-  STATS.forEach(k => { st[k] = Math.round((h.stats[k] * mult * rs + eff(tr[k]) * D.train_weight * cost / 2) * (1 + kit)); });
+  // a stat the card does not carry (Poppy's rules: 0 on the card) stays 0, however much it was trained
+  STATS.forEach(k => { st[k] = !h.stats[k] ? 0 : Math.round((h.stats[k] * mult * rs + eff(tr[k]) * D.train_weight * cost / 2) * (1 + kit)); });
   return { id: h.id, cost, rarity: h.rarity, st, g: { age: h.age, kin: h.kin, arch: h.arch }, move: D.moves[h.id] || null };
 }
 

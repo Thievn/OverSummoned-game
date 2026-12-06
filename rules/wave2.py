@@ -29,7 +29,7 @@ HEROES = [
   gear=[("Atomic Ray Pistol", "weapon", "a chrome retro ray gun with red rings round the barrel and a glass bulb on top", "Two settings: stun, and second take."),
         ("Bubble Helmet", "armor", "a clear glass bubble space helmet with a brass collar and a small antenna", "Fogs up when she laughs. She tries not to."),
         ("Rocket Patrol Badge", "trinket", "a gold wing-shaped badge with a little rocket and a star", "Send in six box tops and you can have one too.")]),
- dict(id="pam", name="Pixel Pam", title="Three Letters, Top of Every Board", era="A mall arcade, 1983", species="Red Panda", rarity="common", arch="lucky", place="closet",
+ dict(id="pam", name="Pixel Pam", title="Three Letters, Top of Every Board", era="A mall arcade, 1983", species="Red Panda", rarity="uncommon", arch="lucky", place="closet",
   bio="Holds the high score on every cabinet in the arcade, including the broken one. Lives on vending machine crisps. Her initials are PAM and you will never get rid of them.",
   lines=["She is very good at the beepy games!", "Pixel Pam. Has one more quarter than you, always.", "Pam. Beat a grown man so badly at a video game he sold his fucking car."],
   fact="The red panda was called a panda about forty years before the giant panda got the name.",

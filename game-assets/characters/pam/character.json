@@ -4,19 +4,19 @@
   "title": "Three Letters, Top of Every Board",
   "species": "Red Panda",
   "gender": "female",
-  "rarity": "common",
+  "rarity": "uncommon",
   "archetype": "lucky",
   "traits": [
     "Pulp"
   ],
-  "energy_cost": 2,
+  "energy_cost": 3,
   "stats": {
-    "attack": 5,
-    "defense": 7,
-    "health": 14,
-    "luck": 25
+    "attack": 6,
+    "defense": 9,
+    "health": 17,
+    "luck": 31
   },
-  "power": 51,
+  "power": 32,
   "stats_carried": [
     "attack",
     "defense",

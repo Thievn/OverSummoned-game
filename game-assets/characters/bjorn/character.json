@@ -4,19 +4,19 @@
   "title": "Ice Fisherman",
   "species": "Walrus",
   "gender": "male",
-  "rarity": "common",
+  "rarity": "uncommon",
   "archetype": "tank",
   "traits": [
     "Pirate",
     "Frost"
   ],
-  "energy_cost": 2,
+  "energy_cost": 3,
   "stats": {
-    "attack": 11,
-    "defense": 17,
-    "health": 21
+    "attack": 14,
+    "defense": 21,
+    "health": 26
   },
-  "power": 49,
+  "power": 61,
   "stats_carried": [
     "attack",
     "defense",

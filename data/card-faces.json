@@ -7,7 +7,29 @@
   "kind": "Triggered",
   "keys": "Boomerang · Surge",
   "line": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Health).",
-  "lv7": "Fresh Pot. Kevin gains Guard. The mug is never empty, so neither is his patience."
+  "lv7": "Fresh Pot. Kevin gains Guard. The mug is never empty, so neither is his patience.",
+  "cost": 2,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Health).",
+   "raid": "Slow and Steady. Brace 8%: the boss hits 8% softer while Kevin is still standing.",
+   "farm": "Long Nap. Sent on an expedition, he brings back 10% more gold. The trip takes 5% longer.",
+   "helper": "Scholar. Meeting Notes. Smudge earns 5% more skill xp."
+  },
+  "lv7full": {
+   "name": "Fresh Pot",
+   "type": "Passive",
+   "text": "Kevin gains Guard. The mug is never empty, so neither is his patience."
+  },
+  "awk": {
+   "name": "Out of Office, For Good",
+   "text": "Surge 10 (Health). His Guard now covers your whole side for two turns, and Boomerang also draws him straight back into your hand."
+  }
  },
  "marco": {
   "gif": "/assets/v2/chibi/marco.webp",
@@ -17,7 +39,29 @@
   "kind": "Triggered",
   "keys": "Spark",
   "line": "Spark 1. Gain 1 extra energy next turn.",
-  "lv7": "Five Stars. Marco gains Spark 1 when he is drawn, so he pays for himself."
+  "lv7": "Five Stars. Marco gains Spark 1 when he is drawn, so he pays for himself.",
+  "cost": 2,
+  "grades": {
+   "duel": "B",
+   "raid": "D",
+   "farm": "A",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Spark 1. Gain 1 extra energy next turn.",
+   "raid": "Express Lane. The first room is skipped and counts as cleared. Once per raid.",
+   "farm": "Out for Delivery. Expeditions with Marco come back 8% sooner.",
+   "helper": "Haste. Rush Hour. Smudge works 6% faster."
+  },
+  "lv7full": {
+   "name": "Five Stars",
+   "type": "Passive",
+   "text": "Marco gains Spark 1 when he is drawn, so he pays for himself."
+  },
+  "awk": {
+   "name": "Rider of the Year",
+   "text": "Spark 3. When you play Marco, your next card this turn costs 1 less energy."
+  }
  },
  "maya": {
   "gif": "/assets/v2/chibi/maya.webp",
@@ -27,7 +71,29 @@
   "kind": "Triggered",
   "keys": "Mend",
   "line": "Mend 3. Remove Burn from your side. Your other cards this turn get +3.",
-  "lv7": "Steady Hands. When you play Maya, remove Burn from your side and draw a card if you were behind."
+  "lv7": "Steady Hands. When you play Maya, remove Burn from your side and draw a card if you were behind.",
+  "cost": 3,
+  "grades": {
+   "duel": "B",
+   "raid": "A",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Mend 3. Remove Burn from your side. Your other cards this turn get +3.",
+   "raid": "Triage. Patch 10%: the team heals 10% of its health before the boss fight.",
+   "farm": "Field Kit. Any hero sent out alongside Maya comes home with 8% less rest time.",
+   "helper": "Scholar. Teaching Hospital. Smudge earns 6% more skill xp, and crew rest 5% faster."
+  },
+  "lv7full": {
+   "name": "Steady Hands",
+   "type": "Triggered",
+   "text": "When you play Maya, remove Burn from your side and draw a card if you were behind."
+  },
+  "awk": {
+   "name": "Chief Paramedic",
+   "text": "Mend 6. Also, your lowest-scoring card this turn cannot lose points to Sap."
+  }
  },
  "brokk": {
   "gif": "/assets/v2/chibi/brokk.webp",
@@ -37,7 +103,29 @@
   "kind": "Triggered",
   "keys": "Surge",
   "line": "Surge 5 (Attack). +5 points when the turn calls Attack.",
-  "lv7": "First Fire. When you play Brokk with another Frost card, both get +3 points."
+  "lv7": "First Fire. When you play Brokk with another Frost card, both get +3 points.",
+  "cost": 3,
+  "grades": {
+   "duel": "B",
+   "raid": "A",
+   "farm": "B",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Surge 5 (Attack). +5 points when the turn calls Attack.",
+   "raid": "Spear Throw. Breach 10% on the first round of a boss fight.",
+   "farm": "Cave Cache. Expeditions to the Fjord bring back 10% more loot.",
+   "helper": "Double Haul. Dig In. 5% chance Smudge pulls up a second item."
+  },
+  "lv7full": {
+   "name": "First Fire",
+   "type": "Triggered",
+   "text": "When you play Brokk with another Frost card, both get +3 points."
+  },
+  "awk": {
+   "name": "Mammoth Hunter",
+   "text": "Surge 8 (Attack). Brokk is immune to Sap while a Frost card is beside him."
+  }
  },
  "gaius": {
   "gif": "/assets/v2/chibi/gaius.webp",
@@ -47,7 +135,29 @@
   "kind": "Triggered",
   "keys": "Guard",
   "line": "Guard. Your side ignores the other player's Sap and Burn this turn.",
-  "lv7": "Tortoise Formation. Spend ◆2: a Warrior you play this turn gets Guard too."
+  "lv7": "Tortoise Formation. Spend ◆2: a Warrior you play this turn gets Guard too.",
+  "cost": 4,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "D",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Guard. Your side ignores the other player's Sap and Burn this turn.",
+   "raid": "Shield Wall. Brace 12% for the whole fight if two Warriors stand on the team.",
+   "farm": "Marching Orders. Expeditions are 5% more likely to bring back gear.",
+   "helper": "Haste. Quick March. Smudge works 4% faster."
+  },
+  "lv7full": {
+   "name": "Tortoise Formation",
+   "type": "Activated",
+   "text": "Spend ◆2: a Warrior you play this turn gets Guard too."
+  },
+  "awk": {
+   "name": "Legion Eagle",
+   "text": "Guard. Your side also gains +4 points on any Defense turn."
+  }
  },
  "edith": {
   "gif": "/assets/v2/chibi/edith.webp",
@@ -57,7 +167,29 @@
   "kind": "Triggered",
   "keys": "Lift",
   "line": "Lift 2. Your other cards this turn get +2.",
-  "lv7": "Rigged Up. When you play Edith, the next gear piece you equip costs 10% less gold to upgrade."
+  "lv7": "Rigged Up. When you play Edith, the next gear piece you equip costs 10% less gold to upgrade.",
+  "cost": 4,
+  "grades": {
+   "duel": "C",
+   "raid": "B",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Lift 2. Your other cards this turn get +2.",
+   "raid": "Quick Fix. Second Look: once per raid, retry a failed room choice.",
+   "farm": "Spare Parts. Expeditions bring back 12% more parts for gear upgrades.",
+   "helper": "Inky. Steam Press. Smudge earns 5% more ink."
+  },
+  "lv7full": {
+   "name": "Rigged Up",
+   "type": "Triggered",
+   "text": "When you play Edith, the next gear piece you equip costs 10% less gold to upgrade."
+  },
+  "awk": {
+   "name": "Master Engineer",
+   "text": "Lift 5. Every Mad Science card you play with her this turn gets Guard."
+  }
  },
  "albrecht": {
   "gif": "/assets/v2/chibi/albrecht.webp",
@@ -67,7 +199,29 @@
   "kind": "Triggered",
   "keys": "Burn",
   "line": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
-  "lv7": "Plague Mask. Spend ◆2: the other player loses 2 more points from Burn this turn."
+  "lv7": "Plague Mask. Spend ◆2: the other player loses 2 more points from Burn this turn.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
+   "raid": "More Leeches. The boss loses 3% of its health every round.",
+   "farm": "Herb Pouch. Expeditions have a 8% chance to bring back a potion ingredient.",
+   "helper": "Fortune. Reading the Signs. Smudge finds 6% better loot."
+  },
+  "lv7full": {
+   "name": "Plague Mask",
+   "type": "Activated",
+   "text": "Spend ◆2: the other player loses 2 more points from Burn this turn."
+  },
+  "awk": {
+   "name": "The Great Cleanse",
+   "text": "Burn 6. Burn now lasts 3 turns and cannot be removed."
+  }
  },
  "vincenzo": {
   "gif": "/assets/v2/chibi/vincenzo.webp",
@@ -77,7 +231,29 @@
   "kind": "Triggered",
   "keys": "Tax",
   "line": "Tax 2. The other player's most expensive card costs 2 more energy next turn.",
-  "lv7": "Make an Offer. Spend ◆3: pick a card in their hand. It costs 2 more next turn."
+  "lv7": "Make an Offer. Spend ◆3: pick a card in their hand. It costs 2 more next turn.",
+  "cost": 5,
+  "grades": {
+   "duel": "A",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Tax 2. The other player's most expensive card costs 2 more energy next turn.",
+   "raid": "Protection Racket. Plunder 12%: a boss pays out an extra loot roll.",
+   "farm": "Collecting. Expeditions bring back 10% more gold.",
+   "helper": "Fortune. Skim Off the Top. Smudge finds 7% better loot."
+  },
+  "lv7full": {
+   "name": "Make an Offer",
+   "type": "Activated",
+   "text": "Spend ◆3: pick a card in their hand. It costs 2 more next turn."
+  },
+  "awk": {
+   "name": "The Godfather's Favor",
+   "text": "Tax 3. Their dearest card also scores 3 less this round."
+  }
  },
  "slapton": {
   "gif": "/assets/v2/chibi/slapton.webp",
@@ -87,7 +263,29 @@
   "kind": "Triggered",
   "keys": "Rally",
   "line": "Rally 8 (Wartime). Your other Wartime cards this turn get +8.",
-  "lv7": "Roll Camera. Spend ◆3: your Wartime cards this turn get +4 more."
+  "lv7": "Roll Camera. Spend ◆3: your Wartime cards this turn get +4 more.",
+  "cost": 6,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "C",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Rally 8 (Wartime). Your other Wartime cards this turn get +8.",
+   "raid": "Hero Shot. The first time a team member would fall, they stay up on 1 health.",
+   "farm": "Press Tour. Expeditions earn 8% more ink.",
+   "helper": "Inky. Fan Mail. Smudge earns 7% more ink, and crew feel fresh 5% longer."
+  },
+  "lv7full": {
+   "name": "Roll Camera",
+   "type": "Activated",
+   "text": "Spend ◆3: your Wartime cards this turn get +4 more."
+  },
+  "awk": {
+   "name": "Lifetime Achievement",
+   "text": "Rally 12 (Wartime). If you are ahead, every Showbiz card gets +4 more."
+  }
  },
  "napoleon": {
   "gif": "/assets/v2/chibi/napoleon.webp",
@@ -97,7 +295,29 @@
   "kind": "Triggered",
   "keys": "Comeback",
   "line": "Comeback 8. +8 points if you are losing the round when you play it.",
-  "lv7": "Stand on the Stepladder. When you play Napoleon while losing, you also draw a card."
+  "lv7": "Stand on the Stepladder. When you play Napoleon while losing, you also draw a card.",
+  "cost": 5,
+  "grades": {
+   "duel": "B",
+   "raid": "A",
+   "farm": "D",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Comeback 8. +8 points if you are losing the round when you play it.",
+   "raid": "Grand Strategy. Breach 10% when the team has a Soldier or a Royal.",
+   "farm": "Campaign Season. Expeditions are 12% more likely to find gold.",
+   "helper": "Scholar. War Council. Smudge earns 6% more skill xp."
+  },
+  "lv7full": {
+   "name": "Stand on the Stepladder",
+   "type": "Triggered",
+   "text": "When you play Napoleon while losing, you also draw a card."
+  },
+  "awk": {
+   "name": "Emperor of Everything",
+   "text": "Comeback 14. If you are ahead, Royal and Soldier cards get +4 instead."
+  }
  },
  "cleocatra": {
   "gif": "/assets/v2/chibi/cleocatra.webp",
@@ -107,7 +327,29 @@
   "kind": "Triggered",
   "keys": "Lift",
   "line": "Lift 4. Your other cards this turn get +4.",
-  "lv7": "The Court Rises. Spend ◆3: Royal cards you play this turn get Lift 3 too."
+  "lv7": "The Court Rises. Spend ◆3: Royal cards you play this turn get Lift 3 too.",
+  "cost": 6,
+  "grades": {
+   "duel": "S",
+   "raid": "B",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Lift 4. Your other cards this turn get +4.",
+   "raid": "Nine Lives. Once per raid, if the team would be wiped out, everyone is back up at 30% health.",
+   "farm": "Tribute. Expeditions bring back 10% more of every drop.",
+   "helper": "Fortune. Royal Favor. Smudge finds 9% better loot."
+  },
+  "lv7full": {
+   "name": "The Court Rises",
+   "type": "Activated",
+   "text": "Spend ◆3: Royal cards you play this turn get Lift 3 too."
+  },
+  "awk": {
+   "name": "Queen of the Nile",
+   "text": "Lift 8. A Royal card you play this turn cannot lose points to Sap or Burn."
+  }
  },
  "blackbear": {
   "gif": "/assets/v2/chibi/blackbear.webp",
@@ -117,7 +359,29 @@
   "kind": "Triggered",
   "keys": "Sap",
   "line": "Sap 8. The other player's best card this turn loses 8 points.",
-  "lv7": "Light the Fuse. Spend ◆2: Sap hits their best card for 4 more."
+  "lv7": "Light the Fuse. Spend ◆2: Sap hits their best card for 4 more.",
+  "cost": 5,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "B",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Sap 8. The other player's best card this turn loses 8 points.",
+   "raid": "Boarding Party. Breach 12% on the first two rounds.",
+   "farm": "Plunder the Cargo. Expeditions bring back 12% more gear drops.",
+   "helper": "Double Haul. Shiver Me Timbers. 6% chance Smudge pulls up a second item."
+  },
+  "lv7full": {
+   "name": "Light the Fuse",
+   "type": "Activated",
+   "text": "Spend ◆2: Sap hits their best card for 4 more."
+  },
+  "awk": {
+   "name": "Terror of the Seven Seas",
+   "text": "Sap 14. Pirates you play this turn Sap for 3 too."
+  }
  },
  "astrid": {
   "gif": "/assets/v2/chibi/astrid.webp",
@@ -127,7 +391,29 @@
   "kind": "Triggered",
   "keys": "Rally",
   "line": "Rally 4 (Old World). Your other Old World cards this turn get +4.",
-  "lv7": "Shield Maiden's Oath. When your side would lose points to Sap, Astrid gives that card +3 instead."
+  "lv7": "Shield Maiden's Oath. When your side would lose points to Sap, Astrid gives that card +3 instead.",
+  "cost": 4,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "C",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Rally 4 (Old World). Your other Old World cards this turn get +4.",
+   "raid": "Raid Song. Breach 8% while a Pirate or Frost card is also on the team.",
+   "farm": "Longship. Expeditions to the Fjord bring back 10% more loot.",
+   "helper": "Haste. Row Together. Smudge works 5% faster."
+  },
+  "lv7full": {
+   "name": "Shield Maiden's Oath",
+   "type": "Triggered",
+   "text": "When your side would lose points to Sap, Astrid gives that card +3 instead."
+  },
+  "awk": {
+   "name": "Ironhowl",
+   "text": "Rally 8 (Old World). Pirates and Warriors in that group get Guard."
+  }
  },
  "kenji": {
   "gif": "/assets/v2/chibi/kenji.webp",
@@ -137,7 +423,29 @@
   "kind": "Triggered",
   "keys": "Surge",
   "line": "Surge 4 (Speed). +4 points when the turn calls Speed.",
-  "lv7": "Honorable Rice Ball. When you play Kenji on a Speed turn, draw a card."
+  "lv7": "Honorable Rice Ball. When you play Kenji on a Speed turn, draw a card.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Surge 4 (Speed). +4 points when the turn calls Speed.",
+   "raid": "Single Strike. The first hit of every boss fight is a guaranteed crit.",
+   "farm": "Wandering Blade. Short expeditions take 10% less time.",
+   "helper": "Haste. Quick Paws. Smudge works 8% faster."
+  },
+  "lv7full": {
+   "name": "Honorable Rice Ball",
+   "type": "Triggered",
+   "text": "When you play Kenji on a Speed turn, draw a card."
+  },
+  "awk": {
+   "name": "Ronin of the Mountain",
+   "text": "Surge 8 (Speed). Kenji always plays first in a Move clash."
+  }
  },
  "emu": {
   "gif": "/assets/v2/chibi/emu.webp",
@@ -147,7 +455,29 @@
   "kind": "Triggered",
   "keys": "Spark",
   "line": "Spark 2. Gain 2 extra energy next turn.",
-  "lv7": "Victory Lap. Spend ◆3: Spark 2 more. If you win the turn, draw a card."
+  "lv7": "Victory Lap. Spend ◆3: Spark 2 more. If you win the turn, draw a card.",
+  "cost": 7,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "A",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Spark 2. Gain 2 extra energy next turn.",
+   "raid": "Rout. Breach 12% for any team with a Speed total over 60.",
+   "farm": "Run Them Down. Expeditions finish 12% sooner.",
+   "helper": "Haste. Charge. Smudge works 9% faster."
+  },
+  "lv7full": {
+   "name": "Victory Lap",
+   "type": "Activated",
+   "text": "Spend ◆3: Spark 2 more. If you win the turn, draw a card."
+  },
+  "awk": {
+   "name": "Undefeated",
+   "text": "Spark 4. When you win a round, your next round starts with 2 extra energy."
+  }
  },
  "troffea": {
   "gif": "/assets/v2/chibi/troffea.webp",
@@ -157,7 +487,29 @@
   "kind": "Triggered",
   "keys": "Lift",
   "line": "Lift 2. Your other cards this turn get +2.",
-  "lv7": "Contagious Rhythm. Troffea's Lift now also reaches cards you play next turn."
+  "lv7": "Contagious Rhythm. Troffea's Lift now also reaches cards you play next turn.",
+  "cost": 3,
+  "grades": {
+   "duel": "C",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Lift 2. Your other cards this turn get +2.",
+   "raid": "Dancing Fever. Foes lose 5% damage each round they fail to hit the same target twice.",
+   "farm": "Never Tired. Expeditions take 8% less time.",
+   "helper": "Haste. Whirl. Smudge works 8% faster."
+  },
+  "lv7full": {
+   "name": "Contagious Rhythm",
+   "type": "Passive",
+   "text": "Troffea's Lift now also reaches cards you play next turn."
+  },
+  "awk": {
+   "name": "The Great Dance",
+   "text": "Lift 4. Every card in your hand scores 1 more until the round ends."
+  }
  },
  "joost": {
   "gif": "/assets/v2/chibi/joost.webp",
@@ -167,7 +519,29 @@
   "kind": "Passive",
   "keys": "Gamble",
   "line": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
-  "lv7": "Hold the Bulb. When Joost is drawn, you may keep him in hand. Gamble gets +10% chance."
+  "lv7": "Hold the Bulb. When Joost is drawn, you may keep him in hand. Gamble gets +10% chance.",
+  "cost": 3,
+  "grades": {
+   "duel": "D",
+   "raid": "D",
+   "farm": "S",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+   "raid": "All In. Plunder 15%, but the team starts the fight with 10% less health.",
+   "farm": "Tulip Fever. Expeditions have a 10% chance to pay out double gold.",
+   "helper": "Fortune. Speculation. Smudge finds 10% better loot."
+  },
+  "lv7full": {
+   "name": "Hold the Bulb",
+   "type": "Triggered",
+   "text": "When Joost is drawn, you may keep him in hand. Gamble gets +10% chance."
+  },
+  "awk": {
+   "name": "The Bubble Is Not Real",
+   "text": "Gamble. Chance of 2x instead of 1.5x. If it fails, he scores nothing."
+  }
  },
  "chad": {
   "gif": "/assets/v2/chibi/chad.webp",
@@ -177,7 +551,29 @@
   "kind": "Passive",
   "keys": "Gamble",
   "line": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
-  "lv7": "Iron Grip. Chad cannot be Locked or Taxed."
+  "lv7": "Iron Grip. Chad cannot be Locked or Taxed.",
+  "cost": 2,
+  "grades": {
+   "duel": "D",
+   "raid": "D",
+   "farm": "A",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+   "raid": "To the Moon. Breach 20% in the final round, but nothing in the first two.",
+   "farm": "Buy the Dip. Expeditions that run long (4 hours or more) bring back 15% more gold.",
+   "helper": "Fortune. Hodl. Smudge finds 7% better loot, but loses 3% speed."
+  },
+  "lv7full": {
+   "name": "Iron Grip",
+   "type": "Passive",
+   "text": "Chad cannot be Locked or Taxed."
+  },
+  "awk": {
+   "name": "Whale",
+   "text": "Gamble. If it works, the bonus is 2x and you draw a card."
+  }
  },
  "bella": {
   "gif": "/assets/v2/chibi/bella.webp",
@@ -187,7 +583,29 @@
   "kind": "Triggered",
   "keys": "Rally",
   "line": "Rally 6 (Bird). Your other Bird cards this turn get +6.",
-  "lv7": "Verified. When you play Bella with another Bird or Florida card, both get +2."
+  "lv7": "Verified. When you play Bella with another Bird or Florida card, both get +2.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Rally 6 (Bird). Your other Bird cards this turn get +6.",
+   "raid": "Going Live. The team's Luck room choices get +10% to their chance.",
+   "farm": "Sponsored Trip. Expeditions bring back 8% more ink.",
+   "helper": "Inky. Brand Deal. Smudge earns 8% more ink."
+  },
+  "lv7full": {
+   "name": "Verified",
+   "type": "Triggered",
+   "text": "When you play Bella with another Bird or Florida card, both get +2."
+  },
+  "awk": {
+   "name": "Viral",
+   "text": "Rally 10 (Bird). Every Showbiz and Florida card you play gets the bonus too."
+  }
  },
  "florida": {
   "gif": "/assets/v2/chibi/florida.webp",
@@ -197,7 +615,29 @@
   "kind": "Triggered",
   "keys": "Swagger",
   "line": "Swagger 10. +10 points if you are winning the round when you play it.",
-  "lv7": "Hold My Other Drink. Spend ◆3: Swagger doubles this turn. If you were not ahead, it still gets half."
+  "lv7": "Hold My Other Drink. Spend ◆3: Swagger doubles this turn. If you were not ahead, it still gets half.",
+  "cost": 7,
+  "grades": {
+   "duel": "S",
+   "raid": "B",
+   "farm": "B",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Swagger 10. +10 points if you are winning the round when you play it.",
+   "raid": "Wild Card. At the start of each room, a random wild thing happens. It is usually good. Breach 10% on a good one.",
+   "farm": "Found Something. Expeditions return one extra random item, which may be junk, and sometimes is treasure.",
+   "helper": "Double Haul. Weird Finds. 6% chance of a second item, and one in ten of those is a surprise."
+  },
+  "lv7full": {
+   "name": "Hold My Other Drink",
+   "type": "Activated",
+   "text": "Spend ◆3: Swagger doubles this turn. If you were not ahead, it still gets half."
+  },
+  "awk": {
+   "name": "The Legend of Florida",
+   "text": "Swagger 20. If it fires, your next card this turn costs 0 energy."
+  }
  },
  "lola": {
   "gif": "/assets/v2/chibi/lola.webp",
@@ -207,7 +647,29 @@
   "kind": "Triggered",
   "keys": "Sap",
   "line": "Sap 6. The other player's best card this turn loses 6 points.",
-  "lv7": "Fan Dance. Spend ◆2: Sap hits again for half."
+  "lv7": "Fan Dance. Spend ◆2: Sap hits again for half.",
+  "cost": 5,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Sap 6. The other player's best card this turn loses 6 points.",
+   "raid": "Distraction. The boss misses 10% of its attacks while Lola is on the team.",
+   "farm": "Encore Haul. Expeditions have a 8% chance to bring back stolen treasure.",
+   "helper": "Fortune. Pick-Pocket. Smudge finds 8% better loot."
+  },
+  "lv7full": {
+   "name": "Fan Dance",
+   "type": "Activated",
+   "text": "Spend ◆2: Sap hits again for half."
+  },
+  "awk": {
+   "name": "Star of the Moulin",
+   "text": "Sap 10. Their best card also cannot Boomerang this turn."
+  }
  },
  "morwenna": {
   "gif": "/assets/v2/chibi/morwenna.webp",
@@ -217,7 +679,29 @@
   "kind": "Passive",
   "keys": "Twist",
   "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
-  "lv7": "Curse and Counter-Curse. When a Sap hits your side, Morwenna turns 2 points of it into Twist."
+  "lv7": "Curse and Counter-Curse. When a Sap hits your side, Morwenna turns 2 points of it into Twist.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+   "raid": "Hex the Boss. The boss's weak stat counts for 10% more.",
+   "farm": "Moonlit Foraging. Night expeditions bring back 12% more loot.",
+   "helper": "Scholar. Witch's Lessons. Smudge earns 8% more skill xp."
+  },
+  "lv7full": {
+   "name": "Curse and Counter-Curse",
+   "type": "Triggered",
+   "text": "When a Sap hits your side, Morwenna turns 2 points of it into Twist."
+  },
+  "awk": {
+   "name": "Hedge Queen",
+   "text": "Twist. Also scores best stat +4, and a Hex card in play gains Twist too."
+  }
  },
  "jacko": {
   "gif": "/assets/v2/chibi/jacko.webp",
@@ -227,7 +711,29 @@
   "kind": "Triggered",
   "keys": "Mend",
   "line": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
-  "lv7": "Rip Current. When you play Jacko, remove Burn from your side and give a Water Folk card +3."
+  "lv7": "Rip Current. When you play Jacko, remove Burn from your side and give a Water Folk card +3.",
+  "cost": 3,
+  "grades": {
+   "duel": "C",
+   "raid": "B",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
+   "raid": "Rescue Board. Patch 8% to the weakest team member, after every room.",
+   "farm": "Beach Patrol. Expeditions to Bondi bring back 10% more gold.",
+   "helper": "Scholar. Lifeguard Lessons. Smudge earns 6% more skill xp."
+  },
+  "lv7full": {
+   "name": "Rip Current",
+   "type": "Triggered",
+   "text": "When you play Jacko, remove Burn from your side and give a Water Folk card +3."
+  },
+  "awk": {
+   "name": "Legend of Bondi",
+   "text": "Mend 4. Your side takes no Burn at all this turn."
+  }
  },
  "raspawtin": {
   "gif": "/assets/v2/chibi/raspawtin.webp",
@@ -237,7 +743,29 @@
   "kind": "Triggered",
   "keys": "Comeback",
   "line": "Comeback 10. +10 points if you are losing the round when you play it.",
-  "lv7": "Another Cup, Thank You. Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked."
+  "lv7": "Another Cup, Thank You. Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked.",
+  "cost": 8,
+  "grades": {
+   "duel": "S",
+   "raid": "B",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Comeback 10. +10 points if you are losing the round when you play it.",
+   "raid": "Cannot Be Killed. The first time a team member falls each room, they get back up at 25% health.",
+   "farm": "Miraculous Survival. Expeditions never fail and bring back 10% more of every drop.",
+   "helper": "Fortune. Unnatural Luck. Smudge finds 10% better loot."
+  },
+  "lv7full": {
+   "name": "Another Cup, Thank You",
+   "type": "Activated",
+   "text": "Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked."
+  },
+  "awk": {
+   "name": "The Unkillable",
+   "text": "Comeback 20. If your total would fall to 0 this round, you keep 1 point."
+  }
  },
  "madjack": {
   "gif": "/assets/v2/chibi/madjack.webp",
@@ -247,7 +775,29 @@
   "kind": "Triggered",
   "keys": "Surge",
   "line": "Surge 12 (Attack). +12 points when the turn calls Attack.",
-  "lv7": "Longbow, Fully Drawn. Spend ◆3: Surge 8 more, but this card scores 0 on the next turn."
+  "lv7": "Longbow, Fully Drawn. Spend ◆3: Surge 8 more, but this card scores 0 on the next turn.",
+  "cost": 8,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "D",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Surge 12 (Attack). +12 points when the turn calls Attack.",
+   "raid": "Death or Glory. Breach 20% for the first three rounds, then he is down 10% health.",
+   "farm": "Over the Top. Expeditions to the Outback pay 10% more gold.",
+   "helper": "Double Haul. Bagpipes at Dawn. 4% chance of a second item."
+  },
+  "lv7full": {
+   "name": "Longbow, Fully Drawn",
+   "type": "Activated",
+   "text": "Spend ◆3: Surge 8 more, but this card scores 0 on the next turn."
+  },
+  "awk": {
+   "name": "Officer and Lunatic",
+   "text": "Surge 24 (Attack). He may go first no matter what, and cannot be Locked."
+  }
  },
  "vesper": {
   "gif": "/assets/v2/chibi/vesper.webp",
@@ -257,7 +807,29 @@
   "kind": "Triggered",
   "keys": "Sap",
   "line": "Sap 5. The other player's best card this turn loses 5 points.",
-  "lv7": "Wall of Sound. When you play Vesper with another Punk, Sap hits for 3 more."
+  "lv7": "Wall of Sound. When you play Vesper with another Punk, Sap hits for 3 more.",
+  "cost": 5,
+  "grades": {
+   "duel": "B",
+   "raid": "B",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Sap 5. The other player's best card this turn loses 5 points.",
+   "raid": "Echolocation. Scout the room before you act: you see which stat each room choice uses before picking.",
+   "farm": "Night Flight. Night expeditions return 10% sooner.",
+   "helper": "Haste. Wingbeats. Smudge works 8% faster."
+  },
+  "lv7full": {
+   "name": "Wall of Sound",
+   "type": "Triggered",
+   "text": "When you play Vesper with another Punk, Sap hits for 3 more."
+  },
+  "awk": {
+   "name": "Queen of the Batcave",
+   "text": "Sap 10. Peek: you see the other player's whole hand."
+  }
  },
  "roxy": {
   "gif": "/assets/v2/chibi/roxy.webp",
@@ -267,7 +839,29 @@
   "kind": "Triggered",
   "keys": "Sap",
   "line": "Sap 6. The other player's best card this turn loses 6 points.",
-  "lv7": "Mosh Pit. When you play Roxy with another Punk, both Sap for 3."
+  "lv7": "Mosh Pit. When you play Roxy with another Punk, both Sap for 3.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "D",
+   "farm": "C",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Sap 6. The other player's best card this turn loses 6 points.",
+   "raid": "Feedback. The boss loses 8% of its attack each round Roxy is alive.",
+   "farm": "Tour Bus. Expeditions are 8% more likely to bring back a gift.",
+   "helper": "Inky. Merch Table. Smudge earns 6% more ink."
+  },
+  "lv7full": {
+   "name": "Mosh Pit",
+   "type": "Triggered",
+   "text": "When you play Roxy with another Punk, both Sap for 3."
+  },
+  "awk": {
+   "name": "Queen of the Pit",
+   "text": "Sap 12. The other player's best card also cannot be Mended."
+  }
  },
  "jazzmin": {
   "gif": "/assets/v2/chibi/jazzmin.webp",
@@ -277,7 +871,29 @@
   "kind": "Triggered",
   "keys": "Spark",
   "line": "Spark 1. Gain 1 extra energy next turn as soon as you draw this card.",
-  "lv7": "Warm-Up Set. Jazzmin gains Spark 1 if you played another Showbiz card last turn."
+  "lv7": "Warm-Up Set. Jazzmin gains Spark 1 if you played another Showbiz card last turn.",
+  "cost": 3,
+  "grades": {
+   "duel": "C",
+   "raid": "D",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Spark 1. Gain 1 extra energy next turn as soon as you draw this card.",
+   "raid": "Cardio. After every room, the team's Speed counts 8% more.",
+   "farm": "Marathon. Expeditions take 10% less time.",
+   "helper": "Haste. Jazzercise. Smudge works 9% faster."
+  },
+  "lv7full": {
+   "name": "Warm-Up Set",
+   "type": "Passive",
+   "text": "Jazzmin gains Spark 1 if you played another Showbiz card last turn."
+  },
+  "awk": {
+   "name": "Aerobics Champion",
+   "text": "Spark 3 on draw. Showbiz cards get +2 for every card played before this one."
+  }
  },
  "stella": {
   "gif": "/assets/v2/chibi/stella.webp",
@@ -287,7 +903,29 @@
   "kind": "Triggered",
   "keys": "Rally",
   "line": "Rally 4 (Neon). Your other Neon cards this turn get +4.",
-  "lv7": "Cliffhanger. When you play Stella, Neon cards in your hand cost 1 less next turn."
+  "lv7": "Cliffhanger. When you play Stella, Neon cards in your hand cost 1 less next turn.",
+  "cost": 6,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "C",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Rally 4 (Neon). Your other Neon cards this turn get +4.",
+   "raid": "Rocket Patrol. Breach 12% against bosses weak to Speed.",
+   "farm": "Interstellar Mail. Expeditions return 8% sooner and 5% fuller.",
+   "helper": "Scholar. Space Cadet Class. Smudge earns 8% more skill xp."
+  },
+  "lv7full": {
+   "name": "Cliffhanger",
+   "type": "Triggered",
+   "text": "When you play Stella, Neon cards in your hand cost 1 less next turn."
+  },
+  "awk": {
+   "name": "Ace of the Rocket Patrol",
+   "text": "Rally 8 (Neon). Pulp and Beyond cards get +4 too."
+  }
  },
  "pam": {
   "gif": "/assets/v2/chibi/pam.webp",
@@ -297,7 +935,29 @@
   "kind": "Triggered",
   "keys": "Boomerang · Surge",
   "line": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Luck).",
-  "lv7": "Insert Coin. When Pam returns with Boomerang, you gain 1 energy."
+  "lv7": "Insert Coin. When Pam returns with Boomerang, you gain 1 energy.",
+  "cost": 3,
+  "grades": {
+   "duel": "C",
+   "raid": "D",
+   "farm": "A",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Luck).",
+   "raid": "Extra Life. Once per raid, a failed room choice is retried.",
+   "farm": "High Score. Expeditions have a 10% chance of a bonus find.",
+   "helper": "Fortune. Combo Streak. Smudge finds 6% better loot."
+  },
+  "lv7full": {
+   "name": "Insert Coin",
+   "type": "Triggered",
+   "text": "When Pam returns with Boomerang, you gain 1 energy."
+  },
+  "awk": {
+   "name": "Top of Every Board",
+   "text": "Boomerang. Also draws her straight to your hand. Surge 8 (Luck)."
+  }
  },
  "gorm": {
   "gif": "/assets/v2/chibi/gorm.webp",
@@ -307,7 +967,29 @@
   "kind": "Passive",
   "keys": "Crescendo",
   "line": "Crescendo 3. +3 points for each time you have already played this card in this duel.",
-  "lv7": "Mail-In Offer. Spend ◆3: Crescendo triggers twice this turn."
+  "lv7": "Mail-In Offer. Spend ◆3: Crescendo triggers twice this turn.",
+  "cost": 7,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "D",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Crescendo 3. +3 points for each time you have already played this card in this duel.",
+   "raid": "Master of the Immediate Area. Breach 5% for each round Gorm has fought.",
+   "farm": "Collector's Edition. Expeditions bring back 10% more gear.",
+   "helper": "Double Haul. Heavy Lifting. 5% chance of a second item."
+  },
+  "lv7full": {
+   "name": "Mail-In Offer",
+   "type": "Activated",
+   "text": "Spend ◆3: Crescendo triggers twice this turn."
+  },
+  "awk": {
+   "name": "Master of the Aisle",
+   "text": "Crescendo 6. Gorm cannot be Locked or Taxed."
+  }
  },
  "flap": {
   "gif": "/assets/v2/chibi/flap.webp",
@@ -317,7 +999,29 @@
   "kind": "Triggered",
   "keys": "Comeback",
   "line": "Comeback 5. +5 points if you are losing the round when you play it.",
-  "lv7": "Altimeter. When you play Flap while losing, Comeback is 3 higher."
+  "lv7": "Altimeter. When you play Flap while losing, Comeback is 3 higher.",
+  "cost": 4,
+  "grades": {
+   "duel": "C",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Comeback 5. +5 points if you are losing the round when you play it.",
+   "raid": "Rocket Pack. The team's Speed counts 10% more in the final round.",
+   "farm": "Long Way Home. Expeditions bring back 10% more loot.",
+   "helper": "Haste. Aerial Mail. Smudge works 8% faster."
+  },
+  "lv7full": {
+   "name": "Altimeter",
+   "type": "Triggered",
+   "text": "When you play Flap while losing, Comeback is 3 higher."
+  },
+  "awk": {
+   "name": "The Bird Who Finally Flew",
+   "text": "Comeback 10. A Frost or Pulp card played with him gets +3."
+  }
  },
  "max": {
   "gif": "/assets/v2/chibi/max.webp",
@@ -327,7 +1031,29 @@
   "kind": "Passive",
   "keys": "Crescendo",
   "line": "Crescendo 4. +4 points for each time you have already played this card in this duel.",
-  "lv7": "Reservist Call-Up. When you play Max a second time in a duel, draw a card."
+  "lv7": "Reservist Call-Up. When you play Max a second time in a duel, draw a card.",
+  "cost": 5,
+  "grades": {
+   "duel": "A",
+   "raid": "C",
+   "farm": "C",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Crescendo 4. +4 points for each time you have already played this card in this duel.",
+   "raid": "One-Rhino Army. Breach 15%. If Max is the only fighter, double it.",
+   "farm": "Jungle Run. Expeditions to wild places bring back 8% more gear.",
+   "helper": "Double Haul. Muscle. 5% chance of a second item."
+  },
+  "lv7full": {
+   "name": "Reservist Call-Up",
+   "type": "Triggered",
+   "text": "When you play Max a second time in a duel, draw a card."
+  },
+  "awk": {
+   "name": "Rambo Rhino",
+   "text": "Crescendo 8. Never takes more than 8 points from Sap."
+  }
  },
  "rex": {
   "gif": "/assets/v2/chibi/rex.webp",
@@ -337,7 +1063,29 @@
   "kind": "Triggered",
   "keys": "Rally",
   "line": "Rally 3 (Dog and Wolf). Your other Dog and Wolf cards this turn get +3.",
-  "lv7": "Encore Chorus. When you play Rex with another Dog or Wolf card, both get +2."
+  "lv7": "Encore Chorus. When you play Rex with another Dog or Wolf card, both get +2.",
+  "cost": 3,
+  "grades": {
+   "duel": "C",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Rally 3 (Dog and Wolf). Your other Dog and Wolf cards this turn get +3.",
+   "raid": "Power Ballad. Allies get +5% to every roll for the first room.",
+   "farm": "Greatest Hits. Expeditions bring back 8% more gifts.",
+   "helper": "Inky. Back Catalog. Smudge earns 7% more ink."
+  },
+  "lv7full": {
+   "name": "Encore Chorus",
+   "type": "Triggered",
+   "text": "When you play Rex with another Dog or Wolf card, both get +2."
+  },
+  "awk": {
+   "name": "Voice of a Generation",
+   "text": "Rally 6 (Dog and Wolf). Showbiz and Punk cards get +3 too."
+  }
  },
  "ajolote": {
   "gif": "/assets/v2/chibi/ajolote.webp",
@@ -347,7 +1095,29 @@
   "kind": "Triggered",
   "keys": "Mend",
   "line": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
-  "lv7": "Cape of Entrances. When you play Ajolote, remove Burn from your side and give a Showbiz card +3."
+  "lv7": "Cape of Entrances. When you play Ajolote, remove Burn from your side and give a Showbiz card +3.",
+  "cost": 6,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "B",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Mend 2. Remove Burn from your side. Your other cards this turn get +2.",
+   "raid": "Grows Back. After every room, he heals 10% of the team's lost health.",
+   "farm": "Regrowth. Expeditions never leave anyone resting.",
+   "helper": "Scholar. Champion's Wisdom. Smudge earns 8% more skill xp."
+  },
+  "lv7full": {
+   "name": "Cape of Entrances",
+   "type": "Triggered",
+   "text": "When you play Ajolote, remove Burn from your side and give a Showbiz card +3."
+  },
+  "awk": {
+   "name": "Golden Champion",
+   "text": "Mend 6. Your side also gains +3 points on every Health turn."
+  }
  },
  "doug": {
   "gif": "/assets/v2/chibi/doug.webp",
@@ -357,7 +1127,29 @@
   "kind": "Triggered",
   "keys": "Guard",
   "line": "Guard. Your side ignores the other player's Sap and Burn this turn.",
-  "lv7": "Paper Trail. Doug gains Surge 2 on every turn, but only if you have not played another Day Job."
+  "lv7": "Paper Trail. Doug gains Surge 2 on every turn, but only if you have not played another Day Job.",
+  "cost": 2,
+  "grades": {
+   "duel": "C",
+   "raid": "A",
+   "farm": "B",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Guard. Your side ignores the other player's Sap and Burn this turn.",
+   "raid": "Audit. 10% of boss damage is refunded to the team as health.",
+   "farm": "Expense Report. Expeditions bring back 10% more gold, but nothing else.",
+   "helper": "Inky. Tidy Books. Smudge earns 6% more ink."
+  },
+  "lv7full": {
+   "name": "Paper Trail",
+   "type": "Passive",
+   "text": "Doug gains Surge 2 on every turn, but only if you have not played another Day Job."
+  },
+  "awk": {
+   "name": "Chief Auditor",
+   "text": "Guard. Your side also takes 3 less from Sap and Burn next turn."
+  }
  },
  "bjorn": {
   "gif": "/assets/v2/chibi/bjorn.webp",
@@ -367,7 +1159,29 @@
   "kind": "Triggered",
   "keys": "Surge",
   "line": "Surge 6 (Health). +6 points when the turn calls Health.",
-  "lv7": "Third Time Lucky. Spend ◆2: Surge 3 more on a Health turn."
+  "lv7": "Third Time Lucky. Spend ◆2: Surge 3 more on a Health turn.",
+  "cost": 3,
+  "grades": {
+   "duel": "C",
+   "raid": "B",
+   "farm": "A",
+   "helper": "C"
+  },
+  "modes": {
+   "duel": "Surge 6 (Health). +6 points when the turn calls Health.",
+   "raid": "Died Twice. The first time he falls, he returns at full health in the next room.",
+   "farm": "Ice Fishing. Fishing expeditions bring back 12% more fish.",
+   "helper": "Double Haul. Patient Catch. 6% chance of a second item."
+  },
+  "lv7full": {
+   "name": "Third Time Lucky",
+   "type": "Activated",
+   "text": "Spend ◆2: Surge 3 more on a Health turn."
+  },
+  "awk": {
+   "name": "Thrice-Dead Fisher",
+   "text": "Surge 10 (Health). Once a duel he returns to your hand when played."
+  }
  },
  "mona": {
   "gif": "/assets/v2/chibi/mona.webp",
@@ -377,7 +1191,29 @@
   "kind": "Passive",
   "keys": "Twist",
   "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
-  "lv7": "Unfinished Smile. When you play Mona, copy a Twist card's effect from your hand."
+  "lv7": "Unfinished Smile. When you play Mona, copy a Twist card's effect from your hand.",
+  "cost": 3,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+   "raid": "Portrait Eyes. Once per raid, copy the best team member's stat for one room.",
+   "farm": "Studio Visit. Expeditions have a 10% chance of a rare find.",
+   "helper": "Scholar. Art Class. Smudge earns 8% more skill xp."
+  },
+  "lv7full": {
+   "name": "Unfinished Smile",
+   "type": "Triggered",
+   "text": "When you play Mona, copy a Twist card's effect from your hand."
+  },
+  "awk": {
+   "name": "The Masterpiece",
+   "text": "Twist. Her best stat is also doubled when it is under 10."
+  }
  },
  "dusty": {
   "gif": "/assets/v2/chibi/dusty.webp",
@@ -387,7 +1223,29 @@
   "kind": "Triggered",
   "keys": "Burn",
   "line": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
-  "lv7": "The One Nugget. When you play Dusty, gain 5 gold."
+  "lv7": "The One Nugget. When you play Dusty, gain 5 gold.",
+  "cost": 3,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Burn 3. The other player loses 3 points at the start of each of the next 2 turns.",
+   "raid": "Digging In. Brace 8% after the third round.",
+   "farm": "Strike Gold. Digging expeditions bring back 15% more.",
+   "helper": "Double Haul. Prospector's Nose. 7% chance of a second item."
+  },
+  "lv7full": {
+   "name": "The One Nugget",
+   "type": "Triggered",
+   "text": "When you play Dusty, gain 5 gold."
+  },
+  "awk": {
+   "name": "Queen of the Outback",
+   "text": "Burn 6. Digging expeditions also find nuggets worth 2x gold."
+  }
  },
  "hootsworth": {
   "gif": "/assets/v2/chibi/hootsworth.webp",
@@ -397,7 +1255,29 @@
   "kind": "Triggered",
   "keys": "Peek · Lift",
   "line": "Peek. See 2 cards in the other player's hand. Lift 3: your other cards this turn get +3.",
-  "lv7": "Second Glance. When you play Hootsworth, Peek again after the first card flips."
+  "lv7": "Second Glance. When you play Hootsworth, Peek again after the first card flips.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "B",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Peek. See 2 cards in the other player's hand. Lift 3: your other cards this turn get +3.",
+   "raid": "Elementary. Scout: you see the boss's weak stat and weakest room choice before you pick.",
+   "farm": "Case File. Expeditions never return empty-handed.",
+   "helper": "Scholar. Detective Notes. Smudge earns 8% more skill xp."
+  },
+  "lv7full": {
+   "name": "Second Glance",
+   "type": "Triggered",
+   "text": "When you play Hootsworth, Peek again after the first card flips."
+  },
+  "awk": {
+   "name": "The Great Detective",
+   "text": "Lift 6. See their hand and lock the card that matters most."
+  }
  },
  "sterling": {
   "gif": "/assets/v2/chibi/sterling.webp",
@@ -407,7 +1287,29 @@
   "kind": "Triggered",
   "keys": "Peek · Surge",
   "line": "Peek. See 2 cards in the other player's hand. Surge 3 (Speed): +3 points on a Speed turn.",
-  "lv7": "Cufflink Camera. When you play Sterling, Peek one more card."
+  "lv7": "Cufflink Camera. When you play Sterling, Peek one more card.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "B",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Peek. See 2 cards in the other player's hand. Surge 3 (Speed): +3 points on a Speed turn.",
+   "raid": "Undercover. Skip the final room check entirely. Once per raid.",
+   "farm": "Secret Mission. Expeditions have a 10% chance of an item no one else gets.",
+   "helper": "Haste. Fast Getaway. Smudge works 8% faster."
+  },
+  "lv7full": {
+   "name": "Cufflink Camera",
+   "type": "Triggered",
+   "text": "When you play Sterling, Peek one more card."
+  },
+  "awk": {
+   "name": "Double-Oh Stoat",
+   "text": "Surge 7 (Speed). Peek also shows their next three draws."
+  }
  },
  "dolly": {
   "gif": "/assets/v2/chibi/dolly.webp",
@@ -417,7 +1319,29 @@
   "kind": "Triggered",
   "keys": "Lift",
   "line": "Lift 3. Your other cards this turn get +3.",
-  "lv7": "Box of Forty-One Rings. When you play Dolly, give another Aussie or Showbiz card +3."
+  "lv7": "Box of Forty-One Rings. When you play Dolly, give another Aussie or Showbiz card +3.",
+  "cost": 4,
+  "grades": {
+   "duel": "B",
+   "raid": "A",
+   "farm": "B",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Lift 3. Your other cards this turn get +3.",
+   "raid": "Morale. The team gets +5% to every roll for the whole fight.",
+   "farm": "Canteen Run. Expeditions send everyone home 10% less rested.",
+   "helper": "Inky. Troop Concert. Smudge earns 8% more ink."
+  },
+  "lv7full": {
+   "name": "Box of Forty-One Rings",
+   "type": "Triggered",
+   "text": "When you play Dolly, give another Aussie or Showbiz card +3."
+  },
+  "awk": {
+   "name": "Sweetheart of Sydney",
+   "text": "Lift 6. Every card you play this turn gets Guard."
+  }
  },
  "gladius": {
   "gif": "/assets/v2/chibi/gladius.webp",
@@ -427,7 +1351,29 @@
   "kind": "Triggered",
   "keys": "Rally",
   "line": "Rally 4 (Ancient). Your other Ancient cards this turn get +4.",
-  "lv7": "Thumbs Up. Spend ◆2: Rally goes up by 3 and affects Showbiz cards too."
+  "lv7": "Thumbs Up. Spend ◆2: Rally goes up by 3 and affects Showbiz cards too.",
+  "cost": 4,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "C",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Rally 4 (Ancient). Your other Ancient cards this turn get +4.",
+   "raid": "Crowd Favorite. Breach 10% after every round the team survives.",
+   "farm": "Prize Money. Expeditions bring back 10% more gold.",
+   "helper": "Inky. Gladiator's Fame. Smudge earns 8% more ink."
+  },
+  "lv7full": {
+   "name": "Thumbs Up",
+   "type": "Activated",
+   "text": "Spend ◆2: Rally goes up by 3 and affects Showbiz cards too."
+  },
+  "awk": {
+   "name": "People's Champion",
+   "text": "Rally 8 (Ancient). Showbiz and Warrior cards in play get Guard."
+  }
  },
  "quack": {
   "gif": "/assets/v2/chibi/quack.webp",
@@ -437,7 +1383,29 @@
   "kind": "Triggered",
   "keys": "Tax",
   "line": "Tax 1. The other player's most expensive card costs 1 more energy next turn.",
-  "lv7": "More Power!. Spend ◆3: Tax 1 more, and the taxed card also scores 3 less."
+  "lv7": "More Power!. Spend ◆3: Tax 1 more, and the taxed card also scores 3 less.",
+  "cost": 5,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Tax 1. The other player's most expensive card costs 1 more energy next turn.",
+   "raid": "Jump Start. A fallen team member comes back with 15% health once per raid.",
+   "farm": "Lab Samples. Expeditions bring back 12% more parts.",
+   "helper": "Inky. Spark of Genius. Smudge earns 9% more ink."
+  },
+  "lv7full": {
+   "name": "More Power!",
+   "type": "Activated",
+   "text": "Spend ◆3: Tax 1 more, and the taxed card also scores 3 less."
+  },
+  "awk": {
+   "name": "Galvanic Physician",
+   "text": "Tax 3. Mad Science cards you play get +3."
+  }
  },
  "selene": {
   "gif": "/assets/v2/chibi/selene.webp",
@@ -447,7 +1415,29 @@
   "kind": "Triggered",
   "keys": "Lock",
   "line": "Lock 2. The other player cannot play 2 of their cards next turn.",
-  "lv7": "Hidden Exit. When you play Selene, you may keep one locked card out of the lock."
+  "lv7": "Hidden Exit. When you play Selene, you may keep one locked card out of the lock.",
+  "cost": 5,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "B",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Lock 2. The other player cannot play 2 of their cards next turn.",
+   "raid": "Quiet Entry. The first room cannot hurt the team.",
+   "farm": "Midnight Heist. Night expeditions have a 10% chance of a rare find.",
+   "helper": "Fortune. Shadow Hands. Smudge finds 8% better loot."
+  },
+  "lv7full": {
+   "name": "Hidden Exit",
+   "type": "Triggered",
+   "text": "When you play Selene, you may keep one locked card out of the lock."
+  },
+  "awk": {
+   "name": "Jewel of the Night",
+   "text": "Lock 3. Locked cards cost 2 more to play when they return."
+  }
  },
  "beep": {
   "gif": "/assets/v2/chibi/beep.webp",
@@ -457,7 +1447,29 @@
   "kind": "Passive",
   "keys": "Twist",
   "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
-  "lv7": "Silver Service. Spend ◆2: your next card this turn is Twist."
+  "lv7": "Silver Service. Spend ◆2: your next card this turn is Twist.",
+  "cost": 5,
+  "grades": {
+   "duel": "B",
+   "raid": "B",
+   "farm": "A",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+   "raid": "Always Ready. Once per room, one team member's worst stat counts as their best.",
+   "farm": "Perfectly Served. Expeditions bring back 10% more food.",
+   "helper": "Scholar. Household Duties. Smudge earns 7% more skill xp."
+  },
+  "lv7full": {
+   "name": "Silver Service",
+   "type": "Activated",
+   "text": "Spend ◆2: your next card this turn is Twist."
+  },
+  "awk": {
+   "name": "At Your Service",
+   "text": "Twist. All other Beyond cards you play get Twist too."
+  }
  },
  "tut": {
   "gif": "/assets/v2/chibi/tut.webp",
@@ -467,7 +1479,29 @@
   "kind": "Triggered",
   "keys": "Burn",
   "line": "Burn 4. The other player loses 4 points at the start of each of the next 2 turns.",
-  "lv7": "Crook and Flail. Spend ◆3: Burn 2 more for 2 more turns."
+  "lv7": "Crook and Flail. Spend ◆3: Burn 2 more for 2 more turns.",
+  "cost": 6,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "C",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Burn 4. The other player loses 4 points at the start of each of the next 2 turns.",
+   "raid": "Curse of the Pharaoh. The boss loses 5% of its health each round.",
+   "farm": "Tomb Raider. Expeditions have a 12% chance of a rare treasure.",
+   "helper": "Inky. Gold Collar. Smudge earns 8% more ink."
+  },
+  "lv7full": {
+   "name": "Crook and Flail",
+   "type": "Activated",
+   "text": "Spend ◆3: Burn 2 more for 2 more turns."
+  },
+  "awk": {
+   "name": "Boy King of the Wrong Continent",
+   "text": "Burn 8. Royals you play get Guard."
+  }
  },
  "eagleton": {
   "gif": "/assets/v2/chibi/eagleton.webp",
@@ -477,7 +1511,29 @@
   "kind": "Passive",
   "keys": "Gamble",
   "line": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
-  "lv7": "Concession Speech. When Eagleton's Gamble fails, he returns to your hand."
+  "lv7": "Concession Speech. When Eagleton's Gamble fails, he returns to your hand.",
+  "cost": 7,
+  "grades": {
+   "duel": "D",
+   "raid": "D",
+   "farm": "S",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Gamble. Chance of scoring 1.5 times its points, equal to this card's Luck out of 250.",
+   "raid": "Recount. Once per raid, redo a failed room choice with a bonus.",
+   "farm": "Campaign Trail. Expeditions pay out 12% more of everything.",
+   "helper": "Fortune. Pocket Votes. Smudge finds 9% better loot."
+  },
+  "lv7full": {
+   "name": "Concession Speech",
+   "type": "Triggered",
+   "text": "When Eagleton's Gamble fails, he returns to your hand."
+  },
+  "awk": {
+   "name": "President of Everything",
+   "text": "Gamble. Chance is doubled while you are ahead."
+  }
  },
  "zorp": {
   "gif": "/assets/v2/chibi/zorp.webp",
@@ -487,6 +1543,54 @@
   "kind": "Passive",
   "keys": "Twist",
   "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
-  "lv7": "Universal Translator. Zorp always plays as if the turn is calling his best stat."
+  "lv7": "Universal Translator. Zorp always plays as if the turn is calling his best stat.",
+  "cost": 8,
+  "grades": {
+   "duel": "B",
+   "raid": "C",
+   "farm": "B",
+   "helper": "A"
+  },
+  "modes": {
+   "duel": "Twist. This card always scores its highest stat, whatever the turn calls.",
+   "raid": "Weird Science. Each round the team gets a random buff of 10%.",
+   "farm": "Strange Cargo. Expeditions bring back a random item from another place.",
+   "helper": "Haste. Probe. Smudge works 10% faster."
+  },
+  "lv7full": {
+   "name": "Universal Translator",
+   "type": "Passive",
+   "text": "Zorp always plays as if the turn is calling his best stat."
+  },
+  "awk": {
+   "name": "Destroyer of Tuesdays",
+   "text": "Twist. If this card scores under 20, it scores 20 instead."
+  }
+ },
+ "sable": {
+  "name": "Rinsed",
+  "kind": "Triggered",
+  "cost": 4,
+  "grades": {
+   "duel": "A",
+   "raid": "B",
+   "farm": "B",
+   "helper": "B"
+  },
+  "modes": {
+   "duel": "Lock 1. The other player cannot play 1 of their cards next turn.",
+   "raid": "Pick the Lock. The first room choice cannot fail.",
+   "farm": "Light Fingers. Expeditions have a 8% chance to bring back an extra Loot item.",
+   "helper": "Haste. Quick Hands. Smudge works 7% faster."
+  },
+  "lv7full": {
+   "name": "Fast Hands",
+   "type": "Activated",
+   "text": "Spend ◆2: Lock one more card next turn."
+  },
+  "awk": {
+   "name": "Master of the Heist",
+   "text": "Lock 1. Also steals 1 energy from the other player."
+  }
  }
 }
