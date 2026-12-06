@@ -273,3 +273,11 @@ body.m3{background:#120b08}
 .a3 .app .duel span{font-size:.62rem;color:#b49e7d;line-height:1.25}.a3 .app .duel b{display:block;color:#ecc979;font:700 .7rem "Cinzel",Georgia,serif}
 .a3 .app .duel em{margin-left:auto;font:800 .62rem Nunito,sans-serif;font-style:normal;color:#24160f;background:linear-gradient(#9ff2e2,#3fe0c5);padding:.15rem .5rem;border-radius:4px}
 .a3 .fi .ic{display:block;margin:0 auto}
+/* landing cards: Poppy's grades and cost under the stats (js/mock3.js, poppy()) */
+.lcard .vstats div.pow{background:rgba(120,82,18,.92)}.lcard .vstats div.pow b{color:#ffe9a8}
+.lcard .vmodes{display:flex;align-items:center;justify-content:space-around;gap:.3cqw;margin:.25cqw 0;font:800 max(6.5px,1.75cqw)/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#24180c;white-space:nowrap}
+.lcard .vmodes span{display:flex;align-items:center;gap:.4cqw}
+.lcard .vmodes i{display:inline-grid;place-items:center;width:max(10px,2.9cqw);height:max(10px,2.9cqw);border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:#6d6d78;text-shadow:0 1px 0 #0006}
+.lcard .vmodes i.gS{background:#d9a21b}.lcard .vmodes i.gA{background:#2f9a4c}.lcard .vmodes i.gB{background:#3c6fd1}.lcard .vmodes i.gC{background:#7d7f8c}
+.lcard .vabil.sigline{display:flex;align-items:baseline;justify-content:space-between;gap:.6cqw;white-space:nowrap;overflow:hidden;flex:none}
+.lcard .vabil.sigline .cost{font:900 max(7px,1.9cqw)/1 Nunito,sans-serif;text-transform:uppercase;font-style:normal;color:#24180c;flex:none}

@@ -142,3 +142,8 @@ On the branch; the live landing page still has it until this goes live.
   summoned card rose before its frame had downloaded. They're now 680x1024 WebP, 55 to 139 KB each
   (`assets/v2/mock3/frames/rv_*.webp`; the PNGs stay as the source). The landing page loads all seven when it
   opens, and a summoned card waits for its frame before rising (1.5 s at most).
+- **Poppy's stats on the landing cards (Dean, 6 Dec):** the fronts showed the live game's Speed, Luck and Crit,
+  which aren't Poppy's. They now show only her numbers from `character.json` (via `data/landing-cards.json`):
+  the stats that hero has, then POW; her duel, raid, farm and help grades; the signature's name and the energy
+  cost. The signature's type, keywords and duel text are in the back's "i" panel (the front box is too small for
+  them). Landing only (`poppy()` in `js/mock3.js`); the game's cards are untouched until the card step.

@@ -85,11 +85,37 @@
     });
     requestAnimationFrame(pxTick);
   })(0);
+  // The front shows Poppy's numbers only (character.json, copied into data/landing-cards.json), laid out like her
+  // own card: the stats that hero has, then POW; her duel/raid/farm/help grades and the energy cost; and the
+  // signature with its type, keywords and duel text. The live game's Speed, Luck and Crit are not shown here.
+  const ESC = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  function poppy(c, id) {
+    const h = CARDS[id], f = c.querySelector('.front'); if (!f) return;
+    const LAB = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
+    const vs = f.querySelector('.vstats');
+    if (vs) {
+      const keys = Object.keys(LAB).filter(k => h.stats[k] != null);
+      vs.style.gridTemplateColumns = 'repeat(' + (keys.length + 1) + ',1fr)';
+      vs.innerHTML = keys.map(k => '<div><b>' + h.stats[k] + '</b><span>' + LAB[k] + '</span></div>').join('')
+        + '<div class="pow"><b>' + h.power + '</b><span>Pow</span></div>';
+      const m = document.createElement('div'); m.className = 'vmodes';
+      m.innerHTML = [['duel', 'Duel'], ['raid', 'Raid'], ['farm', 'Farm'], ['helper', 'Help']]
+        .map(([k, l]) => '<span><i class="g' + h.modes[k] + '">' + h.modes[k] + '</i>' + l + '</span>').join('');
+      vs.after(m);
+    }
+    const ab = f.querySelector('.vabil') || (() => { const d = document.createElement('div'); d.className = 'vabil'; f.querySelector('.vbox').appendChild(d); return d; })();
+    // the front has room for the signature's name and keywords; its full duel text goes in the back's "i" panel
+    ab.classList.add('sigline'); ab.title = h.sig.type + (h.sig.keys.length ? ' · ' + h.sig.keys.join(' · ') : '') + '. ' + h.sig.duel;
+    ab.innerHTML = '<b>' + ESC(h.sig.name) + '</b><em class="cost">Cost ' + h.cost + '</em>';
+    const story = c.querySelector('.back .story');
+    if (story) story.insertAdjacentHTML('afterbegin', '<h4>' + ESC(h.sig.name) + ' · ' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</h4><p>' + ESC(h.sig.duel) + '</p>');
+  }
   function card(id) {
     const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
     animate(c, id);
     // small landing cards: a short word for the weapon slot in the five-slot row, so every label fits
     c.querySelectorAll('.vg-row.five .gs[data-slot="weapon"] u').forEach(u => { u.textContent = 'Wpn'; });
+    poppy(c, id);
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
     c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });
