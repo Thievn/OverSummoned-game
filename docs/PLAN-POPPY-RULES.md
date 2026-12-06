@@ -231,3 +231,13 @@ traits and quirks after you've played with the first three.
 3. Smudge: OK with ATK 15 / HP 30, and with the database change (every account gets the card; the
    server refuses to trade, sell or shard it)?
 4. Is there anything in the 66-page PDF that isn't in the card design above? If so, attach it.
+
+## Dean's answers (6 Dec, morning)
+
+- Pam and Bjorn to uncommon: **approved.** Not applied yet: the Supabase connector in this session can't see
+  the OverSummoned project (it only lists SlaySpace) and refuses every call on `eresamyqxarlrdgudgrw`.
+- Smudge's card in the database: **approved**, ATK 15 / DEF 27 / HP 30 if the duel simulator agrees.
+  On paper it fits: total 114 (other legendaries 108 to 116), ATK 15 ties Tut for lowest.
+- Levelling: **open.** Dean doesn't know which "point system" he meant. Options sent to him.
+- Gear and the lane caps: **open.** Gear can add about a third per hero on top of the caps (see below).
+- Pixel Smudge work poses: Dean asked what this means; explained. Not priced yet.
