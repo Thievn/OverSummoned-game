@@ -129,6 +129,41 @@ h1,h2,h3{color:#ecc979}
 /* os.css has two .odds rules (summon and raids); the raid one squashed the summon odds into one line */
 #s-odds,#e-odds{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;font-weight:800;font-size:.9rem}
 #s-odds i,#e-odds i{background:#120b08}
+/* progress bars: a dark leather track with a brass edge; Smudge's job bar fills with candle-gold and a soft sheen */
+.bar{background:#120b08;border:2px solid #4a3220;box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 1px 0 #6b4f2a55}
+.hjob .bar i,.jl .bar i{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),linear-gradient(90deg,#b5782a,#e2bf72 70%,#ffd98a);box-shadow:0 0 8px rgba(255,180,90,.45)}
+/* every card (game, hero pages, admin): the stats and gear sit inside the frame's own dark panel (measured on all
+   seven relic-vault frames: x 11.5-88.5%, y 70-91%), with a faint glow in the rarity colour. Same look as the
+   landing cards (css/mock3.css). */
+.card:not(.mini) .vault .vbox,.card.mini.showstats .vault .vbox,.card .vault .story{left:14.4%;right:14.4%;top:71.6%;height:18%;padding:.45cqw 0 0;background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--rc,#c9a25a) 20%,transparent),transparent 72%);box-shadow:none;border-radius:2px;color:#ecdcb6}
+.card .vault .vmeta{color:#d9c08a;text-shadow:0 1px 0 #000;letter-spacing:0}
+.card .vault .vstats{gap:.8cqw}
+.card .vault .vstats div{background:linear-gradient(#2c1f15,#140d09);border:1px solid color-mix(in srgb,var(--rc,#c9a25a) 40%,#6b4f2a);border-radius:1cqw;padding:.3cqw 0 .2cqw;box-shadow:inset 0 1px 0 rgba(255,220,160,.12)}
+.card .vault .vstats b{color:#fff4d6}.card .vault .vstats span{color:#c9ad7a}
+.card .vault .vstats div.good{background:linear-gradient(#1d4a2c,#0f2618)}.card .vault .vstats div.bad{background:linear-gradient(#5a1a14,#2a0c0a)}
+.card .vault .vstats div.crit{background:linear-gradient(#f0d595,#b98d43);border-color:#5a3a1a}.card .vault .vstats div.crit b{color:#2a160c;text-shadow:0 1px 0 rgba(255,240,200,.5)}.card .vault .vstats div.crit span{color:#4a2e10}
+.card .vault .vabil{border-top:1px solid color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220);padding-top:.4cqw;scrollbar-width:thin;scrollbar-color:#8a6a35 transparent}
+.card .vault .vabil b{color:#f0d595;text-shadow:0 1px 0 #000}
+.card .vault .vabil i{color:#ecdcb6;background:color-mix(in srgb,var(--rc,#c9a25a) 45%,#1a110c);border-radius:99px;padding:.15cqw .9cqw}
+.card .vault .vabil p,.card .vault .vabil .lv7{color:#ecdcb6}
+.card .vault .vg-h{display:flex;align-items:center;gap:1cqw;color:#d9c08a;text-shadow:0 1px 0 #000;font-size:max(6px,1.9cqw);letter-spacing:.06em}
+.card .vault .vg-h::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
+.card .vault .vg-row{gap:.8cqw}
+.card .vbox.gear .gs{background:linear-gradient(#2c1f15,#140d09);border-radius:1cqw;box-shadow:inset 0 1px 0 rgba(255,220,160,.12),0 0 0 1px color-mix(in srgb,var(--rc,#c9a25a) 40%,#6b4f2a)}
+.card .vbox.gear .gs.has{box-shadow:inset 0 0 0 1px var(--q),0 0 0 1px var(--q),0 0 6px color-mix(in srgb,var(--q) 50%,transparent)}
+.card .vbox.gear .gs.own{background:linear-gradient(color-mix(in srgb,var(--rc,#c9a25a) 22%,#2c1f15),#140d09);box-shadow:inset 0 1px 0 rgba(255,220,160,.16),0 0 0 1px #b98d43}
+.card .vbox.gear .gs.avail{box-shadow:inset 0 0 0 1px #ffb45a,0 0 8px rgba(255,180,90,.7)}
+.card .vbox.gear .gs.avail::after{background:#e2bf72;color:#2a160c}
+.card .vbox.gear .gs u{color:#c9ad7a;font-size:max(5.5px,1.75cqw);top:.6cqw;text-shadow:0 1px 0 #000}
+.card .vbox.gear .gs.own u{color:#f0d595}
+.card .vbox.gear .gs img.sil{filter:brightness(0) invert(.9) sepia(.6) opacity(.38)}
+.card .vbox.gear .gs.lock{opacity:1;background:repeating-linear-gradient(135deg,#1a120c 0 3px,#140d09 3px 6px)}
+.card .vbox.gear .gs.lock u,.card .vbox.gear .gs.lock em{color:#8a7454}
+.card .vault .story{padding:.6cqw 1.2cqw;background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--rc,#c9a25a) 20%,transparent),transparent 72%),rgba(12,8,6,.55);font:700 max(7px,2.15cqw)/1.25 Nunito,sans-serif;scrollbar-width:thin;scrollbar-color:#8a6a35 transparent}
+.card .vault .story h4{font:800 max(6px,1.8cqw)/1.2 Nunito,sans-serif;letter-spacing:.06em;color:#f0d595;text-shadow:0 1px 0 #000;margin:0 0 .3cqw;padding-top:.5cqw;border-top:1px solid color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
+.card .vault .story h4:first-child{border-top:0;padding-top:0}
+.card .vault .story p{color:#ecdcb6;margin:0 0 1cqw}
+.card .vname .ib{background:linear-gradient(#f0d595,#b98d43);color:#2a160c;box-shadow:0 0 0 1px #3a2310,0 1px 2px rgba(0,0,0,.6);font-weight:900}
 /* admin on a phone: the top bar wraps onto two rows instead of squashing the buttons */
 @media(max-width:600px){.admin .gbar .wrap{flex-wrap:wrap;row-gap:.4rem}.admin .gbar .brand{width:140px;height:32px}.admin .gbar .btn{white-space:nowrap}.admin .gbar .res{margin-left:auto}}
 '''

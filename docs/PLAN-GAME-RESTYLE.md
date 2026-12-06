@@ -167,3 +167,13 @@ orange lines. Not themed yet: lore, `/new`, the story page's big picture, the wo
   front: leather slots with a rarity-coloured edge, the hero's own three pieces in a brass edge with a faint
   parchment outline of each piece (they were dark on dark before), a striped locked charm slot, small gold headings
   with a thin rule, and a brass "i" button.
+
+## All cards, and the job bar (Dean, 6 Dec)
+
+- **Every card** (game, hero pages, admin) now has the landing card's front and back look, from the hand-written
+  part of `tools/theme_game.py`. The game's cards use the small clean-edged frames now (`assets/v2/mock3/frames/rv_*.webp`
+  in `js/os.js`), so they load fast too. The game's cards still show the game's own stats (Speed, Luck, Crit), which
+  are what the fights use; Poppy's numbers and the grade pop-ups are on the landing cards only. Open question for Dean.
+- **Smudge's job bar** flickered because the home screen redraws every second and the bar was rebuilt empty each
+  time. It now starts at the right width and fills smoothly every frame, in candle-gold on a leather track.
+- **Next (Dean's idea):** the back's gear slots arranged around the hero in the picture window, like a paper doll.

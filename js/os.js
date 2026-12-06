@@ -184,7 +184,9 @@ window.OS = (function () {
     const out = {}; out[best] = 'good'; out[worst] = 'bad'; return out;
   };
 
-  const VAULT = {common:'set4-relicvault_1common.png', uncommon:'set4-relicvault_2uncommon.png', rare:'set4-relicvault_3rare.png', epic:'set4-relicvault_4epic.png', legendary:'set4-relicvault_5legendary.png', absurd:'set4-relicvault_6absurd.png', unhinged:'set4-relicvault_7unhinged.png'};
+  // Poppy's relic-vault frames with clean transparent edges, as small WebP (680x1024, about 80 KB each).
+  // The 1360x2048 PNG originals stay in art/frames/relic-vault/ and assets/v2/mock3/frames/.
+  const VAULT = {common:'rv_1common.webp', uncommon:'rv_2uncommon.webp', rare:'rv_3rare.webp', epic:'rv_4epic.webp', legendary:'rv_5legendary.webp', absurd:'rv_6absurd.webp', unhinged:'rv_7unhinged.webp'};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Window is 70% of the card width and 44.2% of the card height. Card ratio is 5:7.2.
   const WIN_HW = (0.442 * 7.2 / 5) / 0.70;
@@ -210,7 +212,7 @@ window.OS = (function () {
     const col = id => id && OS.items[id] ? R.rarity_color[OS.items[id].rarity] : '';
     const face = (OS.faces && OS.faces[h.id]) || {};
     const spr = (OS.sprites && OS.sprites[h.id]) || {};
-    const frameSrc = '/art/frames/relic-vault/' + (VAULT[h.rarity] || VAULT.common);
+    const frameSrc = '/assets/v2/mock3/frames/' + (VAULT[h.rarity] || VAULT.common);
     const bg = spr.bg || ('/assets/v2/bg/' + (h.bg || 'city') + '.webp');
     const bgi = `<div class="bgi" style="background-image:url(${esc(bg)})"></div>`;
     // Front: full-proportion cutout, scaled from its opaque pixels. Back: the same looping chibi as the hero page.
