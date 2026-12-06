@@ -150,8 +150,6 @@
   function card(id) {
     const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
     animate(c, id);
-    // small landing cards: a short word for the weapon slot in the five-slot row, so every label fits
-    c.querySelectorAll('.vg-row.five .gs[data-slot="weapon"] u').forEach(u => { u.textContent = 'Wpn'; });
     poppy(c, id);
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
     c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });

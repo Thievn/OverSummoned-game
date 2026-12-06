@@ -242,19 +242,26 @@ window.OS = (function () {
     if (!opt.mini) {
       const cell = (k, label, id, cls) => `<div class="gs ${cls || ''}${id ? ' has' : ''}${L.avail && L.avail[k] ? ' avail' : ''}" data-slot="${k}" style="${id ? '--q:' + col(id) : ''}"><u>${esc(label)}</u>${id ? `<img src="${OS.img('loot', OS.items[id].icon)}" alt="${esc(OS.items[id].name)}">` : ''}</div>`;
       const charmOpen = L.charmOpen != null ? L.charmOpen : (opt.level || 1) >= R.slots.charm_level;
-      const found = ['weapon', 'head', 'body', 'feet'].map(k => cell(k, OS.cap(k), g[k])).join('')
-        + (charmOpen ? cell('charm', 'Charm', g.charm) : `<div class="gs lock" data-slot="charm"><u>Charm</u><em>Lv ${R.slots.charm_level}</em></div>`);
+      const found = ['head', 'weapon', 'body', 'feet'].map(k => cell(k, OS.cap(k), g[k])).join('');
+      const charm = charmOpen ? cell('charm', 'Charm', g.charm) : `<div class="gs lock" data-slot="charm"><u>Charm</u><em>Lv ${R.slots.charm_level}</em></div>`;
       const sig = h.gear.map((gid, i) => { const it = OS.items[gid], worn = own[i] === gid, have = worn || (L.has ? L.has(gid) : false);
         const label = it ? OS.cap(it.slot) : 'Gear';
         return `<div class="gs own${worn ? ' has' : ''}${!worn && have ? ' avail' : ''}" data-slot="own${i}" style="${worn ? '--q:' + col(gid) : ''}"><u>${esc(label)}</u><img class="${worn ? '' : have ? 'ready' : 'sil'}" src="${OS.img('loot', it.icon)}" alt="${esc(worn ? it.name : have ? it.name + ', in your armory' : 'Not found yet')}"></div>`; }).join('');
       const st = R.gear_sets['set_' + h.id], k2 = st ? Object.keys(st.two)[0] : '';
       const lines = L.lines || (st ? [`${st.name} set · 2 worn: +${st.two[k2]} ${OS.statWord[k2]} · all 3: +${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`, `${h.name.split(' ')[0]}’s kit · 2 worn: +${Math.round(R.kit.two * 100)}% all stats · all 3: +${Math.round(R.kit.three * 100)}%`] : []);
+      // the back: gear slots stand around the hero like a paper doll (found gear on the left, the hero's own three
+      // pieces and the charm on the right); the panel underneath shows what matching gear does
+      const setRow = (name, two, three) => `<div class="vset"><b>${esc(name)}</b><span><i>2</i>${esc(two)}</span><span><i>3</i>${esc(three)}</span></div>`;
+      const setBox = L.lines ? `<div class="vg-h">Gear sets</div>${L.lines.map(t => `<p class="vline">${esc(t)}</p>`).join('')}`
+        : st ? `<div class="vg-h">Gear sets</div>` + setRow(st.name + ' set', `+${st.two[k2]} ${OS.statWord[k2]}`, `+${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`)
+          + setRow(h.name.split(' ')[0] + '’s kit', `+${Math.round(R.kit.two * 100)}% all stats`, `+${Math.round(R.kit.three * 100)}% all stats`) : '';
       const cp = L.copies ? `Level ${opt.level || 1}. ${L.copies[0]} of ${L.copies[1]} copies toward the next level.` : `Level ${opt.level || 1}.`;
       back = `<div class="face back vault">
         <img class="vframe" src="${frameSrc}" alt="">
         <div class="vwin era">${bgi}${chibi}</div>
         <div class="vname"><span class="vnm">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
-        <div class="vbox gear"><div class="vg-h">Signature</div><div class="vg-row">${sig}</div><div class="vg-h">Found gear</div><div class="vg-row five">${found}</div></div>
+        <div class="doll"><div class="dcol found"><b class="dh">Found</b>${found}</div><div class="dcol own"><b class="dh">Signature</b>${sig}${charm}</div></div>
+        <div class="vbox gear sets">${setBox}<p class="vline lvl">${esc(cp)} Power ${power}.</p></div>
         <div class="story"><h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(esc).join(' ')}</p>` : ''}${window.OSCrit ? `<p>${esc(OSCrit.note)}.</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
     }
     c.innerHTML = front + back;

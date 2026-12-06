@@ -1079,3 +1079,33 @@ html{-webkit-tap-highlight-color:transparent}
 .pxstage,.pxstage *,#stage,#stage *,#sstage,#sstage *,.authart,.authart *,.petpx,.lcard,.lcard *,.card,.card *,.tile,.tile *,.btn,button,.gnav,.gnav *,.dpair,.dsc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pxstage ::selection,.lcard ::selection,.card ::selection{background:transparent}
 .pxstage .world,.pxstage .world *{pointer-events:none}
+/* Card back (6 Dec): the gear slots stand around the hero in the picture window, like a paper doll. Found gear on the
+   left (head, weapon, body, feet), the hero's own three pieces and the charm on the right. The panel underneath shows
+   what matching gear does. Same on every page (landing, game, hero pages, admin). */
+.card .doll{position:absolute;left:15%;right:15%;top:10.2%;height:44.2%;z-index:3;display:flex;justify-content:space-between;padding:1.4cqw 1.6cqw;pointer-events:none;background:linear-gradient(90deg,rgba(10,6,4,.55),transparent 26%,transparent 74%,rgba(10,6,4,.55))}
+.card .vault.info .doll{visibility:visible}
+.card .dcol{display:flex;flex-direction:column;gap:1.1cqw;width:15cqw}
+.card .dcol .dh{font:800 max(5.5px,1.6cqw)/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f0d595;text-align:center;text-shadow:0 1px 1px #000,0 0 4px #000}
+.card .doll .gs{pointer-events:auto;flex:1;min-height:0;background:linear-gradient(rgba(44,31,21,.92),rgba(20,13,9,.92));border-radius:1.2cqw;box-shadow:inset 0 1px 0 rgba(255,220,160,.14),0 0 0 1px color-mix(in srgb,var(--rc,#c9a25a) 45%,#6b4f2a),0 2px 4px rgba(0,0,0,.6)}
+.card .doll .gs u{top:.5cqw;font:800 max(5px,1.5cqw)/1 Nunito,sans-serif;letter-spacing:.03em;color:#c9ad7a;text-shadow:0 1px 0 #000}
+.card .doll .gs img{max-width:66%;max-height:56%;margin-top:2cqw}
+.card .doll .gs.own{background:linear-gradient(color-mix(in srgb,var(--rc,#c9a25a) 25%,rgba(44,31,21,.92)),rgba(20,13,9,.92));box-shadow:inset 0 1px 0 rgba(255,220,160,.18),0 0 0 1px #b98d43,0 2px 4px rgba(0,0,0,.6)}
+.card .doll .gs.own u{color:#f0d595}
+.card .doll .gs.has{box-shadow:inset 0 0 0 1px var(--q),0 0 0 1px var(--q),0 0 7px color-mix(in srgb,var(--q) 60%,transparent)}
+.card .doll .gs.avail{box-shadow:inset 0 0 0 1px #ffb45a,0 0 8px rgba(255,180,90,.75)}
+.card .doll .gs.avail::after{right:-1.2cqw;top:-1.2cqw;width:4cqw;height:4cqw;line-height:4cqw;font-size:max(7px,3.2cqw);background:#e2bf72;color:#2a160c}
+.card .doll .gs img.sil{filter:brightness(0) invert(.9) sepia(.6) opacity(.4)}
+.card .doll .gs.lock{opacity:1;background:repeating-linear-gradient(135deg,rgba(26,18,12,.94) 0 3px,rgba(20,13,9,.94) 3px 6px)}
+.card .doll .gs.lock u,.card .doll .gs.lock em{color:#8a7454}.card .doll .gs.lock em{font-size:max(6px,2.3cqw);margin-top:2cqw}
+/* the panel underneath: gear sets */
+.card .vbox.gear.sets{left:14.4%;right:14.4%;top:71.6%;height:18%;padding:.45cqw 0 0;gap:.6cqw;justify-content:flex-start;background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--rc,#c9a25a) 20%,transparent),transparent 72%);box-shadow:none;border-radius:2px;color:#ecdcb6}
+.card .sets .vg-h{display:flex;align-items:center;gap:1cqw;font:800 max(6px,1.9cqw)/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d9c08a;text-shadow:0 1px 0 #000}
+.card .sets .vg-h::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
+.card .vset{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:1.2cqw;padding:.5cqw .8cqw;background:linear-gradient(#2c1f15,#140d09);border:1px solid color-mix(in srgb,var(--rc,#c9a25a) 40%,#6b4f2a);border-radius:1cqw;font:800 max(6px,1.85cqw)/1.1 Nunito,sans-serif;color:#ecdcb6;white-space:nowrap}
+.card .vset b{font:700 max(7px,2.3cqw)/1.05 "Cinzel",Georgia,serif;color:#f0d595;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #000}
+.card .vset span{display:flex;align-items:center;gap:.6cqw}
+.card .vset i{display:inline-grid;place-items:center;width:max(9px,2.8cqw);height:max(9px,2.8cqw);border-radius:50%;font:900 max(6px,1.7cqw)/1 Nunito,sans-serif;font-style:normal;color:#2a160c;background:linear-gradient(#f0d595,#b98d43)}
+.card .sets .vline{margin:0;font:700 max(6.5px,1.9cqw)/1.2 Nunito,sans-serif;color:#ecdcb6}
+.card .sets .vline.lvl{margin-top:auto;color:#c9ad7a;font-size:max(6px,1.8cqw)}
+.card .vset{grid-template-columns:auto auto;justify-content:start;row-gap:.5cqw;column-gap:2cqw}
+.card .vset b{grid-column:1/-1}
