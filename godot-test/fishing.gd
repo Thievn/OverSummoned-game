@@ -1,22 +1,28 @@
-# Test 1: Smudge fishing off the Roman Dock at sunset. He casts, the float bobs, something nibbles, he
-# pulls, and whatever comes up (a fish, a crate, a coin...) flies onto the pier with its own light.
-# Loot names and rarities are the game's own (data/rules.json, the dock's loot list).
+# Test 1: Smudge fishing off the Roman Dock at sunset. He casts back over his shoulder, the float lands
+# with a splash and bobs, he gets bored and yawns, something nibbles, it bites (he gasps), he heaves
+# (gritted teeth), and whatever comes up flies onto the pier with a light in its rarity colour. Crates
+# and chests rattle and pop open. He cheers every catch.
+# Everything is at the scene's own pixel size (448 x 252); the camera zooms in 3x.
 extends Node2D
 
 const T = preload("res://common.gd")
-const SM := Vector2(520, 230)          # where Smudge's sprite sits (top-left corner)
-const LANTERN := Vector2(330, 190)     # the lantern post
-const CAST_TO := Vector2(772, 414)     # where the float lands
-const PILE := [Vector2(482, 276), Vector2(456, 290), Vector2(506, 262)]
-const CAM := Vector2(620, 330)          # the camera looks here, at 2x
+const ZOOM := 3.0
+const SEAT := Vector2(215, 172)              # where he sits, on the near edge of the pier
+const SM := SEAT - Vector2(65, 102)          # top-left of his 160 x 128 frames
+const LANTERN := Vector2(78, 98)             # top-left of the lantern post (64 x 64)
+const CAST_TO := Vector2(330, 222)           # where the float lands
+const PILE := [Vector2(308, 160), Vector2(334, 152), Vector2(288, 150)]
+const CAM := Vector2(240, 150)
 const RARITY := {"common": Color("#c9cfdc"), "uncommon": Color("#3ecf6b"), "rare": Color("#4a8dff"), "epic": Color("#b06bff")}
-# what comes up, in order (a fixed list so the recording always shows a crate)
+# what comes up, in order (a fixed list so the recording always shows a chest and a crate).
+# [art, name, rarity, opens into]. Names and rarities from data/rules.json, except the chest (test only).
 const CATCHES := [
-	["bath_carp", "Golden Carp", "common"],
-	["x_crate", "Rift Crate", "rare"],
-	["bath_lamp", "Oil Lamp", "uncommon"],
-	["bath_coin", "Silver Denarius", "common"],
-	["bath_wreath", "Laurel Wreath", "rare"],
+	["carp", "Golden Carp", "common", ""],
+	["chest", "Sunken Chest", "rare", "chest_open"],
+	["lamp", "Oil Lamp", "uncommon", ""],
+	["eel", "Rift Eel", "common", ""],
+	["rift", "Rift Crate", "rare", "rift_open"],
+	["denarius", "Silver Denarius", "common", ""],
 ]
 
 var meta: Dictionary
@@ -27,14 +33,13 @@ var fi := 0
 var acc := 0.0
 var fps := 10.0
 var looping := true
-var stop_at := -1
 signal anim_done
 signal frame_reached(n)
 
 var line: Line2D
 var bob: Sprite2D
 var float_pos := Vector2.ZERO
-var float_mode := "hang"      # hang (under the rod tip), fly, water, loot, none
+var float_mode := "hang"      # hang (under the rod tip), fly, water, dip, loot
 var line_to: Node2D = null    # while a catch is flying, the line follows it
 var t := 0.0
 var lantern_light: PointLight2D
@@ -44,13 +49,13 @@ var snd := {}
 var pile_items := []
 
 class Ripple extends Node2D:
-	var r := 2.0
+	var r := 1.0
 	var life := 1.2
 	var age := 0.0
 	var big := 1.0
 	func _process(d):
 		age += d
-		r += d * 18.0 * big
+		r += d * 9.0 * big
 		if age > life:
 			queue_free()
 		queue_redraw()
@@ -67,41 +72,41 @@ func _ready() -> void:
 	font = T.font()
 	T.environment(self, 0.8)
 	var cm := CanvasModulate.new()
-	cm.color = Color(0.8, 0.74, 0.82)
+	cm.color = Color(0.78, 0.72, 0.8)
 	add_child(cm)
 
-	var cam := Camera2D.new(); cam.zoom = Vector2(2, 2); cam.position = CAM; add_child(cam)
-	var bg := Sprite2D.new(); bg.centered = false; bg.texture = T.tex("dock.png"); add_child(bg)
-	# the water: the same picture again, only where the water is, with moving bands and sun glints
-	var water := Sprite2D.new(); water.centered = false; water.texture = bg.texture
+	var cam := Camera2D.new(); cam.zoom = Vector2(ZOOM, ZOOM); cam.position = CAM; add_child(cam)
+	var dock := T.lit("dock.png", "dock_n.png")
+	var bg := Sprite2D.new(); bg.centered = false; bg.texture = dock; add_child(bg)
+	# the water: the same picture again, only where the water is, with moving rows and sun glints
+	var water := Sprite2D.new(); water.centered = false; water.texture = dock
 	var sm := ShaderMaterial.new(); sm.shader = load("res://water.gdshader")
 	sm.set_shader_parameter("mask", T.tex("dock_water.png"))
 	water.material = sm; add_child(water)
 
-	var lan := Sprite2D.new(); lan.centered = false; lan.position = LANTERN; lan.texture = T.lit("lantern.png", "lantern.png"); add_child(lan)
-	lan.texture.normal_texture = null
+	var lan := Sprite2D.new(); lan.centered = false; lan.position = LANTERN; lan.texture = T.tex("lantern.png"); add_child(lan)
 
 	# a soft shadow where he sits
-	var sh := Sprite2D.new(); sh.texture = T.glow_tex(64); sh.modulate = Color(0, 0, 0, 0.5); sh.scale = Vector2(1.1, 0.25); sh.position = SM + Vector2(78, 103); add_child(sh)
+	var sh := Sprite2D.new(); sh.texture = T.glow_tex(64); sh.modulate = Color(0, 0, 0, 0.45); sh.scale = Vector2(0.7, 0.12); sh.position = SEAT + Vector2(-4, 0); add_child(sh)
 
 	for n in meta.keys():
 		sheets[n] = T.lit("fish_%s.png" % n, "fish_%s_n.png" % n)
 	smudge = Sprite2D.new(); smudge.centered = false; smudge.position = SM; add_child(smudge)
-	play("idle", 8, true)
+	play("idle", 6, true)
 
-	line = Line2D.new(); line.width = 1.0; line.antialiased = false; line.default_color = Color(0.95, 0.92, 0.85, 0.8); add_child(line)
+	line = Line2D.new(); line.width = 1.0; line.antialiased = false; line.default_color = Color(0.95, 0.92, 0.85, 0.75); add_child(line)
 	bob = Sprite2D.new(); bob.texture = T.tex("float.png"); bob.centered = false; add_child(bob)
 
-	# lights: the low sun behind the town, the lantern beside him, a cool sky fill from the right
-	T.light(self, Vector2(40, 170), Color(1.0, 0.62, 0.32), 1.1, 5.0, 60)
-	lantern_light = T.light(self, LANTERN + Vector2(90, 82), Color(1.0, 0.72, 0.38), 1.6, 1.6, 70)
-	T.light(self, Vector2(900, 40), Color(0.55, 0.65, 1.0), 0.35, 5.0, 80)
-	# warm light bouncing up off the water onto his face and front
-	T.light(self, SM + Vector2(140, 95), Color(1.0, 0.76, 0.55), 1.35, 0.8, 90)
+	# lights: the low sun behind the town on the left, the lantern beside him, a cool sky fill from the
+	# right, and warm light bouncing up off the water onto his front
+	T.light(self, Vector2(10, 80), Color(1.0, 0.62, 0.32), 1.2, 2.6, 30)
+	lantern_light = T.light(self, LANTERN + Vector2(40, 30), Color(1.0, 0.72, 0.38), 1.5, 0.75, 30)
+	T.light(self, Vector2(460, 20), Color(0.55, 0.65, 1.0), 0.45, 2.6, 40)
+	T.light(self, SEAT + Vector2(60, 10), Color(1.0, 0.78, 0.58), 1.6, 0.75, 70)
 
 	ui = CanvasLayer.new(); ui.layer = 1; add_child(ui)
-	T.specks(ui, Rect2(0, 0, 260, 300), 16, Color(1.6, 1.3, 0.55, 1), 5.0, 10.0)          # fireflies by the shore
-	T.specks(ui, Rect2(0, 0, 896, 300), 18, Color(1.1, 0.9, 0.7, 0.5), 6.0, 6.0)      # dust in the sunset
+	T.specks(ui, Rect2(0, 0, 300, 330), 14, Color(1.6, 1.3, 0.55, 1), 5.0, 14.0, Vector2.ZERO, 3)          # fireflies by the shore
+	T.specks(ui, Rect2(0, 0, 896, 330), 16, Color(1.1, 0.9, 0.7, 0.5), 6.0, 9.0, Vector2.ZERO, 3)      # dust in the sunset
 
 	for n in ["plop", "whoosh", "catch", "sparkle", "unlock", "blip"]:
 		snd[n] = T.sound(self, n, -4.0)
@@ -109,8 +114,8 @@ func _ready() -> void:
 	run()
 
 # ---------------------------------------------------------------- Smudge's frames
-func play(name: String, speed := 10.0, loop := false, upto := -1) -> void:
-	anim = name; fi = 0; acc = 0.0; fps = speed; looping = loop; stop_at = upto
+func play(name: String, speed := 10.0, loop := false) -> void:
+	anim = name; fi = 0; acc = 0.0; fps = speed; looping = loop
 	smudge.texture = sheets[name]; smudge.hframes = int(meta[name].n); smudge.frame = 0
 
 func tip() -> Vector2:
@@ -122,36 +127,35 @@ func _process(d: float) -> void:
 	acc += d
 	if acc >= 1.0 / fps:
 		acc -= 1.0 / fps
-		var last := int(meta[anim].n) - 1 if stop_at < 0 else stop_at
+		var last := int(meta[anim].n) - 1
 		if fi < last:
 			fi += 1; frame_reached.emit(fi)
 		elif looping:
 			fi = 0
 		else:
-			var was := anim
-			play("idle", 8, true)
+			play("idle", 6, true)
 			anim_done.emit()
 		smudge.frame = fi
 	# the lantern flickers
-	lantern_light.energy = 1.6 + 0.18 * sin(t * 13.0) + 0.12 * sin(t * 31.0 + 1.0)
+	lantern_light.energy = 1.5 + 0.18 * sin(t * 13.0) + 0.12 * sin(t * 31.0 + 1.0)
 	# the float
 	match float_mode:
 		"hang":
-			float_pos = tip() + Vector2(2 * sin(t * 1.3), 34)
+			float_pos = tip() + Vector2(round(sin(t * 1.3)), 16)
 		"water":
-			float_pos.y = CAST_TO.y + round(sin(t * 2.4) * 1.0)
+			float_pos.y = CAST_TO.y + round(sin(t * 2.4) * 0.6)
 	bob.visible = float_mode in ["hang", "fly", "water", "dip"]
-	bob.position = (float_pos - Vector2(bob.texture.get_width() / 2.0, 1)).round()
+	bob.position = (float_pos - Vector2(3, 1)).round()
 	var end := float_pos
 	if line_to != null:
 		end = line_to.position
-	draw_line_to(tip(), end, 10.0 if float_mode == "water" else 3.0)
+	draw_line_to(tip(), end, 6.0 if float_mode == "water" else 2.0)
 
 func draw_line_to(a: Vector2, b: Vector2, slack: float) -> void:
 	var pts := PackedVector2Array()
 	var c := (a + b) / 2 + Vector2(0, slack)
-	for i in 13:
-		var k := i / 12.0
+	for i in 17:
+		var k := i / 16.0
 		pts.append(((1 - k) * (1 - k) * a + 2 * (1 - k) * k * c + k * k * b).round())
 	line.points = pts
 
@@ -162,25 +166,25 @@ func ripple(at: Vector2, big := 1.0) -> void:
 func splash(at: Vector2, n := 14, power := 1.0) -> void:
 	var p := CPUParticles2D.new()
 	p.position = at; p.one_shot = true; p.explosiveness = 1.0; p.amount = n; p.lifetime = 0.8
-	p.direction = Vector2(0, -1); p.spread = 35; p.gravity = Vector2(0, 420)
-	p.initial_velocity_min = 50 * power; p.initial_velocity_max = 120 * power
-	p.scale_amount_min = 2; p.scale_amount_max = 2
+	p.direction = Vector2(0, -1); p.spread = 35; p.gravity = Vector2(0, 210)
+	p.initial_velocity_min = 25 * power; p.initial_velocity_max = 60 * power
+	p.scale_amount_min = 1; p.scale_amount_max = 1
 	p.color = Color(0.85, 0.95, 1.0, 0.9)
 	add_child(p); p.emitting = true
 	get_tree().create_timer(1.5).timeout.connect(p.queue_free)
 
-func burst(at: Vector2, col: Color) -> void:
+func burst(at: Vector2, col: Color, n := 30) -> void:
 	var p := CPUParticles2D.new()
-	p.position = scr(at); p.one_shot = true; p.explosiveness = 0.9; p.amount = 30; p.lifetime = 1.1
-	p.direction = Vector2(0, -1); p.spread = 70; p.gravity = Vector2(0, 160)
-	p.initial_velocity_min = 80; p.initial_velocity_max = 260; p.gravity = Vector2(0, 320)
-	p.scale_amount_min = 4; p.scale_amount_max = 4
+	p.position = scr(at); p.one_shot = true; p.explosiveness = 0.9; p.amount = n; p.lifetime = 1.1
+	p.direction = Vector2(0, -1); p.spread = 70
+	p.initial_velocity_min = 90; p.initial_velocity_max = 300; p.gravity = Vector2(0, 420)
+	p.scale_amount_min = 3; p.scale_amount_max = 3
 	p.color = col
 	ui.add_child(p); p.emitting = true
 	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
 
 func scr(w: Vector2) -> Vector2:
-	return (w - CAM) * 2 + Vector2(448, 252)
+	return (w - CAM) * ZOOM + Vector2(448, 252)
 
 func wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
@@ -208,84 +212,97 @@ func label(text: String, sub: String, col: Color, at: Vector2) -> void:
 	tw.tween_property(box, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(box.queue_free)
 
+func loot_sprite(art: String) -> Sprite2D:
+	var s := Sprite2D.new(); s.texture = T.lit("loot_%s.png" % art, "loot_%s_n.png" % art)
+	return s
+
 # ---------------------------------------------------------------- one catch after another
 func run() -> void:
-	await wait(1.2)
+	await wait(1.5)
 	var i := 0
 	while true:
 		await one_catch(CATCHES[i % CATCHES.size()], i)
 		i += 1
 
 func one_catch(c: Array, i: int) -> void:
-	# cast: the float leaves the rod tip on the forward flick and lands out on the water
-	play("cast", 11)
-	await frame_reached
-	await frame_reached
-	await frame_reached
-	await frame_reached
+	# cast: rod back over his shoulder, then the forward whip throws the float out onto the water
+	play("cast", 10)
+	while fi < 8:
+		await frame_reached
 	snd.whoosh.play()
 	float_mode = "fly"
 	var from := float_pos
-	var fly := Node2D.new(); add_child(fly)
 	var tw := create_tween()
-	tw.tween_method(func(k): float_pos = (from.lerp(CAST_TO, k) - Vector2(0, 90 * 4 * k * (1 - k))).round(), 0.0, 1.0, 0.75)
+	tw.tween_method(func(k): float_pos = (from.lerp(CAST_TO, k) - Vector2(0, 45 * 4 * k * (1 - k))).round(), 0.0, 1.0, 0.75)
 	await tw.finished
-	fly.queue_free()
 	float_mode = "water"; snd.plop.play()
-	splash(CAST_TO + Vector2(0, 4), 10, 0.7); ripple(CAST_TO + Vector2(0, 6), 1.2)
-	await wait(0.35); ripple(CAST_TO + Vector2(0, 6), 0.8)
+	splash(CAST_TO + Vector2(0, 2), 10, 0.7); ripple(CAST_TO + Vector2(0, 3), 1.2)
+	await wait(0.35); ripple(CAST_TO + Vector2(0, 3), 0.8)
+	if anim == "cast":
+		await anim_done
 	# waiting; every other time he gets bored and yawns
-	await wait(1.4)
+	await wait(1.6)
 	if i % 2 == 0:
 		play("yawn", 7); await anim_done
-	await wait(0.6)
+		await wait(0.5)
 	# nibbles
 	for k in 2:
 		snd.blip.play()
-		float_mode = "dip"; float_pos.y = CAST_TO.y + 3; ripple(CAST_TO + Vector2(0, 6), 0.5)
+		float_mode = "dip"; float_pos.y = CAST_TO.y + 2; ripple(CAST_TO + Vector2(0, 3), 0.5)
 		await wait(0.18); float_mode = "water"
-		await wait(0.55)
-	# the bite: the float goes under, he jolts and grabs the rod
-	float_mode = "dip"; float_pos.y = CAST_TO.y + 7; bob.modulate.a = 0.45
-	splash(CAST_TO + Vector2(0, 5), 8, 0.6); ripple(CAST_TO + Vector2(0, 6), 1.6)
-	play("bite", 12, false, 5); await anim_done
-	# the pull: he yanks, and the catch flies out of the water
-	play("reel", 12)
-	for k in 8:
+		await wait(0.6)
+	# the bite: the float goes under, he gasps and grabs the rod
+	float_mode = "dip"; float_pos.y = CAST_TO.y + 4; bob.modulate.a = 0.45
+	splash(CAST_TO + Vector2(0, 2), 8, 0.6); ripple(CAST_TO + Vector2(0, 3), 1.6)
+	play("bite", 10); await anim_done
+	# the pull: teeth gritted, he heaves, and at the top of the yank the catch flies out of the water
+	play("reel", 9)
+	while fi < 7:
 		await frame_reached
 	bob.modulate.a = 1.0
-	var item := Sprite2D.new(); item.texture = T.tex("loot_%s.png" % c[0]); item.position = CAST_TO
+	var item := loot_sprite(c[0]); item.position = CAST_TO
 	var col: Color = RARITY[c[2]]
-	var glow := T.light(item, Vector2.ZERO, col, 0.9 if c[2] != "common" else 0.45, 0.7, 30)
+	var glow := T.light(item, Vector2.ZERO, col, 0.9 if c[2] != "common" else 0.5, 0.35, 20)
 	add_child(item)
 	float_mode = "loot"; line_to = item
-	snd.catch.play(); splash(CAST_TO, 22, 1.2); ripple(CAST_TO + Vector2(0, 6), 2.0)
+	snd.catch.play(); splash(CAST_TO, 22, 1.2); ripple(CAST_TO + Vector2(0, 3), 2.0)
 	var spin := create_tween(); spin.tween_property(item, "rotation", TAU, 0.9)
 	var land: Vector2 = PILE[i % PILE.size()]
-	await arc(item, CAST_TO, land, 150, 0.9)
+	await arc(item, CAST_TO, land, 75, 0.9)
 	item.rotation = 0
 	line_to = null; float_mode = "hang"
+	if anim == "reel":
+		await anim_done
+	play("cheer", 9)
 	# a little bounce where it lands
-	var b := create_tween(); b.tween_property(item, "position:y", land.y - 6, 0.08); b.tween_property(item, "position:y", land.y, 0.1)
-	if c[0] == "x_crate":
-		# a crate: it rattles, then pops open with a burst of light
+	var b := create_tween(); b.tween_property(item, "position:y", land.y - 3, 0.08); b.tween_property(item, "position:y", land.y, 0.1)
+	if c[3] != "":
+		# a chest or a crate: it rattles, then pops open with a burst of light
+		await wait(0.2)
 		for k in 6:
 			item.rotation = 0.12 if k % 2 == 0 else -0.12
 			await wait(0.07)
 		item.rotation = 0
 		snd.unlock.play()
-		item.texture = T.tex("loot_x_crate_open.png")
-		burst(land + Vector2(0, -12), Color(1.8, 1.4, 0.5, 1))
-		var fl := create_tween(); fl.tween_property(glow, "energy", 3.0, 0.08); fl.tween_property(glow, "energy", 0.9, 0.6)
-		glow.color = Color(1.0, 0.8, 0.4)
+		item.texture = T.lit("loot_%s.png" % c[3], "loot_%s_n.png" % c[3])
+		var gold: bool = c[0] == "chest"
+		var bc := Color(1.8, 1.4, 0.5, 1) if gold else Color(0.6, 1.8, 1.7, 1)
+		burst(land + Vector2(0, -8), bc, 40)
+		glow.color = Color(1.0, 0.8, 0.4) if gold else Color(0.4, 1.0, 0.95)
+		var fl := create_tween(); fl.tween_property(glow, "energy", 3.0, 0.08); fl.tween_property(glow, "energy", 1.0, 0.6)
+		if gold:
+			# a handful of coins hops out of the chest
+			var coins := loot_sprite("coins"); add_child(coins)
+			arc(coins, land + Vector2(0, -6), land + Vector2(18, 4), 22, 0.5)
+			pile_items.append(coins)
 	elif c[2] != "common":
-		burst(land + Vector2(0, -8), Color(col.r * 1.6, col.g * 1.6, col.b * 1.6, 1))
+		burst(land + Vector2(0, -6), Color(col.r * 1.6, col.g * 1.6, col.b * 1.6, 1))
 	snd.sparkle.play()
-	label(c[1], c[2].capitalize(), col, land + Vector2(0, -26))
-	play("cheer", 10); await anim_done
-	# keep the last two finds on the pier, fade the oldest
+	label(c[1], c[2].capitalize(), col, land + Vector2(0, -16))
+	await anim_done
+	# keep the last two finds on the pier, fade the older ones
 	pile_items.append(item)
-	if pile_items.size() > 2:
+	while pile_items.size() > 2:
 		var old: Sprite2D = pile_items.pop_front()
 		var f := create_tween(); f.tween_property(old, "modulate:a", 0.0, 0.5); f.tween_callback(old.queue_free)
 	await wait(0.8)

@@ -433,3 +433,18 @@ expressions of Grok's fishing set and wanted those on the real Smudge.
 - Flaws (full list in `godot-test/README.md`): two pixel sizes (scenes are half Smudge's resolution),
   still side-on, loot icons are shrunk paintings, normal maps are worked out by a script.
 - Kept off the live site (`.vercelignore`).
+
+## 6 Dec 2026 (night): Godot test, second version
+
+Dean said the first test looked flat or stretched and asked for a redo, built without asking him
+anything (he was away from his PC). Done in the cloud and pushed to the branch; his PC only needs a
+`git pull` into `C:\Godot` and Godot opened on `godot-test/`.
+- One pixel size everywhere (scenes at 448 x 252, camera zoom 3x). That was the main cause of "flat".
+- New 3/4 fishing Smudge from Smudge C, with the Grok-style faces (yawn, gasp, gritted teeth, grin),
+  a cast back over the shoulder and a long heave. Pixel Lab normal maps for Smudge, loot and scenes.
+  Real pixel loot, including a chest that opens with coins and a Rift Crate.
+- 52 generations (97 for the whole test), subscription only.
+- Flaws in `godot-test/README.md`: bite cut short (fox ears after frame 6), rod not quite in his paw in
+  the cheer, small jumps between animations, his face still a bit dark.
+- Open: whether this look is the one for the Godot full game; if yes, the next step is the same
+  method on one more activity (lock-picking or digging).

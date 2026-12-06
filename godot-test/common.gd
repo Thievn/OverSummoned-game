@@ -74,7 +74,8 @@ static func environment(parent: Node, strength := 0.9) -> void:
 	parent.add_child(w)
 
 # Small square specks drifting about: fireflies, dust, sparks.
-static func specks(parent: Node, rect: Rect2, amount: int, col: Color, life := 4.0, vel := 8.0, grav := Vector2.ZERO) -> CPUParticles2D:
+# px: the size of one speck in screen pixels (match it to the camera zoom so specks are one scene pixel)
+static func specks(parent: Node, rect: Rect2, amount: int, col: Color, life := 4.0, vel := 8.0, grav := Vector2.ZERO, px := 2) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.amount = amount
 	p.lifetime = life
@@ -87,8 +88,8 @@ static func specks(parent: Node, rect: Rect2, amount: int, col: Color, life := 4
 	p.initial_velocity_min = vel * 0.3
 	p.initial_velocity_max = vel
 	p.gravity = grav
-	p.scale_amount_min = 2
-	p.scale_amount_max = 2
+	p.scale_amount_min = px
+	p.scale_amount_max = px
 	var r := Gradient.new()
 	r.set_color(0, Color(col.r, col.g, col.b, 0))
 	r.add_point(0.25, col)
