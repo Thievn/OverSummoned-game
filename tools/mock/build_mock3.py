@@ -63,7 +63,7 @@ def stage(vw, vt, extra=''):
 CARDS_SEC = f'''<section class="blk alt"><div class="wrap">
   <p class="kick">The collection</p>
   <h2>Meet a few of them</h2>
-  <p class="sub">Click a card to turn it over. Stats on the front, gear on the back. The dark ones are still out there, waiting for Smudge to stamp the wrong page.</p>
+  <p class="sub">Click a card to turn it over. Stats on the front, gear on the back. Point at a grade, or tap it on a phone, to see what the card does in that mode. The dark ones are still out there, waiting for Smudge to stamp the wrong page.</p>
   <div class="cardrow" data-cards="7" data-ghosts="3"></div>
 </div></section>
 '''

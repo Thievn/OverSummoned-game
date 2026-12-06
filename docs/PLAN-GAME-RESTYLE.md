@@ -158,3 +158,8 @@ orange lines. Not themed yet: lore, `/new`, the story page's big picture, the wo
   see what the card does in that mode. Hovering the signature line shows its type, keywords, duel and raid text and
   the level 7 move. The text is Poppy's, copied from each `character.json` into `data/landing-cards.json`
   (`sig.raid`, `sig.farm`, `sig.helper`, `lv7`). Landing only for now; the game's cards get it in the card step.
+- **Card bottom redone (Dean, 6 Dec):** the light box covered the frame's own dark panel and its border. The text now
+  sits inside that panel (measured on all seven frames), with a faint glow in the rarity colour: leather stat tiles
+  with a brass edge, POW in brass, the cost as a brass badge on the top line, the signature with a type tag. The
+  hint "Point at a grade, or tap it on a phone…" is under "Meet a few of them", and the signature pop-up now ends
+  with the awakened move.

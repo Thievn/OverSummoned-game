@@ -60,6 +60,10 @@
       "name": "Fresh Pot",
       "type": "Passive",
       "text": "Kevin gains Guard. The mug is never empty, so neither is his patience."
+    },
+    "awk": {
+      "name": "Out of Office, For Good",
+      "text": "Surge 10 (Health). His Guard now covers your whole side for two turns, and Boomerang also draws him straight back into your hand."
     }
   },
   "brokk": {
@@ -123,6 +127,10 @@
       "name": "First Fire",
       "type": "Triggered",
       "text": "When you play Brokk with another Frost card, both get +3 points."
+    },
+    "awk": {
+      "name": "Mammoth Hunter",
+      "text": "Surge 8 (Attack). Brokk is immune to Sap while a Frost card is beside him."
     }
   },
   "kenji": {
@@ -186,6 +194,10 @@
       "name": "Honorable Rice Ball",
       "type": "Triggered",
       "text": "When you play Kenji on a Speed turn, draw a card."
+    },
+    "awk": {
+      "name": "Ronin of the Mountain",
+      "text": "Surge 8 (Speed). Kenji always plays first in a Move clash."
     }
   },
   "lola": {
@@ -251,6 +263,10 @@
       "name": "Fan Dance",
       "type": "Activated",
       "text": "Spend ◆2: Sap hits again for half."
+    },
+    "awk": {
+      "name": "Star of the Moulin",
+      "text": "Sap 10. Their best card also cannot Boomerang this turn."
     }
   },
   "cleocatra": {
@@ -316,6 +332,10 @@
       "name": "The Court Rises",
       "type": "Activated",
       "text": "Spend ◆3: Royal cards you play this turn get Lift 3 too."
+    },
+    "awk": {
+      "name": "Queen of the Nile",
+      "text": "Lift 8. A Royal card you play this turn cannot lose points to Sap or Burn."
     }
   },
   "emu": {
@@ -380,6 +400,10 @@
       "name": "Victory Lap",
       "type": "Activated",
       "text": "Spend ◆3: Spark 2 more. If you win the turn, draw a card."
+    },
+    "awk": {
+      "name": "Undefeated",
+      "text": "Spark 4. When you win a round, your next round starts with 2 extra energy."
     }
   },
   "raspawtin": {
@@ -445,6 +469,10 @@
       "name": "Another Cup, Thank You",
       "type": "Activated",
       "text": "Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked."
+    },
+    "awk": {
+      "name": "The Unkillable",
+      "text": "Comeback 20. If your total would fall to 0 this round, you keep 1 point."
     }
   }
 }

@@ -99,7 +99,8 @@
   function sigTip(h) {
     return '<div class="mt-h">' + ESC(h.sig.name) + '<span>' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</span></div>'
       + '<p><b>Duel</b> ' + ESC(h.sig.duel) + '</p><p><b>Raid</b> ' + ESC(h.sig.raid) + '</p>'
-      + (h.lv7 ? '<div class="mt-h lv">Lv 7 · ' + ESC(h.lv7.name) + '<span>' + ESC(h.lv7.type) + '</span></div><p>' + ESC(h.lv7.text) + '</p>' : '');
+      + (h.lv7 ? '<div class="mt-h lv">Lv 7 · ' + ESC(h.lv7.name) + '<span>' + ESC(h.lv7.type) + '</span></div><p>' + ESC(h.lv7.text) + '</p>' : '')
+      + (h.awk ? '<div class="mt-h lv">Awakened · ' + ESC(h.awk.name) + '</div><p>' + ESC(h.awk.text) + '</p>' : '');
   }
   let modeTipEl = null, tipFor = null;
   function showTip(el, html) {
@@ -122,6 +123,10 @@
   addEventListener('scroll', hideTip, { passive: true });
   function poppy(c, id) {
     const h = CARDS[id], f = c.querySelector('.front'); if (!f) return;
+    if (OS.R && OS.R.rarity_color) c.style.setProperty('--rc', OS.R.rarity_color[h.rarity]);
+    // top line: rarity · type · animal on the left, the energy cost on the right
+    const meta = f.querySelector('.vmeta');
+    if (meta) meta.innerHTML = '<span>' + ESC(meta.textContent) + '</span><em class="cost">Cost ' + h.cost + '</em>';
     const LAB = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
     const vs = f.querySelector('.vstats');
     if (vs) {
@@ -138,7 +143,7 @@
     const ab = f.querySelector('.vabil') || (() => { const d = document.createElement('div'); d.className = 'vabil'; f.querySelector('.vbox').appendChild(d); return d; })();
     // the front has room for the signature's name and keywords; its full duel text goes in the back's "i" panel
     ab.classList.add('sigline'); ab.tabIndex = 0; tipOn(ab, () => sigTip(h));
-    ab.innerHTML = '<b>' + ESC(h.sig.name) + '</b><em class="cost">Cost ' + h.cost + '</em>';
+    ab.innerHTML = '<b>' + ESC(h.sig.name) + '</b><em class="kind">' + ESC(h.sig.type) + '</em>';
     const story = c.querySelector('.back .story');
     if (story) story.insertAdjacentHTML('afterbegin', '<h4>' + ESC(h.sig.name) + ' · ' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</h4><p>' + ESC(h.sig.duel) + '</p>');
   }
