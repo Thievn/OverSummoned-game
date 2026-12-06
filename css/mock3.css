@@ -303,3 +303,24 @@ body.m3{background:#120b08}
 .modetip p{margin:0 0 .2rem}.modetip p b{font:900 .66rem Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#6b3d12;margin-right:.2rem}
 .modetip i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font:900 .7rem/1 Nunito,sans-serif;font-style:normal;color:#fff;background:#7d7f8c}
 .modetip i.gS{background:#d9a21b}.modetip i.gA{background:#2f9a4c}.modetip i.gB{background:#3c6fd1}.modetip i.gC{background:#7d7f8c}
+/* landing cards, back: the gear sits inside the frame's own panel too, matching the front */
+.lcard .back .vbox.gear{left:14.4%;right:14.4%;top:71.6%;height:18%;padding:.45cqw 0 0;gap:.45cqw;background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--rc,#c9a25a) 20%,transparent),transparent 72%);box-shadow:none;border-radius:2px}
+.lcard .vg-h{display:flex;align-items:center;gap:1cqw;color:#d9c08a;text-shadow:0 1px 0 #000;font-size:max(6px,1.9cqw);letter-spacing:.06em}
+.lcard .vg-h::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
+.lcard .vg-row{gap:.8cqw}
+.lcard .vbox.gear .gs{background:linear-gradient(#2c1f15,#140d09);border-radius:1cqw;box-shadow:inset 0 1px 0 rgba(255,220,160,.12),0 0 0 1px color-mix(in srgb,var(--rc,#c9a25a) 40%,#6b4f2a)}
+.lcard .vbox.gear .gs.own{background:linear-gradient(color-mix(in srgb,var(--rc,#c9a25a) 22%,#2c1f15),#140d09);box-shadow:inset 0 1px 0 rgba(255,220,160,.16),0 0 0 1px #b98d43}
+.lcard .vbox.gear .gs u{color:#c9ad7a;font-size:max(5.5px,1.75cqw);top:.6cqw;text-shadow:0 1px 0 #000}
+.lcard .vbox.gear .gs.own u{color:#f0d595}
+/* the hero's own three pieces, not found yet: a faint parchment outline so you can see what they are */
+.lcard .vbox.gear .gs img.sil{filter:brightness(0) invert(.9) sepia(.6) opacity(.38)}
+.lcard .vbox.gear .gs.lock{opacity:1;background:repeating-linear-gradient(135deg,#1a120c 0 3px,#140d09 3px 6px)}
+.lcard .vbox.gear .gs.lock u{color:#8a7454}
+.lcard .vbox.gear .gs.lock em{color:#8a7454;font-size:max(7px,2.6cqw);margin-top:2.2cqw}
+.lcard .vname .ib{background:linear-gradient(#f0d595,#b98d43);color:#2a160c;box-shadow:0 0 0 1px #3a2310,0 1px 2px rgba(0,0,0,.6);font-weight:900}
+/* landing cards, back, the "i" panel: same dark panel, small gold headings, scrolls inside the frame */
+.lcard .vault .story{left:14.4%;right:14.4%;top:71.6%;height:18%;padding:.6cqw 1.2cqw;background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--rc,#c9a25a) 20%,transparent),transparent 72%),rgba(12,8,6,.55);box-shadow:none;border-radius:2px;color:#ecdcb6;font:700 max(7px,2.15cqw)/1.25 Nunito,sans-serif;scrollbar-width:thin;scrollbar-color:#8a6a35 transparent}
+.lcard .vault .story::-webkit-scrollbar{width:4px}.lcard .vault .story::-webkit-scrollbar-thumb{background:#8a6a35;border-radius:2px}
+.lcard .vault .story h4{font:800 max(6px,1.8cqw)/1.2 Nunito,sans-serif;letter-spacing:.06em;color:#f0d595;text-shadow:0 1px 0 #000;margin:0 0 .3cqw;padding-top:.5cqw;border-top:1px solid color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
+.lcard .vault .story h4:first-child{border-top:0;padding-top:0}
+.lcard .vault .story p{color:#ecdcb6;margin:0 0 1cqw}

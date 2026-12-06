@@ -163,3 +163,7 @@ orange lines. Not themed yet: lore, `/new`, the story page's big picture, the wo
   with a brass edge, POW in brass, the cost as a brass badge on the top line, the signature with a type tag. The
   hint "Point at a grade, or tap it on a phone…" is under "Meet a few of them", and the signature pop-up now ends
   with the awakened move.
+- **Card back redone (Dean, 6 Dec):** the gear area and the "i" panel now sit inside the frame's own panel like the
+  front: leather slots with a rarity-coloured edge, the hero's own three pieces in a brass edge with a faint
+  parchment outline of each piece (they were dark on dark before), a striped locked charm slot, small gold headings
+  with a thin rule, and a brass "i" button.
