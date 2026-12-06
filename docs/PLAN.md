@@ -420,3 +420,16 @@ Done on branch `ccr-c6df6866-sxg336` (PR #16, not live):
 Still open: Dolly's full-deer pixel redo (price first); Brokk's pixel sprite reads as a raccoon; nine
 heroes have no front idle (Cleocatra, Dolly, Gladius, Quack, Selene, B33-P, Tut, Eagleton, Zorp); a new
 `og-share.jpg`; the pet's ink and gold sync; the Godot plan (`docs/PLAN-GODOT.md`).
+
+## 6 Dec 2026 (evening): first Godot test
+
+Dean asked to see our pixel art in Godot with proper lighting: Smudge fishing on a pier, and Smudge just
+standing. Both are in `godot-test/` (open in Godot 4.3+, F5), with recordings in `godot-test/video/`.
+Dean's notes while it was built: fishing is really a farming activity, so the catch can be any loot
+(fish, a crate that pops open, coins...); Smudge can be 3/4 instead of side-on; he liked the
+expressions of Grok's fishing set and wanted those on the real Smudge.
+- Fishing Smudge made in Pixel Lab from his real side view (head pixels kept): idle, yawn, bite,
+  reel, cheer, cast. Plus a lantern. 45 generations, subscription only.
+- Flaws (full list in `godot-test/README.md`): two pixel sizes (scenes are half Smudge's resolution),
+  still side-on, loot icons are shrunk paintings, normal maps are worked out by a script.
+- Kept off the live site (`.vercelignore`).

@@ -1,0 +1,24 @@
+; OverSummoned lighting test (6 Dec 2026). Open this folder in Godot 4.3 or newer and press F5.
+; Two scenes: res://fishing.tscn (Smudge on the Roman Dock) and res://standing.tscn (Smudge in the Archive).
+config_version=5
+
+[application]
+config/name="OverSummoned Godot test"
+run/main_scene="res://fishing.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[display]
+window/size/viewport_width=896
+window/size/viewport_height=504
+window/size/window_width_override=1792
+window/size/window_height_override=1008
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[rendering]
+textures/canvas_textures/default_texture_filter=0
+viewport/hdr_2d=true
+2d/snap/snap_2d_transforms_to_pixel=true
+
+[editor]
+movie_writer/mjpeg_quality=0.95
