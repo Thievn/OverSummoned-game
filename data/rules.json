@@ -1708,6 +1708,325 @@
   ],
   "charm_level": 5
  },
+ "lanes": {
+  "weights": [
+   1,
+   0.6,
+   0.3
+  ],
+  "cap": {
+   "haste": 0.6,
+   "fortune": 0.6,
+   "inky": 0.4,
+   "scholar": 0.4,
+   "double": 0.3
+  },
+  "sharpen_level": 3,
+  "sharpen": 1.5
+ },
+ "helpers": {
+  "gladius": {
+   "lane": "inky",
+   "n": 8,
+   "name": "Gladiator's Fame",
+   "text": "Gladiator's Fame. Smudge earns 8% more ink."
+  },
+  "morwenna": {
+   "lane": "scholar",
+   "n": 8,
+   "name": "Witch's Lessons",
+   "text": "Witch's Lessons. Smudge earns 8% more skill xp."
+  },
+  "brokk": {
+   "lane": "double",
+   "n": 5,
+   "name": "Dig In",
+   "text": "Dig In. 5% chance Smudge pulls up a second item."
+  },
+  "napoleon": {
+   "lane": "scholar",
+   "n": 6,
+   "name": "War Council",
+   "text": "War Council. Smudge earns 6% more skill xp."
+  },
+  "albrecht": {
+   "lane": "fortune",
+   "n": 6,
+   "name": "Reading the Signs",
+   "text": "Reading the Signs. Smudge finds 6% better loot."
+  },
+  "chad": {
+   "lane": "fortune",
+   "n": 7,
+   "name": "Hodl",
+   "text": "Hodl. Smudge finds 7% better loot, but loses 3% speed.",
+   "minus_speed": 3
+  },
+  "gorm": {
+   "lane": "double",
+   "n": 5,
+   "name": "Heavy Lifting",
+   "text": "Heavy Lifting. 5% chance of a second item."
+  },
+  "cleocatra": {
+   "lane": "fortune",
+   "n": 9,
+   "name": "Royal Favor",
+   "text": "Royal Favor. Smudge finds 9% better loot."
+  },
+  "dolly": {
+   "lane": "inky",
+   "n": 8,
+   "name": "Troop Concert",
+   "text": "Troop Concert. Smudge earns 8% more ink."
+  },
+  "hootsworth": {
+   "lane": "scholar",
+   "n": 8,
+   "name": "Detective Notes",
+   "text": "Detective Notes. Smudge earns 8% more skill xp."
+  },
+  "florida": {
+   "lane": "double",
+   "n": 6,
+   "name": "Weird Finds",
+   "text": "Weird Finds. 6% chance of a second item, and one in ten of those is a surprise."
+  },
+  "flap": {
+   "lane": "haste",
+   "n": 8,
+   "name": "Aerial Mail",
+   "text": "Aerial Mail. Smudge works 8% faster."
+  },
+  "doug": {
+   "lane": "inky",
+   "n": 6,
+   "name": "Tidy Books",
+   "text": "Tidy Books. Smudge earns 6% more ink."
+  },
+  "mona": {
+   "lane": "scholar",
+   "n": 8,
+   "name": "Art Class",
+   "text": "Art Class. Smudge earns 8% more skill xp."
+  },
+  "eagleton": {
+   "lane": "fortune",
+   "n": 9,
+   "name": "Pocket Votes",
+   "text": "Pocket Votes. Smudge finds 9% better loot."
+  },
+  "bella": {
+   "lane": "inky",
+   "n": 8,
+   "name": "Brand Deal",
+   "text": "Brand Deal. Smudge earns 8% more ink."
+  },
+  "beep": {
+   "lane": "scholar",
+   "n": 7,
+   "name": "Household Duties",
+   "text": "Household Duties. Smudge earns 7% more skill xp."
+  },
+  "vincenzo": {
+   "lane": "fortune",
+   "n": 7,
+   "name": "Skim Off the Top",
+   "text": "Skim Off the Top. Smudge finds 7% better loot."
+  },
+  "emu": {
+   "lane": "haste",
+   "n": 9,
+   "name": "Charge",
+   "text": "Charge. Smudge works 9% faster."
+  },
+  "lola": {
+   "lane": "fortune",
+   "n": 8,
+   "name": "Pick-Pocket",
+   "text": "Pick-Pocket. Smudge finds 8% better loot."
+  },
+  "tut": {
+   "lane": "inky",
+   "n": 8,
+   "name": "Gold Collar",
+   "text": "Gold Collar. Smudge earns 8% more ink."
+  },
+  "edith": {
+   "lane": "inky",
+   "n": 5,
+   "name": "Steam Press",
+   "text": "Steam Press. Smudge earns 5% more ink."
+  },
+  "marco": {
+   "lane": "haste",
+   "n": 6,
+   "name": "Rush Hour",
+   "text": "Rush Hour. Smudge works 6% faster."
+  },
+  "dusty": {
+   "lane": "double",
+   "n": 7,
+   "name": "Prospector's Nose",
+   "text": "Prospector's Nose. 7% chance of a second item."
+  },
+  "madjack": {
+   "lane": "double",
+   "n": 4,
+   "name": "Bagpipes at Dawn",
+   "text": "Bagpipes at Dawn. 4% chance of a second item."
+  },
+  "blackbear": {
+   "lane": "double",
+   "n": 6,
+   "name": "Shiver Me Timbers",
+   "text": "Shiver Me Timbers. 6% chance Smudge pulls up a second item."
+  },
+  "joost": {
+   "lane": "fortune",
+   "n": 10,
+   "name": "Speculation",
+   "text": "Speculation. Smudge finds 10% better loot."
+  },
+  "selene": {
+   "lane": "fortune",
+   "n": 8,
+   "name": "Shadow Hands",
+   "text": "Shadow Hands. Smudge finds 8% better loot."
+  },
+  "jacko": {
+   "lane": "scholar",
+   "n": 6,
+   "name": "Lifeguard Lessons",
+   "text": "Lifeguard Lessons. Smudge earns 6% more skill xp."
+  },
+  "ajolote": {
+   "lane": "scholar",
+   "n": 8,
+   "name": "Champion's Wisdom",
+   "text": "Champion's Wisdom. Smudge earns 8% more skill xp."
+  },
+  "sterling": {
+   "lane": "haste",
+   "n": 8,
+   "name": "Fast Getaway",
+   "text": "Fast Getaway. Smudge works 8% faster."
+  },
+  "sable": {
+   "lane": "haste",
+   "n": 7,
+   "name": "Quick Hands",
+   "text": "Quick Hands. Smudge works 7% faster."
+  },
+  "astrid": {
+   "lane": "haste",
+   "n": 5,
+   "name": "Row Together",
+   "text": "Row Together. Smudge works 5% faster."
+  },
+  "gaius": {
+   "lane": "haste",
+   "n": 4,
+   "name": "Quick March",
+   "text": "Quick March. Smudge works 4% faster."
+  },
+  "rex": {
+   "lane": "inky",
+   "n": 7,
+   "name": "Back Catalog",
+   "text": "Back Catalog. Smudge earns 7% more ink."
+  },
+  "raspawtin": {
+   "lane": "fortune",
+   "n": 10,
+   "name": "Unnatural Luck",
+   "text": "Unnatural Luck. Smudge finds 10% better loot."
+  },
+  "stella": {
+   "lane": "scholar",
+   "n": 8,
+   "name": "Space Cadet Class",
+   "text": "Space Cadet Class. Smudge earns 8% more skill xp."
+  },
+  "bjorn": {
+   "lane": "double",
+   "n": 6,
+   "name": "Patient Catch",
+   "text": "Patient Catch. 6% chance of a second item."
+  },
+  "kenji": {
+   "lane": "haste",
+   "n": 8,
+   "name": "Quick Paws",
+   "text": "Quick Paws. Smudge works 8% faster."
+  },
+  "slapton": {
+   "lane": "inky",
+   "n": 7,
+   "name": "Fan Mail",
+   "text": "Fan Mail. Smudge earns 7% more ink, and crew feel fresh 5% longer."
+  },
+  "maya": {
+   "lane": "scholar",
+   "n": 6,
+   "name": "Teaching Hospital",
+   "text": "Teaching Hospital. Smudge earns 6% more skill xp, and crew rest 5% faster."
+  },
+  "max": {
+   "lane": "double",
+   "n": 5,
+   "name": "Muscle",
+   "text": "Muscle. 5% chance of a second item."
+  },
+  "kevin": {
+   "lane": "scholar",
+   "n": 5,
+   "name": "Meeting Notes",
+   "text": "Meeting Notes. Smudge earns 5% more skill xp."
+  },
+  "zorp": {
+   "lane": "haste",
+   "n": 10,
+   "name": "Probe",
+   "text": "Probe. Smudge works 10% faster."
+  },
+  "troffea": {
+   "lane": "haste",
+   "n": 8,
+   "name": "Whirl",
+   "text": "Whirl. Smudge works 8% faster."
+  },
+  "jazzmin": {
+   "lane": "haste",
+   "n": 9,
+   "name": "Jazzercise",
+   "text": "Jazzercise. Smudge works 9% faster."
+  },
+  "quack": {
+   "lane": "inky",
+   "n": 9,
+   "name": "Spark of Genius",
+   "text": "Spark of Genius. Smudge earns 9% more ink."
+  },
+  "roxy": {
+   "lane": "inky",
+   "n": 6,
+   "name": "Merch Table",
+   "text": "Merch Table. Smudge earns 6% more ink."
+  },
+  "pam": {
+   "lane": "fortune",
+   "n": 6,
+   "name": "Combo Streak",
+   "text": "Combo Streak. Smudge finds 6% better loot."
+  },
+  "vesper": {
+   "lane": "haste",
+   "n": 8,
+   "name": "Wingbeats",
+   "text": "Wingbeats. Smudge works 8% faster."
+  }
+ },
  "heroes": [
   {
    "id": "kevin",

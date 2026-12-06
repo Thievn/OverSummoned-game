@@ -64,15 +64,34 @@
   const mastery = (id, sk) => Math.min(R.jobs.mastery_cap, lvlOf(((S.mastery[id] || {})[sk]) || 0) - 1);
   function jobSpeed(j) {
     const p = places[j.place]; let sp = 0;
-    crew().forEach(id => { sp += heroStats(id).speed / R.jobs.crew_speed_div + mastery(id, p.skill) * R.jobs.mastery_speed + fx(id, 'speed') + (kitCount(id) >= 3 ? KIT.speed : 0);
+    sp += crewLanes().haste - crewMinusSpeed();   // Speed and Haste helpers, already bent by the lane rules
+    crew().forEach(id => { sp += mastery(id, p.skill) * R.jobs.mastery_speed + fx(id, 'speed') + (kitCount(id) >= 3 ? KIT.speed : 0);
       (S.equip[id] || []).forEach(g => { const it = g && OS.items[g]; if (it && it.equip && it.equip.skill === p.skill) sp += it.equip.speed * gearMult(g, id) / 100; }); });
     return (1 + softCap(sp + perk(p.skill, 'speed') + tonic('speed') + (cabSet(p.id) ? CAB.set_speed : 0))) * R.jobs.solo_mult;
   }
   // every speed bonus is added up first, then bent by one curve: the first bonuses count almost in full, stacking more gives less and less
   const softCap = b => { const c = R.jobs.speed_cap; return c ? c * (1 - Math.exp(-b / c)) : b; };
   const jobTime = j => R.tier[places[j.place].tier].seconds / jobSpeed(j);
-  const jobLuck = () => crew().reduce((t, id) => t + heroStats(id).luck / R.jobs.crew_luck_div + fx(id, 'luck'), 0) + tonic('luck');
+  const jobLuck = () => crewLanes().fortune + crew().reduce((t, id) => t + fx(id, 'luck'), 0) + tonic('luck');
   const crewFx = kind => crew().reduce((t, id) => t + fx(id, kind), 0);
+  // ---- Poppy's helper lanes. Each hero in the crew feeds one lane (Haste, Fortune, Inky, Scholar, Double Haul); Speed also
+  // feeds Haste and Luck feeds Fortune. In a lane the best helper counts in full, the second 60%, the third 30%, then the
+  // lane's cap. Gear, mastery, perks and tonics sit outside the lanes, as before.
+  const LN = R.lanes || { weights: [1, 0.6, 0.3], cap: {}, sharpen_level: 3, sharpen: 1.5 }, HP = R.helpers || {};
+  const sharp = (id, n) => cardLevel(S.roster[id] || 1) >= LN.sharpen_level ? Math.ceil(n * LN.sharpen) : n;
+  const helpN = id => HP[id] ? sharp(id, HP[id].n) : 0;
+  function laneParts(id) {
+    const st = heroStats(id), o = { haste: st.speed / R.jobs.crew_speed_div, fortune: st.luck / R.jobs.crew_luck_div, inky: 0, scholar: 0, double: 0 };
+    if (HP[id]) o[HP[id].lane] += helpN(id) / 100; return o;
+  }
+  function crewLanes() {
+    const per = crew().map(laneParts), out = {};
+    Object.keys(LN.cap).forEach(k => { const v = per.map(x => x[k]).sort((a, b) => b - a); out[k] = Math.min(LN.cap[k], v.reduce((t, x, i) => t + x * (LN.weights[i] || 0), 0)); });
+    return out;
+  }
+  const crewMinusSpeed = () => crew().reduce((t, id) => t + (HP[id] && HP[id].minus_speed ? sharp(id, HP[id].minus_speed) / 100 : 0), 0);
+  const LANE_NAME = { haste: 'Haste', fortune: 'Fortune', inky: 'Inky', scholar: 'Scholar', double: 'Double Haul' };
+  const LANE_WORD = { haste: 'faster', fortune: 'better loot', inky: 'more ink', scholar: 'more skill xp', double: 'chance of a second find' };
   function weights(p, extra) { const luck = level(p.skill) * R.loot.luck_per_level + perk(p.skill, 'luck') + extra; return p.loot.map(([id, w]) => OS.items[id].rarity === 'common' ? w : w * (1 + luck)); }
   function rollLootLocal(p, luck) { const ws = p.loot.map(([id, w]) => OS.items[id].rarity === 'common' ? w : w * (1 + luck)), tot0 = 0; return pickW(p, ws); }
   function pickW(p, ws) { const tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot; for (let i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return p.loot[i][0]; } return p.loot[0][0]; }
@@ -146,10 +165,10 @@
   function doAction(j, quiet) {
     const p = places[j.place], t = R.tier[p.tier], drops = [];
     if (CT) contracts().forEach(c => { if (c.place === j.place && c.have < c.need) c.have++; });
-    const inkGot = t.ink * R.web.ink_mult * inkBonus() * (1 + crewFx('ink')); bump('hauls_' + p.skill); bump('ink', inkGot);
-    S.actions++; S.ink += inkGot; gainXP(p.skill, Math.round(t.xp * R.web.xp_mult * (1 + tonic('xp') + crewFx('xp'))), quiet);
+    const inkGot = t.ink * R.web.ink_mult * inkBonus() * (1 + crewFx('ink') + crewLanes().inky); bump('hauls_' + p.skill); bump('ink', inkGot);
+    S.actions++; S.ink += inkGot; gainXP(p.skill, Math.round(t.xp * R.web.xp_mult * (1 + tonic('xp') + crewFx('xp') + crewLanes().scholar)), quiet);
     crew().forEach(id => { const m = S.mastery[id] || (S.mastery[id] = {}); m[p.skill] = (m[p.skill] || 0) + R.jobs.mastery_xp; });
-    PEND.push([p.id, fullLuck(p, jobLuck(j)), 1, Math.round(perk(p.skill, 'double') * 100) / 100]);   // the server decides whether this haul found anything, and what
+    PEND.push([p.id, fullLuck(p, jobLuck(j)), 1, Math.round((perk(p.skill, 'double') + crewLanes().double) * 100) / 100]);   // the server decides whether this haul found anything, and what
     return drops;
   }
   const WANDER = (R.jobs.wander_minutes || 15) * 60; let jobsMoved = false;
@@ -380,10 +399,12 @@
     // ---- the crew
     const cw = el('div', 'panel crewp'); cw.innerHTML = `<div class="spread"><h3 style="margin:0">Crew</h3><span class="mut">They stand behind him. They do not do the work; they make him better at it.</span></div><div class="cw3"></div>`;
     const cr = cw.querySelector('.cw3');
+    const LT = crewLanes(), lt = Object.keys(LT).filter(k => LT[k] > 0.0005).map(k => `+${Math.round(LT[k] * 100)}% ${LANE_WORD[k]}${LT[k] >= LN.cap[k] - 1e-9 ? ' (as much as it goes)' : ''}`);
+    if (lt.length) cw.insertAdjacentHTML('beforeend', `<p class="mut lanesum">Together: ${lt.join(' · ')}</p>`);
     R.jobs.crew_slots.forEach((need, i) => { const id = S.crew[i], open = i < n, c = el('button', 'cwslot' + (open ? '' : ' lock')); c.type = 'button';
       if (!open) c.innerHTML = `<span class="mut">Opens at total level ${need}</span>`;
       else if (id && S.roster[id]) { const h = OS.heroes[id], st = heroStats(id), pl = j && places[j.place]; c.classList.add('r-' + h.rarity);
-        c.innerHTML = `<img src="${OS.img('heroes', id)}" alt=""><span><b>${h.name}</b><em>+${Math.round(st.speed / R.jobs.crew_speed_div * 100)}% speed · +${Math.round(st.luck / R.jobs.crew_luck_div * 100)}% luck${pl ? ' · mastery ' + mastery(id, pl.skill) : ''}</em></span>`; }
+        c.innerHTML = `<img src="${OS.img('heroes', id)}" alt=""><span><b>${h.name}</b><em>${HP[id] ? `${HP[id].name}: +${helpN(id)}% ${LANE_WORD[HP[id].lane]}` : ''}${st.speed ? ` · Spd ${st.speed}` : ''}${st.luck ? ` · Lck ${st.luck}` : ''}${pl ? ' · mastery ' + mastery(id, pl.skill) : ''}</em></span>`; }
       else c.innerHTML = `<i>+</i><span><b>Empty</b><em>Tap to stand somebody here</em></span>`;
       if (open) c.onclick = () => crewSheet(i); cr.appendChild(c); });
     box.appendChild(cw);
@@ -435,16 +456,17 @@
   }
   // Picking anyone, anywhere: the cards carry their real numbers, so the choice can be made from the card itself.
   // `hi` marks a stat green or red when something about the job cares about it.
-  function heroPick(title, sub, ok, onPick, extra, hi) {
+  function heroPick(title, sub, ok, onPick, extra, hi, tag) {
     const d = el('div', '', `<h3 style="font-size:1.5rem">${title}</h3><p class="mut">${sub}</p>`), hs = el('div', 'heroes pick');
     Object.keys(S.roster).sort((a, c) => power(c) - power(a)).forEach(id => { const c = OS.card(OS.heroes[id], { mini: true, level: cardLevel(S.roster[id]), stats: heroStats(id), hi }), why = ok(id);
+      if (tag) { const t = tag(id); if (t) c.appendChild(el('span', 'lanelbl', t)); }
       if (why) { c.classList.add('busy'); c.title = why; const lb = el('span', 'restlbl', why); if (resting(id)) { lb.dataset.rest = id; restTick(lb); } else if (away(id)) { lb.dataset.away = id; restTick(lb); } c.appendChild(lb); } c.onclick = () => { if (!why) onPick(id); else toast(why); }; hs.appendChild(c); });
     d.appendChild(hs); if (extra) d.appendChild(extra); modal.open(d);
   }
   function crewSheet(i) {
     const cur = S.crew[i], row = el('div', 'row'); row.style.marginTop = '1rem'; if (cur) row.appendChild(btn('small ghost', 'Stand them down', () => { S.crew[i] = null; save(true); modal.close(); render(); }));
-    heroPick('Who stands here?', 'Speed makes Smudge faster. Luck brings up better things. Their gear bonuses count, and they get better at each trade the longer they stand at it.',
-      id => away(id) ? 'Away on an expedition.' : S.crew.some((x, k) => x === id && k !== i) ? 'Already in the crew.' : '', id => { S.crew[i] = id; save(true); modal.close(); render(); }, row, { speed: 'good', luck: 'good' });
+    heroPick('Who stands here?', 'Each hero helps in one way: faster work, better loot, more ink, more skill xp or a second find. Speed and Luck add to the first two. Two helpers of the same kind give less than two different ones, so mix them. Gear counts too, and they get better at each trade the longer they stand at it.',
+      id => away(id) ? 'Away on an expedition.' : S.crew.some((x, k) => x === id && k !== i) ? 'Already in the crew.' : '', id => { S.crew[i] = id; save(true); modal.close(); render(); }, row, { speed: 'good', luck: 'good' }, id => HP[id] ? `${LANE_NAME[HP[id].lane]} +${helpN(id)}%` : '');
   }
   // everything this one has done: expeditions and raids, newest first
   function journalSheet(id) {

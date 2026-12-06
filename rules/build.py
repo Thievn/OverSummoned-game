@@ -273,6 +273,20 @@ items["x_shard"] = dict(id="x_shard", name="Card Shard", kind="loot", rarity="un
 _duel.fill_scale(C["card"]["hero_total"])
 _duel.fill_tags()
 _duel.check([h["id"] for h in heroes], {h["id"]: h["arch"] for h in heroes})
+# Poppy's helper lanes (docs/ideas/card-abilities.md, "Anti-stacking"): each hero in Smudge's crew feeds one lane.
+# Speed also feeds Haste and Luck feeds Fortune. Inside a lane the best helper counts in full, the second 60%, the third
+# 30%, then the lane's cap. Numbers are level 1; level 3 and up use ceil(n x 1.5).
+import re as _re
+LANE_KEY = {"Haste": "haste", "Fortune": "fortune", "Inky": "inky", "Scholar": "scholar", "Double Haul": "double"}
+helpers = {}
+for hid, c in POPPY.items():
+    hp = c["abilities"]["signature"]["helper"]; nums = [int(x) for x in _re.findall(r"\{(\d+)\}", hp["template"])]
+    e = dict(lane=LANE_KEY[hp["lane"]], n=nums[0], name=hp["template"].split(".")[0], text=hp["template"].replace("{", "").replace("}", ""))
+    if hid == "chad": e["minus_speed"] = nums[1]          # Hodl: better loot, but slower
+    helpers[hid] = e
+assert set(helpers) == {h["id"] for h in heroes}, "every hero needs a helper lane"
+C["lanes"] = dict(weights=[1, 0.6, 0.3], cap=dict(haste=0.6, fortune=0.6, inky=0.4, scholar=0.4, double=0.3), sharpen_level=3, sharpen=1.5)
+C["helpers"] = helpers
 out = dict(C, heroes=heroes, places=places, items=items, duel=_duel.DUEL)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 json.dump(out, open(os.path.join(root, "rules", "rules.json"), "w"), indent=1)

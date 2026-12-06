@@ -1,6 +1,6 @@
 # Plan: switch the game to Poppy's rules
 
-Date: 6 Dec 2026. Status: **step 1 built on the branch (preview only).** Steps 2 on wait their turn.
+Date: 6 Dec 2026. Status: **steps 1 and 2 built on the branch (preview only).** Steps 3 on wait their turn.
 
 ## Where Poppy's rules are
 
@@ -129,6 +129,39 @@ and +0.0% on one seed, against +2.8% to +4.1% live). Worth watching, not worth b
 Desktop pet: `desktop-pet2/rules.json` is an old copy (27 Nov) and was already out of date before
 this. The live pet reads the site's rules, so it gets the new stats with the site.
 
+## Step 2: helper lanes, done on the branch (6 Dec, overnight)
+
+- Every hero in Smudge's crew feeds one lane from Poppy's file: Haste (12 heroes), Scholar (10),
+  Fortune (10), Inky (10), Double Haul (8). Speed still adds to Haste and Luck to Fortune.
+- In each lane: best helper 100%, second 60%, third 30%, then the cap (Haste 60%, Fortune 60%, Inky
+  40%, Scholar 40%, Double Haul 30%). At card level 3 a helper's number goes up by half, rounded up.
+- Chad's Hodl also takes 3% speed off (5% at level 3), as written.
+- The data comes from `character.json` through `rules/build.py` (`lanes` and `helpers` in the rules).
+- The crew panel shows each hero's helper line and a "Together" line with the crew's totals. The crew
+  picker shows each hero's lane and number on the card.
+- **One choice I made:** Poppy says gear counts toward the lane caps. I kept gear, mastery, perks and
+  tonics outside the lanes, so nothing a player has already earned gets cut. The existing overall
+  speed curve still limits the total. Easy to change if you'd rather follow her exactly.
+- **Not built yet:** Maya's "crew rest 5% faster", Slapton's "crew feel fresh 5% longer" and Florida
+  Man's "one in ten is a surprise". Each is a second effect on one card; they come with step 4.
+- The desktop pet doesn't use the crew (it has its own keystroke maths), so nothing changes there.
+
+Old vs new crew bonus (level 1 cards, no gear):
+
+| Crew | Old faster | Old loot | New |
+|---|---|---|---|
+| Zorp, Emu, Jazzmin (fast) | 70% | 47% | faster 60%, loot 31% |
+| Raspawtin, Eagleton, Zorp (lucky) | 60% | 102% | faster 53%, loot 60% |
+| Kevin, Marco, Chad (commons) | 23% | 24% | faster 20%, loot 28%, skill xp 5% |
+| Zorp, Joost, Bella (mixed) | 41% | 65% | faster 36%, loot 53%, ink 8% |
+| Tut, Gaius, Bjorn (tanks) | 13% | 16% | faster 4%, ink 8%, second find 6% |
+
+**One thing to check on the server:** the game sends the server a "chance of a second find" with each
+haul. With Double Haul helpers that can now reach 30% on top of the Double Haul perk (up to 20%). I
+can't read the server's roll function from here (it isn't in the repo, and my database access is
+read-blocked), so I don't know if it caps that number. If it does, the extra finds are just cut
+down to its cap; nothing breaks.
+
 ## Smudge, card 51 (starter legendary)
 
 Poppy's note and art are now in the repo: `docs/ideas/2026-12-05-smudge-card-51.md` and
@@ -194,7 +227,7 @@ traits and quirks after you've played with the first three.
    `update public.os2_item set rarity = 'uncommon' where kind = 'hero' and id in ('pam', 'bjorn');`
    Pam may not be on the server's list at all (only Bjorn shows up in our migration files); if so the
    line just skips her.
-2. Step 1 is on a preview. OK to start step 2 (helper lanes)?
+2. Steps 1 and 2 are on the preview. Gear inside or outside the lane caps (I kept it outside)?
 3. Smudge: OK with ATK 15 / HP 30, and with the database change (every account gets the card; the
    server refuses to trade, sell or shard it)?
 4. Is there anything in the 66-page PDF that isn't in the card design above? If so, attach it.
