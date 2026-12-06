@@ -234,8 +234,7 @@ traits and quirks after you've played with the first three.
 
 ## Dean's answers (6 Dec, morning)
 
-- Pam and Bjorn to uncommon: **approved.** Not applied yet: the Supabase connector in this session can't see
-  the OverSummoned project (it only lists SlaySpace) and refuses every call on `eresamyqxarlrdgudgrw`.
+- Pam and Bjorn to uncommon: **approved and applied** (6 Dec, after Dean reconnected Supabase). Checked: both read uncommon.
 - Smudge's card in the database: **approved**, ATK 15 / DEF 27 / HP 30 if the duel simulator agrees.
   On paper it fits: total 114 (other legendaries 108 to 116), ATK 15 ties Tut for lowest.
 - Levelling: **decided: Summoning skill level.** He goes up as you summon. Proposed: card level = 1 + (Summoning level / 10),
@@ -243,3 +242,22 @@ traits and quirks after you've played with the first three.
   rebirth doesn't knock him back down. Mapping waiting on Dean's OK.
 - Gear and the lane caps: **open.** Gear can add about a third per hero on top of the caps (see below).
 - Pixel Smudge work poses: Dean asked what this means; explained. Not priced yet.
+
+## Rebirth taken out (Dean, 6 Dec)
+
+Rebirth is switched off in the game (`rebirth.on: false` in `rules/build.py`). No button, no 99 toast, no reset.
+Anyone who already reborn keeps their bonus. The landing page tile is replaced by a Crew tile; the roadmap lists
+"Rebirth, done properly" under "After that". The server still accepts a rebirth the old way, but the game never sends one.
+
+## Smudge: how he goes in (revised after reading the server, 6 Dec)
+
+The server already refuses to trade, gift, sell or market any hero card, so nothing new is needed for that.
+But if `smudge` is added to the server's hero list (`os2_item`, kind hero), the summon picks heroes at random from
+that list, so he could come out of a summon. So:
+
+- **Smudge stays off the server's hero list.** The game treats every account as owning him. No roster change,
+  nobody can summon, call, trade or sell him. His card level follows the highest Summoning level reached.
+- **His three gear pieces do go on the server** (`os2_item`, kind gear) and into the archive loot, like any
+  hero's own gear.
+- **Gear icons need art.** The game's loot icons are painted (glossy cartoon style), not pixel. `x_stamp.webp`
+  already exists and suits the Ledger Stamp. The hood and the snacks need two new icons in the same painted style.
