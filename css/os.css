@@ -1109,3 +1109,8 @@ html{-webkit-tap-highlight-color:transparent}
 .card .sets .vline.lvl{margin-top:auto;color:#c9ad7a;font-size:max(6px,1.8cqw)}
 .card .vset{grid-template-columns:auto auto;justify-content:start;row-gap:.5cqw;column-gap:2cqw}
 .card .vset b{grid-column:1/-1}
+/* Demo (6 Dec): screens that come with the full game show only their sign to players (js/game.js demoLock) */
+.view.locked>:not(.back):not(h2):not(.demolock){display:none!important}
+.demolock{max-width:560px}
+.demolock h3{margin:.3rem 0 .4rem}
+.demotag{margin-left:.45rem;padding:.18rem .5rem;border-radius:99px;font:900 .62rem/1 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2a160c;background:linear-gradient(#f0d595,#c39a4c);text-decoration:none;box-shadow:0 1px 0 #000;align-self:center}

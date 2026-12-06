@@ -34,6 +34,18 @@ def _contrast(a, b):
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
 
+def clip(text, n):
+    """Shorten text for a search description without cutting a word: end on the last full sentence that
+    fits, or on the last whole word with an ellipsis."""
+    text = text.strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    end = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+    if end >= n * 0.55:
+        return cut[:end + 1]
+    return cut[:cut.rfind(' ')].rstrip(',;:—- ') + '…'
+
 def badge_ink(bg):
     """Dark ink on a light rarity chip, light ink when the chip is blood-dark."""
     return "#141c33" if _contrast(bg, "#141c33") >= 4.5 else "#fff8ee"
@@ -189,8 +201,9 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140d0a">
-<link rel="stylesheet" href="/css/os.css?v=1205d">
-<link rel="stylesheet" href="/css/game2.css?v=g4">
+<link rel="stylesheet" href="/css/os.css?v=1206a">
+<link rel="stylesheet" href="/css/game2.css?v=1206a">
+<link rel="stylesheet" href="/css/heropx.css?v=1206a">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -213,8 +226,9 @@ FOOT = """</main>
   <span>OverSummoned. Made by one human and one very patient otter.</span>
   <span><a href="/heroes">Arrivals</a> · <a href="/places">Places</a> · <a href="/story">The story</a> · <a href="/desktop-pet">Desktop pet</a> · <a href="/roadmap">What's coming</a> · <a href="https://x.com/OverSummonedHQ" target="_blank" rel="noopener">@OverSummonedHQ on X</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
 </div></footer>
-<script src="/js/track.js?v=1126v" defer></script>
-<script src="/js/sound.js?v=1126v" defer></script>
+<script src="/js/track.js?v=1206a" defer></script>
+<script src="/js/sound.js?v=1206a" defer></script>
+<script src="/js/hpx.js?v=1206a" defer></script>
 </body>
 </html>
 """
@@ -232,6 +246,42 @@ def gear_card(it):
         <p>{E(it.get('flavor',''))}</p><span class="gst">{E(st)}</span></div>
       </div>"""
 
+# The pixel form on a hero page: the hero front-facing on their era backdrop, at 3x (one sprite pixel = three
+# screen pixels), playing their effect every few seconds with the move's name (js/hpx.js). Heroes with no
+# front-facing idle yet show their front still, so nobody is shown side-on.
+PX_ZOOM = 3
+FX_CENTRED = {'shield_bubble', 'aura', 'glint_scatter', 'explosion'}
+def pixel_panel(h):
+    hid, name = h['id'], h['name']
+    base = "game-assets/characters/%s/" % hid
+    still = base + "raid/%s_raid_south.png" % hid
+    if not os.path.exists(still):
+        return ""
+    rec = SPRITES.get(hid) or sprite_record(hid)
+    idle = "assets/v2/chibi/%s.webp" % hid
+    front_idle = os.path.exists(base + "raid/%s_idle_south.gif" % hid) and os.path.exists(idle)
+    box = rec.get("chibiStillBox") or {"x": 0, "y": 0, "w": 64, "h": 64, "iw": 64, "ih": 64}
+    feet = box["ih"] - (box["y"] + box["h"])          # empty rows under the feet, in sprite pixels
+    data = {"zoom": PX_ZOOM, "feet": feet, "body": box["h"], "cx": box["x"] + box["w"] / 2}
+    fxj = base + "vfx/%s_vfx.json" % hid
+    if os.path.exists(fxj):
+        j = json.load(io.open(fxj, encoding='utf-8'))
+        data.update({"fx": "/" + base + "vfx/%s_vfx_sheet.png" % hid, "w": j["w"], "h": j["h"], "n": j["frames"],
+                     "cols": j.get("sheet_cols", j["frames"]), "fps": j.get("fps", 10),
+                     "centre": j.get("effect") in FX_CENTRED})
+    mv = (R.get('duel', {}).get('moves', {}) or {}).get(hid) or {}
+    move = E(mv.get('name', ''))
+    tag = (' <i>%s</i>' % E(mv['tag'])) if mv.get('tag') else ''
+    imgs = ('<img class="hpx-hero anim" src="/%s" alt="Pixel form of %s" width="192" height="192">' % (idle, E(name))
+            if front_idle else '')
+    imgs += '<img class="hpx-hero still%s" src="/%s" alt="%s" width="192" height="192">' % (
+        '' if front_idle else ' only', still, '' if front_idle else 'Pixel form of ' + E(name))
+    return ('<figure class="hpx" data-px=\'%s\'><div class="hpx-scene" style="background-image:url(%s)">%s<div class="hpx-fx" aria-hidden="true"></div>'
+            '<span class="hpx-say" aria-hidden="true">%s</span></div>'
+            '<figcaption><b>Pixel form</b>%s<button class="hpx-play" type="button">Play the move</button></figcaption></figure>'
+            % (json.dumps(data, separators=(',', ':')), rec.get('bg') or '/assets/v2/bg/city.webp', imgs, move,
+               ('<span class="hpx-move">%s%s</span>' % (move, tag)) if move else ''))
+
 def hero_page(h):
     hid, name = h['id'], h['name']
     place = PLACE_BY_ID.get(h.get('place'))
@@ -241,7 +291,7 @@ def hero_page(h):
     img = "/assets/v2/heroes/%s.webp" % hid
     title = "%s · %s in OverSummoned" % (name, h['title'])
     desc = "%s — %s, %s. %s" % (name, h['title'], h['era'], h['bio'])
-    desc = re.sub(r'\s+', ' ', desc)[:185]
+    desc = clip(re.sub(r'\s+', ' ', desc), 185)
     gear = [ITEMS[g] for g in h.get('gear', []) if g in ITEMS]
     # other arrivals who work the same place, for internal links
     kin = [x for x in HEROES if x.get('place') == h.get('place') and x['id'] != hid][:6]
@@ -280,12 +330,7 @@ def hero_page(h):
     if place:
         placep = ('<p class="wherep">Their lost things wash up at <a href="/places/%s"><b>%s</b></a>. %s</p>'
                   % (place['id'], E(place['name']), E(place['blurb'])))
-    gif, still = chibi(hid)
-    chibi_html = ""
-    if gif:
-        still_img = '<img class="still" src="%s" alt="" width="84" height="84">' % still if still else ""
-        chibi_html = ('<figure class="hchibi"><img class="anim" src="%s" alt="Pixel form of %s" width="84" height="84">%s<figcaption>Pixel form</figcaption></figure>'
-                      % (gif, E(name), still_img))
+    chibi_html = pixel_panel(h)
     ink = badge_ink(col)
     body = f"""<article class="hero-pg" style="--c:{col}">
 <div class="wrap">
@@ -335,14 +380,14 @@ def hero_page(h):
 </div>
 </article>
 """
-    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1205a"></script>\n' + FOOT
+    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1206a"></script>\n' + FOOT
 
 def place_page(p):
     pid = p['id']
     img = "/assets/v2/scenes/%s.webp" % pid
     here = [h for h in HEROES if h.get('place') == pid]
     title = "%s · where Smudge works in OverSummoned" % p['name']
-    desc = re.sub(r'\s+', ' ', "%s — %s. %s" % (p['name'], p['era'], p['blurb']))[:185]
+    desc = clip(re.sub(r'\s+', ' ', "%s — %s. %s" % (p['name'], p['era'], p['blurb'])), 185)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": "%s/places/%s#webpage" % (SITE, pid),
          "url": "%s/places/%s" % (SITE, pid), "name": title, "description": desc,
@@ -460,7 +505,7 @@ for h in sorted(HEROES, key=lambda h: h['id']):
 for p in PLACES:
     x += url("%s/places/%s" % (SITE, p['id']), "monthly", "0.6",
              [(SITE + "/assets/v2/scenes/%s.webp" % p['id'], p['name'])])
-for extra, cf, pr in [("/roadmap", "weekly", "0.7"), ("/story", "monthly", "0.6"),
+for extra, cf, pr in [("/roadmap", "weekly", "0.7"),  # /story is noindex until the new lore is approved (6 Dec)
                       ("/desktop-pet", "monthly", "0.8"),
                       ("/privacy", "yearly", "0.3"), ("/terms", "yearly", "0.3")]:
     if os.path.exists(extra.strip('/') + '.html'):

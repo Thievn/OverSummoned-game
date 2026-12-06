@@ -79,9 +79,15 @@ desktop pet syncing with the web game is the whole point.** Nothing is sold that
   settled. Don't re-price Spine or other tools.
 - **Transparent backgrounds everywhere**, with no leftover white. Check more than once.
 - **Cosmetics** are separate pieces laid on the one standard Smudge, never a new otter wearing them.
-- **Card size** must be a standard trading card, 5 by 7. The CSS fix is in `docs/card-system.md`
-  section 6b and waits on his OK.
+- **Card size** is the TCG card exactly as the landing page shows it (5:7, 201 x 282 px), settled 6 Dec.
 - **3D is shelved.** Don't restart it unless he asks.
+- **Humans and animals are separate cards**, never dual portraits. Dolly is a full deer.
+
+## The demo (decided 6 Dec 2026)
+
+The web game is a **demo** until the full game (planned in Godot). The city, market, shop, duels and
+map come with the full game; players see a "comes with the full game" sign. Trading is gear and loot
+only. The story page says "coming soon" until Dean approves the new lore. Details: `docs/PLAN.md`.
 
 ## Money and fairness
 

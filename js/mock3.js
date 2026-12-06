@@ -21,7 +21,9 @@
   Object.values(OS.sprites || {}).forEach(s => { delete s.chibi; delete s.chibiStill; });
   function statsOf(id) {
     const live = (OS.heroes[id] && OS.heroes[id].stats) || {};
-    return Object.assign({}, live, CARDS[id].stats);
+    // Dean, 6 Dec: the demo keeps the game's own stats everywhere, so the landing cards show the same numbers as
+    // the game and the hero pages. Poppy's stat sets and grades are for the full game (roadmap).
+    return Object.assign({}, live);
   }
   // Poppy's transparent-edge frames, put back on the full 1360x2048 canvas so the card layout is unchanged
   const RV = { common: '1common', uncommon: '2uncommon', rare: '3rare', epic: '4epic', legendary: '5legendary', absurd: '6absurd', unhinged: '7unhinged' };
@@ -126,7 +128,7 @@
     if (OS.R && OS.R.rarity_color) c.style.setProperty('--rc', OS.R.rarity_color[h.rarity]);
     // top line: rarity · type · animal on the left, the energy cost on the right
     const meta = f.querySelector('.vmeta');
-    if (meta) meta.innerHTML = '<span>' + ESC(meta.textContent) + '</span><em class="cost">Cost ' + h.cost + '</em>';
+    if (meta) meta.innerHTML = '<span>' + ESC((meta.querySelector('span') || meta).textContent) + '</span><em class="cost">Cost ' + h.cost + '</em>';
     const LAB = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
     const vs = f.querySelector('.vstats');
     if (vs) {
@@ -145,12 +147,12 @@
     ab.classList.add('sigline'); ab.tabIndex = 0; tipOn(ab, () => sigTip(h));
     ab.innerHTML = '<b>' + ESC(h.sig.name) + '</b><em class="kind">' + ESC(h.sig.type) + '</em>';
     const story = c.querySelector('.back .story');
+    if (story) story.querySelectorAll('.mv').forEach(e => e.remove());
     if (story) story.insertAdjacentHTML('afterbegin', '<h4>' + ESC(h.sig.name) + ' · ' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</h4><p>' + ESC(h.sig.duel) + '</p>');
   }
   function card(id) {
     const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
     animate(c, id);
-    poppy(c, id);
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
     c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });

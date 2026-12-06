@@ -1130,7 +1130,7 @@
     const look = $('ac-look'); look.innerHTML = '';
     look.append(btn('small ghost', 'Change picture', faceSheet), btn('small ghost', 'Title and colour', lookSheet));
     const tile = (k, v, lab) => `<div class="actile ${k}"><b>${v}</b><span>${lab}</span></div>`;
-    $('ac-top').innerHTML = tile('lvl', totalLevel(), 'Total level') + tile('her', Object.keys(S.roster).length + ' / ' + Object.keys(OS.heroes).length, 'Arrivals met')
+    $('ac-top').innerHTML = tile('lvl', totalLevel(), 'Total level') + tile('her', Object.keys(S.roster).length, 'Arrivals met')
       + tile('sum', OS.num(S.summons || 0), 'Summons') + tile('tim', fmt(L.seconds || 0), 'Time played');
 
     // ---- tabs, so nothing is three screens down
@@ -1209,7 +1209,18 @@
   $('ac-out').onclick = async () => { await save(true); Cloud.signOut(); };
   // No "start over" in here on purpose: a wipe goes through the owner, who can do it from the Players tab.
 
-  const renderers = { home: renderHome, jobs: renderJobs, summon: renderSummon, heroes: renderHeroes, bag: renderBag, workshop: renderWorkshop, training: renderTraining, raids: renderRaids, duels: () => window.DuelUI && DuelUI.lobby(), board: renderBoard, shop: renderShop, account: renderAccount };
+  const renderers = { home: renderHome, jobs: renderJobs, summon: renderSummon, heroes: renderHeroes, bag: renderBag, workshop: renderWorkshop, training: renderTraining, raids: renderRaids, duels: () => window.DuelUI && DuelUI.lobby(), board: () => demoLock('board') || renderBoard(), shop: () => demoLock('shop') || renderShop(), account: renderAccount };
+  // The demo (Dean, 6 Dec): the city (friends, guilds, mail), the market and the shop come with the full game.
+  // Players see a friendly closed sign; the owner still gets the real screens so they can be tested.
+  const LOCKS = { board: ['The city opens with the full game', 'Friends, guilds, the mailbox and the market are being built for the full release. For now it\'s just us and the strangers. Smudge will put the kettle on the day it opens.'],
+    shop: ['The shop opens with the full game', 'Smudge is still arranging the shelves. When it opens it will sell looks, never luck: outfits for him, frames for your cards and new scenery.'] };
+  function demoLock(v) {
+    const view = $('v-' + v); let p = view.querySelector('.demolock');
+    if (me.admin) { if (p) p.remove(); view.classList.remove('locked'); if (v === 'board') { const n = view.querySelector('.ownernote'); if (!n) { const t = el('p', 'mut ownernote'); t.textContent = 'Owner view: players see a "full game" sign here during the demo.'; view.querySelector('h2').after(t); } } return false; }
+    view.classList.add('locked');
+    if (!p) { p = el('div', 'panel demolock'); p.innerHTML = `<div class="tag">Demo</div><h3>${LOCKS[v][0]}</h3><p class="mut">${LOCKS[v][1]}</p><p><a class="btn small" href="/roadmap">See what's coming</a></p>`; view.querySelector('h2').after(p); }
+    return true;
+  }
   // Duels (O9): the table is its own file; it borrows these
   const duelsOn = !!(R.duel && (R.duel.open || me.admin));
   document.querySelectorAll('[data-go="duels"],#gnav [data-v="duels"]').forEach(b => b.hidden = !duelsOn);

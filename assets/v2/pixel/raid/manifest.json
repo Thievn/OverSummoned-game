@@ -2876,9 +2876,9 @@
     "anchor": "center"
    }
   },
-  "raccoonthief": {
-   "id": "raccoonthief",
-   "name": "Raccoon Master Thief",
+  "sable": {
+   "id": "sable",
+   "name": "Sable Quickpaw",
    "title": "Master Thief",
    "species": "Raccoon",
    "rarity": "rare",
@@ -2893,7 +2893,7 @@
    "full": false,
    "anims": {
     "idle": {
-     "src": "heroes/raccoonthief/idle.png",
+     "src": "heroes/sable/idle.png",
      "w": 64,
      "h": 64,
      "n": 4,
@@ -2902,7 +2902,7 @@
      "ay": 62
     },
     "walk": {
-     "src": "heroes/raccoonthief/walk.png",
+     "src": "heroes/sable/walk.png",
      "w": 42,
      "h": 55,
      "n": 6,
@@ -2911,7 +2911,7 @@
      "ay": 55
     },
     "attack": {
-     "src": "heroes/raccoonthief/attack.png",
+     "src": "heroes/sable/attack.png",
      "w": 88,
      "h": 88,
      "n": 9,
@@ -2920,7 +2920,7 @@
      "ay": 74
     },
     "hurt": {
-     "src": "heroes/raccoonthief/hurt.png",
+     "src": "heroes/sable/hurt.png",
      "w": 64,
      "h": 64,
      "n": 6,
@@ -2929,7 +2929,7 @@
      "ay": 62
     },
     "ko": {
-     "src": "heroes/raccoonthief/ko.png",
+     "src": "heroes/sable/ko.png",
      "w": 88,
      "h": 88,
      "n": 9,
@@ -2938,9 +2938,9 @@
      "ay": 74
     }
    },
-   "cutout": "heroes/raccoonthief/cutout.png",
+   "cutout": "heroes/sable/cutout.png",
    "vfx": {
-    "src": "heroes/raccoonthief/vfx.png",
+    "src": "heroes/sable/vfx.png",
     "w": 168,
     "h": 128,
     "n": 32,

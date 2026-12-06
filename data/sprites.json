@@ -660,10 +660,34 @@
   }
  },
  "sable": {
-  "card": "",
-  "chibi": "",
-  "chibiStill": "",
-  "bg": "/assets/v2/bg/venice.webp"
+  "card": "/game-assets/characters/sable/sable_cutout.png",
+  "chibi": "/assets/v2/chibi/sable.webp",
+  "chibiStill": "/game-assets/characters/sable/raid/sable_raid_south.png",
+  "bg": "/assets/v2/bg/venice.webp",
+  "cardBox": {
+   "x": 0,
+   "y": 0,
+   "w": 144,
+   "h": 188,
+   "iw": 144,
+   "ih": 188
+  },
+  "chibiBox": {
+   "x": 36,
+   "y": 4,
+   "w": 212,
+   "h": 220,
+   "iw": 256,
+   "ih": 256
+  },
+  "chibiStillBox": {
+   "x": 4,
+   "y": 2,
+   "w": 56,
+   "h": 60,
+   "iw": 64,
+   "ih": 64
+  }
  },
  "jacko": {
   "card": "/game-assets/characters/jacko/jacko_cutout.png",

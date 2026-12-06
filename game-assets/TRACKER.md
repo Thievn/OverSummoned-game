@@ -32,7 +32,7 @@ Columns: cutout = 192px pixel cutout, front/back = 750x1050 card faces, raid = 6
 | Chad Hodler | `chad` | common | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
 | Bella Pawsworth | `bella` | rare | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
 | Morwenna Duskwing | `morwenna` | rare | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
-| Raccoon Master Thief | `raccoonthief` | rare | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
+| Sable Quickpaw | `sable` (was `raccoonthief` until 6 Dec) | rare | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
 | Jacko Riley | `jacko` | uncommon | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
 | Mad Jack Ramsbottom | `madjack` | unhinged | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |
 | Vesper Nightshade | `vesper` | epic | DONE | yes | yes | yes | yes (walk, attack, idle E, hurt, ko) | yes |

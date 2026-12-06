@@ -1,0 +1,19 @@
+/* Card fronts in the game, on hero pages and in admin: the same bottom panel as the landing cards
+   (css/mock3.css, .lcard), with the game's own stats. Loaded after game2.css. */
+.card.cf .front .vbox{left:14.4%;right:14.4%;top:71.6%;height:18%;padding:.45cqw 0 0;gap:.55cqw;background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--rc,#c9a25a) 20%,transparent),transparent 72%);box-shadow:none;border-radius:2px;color:#ecdcb6;justify-content:space-around}
+.card.cf .front .vmeta{display:flex;justify-content:space-between;align-items:baseline;gap:1cqw;color:#d9c08a;text-shadow:0 1px 0 #000;font-size:max(6px,2.05cqw);letter-spacing:0}
+.card.cf .front .vmeta span{overflow:hidden;text-overflow:ellipsis}
+.card.cf .front .vmeta .cost{flex:none;margin:0;color:#14100a;background:linear-gradient(#f0d595,#c39a4c);border-radius:99px;padding:.2cqw 1.1cqw;font:900 max(6px,1.85cqw)/1 Nunito,sans-serif;text-shadow:none;box-shadow:0 1px 0 #000}
+.card.cf .front .vstats{gap:.8cqw;grid-template-columns:repeat(6,1fr)}
+.card.cf .front .vstats div{background:linear-gradient(#2c1f15,#140d09);border:1px solid color-mix(in srgb,var(--rc,#c9a25a) 40%,#6b4f2a);border-radius:1cqw;padding:.35cqw 0 .25cqw;box-shadow:inset 0 1px 0 rgba(255,220,160,.12)}
+.card.cf .front .vstats b{color:#fff4d6;font-size:max(10px,4.3cqw)}
+.card.cf .front .vstats span{color:#c9ad7a}
+.card.cf .front .vstats div.good{background:linear-gradient(#1d4a2c,#0e2617)}.card.cf .front .vstats div.bad{background:linear-gradient(#5a1d16,#2c0e0a)}
+.card.cf .front .vstats div.pow{background:linear-gradient(#f0d595,#b98d43);border-color:#5a3a1a}
+.card.cf .front .vstats div.pow b{color:#2a160c;text-shadow:0 1px 0 rgba(255,240,200,.5)}.card.cf .front .vstats div.pow span{color:#4a2e10}
+.card.cf .front .vabil.sigline{display:flex;align-items:center;justify-content:space-between;gap:1cqw;white-space:nowrap;overflow:hidden;flex:none;min-height:0;border-top:1px solid color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220);padding-top:.5cqw;cursor:help}
+.card.cf .front .vabil.sigline b{color:#f0d595;text-shadow:0 1px 0 #000;font-size:max(8px,2.7cqw);overflow:hidden;text-overflow:ellipsis}
+.card.cf .front .vabil.sigline .kind{flex:none;font:900 max(6px,1.7cqw)/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-style:normal;color:#ecdcb6;background:color-mix(in srgb,var(--rc,#c9a25a) 45%,#1a110c);border-radius:99px;padding:.3cqw 1.1cqw}
+/* gear lines on the back: <s> marks a bonus not reached yet, <i> the hero's own kit */
+.card .vline s{text-decoration:none;opacity:.55}
+.card .vline i{font-style:normal;font-weight:800}

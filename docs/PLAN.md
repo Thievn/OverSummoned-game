@@ -389,3 +389,34 @@ effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` se
   plan files are probably served on the live site; Sable is `raccoonthief` in the pixel kit.
 - This file's sections 2 and 7, `CLAUDE.md` and `docs/lore.md` are out of date against Dean's 3 to
   5 Dec decisions. They get updated once he answers the audit's questions.
+
+## 6 Dec 2026 (later): Dean's answers, and the first demo fixes on the branch
+
+Dean's answers to the audit's eight questions (these are now standing decisions):
+
+1. **Stats:** the demo keeps the game's own basic stats. Poppy's detailed stats (sets, grades) go on the
+   roadmap for the full game. Card fronts must look as good as the landing cards.
+2. **Card shape:** the TCG card exactly as the landing page shows it now (5:7, 201 x 282 px).
+3. **Humans and animals:** Dolly stays a full deer, never a human with deer ears. Humans and animals are
+   separate cards, never dual portraits. Many of these ideas came from the Thievn's Den plan, now folded
+   into OverSummoned. Dolly's pixel sprite must be redone as a full deer: needs a Pixel Lab price and his OK.
+4. **Desktop pet:** in the demo or in the Godot game, for sure.
+5. **Trading:** gear and loot only. Heroes are never traded or sold.
+6. **Story page:** "coming soon" until Dean approves the new lore (draft: `lore.html`).
+7. **Demo scope:** the city (friends, guilds, mail), the market, the shop, duels and the map come with the
+   full game. The site must say clearly that this is a demo.
+8. **Go:** start the bug fixes on the branch, do what can be done for the web now, then the Godot plan.
+
+Done on branch `ccr-c6df6866-sxg336` (PR #16, not live):
+- Game card fronts now use the landing card look (`css/cardfront.css`), with the move and the card's cost.
+- Hero pages show the pixel form front-facing, auto-playing its move (`js/hpx.js`, `css/heropx.css`).
+- Landing raid clip re-recorded: the volley now flies from the boat and lands on the heroes. New ram clip.
+- Demo labels: a "Demo" tag in the game's top bar; City, Market and Shop show a "comes with the full game"
+  sign to players (the owner still sees the real screens); landing and roadmap split into demo and full game.
+- Story page is "coming soon" and out of the sitemap. Update bar loop fixed (one build number, 1206a).
+- Text: "free", Steam promises and objects that talk removed; `llms.txt` rewritten; Sable renamed in the kit.
+- `.vercelignore` now keeps CLAUDE.md, plan files, `tools/`, `backup/`, `art/` and `desktop-pet2/` off the site.
+
+Still open: Dolly's full-deer pixel redo (price first); Brokk's pixel sprite reads as a raccoon; nine
+heroes have no front idle (Cleocatra, Dolly, Gladius, Quack, Selene, B33-P, Tut, Eagleton, Zorp); a new
+`og-share.jpg`; the pet's ink and gold sync; the Godot plan (`docs/PLAN-GODOT.md`).

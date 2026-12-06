@@ -126,7 +126,12 @@
         const b = S.boss; b.tremble = false; bossAnim(e.big ? 'bite' : e.move === 'volley' ? 'roar' : 'rake');
         const targets = e.hits.map(u => ({ u, h: hero(u.who) }));
         if (e.big) { await tween(b, 'ox', -150, 260, x => x * x); snd('raid_ram'); shake(18); addFx('slam', S.partyX - 60, FEET + 6, { scale: 2.2 }); addFx('splash', S.partyX + 30, FEET, { scale: 1.8 }); addFx('splash', S.partyX - 90, FEET, { scale: 1.8 }); }
-        else if (e.move === 'volley') { snd('raid_volley'); await wait(350); const mx = targets.reduce((s, t) => s + hx(t.h), 0) / targets.length; addFx('volley', mx + 20, FEET + 2, { scale: 1.6 }); await wait(700); }
+        else if (e.move === 'volley') {
+          // The legion on the wreck's deck looses a volley: a flash at the deck where it leaves, then one rain of
+          // arrows per target, mirrored so it comes from the boss's side, landing on that hero (the sprite's anchor is
+          // where the arrows hit). Damage shows when they land, about 0.75 s in.
+          snd('raid_volley'); addFx('hit', b.x - 60, b.y - 150, { scale: 1.4 }); addFx('hit', b.x - 20, b.y - 175, { scale: 1.1 }); await wait(260);
+          targets.forEach(t => addFx('volley', hx(t.h), FEET + 2, { scale: 1.6, flip: true })); await wait(760); }
         else { snd('raid_claw'); await wait(330); await tween(b, 'ox', -62, 180, x => x * x); }
         snd('hit', { vol: 1 }); if (!e.big) shake(e.move === 'rake' ? 8 : 5);
         targets.forEach(({ u, h }) => {
@@ -141,7 +146,7 @@
       async revive(e) { const by = hero(e.by); snd('levelup'); banner(by.def.name, e.move, RAR[by.def.rarity], 1900); setAnim(by, 'attack'); heroFx(by, 0); await wait(700);
         e.who.forEach(w => { const h = hero(w.id); h.down = false; h.hp = w.hp; setAnim(h, 'idle'); h.hop = 1; addFx('heal', hx(h), hy(h) - 8); num(hx(h), hy(h) - 60, '+' + w.hp, '#9df0b4'); });
         await wait(1300); setAnim(by, by.down ? 'ko' : 'idle', by.down); },
-      async boss_phase() { const b = S.boss; snd('rare'); shake(8); b.flash = 400; b.fast = 1.7; b.angry = true; bossAnim('roar'); snd('raid_roar', { rate: 1.15 }); addFx('charge', b.x - 70, b.y - 180, { scale: 3 }); addFx('charge', b.x + 10, b.y - 120, { scale: 2 }); banner('The eagle is glowing', 'It hits harder now', '#7ff5e6', 1800); await wait(1500); bossAnim('idle'); },
+      async boss_phase() { const b = S.boss; snd('rare'); shake(8); b.flash = 160; b.fast = 1.7; b.angry = true; bossAnim('roar'); snd('raid_roar', { rate: 1.15 }); addFx('charge', b.x - 70, b.y - 180, { scale: 3 }); addFx('charge', b.x + 10, b.y - 120, { scale: 2 }); banner('The eagle is glowing', 'It hits harder now', '#7ff5e6', 1800); await wait(1500); bossAnim('idle'); },
       async potion(e) { snd('confirm'); if (e.id === 'heal') e.heals.forEach(u => { const h = hero(u.who); h.hp = u.hp; h.hop = 1; addFx('heal', hx(h), hy(h) - 8); if (u.amount) num(hx(h), hy(h) - 60, '+' + u.amount, '#9df0b4'); });
         if (e.id === 'shield') heroes.filter(h => !h.down).forEach(h => addFx('shield', hx(h), hy(h) - 26, { scale: 1.5 }));
         if (e.id === 'fury') heroes.filter(h => !h.down).forEach(h => { h.hop = 1; addFx('crit', hx(h), hy(h) - 40, { scale: 0.7 }); });
@@ -179,7 +184,7 @@
       if (S.boss) { const b = S.boss, def = M.boss[b.anim], f = frameOf(def, b.at, b.anim !== 'idle', b.anim === 'idle' ? b.fast : 1), tx = b.tremble ? Math.round(Math.sin(S.t / 22) * 1.5) : 0;
         S.fx.filter(q => !q.front).forEach(drawFx);
         sprite(imgs[def.src], def, f, b.x + b.ox + tx - cam, b.y + b.oy);
-        if (b.flash > 0) white(imgs[def.src], def, f, b.x + b.ox + tx - cam, b.y + b.oy, { alpha: Math.min(0.85, b.flash / 150) });
+        if (b.flash > 0) white(imgs[def.src], def, f, b.x + b.ox + tx - cam, b.y + b.oy, { alpha: Math.min(0.3, b.flash / 300) });
         else if (b.angry) white(imgs[def.src], def, f, b.x + b.ox + tx - cam, b.y + b.oy, { color: '#35e0cf', alpha: 0.10 + 0.08 * Math.sin(S.t / 180) }); }
       // the quay
       const gy = GROUND_Y - gr.top; for (let x = -(cam % gr.w) - gr.w; x < W + gr.w; x += gr.w) g.drawImage(imgs[gr.src], x, gy);
