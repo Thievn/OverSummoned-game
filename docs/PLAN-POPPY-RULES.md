@@ -1,0 +1,157 @@
+# Plan: switch the game to Poppy's rules
+
+Date: 6 Dec 2026. Status: **waiting for Dean's OK.** Nothing in the game has changed yet.
+
+## Where Poppy's rules are
+
+The 66-page PDF never reached the repo or Google Drive (Drive only has her older 21 Nov
+"OverSummoned Bible", which is a different game shape: squads, the Descent, Aldermere). What we
+do have is her full card design, which is almost certainly the same material as the PDF:
+
+- `docs/ideas/card-abilities.md`: the system (modes, ability types, keywords, traits, which stats a
+  card carries, helper lanes, level unlocks, quirks, gear synergies).
+- `docs/ideas/card-abilities-roster.md`: all 50 heroes written out.
+- `game-assets/characters/<id>/character.json`: her per-hero numbers.
+- `data/card-abilities.json` and a review (on the `smudge-2d-cosmetics` branch, 29 Nov): the
+  roster turned into data and checked. 211 scaled numbers, zero wrong.
+
+I checked all three sources against each other today: **0 differences across 50 heroes** in stats
+and mode grades. Her duel costs (2 to 8 by rarity) already match the live game.
+
+**If the PDF has anything beyond this (economy, pacing, loot odds, prices), please attach it to the
+chat.** I'll save it to `docs/ideas/` and fold it in. Everything below works from what we have.
+
+## What changes for players, in steps
+
+Each step goes to a preview link first. Nothing goes live without your OK.
+
+### Step 1: her stats and Power on every card (small, safe)
+
+- Every hero gets Poppy's numbers. Attack, Defense and Health on every card. **Speed on 29 cards,
+  Luck on only 12.** The points from a dropped stat move into the other three.
+- Power = Attack + Defense + Health, as now. The average goes from about 53 to 63. It's display
+  only, so nobody gets stronger.
+- A hero's own trinket can switch on Speed for a card that lacks it. Luck only through the two
+  "Lucky" trinkets (Florida Man, Maya).
+- Cards in the game look like the landing cards: cost pill, only the carried stats, the four grade
+  chips (Duel, Raid, Farm, Helper) with the hover and tap pop-ups, the signature line.
+
+What it does to farming (measured): average crew Speed barely moves (16.4 to 15.1). Average Luck
+halves (16.9 to 8.0) because 38 cards stop carrying it, but the best luck cards keep theirs. A
+player whose crew is all no-luck cards finds rare loot a bit less often. That is her intent: luck
+becomes something you chase.
+
+In duels a card with no Speed scores 0 on a Speed call and always plays second. Before shipping
+I'll run the duel simulator (`rules/sim_duel.mjs`) and check no stat is called under 15% or over
+25% of turns and no move wins more than 70% of decks, as she asks.
+
+No database change. The server doesn't hold hero stats; it only caps the luck it's sent.
+
+### Step 2: helper lanes (Smudge's crew)
+
+- Each hero feeds one of five lanes: Haste, Fortune, Inky, Scholar, Double Haul.
+- Inside a lane the best helper counts 100%, the second 60%, the third 30%.
+- Caps: Haste 60%, Fortune 60%, Inky 40%, Scholar 40%, Double Haul 30%. The 75% crew cap stays.
+- The crew picker shows each hero's lane and what they add.
+
+This touches the job maths in `js/game.js` and the desktop pet. Both must give the same numbers,
+so the pet gets the same change and I'll test that the web game and the pet agree.
+
+### Step 3: duel abilities in her words, level 3 and level 7
+
+- The signature ability is the existing duel move (same effect, her plain wording). Already true.
+- **Level 3:** every number in the signature goes up by half, rounded up.
+- **Level 7:** a second ability per hero. This is new engine work. Each one is written as data and
+  run through the duel simulator before it ships.
+- **Level 10:** the awakened ability replaces the signature.
+
+### Step 4: expeditions (Farm)
+
+Each hero changes what their expedition brings home, how fast, or how often it finds something
+special. Mostly small, one number per hero.
+
+### Step 5: raids (the big one, decide separately)
+
+Her five raid keywords (Breach, Brace, Plunder, Patch, Second Look) cover 20 heroes. The other 30
+have their own effects: revives, skipping a room, scouting, guaranteed crits, last-round timing.
+That's real per-hero code. I'd build the five keywords first and the 30 one-offs in batches.
+
+### Step 6: traits and tribal combos
+
+20 traits, 1 or 2 per card. Matching traits on a team switch on a combo. Only the best combo
+counts.
+
+### Step 7: quirks (needs a database change, so your approval)
+
+Each copy rolls one small quirk the first time it's opened, and it travels when traded. This needs
+a new column on the server's card copies, so it's a **database change you approve first**. Open
+question from Poppy, still open: whether Steam's inventory can carry a per-copy quirk. If not,
+quirks stay web-only.
+
+## Smudge, card 51 (starter legendary)
+
+Poppy's note and art are now in the repo: `docs/ideas/2026-12-05-smudge-card-51.md` and
+`art/ref/poppy-2026-12/smudge-card-51/` (brought over from `poppy/smudge-card-51`, commit a1f46ec).
+There is no separate stat rule book; she used our own `hero_stats()` in `rules/build.py`.
+
+**Checked:** I re-ran `hero_stats("smudge", "legendary", support)` myself and got the same
+ATK 12 / DEF 27 / HP 33 / SPD 25 / LCK 17 (total 114). Her gear numbers match `spread()` with the
+legendary budget of 32. Duel cost 6, the same as every legendary.
+
+**Final numbers: ATK 15, DEF 27, HP 30, SPD 25, LCK 17** (total 114, Power 72, crit 5.7%).
+ATK 12 sat below every other legendary (lowest is Tut at 15). Moving 3 points from Health to Attack
+keeps the total and keeps him a support, not a duel carry. These are hand-set, so `build.py` gets
+an override for Smudge rather than his seeded roll.
+
+He keeps all five stats, like Cleocatra. If step 1 (Poppy's "Luck on only 12 cards") goes ahead,
+that's worth a second look: a free Luck card for everyone makes Luck less of a chase. I'd still
+keep it, since his 17 is mid-range and he's the face of the game.
+
+Skill as Poppy wrote it: Stamp of Approval, Lift 3 in duels (below Cleocatra's 4), Fresh Ink in
+raids (one fallen hero back at 20%), expeditions 5% sooner, Scholar helper 6% / 9%.
+
+**What building him needs:**
+
+- `rules/content.py`: his entry and three gear pieces (names are placeholders: Ledger Stamp,
+  Tobias's Old Hood, Hood Snacks). New fields `starter`, `tradeable: false`, `sellable: false`.
+- He must never come out of a summon, and never show on the market, the sell screen, shards or
+  Steam. The game code checks those three fields.
+- **Database change (your approval first):** add `smudge` and his three gear pieces to the server's
+  item list, give every account the card (new and existing players), and refuse any trade, sale or
+  shard on it on the server, so it can't be done by editing the page.
+- **Levelling.** He never gets duplicates, so he needs another way to level. My suggestion: his
+  level follows your Summoning level (no new currency, and it grows with play). The other option is
+  paying gold.
+- **Art.** The card art is a finished piece by Poppy, approved by you. The idle, open glint (once,
+  when the card is opened), back idle and tap animations go in as she specced. Her GIFs are 4.6 to
+  14.8 MB each, so in the game I'd use her small sprite strips (40 to 170 KB) on top of the frame.
+  Hero page: built by `tools/build_pages.py` like the others.
+
+## Two of her cards break her own rule
+
+Her rule: common cards get a Passive level 7. Pixel Pam (common) has a Triggered one, and Bjorn
+(common) has an Activated one. Either move those two cards up a rarity, or change the rule so
+commons may be Triggered. Your call; it's two cards.
+
+## Order and size
+
+| Step | Size | Database | Risk |
+|---|---|---|---|
+| 1. Stats, Power, card faces | small | none | low; simulator check first |
+| 2. Helper lanes | medium | none | web and pet must match |
+| 3. Level 3, 7, 10 duel abilities | medium | none | simulator check per ability |
+| 4. Expedition effects | small | none | low |
+| 5. Raids | large | none expected | 30 one-off effects |
+| 6. Traits and combos | medium | none | balance |
+| 7. Quirks | medium | **yes** | Steam question |
+
+I'd do 1 and 2 together (so farming feels the same on the day stats change), then 3, then 4. Raids,
+traits and quirks after you've played with the first three.
+
+## Questions for Dean
+
+1. OK to start with steps 1 and 2 on a preview link?
+2. Pixel Pam and Bjorn: move them up a rarity, or let commons have a Triggered level 7?
+3. Is there anything in the 66-page PDF that isn't in the card design above? If so, attach it.
+4. Smudge: OK with ATK 15 / HP 30? Level him by Summoning level or by gold? And OK to make the
+   database change (give every account the card, block trading and selling it on the server)?

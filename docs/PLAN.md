@@ -387,3 +387,13 @@ hero on the back, gear sets underneath); Poppy's stats and grade pop-ups on the 
 Backup of main before this: `backup-pre-restyle-2026-12-06` in Thievn/oversummoned. Details: `docs/PLAN-GAME-RESTYLE.md`.
 Still to theme: lore, `/new`, the story picture, the work screen. Open question: should the game's cards use Poppy's
 stats (a game-rules change)?
+
+## 6 Dec 2026: Poppy's rules and Smudge card 51 (waiting for Dean)
+
+- Plan: `docs/PLAN-POPPY-RULES.md`. The 66-page PDF is still not in the repo or Drive; her card design
+  docs, roster and character files agree with each other (0 differences), so the plan works from those.
+  Steps 1 and 2 (her stats, card faces, helper lanes) first, no database change.
+- Smudge as card 51: Poppy's note and art brought in from `poppy/smudge-card-51`. Stats checked with
+  `hero_stats()`; proposed final ATK 15 / DEF 27 / HP 30 / SPD 25 / LCK 17. Needs a database change
+  (give every account the card, block trade and sale) and a levelling rule. Waiting for Dean.
+- Still to theme: lore, `/new`, the story picture, the work screen.
