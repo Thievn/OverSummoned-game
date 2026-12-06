@@ -193,7 +193,7 @@ raids (one fallen hero back at 20%), expeditions 5% sooner, Scholar helper 6% / 
 - **Database change (your approval first):** add `smudge` and his three gear pieces to the server's
   item list, give every account the card (new and existing players), and refuse any trade, sale or
   shard on it on the server, so it can't be done by editing the page.
-- **Levelling (decided):** shards. Each shard spent on him counts as one copy.
+- **Levelling (decided 6 Dec, replaces shards):** his card level follows your Summoning skill level.
 - **Art.** The card art is a finished piece by Poppy, approved by you. The idle, open glint (once,
   when the card is opened), back idle and tap animations go in as she specced. Her GIFs are 4.6 to
   14.8 MB each, so in the game I'd use her small sprite strips (40 to 170 KB) on top of the frame.
@@ -238,6 +238,8 @@ traits and quirks after you've played with the first three.
   the OverSummoned project (it only lists SlaySpace) and refuses every call on `eresamyqxarlrdgudgrw`.
 - Smudge's card in the database: **approved**, ATK 15 / DEF 27 / HP 30 if the duel simulator agrees.
   On paper it fits: total 114 (other legendaries 108 to 116), ATK 15 ties Tut for lowest.
-- Levelling: **open.** Dean doesn't know which "point system" he meant. Options sent to him.
+- Levelling: **decided: Summoning skill level.** He goes up as you summon. Proposed: card level = 1 + (Summoning level / 10),
+  so level 3 at Summoning 20, level 7 at 60, level 10 at 90. Uses the highest Summoning level ever reached, so a
+  rebirth doesn't knock him back down. Mapping waiting on Dean's OK.
 - Gear and the lane caps: **open.** Gear can add about a third per hero on top of the caps (see below).
 - Pixel Smudge work poses: Dean asked what this means; explained. Not priced yet.
