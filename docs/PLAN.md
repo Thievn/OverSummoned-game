@@ -378,3 +378,14 @@ effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` se
   this: `backup-pre-landing-fixes-2026-12-05` in Thievn/oversummoned.
 - The game and site pages restyled in the landing look are on the branch and the preview link, not live.
   Details and flaws: `docs/PLAN-GAME-RESTYLE.md`. Waiting for Dean's OK to go live.
+
+## 6 Dec 2026: full audit, and the plan to a demo and then Godot
+
+- Dean asked for a full audit and said the web game will stop at a demo so the real game can be built
+  in Godot. The audit and plan are in `docs/AUDIT-2026-12-06.md`. Nothing in it has been changed or
+  built; it ends with eight questions for Dean.
+- Biggest findings: the desktop pet doesn't sync ink or gold with the account; two sets of hero stats
+  are live (the game's and Poppy's); public pages still say "free" and state a hero count; internal
+  plan files are probably served on the live site; Sable is `raccoonthief` in the pixel kit.
+- This file's sections 2 and 7, `CLAUDE.md` and `docs/lore.md` are out of date against Dean's 3 to
+  5 Dec decisions. They get updated once he answers the audit's questions.
