@@ -13,9 +13,9 @@ def head(title, cls):
 <meta name="theme-color" content="#120b08">
 <title>{title} · OverSummoned</title>
 <link rel="preload" href="/assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/os.css?v=m5b">
+<link rel="stylesheet" href="/css/os.css?v=1205d">
 <link rel="stylesheet" href="/css/mock2.css?v=m5b">
-<link rel="stylesheet" href="/css/mock3.css?v=m6i">
+<link rel="stylesheet" href="/css/mock3.css?v=m6j">
 </head>
 <body class="mock m2 m3 {cls}">
 <header class="top"><div class="wrap">
@@ -63,7 +63,7 @@ def stage(vw, vt, extra=''):
 CARDS_SEC = f'''<section class="blk alt"><div class="wrap">
   <p class="kick">The collection</p>
   <h2>Meet a few of them</h2>
-  <p class="sub">Click a card to turn it over. Stats on the front, gear on the back. The dark ones are still out there, waiting for Smudge to stamp the wrong page.</p>
+  <p class="sub">Click a card to turn it over. Stats on the front, gear on the back. Point at a grade, or tap it on a phone, to see what the card does in that mode. The dark ones are still out there, waiting for Smudge to stamp the wrong page.</p>
   <div class="cardrow" data-cards="7" data-ghosts="3"></div>
 </div></section>
 '''
@@ -124,11 +124,11 @@ FOOT = '''</main>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js" defer></script>
 <script src="/js/crit.js?v=1205a"></script>
-<script src="/js/os.js?v=m5b"></script>
+<script src="/js/os.js?v=m5c"></script>
 <script src="/js/vendor/dragonBones.core.min.js"></script>
 <script src="/js/dbcanvas.js?v=1204a"></script>
 <script src="/js/stage.js?v=1204a"></script>
-<script src="/js/mock3.js?v=m6g"></script>
+<script src="/js/mock3.js?v=m6i"></script>
 <script src="/js/wish.js?v=1130a"></script>
 %EXTRA%
 </body>

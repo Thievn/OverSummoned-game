@@ -1,0 +1,19 @@
+{
+ "scene": "bondi",
+ "size": [456, 256],
+ "note": "Version B layout. All points are feet positions in scene pixels (1x). The scene is shown at 3x.",
+ "scale": {"adult_human_px": 58, "smudge_px": 40},
+ "smudge": {"x": 182, "y": 222, "face": "east", "activity": "dig_treasure", "note": "beside the hole, spade and map are already drawn there", "fx": {"find": "treasure sparkle (to make)", "at": [205, 210]}},
+ "helpers": [
+  {"id": "umbrella",  "x": 168, "y": 168, "face": "south", "activity": "sit_under_umbrella", "note": "on the towel, next to the esky", "options": ["sit", "eat_drink"]},
+  {"id": "lifeguard", "x": 306, "y": 206, "face": "south", "activity": "wave_from_tower",    "note": "at the foot of the lifeguard tower, sea behind", "options": ["wave", "point"]},
+  {"id": "surfboard", "x": 344, "y": 238, "face": "east",  "activity": "carry_surfboard",    "note": "taking a board from the rack", "options": ["carry", "stretch"]},
+  {"id": "castle",    "x": 360, "y": 232, "face": "east",  "activity": "build_sandcastle",   "note": "beside the castle and bucket", "options": ["kneel_work", "sit"]}
+ ],
+ "walk": {
+  "points": {"steps_top": [70, 92], "steps_bottom": [36, 165], "path": [80, 205], "towel": [168, 168], "hole": [182, 222], "tower": [306, 206], "rack": [344, 238], "castle": [360, 232]},
+  "links": [["steps_top", "steps_bottom"], ["steps_bottom", "path"], ["path", "hole"], ["path", "towel"], ["towel", "hole"], ["towel", "tower"], ["hole", "rack"], ["tower", "rack"], ["rack", "castle"]],
+  "enter_from": "steps_top"
+ },
+ "crowd": "swimmers, the surfer and far sunbathers sit in the base art; the sea layer moves the water, foam and the surfer"
+}

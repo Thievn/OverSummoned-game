@@ -27,9 +27,12 @@
   const RV = { common: '1common', uncommon: '2uncommon', rare: '3rare', epic: '4epic', legendary: '5legendary', absurd: '6absurd', unhinged: '7unhinged' };
   function dress(c, r) {
     c.classList.add('lcard');
-    c.querySelectorAll('.vframe').forEach(i => { i.src = B + 'frames/rv_' + RV[r] + '.png' + V; });
+    c.querySelectorAll('.vframe').forEach(i => { i.src = B + 'frames/rv_' + RV[r] + '.webp' + V; });
     tilt(c); return c;
   }
+  // load every frame up front (680x1024 WebP, about 80 KB each), so a summoned card never shows up without its frame
+  const FRAMES = {};
+  Object.entries(RV).forEach(([r, f]) => { const i = new Image(); i.src = B + 'frames/rv_' + f + '.webp' + V; FRAMES[r] = i.decode ? i.decode().catch(() => {}) : Promise.resolve(); });
   // the card leans toward the pointer; a click turns it over (our own flip: smooth both ways, no snap)
   function tilt(c) {
     c.addEventListener('pointermove', e => {
@@ -82,11 +85,72 @@
     });
     requestAnimationFrame(pxTick);
   })(0);
+  // The front shows Poppy's numbers only (character.json, copied into data/landing-cards.json), laid out like her
+  // own card: the stats that hero has, then POW; her duel/raid/farm/help grades and the energy cost; and the
+  // signature with its type, keywords and duel text. The live game's Speed, Luck and Crit are not shown here.
+  const ESC = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  // Hover a grade (or tap it on a phone) to see what the card does in that mode; the signature line shows the
+  // signature and the level 7 move. One shared pop-up, placed above the thing you're pointing at.
+  const MODE = { duel: 'Duel', raid: 'Raid', farm: 'Farm', helper: 'Help' };
+  function modeTip(h, k) {
+    const t = k === 'helper' ? h.sig.helper.lane + '. ' + h.sig.helper.text : h.sig[k];
+    return '<div class="mt-h"><i class="g' + h.modes[k] + '">' + h.modes[k] + '</i>' + MODE[k] + '<span>' + ESC(h.sig.name) + '</span></div><p>' + ESC(t) + '</p>';
+  }
+  function sigTip(h) {
+    return '<div class="mt-h">' + ESC(h.sig.name) + '<span>' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</span></div>'
+      + '<p><b>Duel</b> ' + ESC(h.sig.duel) + '</p><p><b>Raid</b> ' + ESC(h.sig.raid) + '</p>'
+      + (h.lv7 ? '<div class="mt-h lv">Lv 7 · ' + ESC(h.lv7.name) + '<span>' + ESC(h.lv7.type) + '</span></div><p>' + ESC(h.lv7.text) + '</p>' : '')
+      + (h.awk ? '<div class="mt-h lv">Awakened · ' + ESC(h.awk.name) + '</div><p>' + ESC(h.awk.text) + '</p>' : '');
+  }
+  let modeTipEl = null, tipFor = null;
+  function showTip(el, html) {
+    if (!modeTipEl) { modeTipEl = document.createElement('div'); modeTipEl.className = 'modetip'; document.body.appendChild(modeTipEl); }
+    modeTipEl.innerHTML = html; modeTipEl.classList.add('on'); tipFor = el;
+    const r = el.getBoundingClientRect(), w = modeTipEl.offsetWidth, hh = modeTipEl.offsetHeight;
+    let x = r.left + r.width / 2 - w / 2; x = Math.max(8, Math.min(innerWidth - w - 8, x));
+    let y = r.top - hh - 10; if (y < 8) y = r.bottom + 10;
+    modeTipEl.style.left = Math.round(x) + 'px'; modeTipEl.style.top = Math.round(y) + 'px';
+  }
+  function hideTip() { if (modeTipEl) modeTipEl.classList.remove('on'); tipFor = null; }
+  function tipOn(el, html) {
+    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') showTip(el, html()); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideTip(); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) showTip(el, html()); }); el.addEventListener('blur', hideTip);   // keyboard only; taps are handled below
+    // a tap shows it (and doesn't turn the card over); a second tap hides it
+    el.addEventListener('click', e => { e.stopPropagation(); if (tipFor === el && e.pointerType === 'touch') hideTip(); else showTip(el, html()); });
+  }
+  document.addEventListener('pointerdown', e => { if (tipFor && !tipFor.contains(e.target)) hideTip(); });
+  addEventListener('scroll', hideTip, { passive: true });
+  function poppy(c, id) {
+    const h = CARDS[id], f = c.querySelector('.front'); if (!f) return;
+    if (OS.R && OS.R.rarity_color) c.style.setProperty('--rc', OS.R.rarity_color[h.rarity]);
+    // top line: rarity · type · animal on the left, the energy cost on the right
+    const meta = f.querySelector('.vmeta');
+    if (meta) meta.innerHTML = '<span>' + ESC(meta.textContent) + '</span><em class="cost">Cost ' + h.cost + '</em>';
+    const LAB = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
+    const vs = f.querySelector('.vstats');
+    if (vs) {
+      const keys = Object.keys(LAB).filter(k => h.stats[k] != null);
+      vs.style.gridTemplateColumns = 'repeat(' + (keys.length + 1) + ',1fr)';
+      vs.innerHTML = keys.map(k => '<div><b>' + h.stats[k] + '</b><span>' + LAB[k] + '</span></div>').join('')
+        + '<div class="pow"><b>' + h.power + '</b><span>Pow</span></div>';
+      const m = document.createElement('div'); m.className = 'vmodes';
+      m.innerHTML = [['duel', 'Duel'], ['raid', 'Raid'], ['farm', 'Farm'], ['helper', 'Help']]
+        .map(([k, l]) => '<span class="gr" data-mode="' + k + '" tabindex="0"><i class="g' + h.modes[k] + '">' + h.modes[k] + '</i>' + l + '</span>').join('');
+      vs.after(m);
+      m.querySelectorAll('.gr').forEach(g => tipOn(g, () => modeTip(h, g.dataset.mode)));
+    }
+    const ab = f.querySelector('.vabil') || (() => { const d = document.createElement('div'); d.className = 'vabil'; f.querySelector('.vbox').appendChild(d); return d; })();
+    // the front has room for the signature's name and keywords; its full duel text goes in the back's "i" panel
+    ab.classList.add('sigline'); ab.tabIndex = 0; tipOn(ab, () => sigTip(h));
+    ab.innerHTML = '<b>' + ESC(h.sig.name) + '</b><em class="kind">' + ESC(h.sig.type) + '</em>';
+    const story = c.querySelector('.back .story');
+    if (story) story.insertAdjacentHTML('afterbegin', '<h4>' + ESC(h.sig.name) + ' · ' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</h4><p>' + ESC(h.sig.duel) + '</p>');
+  }
   function card(id) {
     const c = dress(OS.card(OS.heroes[id], { stats: statsOf(id), level: 1, noflip: true }), OS.heroes[id].rarity);
     animate(c, id);
-    // small landing cards: a short word for the weapon slot in the five-slot row, so every label fits
-    c.querySelectorAll('.vg-row.five .gs[data-slot="weapon"] u').forEach(u => { u.textContent = 'Wpn'; });
+    poppy(c, id);
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', OS.heroes[id].name + '. Click to turn the card over.');
     c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; c.classList.toggle('flip'); });
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); } });
@@ -300,7 +364,9 @@
     const left = isTall ? ox + S.cx * s - w / 2 : ox + (S.cx + 46) * s, top = isTall ? oy + (S.foot[1] - 96) * s - hgt : (box.clientHeight - hgt) / 2 - 10;
     Object.assign(wrap.style, { width: w + 'px', left: Math.round(Math.min(left, box.clientWidth - w - 8)) + 'px', top: Math.max(8, Math.round(top)) + 'px' });
     box.appendChild(wrap);
-    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on')));
+    // the card rises once its frame is ready (or after 1.5 s at most, so a slow connection can't stop the summon)
+    Promise.race([FRAMES[OS.heroes[id].rarity] || Promise.resolve(), new Promise(r => setTimeout(r, 1500))])
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('on'))));
     pup.cheer();
     const line = OS.heroes && OS.heroes[id] && OS.heroes[id].lines ? OS.heroes[id].lines[1] : h.flavor;
     const L0 = parseFloat(wrap.style.left), T0 = parseFloat(wrap.style.top);   // where the card ends up, not where it starts

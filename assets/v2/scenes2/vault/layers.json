@@ -1,0 +1,13 @@
+{
+ "layers": [
+  {
+   "name": "canal",
+   "frames": 24,
+   "fps": 6
+  }
+ ],
+ "size": [
+  456,
+  256
+ ]
+}

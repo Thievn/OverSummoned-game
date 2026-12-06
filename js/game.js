@@ -269,7 +269,7 @@
     const dir = how.dir || 0, was = current; current = v;
     document.querySelectorAll('.view').forEach(n => { n.classList.remove('fromL', 'fromR'); n.classList.toggle('on', n.id === 'v-' + v); });
     const el2 = $('v-' + v); if (dir) { void el2.offsetWidth; el2.classList.add(dir > 0 ? 'fromR' : 'fromL'); }
-    document.querySelectorAll('#gnav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    document.querySelectorAll('#gnav button').forEach(b => b.classList.toggle('on', b.dataset.v === v && (v !== 'board' || (b.dataset.tab === 'market') === (cityTab === 'market'))));
     $('go-back').hidden = v === 'home';
     if (!how.silent && v !== was) history.pushState({ v }, '', '#' + v);
     tune();
@@ -290,8 +290,8 @@
     show((e.state && e.state.v) || (location.hash || '#home').slice(1), { silent: true });
   });
   $('go-back').onclick = () => history.back();
-  $('gnav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v, { dir: Math.sign(VIEWS.indexOf(b.dataset.v) - VIEWS.indexOf(current)) }); });
-  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go, { dir: b.dataset.go === 'home' ? -1 : 1 }); });
+  $('gnav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) cityTab = b.dataset.tab; else if (b && b.dataset.v === 'board') cityTab = 'ranks'; if (b) show(b.dataset.v, { dir: Math.sign(VIEWS.indexOf(b.dataset.v) - VIEWS.indexOf(current)) }); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { if (b.dataset.tab) cityTab = b.dataset.tab; show(b.dataset.go, { dir: b.dataset.go === 'home' ? -1 : 1 }); } });
   // One thumb: swipe left or right anywhere on the page to move between the five main screens.
   (() => { let sx = 0, sy = 0, ok = false;
     addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
@@ -336,7 +336,7 @@
       <div class="tag">This week's contracts</div>` + (list.length ? list.map((c, i) => `<div class="spread" style="margin-top:.45rem;gap:.8rem"><span style="flex:1"><b style="color:#fff">${Math.min(c.have, c.need)} / ${c.need}</b> hauls at ${places[c.place].name}<div class="bar" style="margin-top:.25rem"><i style="width:${pct(c.have, c.need)}"></i></div></span>${c.paid ? '<span class="mut">Paid</span>' : `<button class="btn small" data-claim="${i}" ${c.have < c.need ? 'disabled' : ''}>${c.shards} shards + crate</button>`}</div>`).join('') : '<p class="mut">Contracts open once a work place is unlocked.</p>');
     const box = $('h-jobs'); box.innerHTML = '';
     const jw = S.jobs[0]; if (!jw) box.appendChild(el('p', 'mut', 'Smudge is not working. He is reading. That is not the same thing.'));
-    else { const p = places[jw.place], row = el('div', 'hjob'); row.innerHTML = `<img src="/assets/v2/smudge/stamp.webp${OS.VER}" alt=""><div><b>Smudge</b><span class="mut">${p.skill} at ${p.name} · crew of ${crew().length}</span><div class="bar"><i data-job="0"></i></div></div>`; box.appendChild(row); }
+    else { const p = places[jw.place], row = el('div', 'hjob'); row.innerHTML = `<img src="/assets/v2/smudge/stamp.webp${OS.VER}" alt=""><div><b>Smudge</b><span class="mut">${p.skill} at ${p.name} · crew of ${crew().length}</span><div class="bar"><i data-job="0" style="width:${pct(jw.prog, jobTime(jw))}"></i></div></div>`; box.appendChild(row); }
     S.exped.forEach(e => { const h = OS.heroes[e.hero], row = el('div', 'hjob'), left = (e.end - now()) / 1000; row.innerHTML = `<img src="${OS.img('heroes', e.hero)}" alt=""><div><b>${h.name}</b><span class="mut">${left > 0 ? 'Away in ' + h.era + ' · back in ' + fmt(left) : 'Back from ' + h.era + ', with things'}</span><div class="bar"><i style="width:${pct(e.dur - Math.max(0, left), e.dur)}"></i></div></div>`; box.appendChild(row); });
     const cost = summonCost(); $('h-inkbar').style.width = pct(S.ink, cost); $('h-inkpct').textContent = Math.floor(Math.min(1, S.ink / cost) * 100) + '%';
     $('h-inktext').textContent = S.ink >= cost ? 'The bottle is full. Somebody is about to have a very strange day.' : `${OS.num(cost - S.ink)} more ink until the next stranger.`;
@@ -355,7 +355,7 @@
     else {
       const p = places[j.place], t = jobTime(j);
       card.innerHTML = `<div class="jscene big"><img class="sc" src="${OS.img('scenes', p.id)}" alt=""><div class="who" data-who="0"></div><div class="jpop" data-pop="0"></div></div>
-        <div class="jl"><div class="tag">${p.era} · ${p.skill}${j.order === 'wander' ? ' · wandering' : j.order === 'hunt' ? ' · hunting' : ''}</div><b>Smudge at ${p.name}</b><div class="bar"><i data-job="0"></i></div>
+        <div class="jl"><div class="tag">${p.era} · ${p.skill}${j.order === 'wander' ? ' · wandering' : j.order === 'hunt' ? ' · hunting' : ''}</div><b>Smudge at ${p.name}</b><div class="bar"><i data-job="0" style="width:${pct(j.prog, jobTime(j))}"></i></div>
         <div class="spread mut"><span>one haul every ${t.toFixed(1)}s${S.rest > 0 ? ' · crew is fresh' : ''}</span><span data-next="0"></span></div>
         <div class="row" style="margin-top:.6rem;flex-wrap:wrap"></div></div>`;
       const r = card.querySelector('.row'); r.append(btn('small', 'Move him', placeSheet), btn('small ghost', 'What drops here', () => lootSheet(p, modal.close)), btn('small ghost', 'Bring him home', () => { S.jobs = []; save(true); render(); }));
@@ -524,10 +524,11 @@
   }
 
   // ------------------------------------------------------------------ summoning (Smudge only)
-  const sstage = $('sstage'); let spup = null;
+  // the pixel archive (js/pxstage.js): the same Smudge, circle and burst as the landing page
+  const sstage = $('sstage'); let pxs = null;
   const sfx = {
-    layout() { if (!sstage.clientWidth) return; const kk = sstage.clientWidth * .98 / 910; if (!spup) spup = new OS.Puppet(sstage, 'stamp', 1); spup.scale = .45 * kk; spup.place(sstage.clientWidth * .01 + 453 * kk, sstage.clientHeight - 459 * kk + 255 * kk); },
-    stamp() { if (spup) { spup.kick('arm', 30); spup.kick('head', 2.2); } },
+    layout() { if (!sstage.clientWidth) return; if (!pxs) pxs = PxStage(sstage); else pxs.fit(); },
+    stamp(hit) { if (pxs) pxs.act(hit); else if (hit) hit(); },
   };
   addEventListener('resize', () => sfx.layout());
   // published odds, plus a small open bonus to rare-or-better for every 10 Summoning levels (the server rolls with the same rule)
@@ -537,7 +538,7 @@
   function renderSummon() {
     const cost = summonCost(), l = level('Summoning'), f = Math.min(1, S.ink / cost);
     $('s-bar').style.width = f * 100 + '%'; $('s-ink').textContent = `${OS.num(S.ink)} / ${OS.num(cost)} ink`; $('s-met').textContent = `${Object.keys(S.roster).length} met so far`; $('s-lvl').textContent = '· level ' + l;
-    $('s-go').disabled = S.ink < cost || summoning; $('s-prog').setAttribute('stroke-dasharray', f * 100 + ' 100'); if (!summoning) $('s-glow').setAttribute('opacity', Math.max(0, (f - .6) * .9).toFixed(2));
+    $('s-go').disabled = S.ink < cost || summoning; sfx.layout(); if (pxs && !summoning) pxs.setFill(f);
     if (oddsAt !== luckSteps()) { oddsAt = luckSteps(); const w = summonWeights(), tot = Object.values(w).reduce((a, b) => a + b, 0), mx = Math.max(...Object.values(w));
       $('s-odds').innerHTML = RAR.map(r => `<span class="r-${r}" style="color:var(--rc)">${OS.cap(r)}</span><i class="r-${r}"><b style="width:${Math.sqrt(w[r] / mx) * 100}%"></b></i><span>${(w[r] / tot * 100).toFixed(w[r] < 1 ? 2 : 1)}%</span>`).join('') + (oddsBump() ? `<p class="odds-note">Summoning level ${l}: rare or better is ${Math.round(oddsBump() * 100)}% more likely than the base odds.</p>` : `<p class="odds-note">Every 10 Summoning levels makes rare or better ${Math.round((R.summon.luck_per_10 || 0) * 100)}% more likely.</p>`); }
   }
@@ -572,15 +573,16 @@
     if (S.ink < summonCost() || summoning) return; summoning = true;
     const res = await drawSummons(1); if (!res.length) { summoning = false; return; }
     const { h, had, before, rar } = res[0]; save(true); SND('summon');
-    // the ring fills, floods with the rarity's colour, and the card climbs out of it
-    const col = R.rarity_color[rar], glow = $('s-glow'), flash = $('s-flash'), prog = $('s-prog'); renderTop(); $('s-go').disabled = true;
-    prog.setAttribute('stroke-dasharray', '100 100'); prog.style.transition = 'stroke .5s'; prog.setAttribute('stroke', col); glow.style.transition = 'opacity .6s,fill .6s'; glow.setAttribute('fill', col); glow.setAttribute('opacity', '.75');
-    flash.setAttribute('stroke', col); flash.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'scale(1.5)' }], { duration: 900, iterations: rr(rar) >= 4 ? 3 : 1 }); flash.style.transformOrigin = '453px 390px';
-    if (spup) { for (let i = 0; i < 4; i++) setTimeout(sfx.stamp, i * 140); }
-    const kk = sstage.clientWidth * .98 / 910, card = OS.card(h, { mini: true }), size = Math.max(96, 170 * kk); card.classList.add('rising'); card.style.cssText += `;position:absolute;z-index:6;width:${size}px;left:${sstage.clientWidth * .01 + 453 * kk - size / 2}px;top:${sstage.clientHeight - 459 * kk + 390 * kk - size * 1.44}px`;
-    setTimeout(() => { sstage.appendChild(card); if (spup) spup.cheer(2.5); }, 650 + (rr(rar) >= 4 ? 900 : 0));
+    // the ring fills, the circle bursts, Smudge gasps and claps, and the card climbs out of the circle
+    const col = R.rarity_color[rar]; renderTop(); $('s-go').disabled = true; sfx.layout();
+    if (pxs) { pxs.setFill(1); pxs.summon(); }
+    const P = pxs ? pxs.place() : { x: sstage.clientWidth / 2, y: sstage.clientHeight * .8, s: 1 };
+    const card = OS.card(h, { mini: true }), size = Math.max(96, Math.min(200, sstage.clientWidth * .22)); card.classList.add('rising');
+    const cx = pxs && !pxs.tall ? Math.min(sstage.clientWidth - size - 8, P.x + 60 * P.s) : P.x - size / 2, cy = pxs && !pxs.tall ? (sstage.clientHeight - size * 1.4) / 2 : P.head - size * 1.4;
+    card.style.cssText += `;position:absolute;z-index:6;width:${size}px;left:${Math.round(cx)}px;top:${Math.max(6, Math.round(cy))}px`;
+    setTimeout(() => { sstage.appendChild(card); }, 650 + (rr(rar) >= 4 ? 900 : 0));
     setTimeout(() => {
-      card.remove(); prog.setAttribute('stroke', '#9ffff0'); glow.setAttribute('fill', '#3fe0c5'); summoning = false;
+      card.remove(); summoning = false; if (pxs) pxs.setFill(Math.min(1, S.ink / summonCost()));
       const lv = cardLevel(had + 1), d = el('div', 'reveal'); d.innerHTML = `<div class="tag" style="font-size:1rem;color:${col}">${had ? (lv > before ? 'Another copy. Card level ' + lv + '!' : 'Another copy of an old friend') : 'A new arrival · ' + OS.cap(rar)}</div>`;
       d.appendChild(OS.card(h, { level: lv, stats: heroStats(h.id) })); d.appendChild(el('p', '', `<b>Smudge:</b> “${h.lines[MODES.indexOf(S.mode)]}”`));
       d.appendChild(btn('', had ? 'Welcome back' : 'Find them somewhere to stand', modal.close)); modal.open(d); render();
@@ -1014,7 +1016,7 @@
   }
   // ------------------------------------------------------------------ the city, shop, account
   // ---- the city: rankings, friends, guilds, the market stall and the mailbox
-  let cityTab = 'ranks', citySkill = '', soc = null, socAt = 0, mkt = null, mktFilter = '';
+  var cityTab = 'ranks'; let citySkill = '', soc = null, socAt = 0, mkt = null, mktFilter = '';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tradable = id => { const it = OS.items[id]; return it && S.bag[id] > 0 && !it.junk && !it.owner && (it.kind === 'gear' || it.kind === 'loot' || it.kind === 'crate'); };
   const itName = id => OS.items[id] ? OS.items[id].name : 'Something odd';
@@ -1226,7 +1228,9 @@
     chatter(dt);
     if (jobsMoved) { jobsMoved = false; if (current === 'jobs' && !$('modal').classList.contains('on')) renderJobs(); }
     rollWait -= dt; if (rollWait <= 0 && PEND.length) { rollWait = 0.7; pumpRolls(); }
-    uiT -= dt; if (uiT <= 0) { uiT = .1; renderTop(); document.querySelectorAll('.restlbl[data-rest],.restlbl[data-away]').forEach(restTick); S.jobs.forEach((j, i) => { if (!j) return; const tt = jobTime(j); document.querySelectorAll(`[data-job="${i}"]`).forEach(b => b.style.width = pct(j.prog, tt)); const nx = document.querySelector(`[data-next="${i}"]`); if (nx) nx.textContent = 'next in ' + Math.max(0, tt - j.prog).toFixed(1) + 's'; });
+    // job bars every frame, so they fill smoothly (they used to jump ten times a second)
+    S.jobs.forEach((j, i) => { if (!j) return; const w = pct(j.prog, jobTime(j)); document.querySelectorAll(`[data-job="${i}"]`).forEach(b => { if (b.style.width !== w) b.style.width = w; }); });
+    uiT -= dt; if (uiT <= 0) { uiT = .1; renderTop(); document.querySelectorAll('.restlbl[data-rest],.restlbl[data-away]').forEach(restTick); S.jobs.forEach((j, i) => { if (!j) return; const tt = jobTime(j); const nx = document.querySelector(`[data-next="${i}"]`); if (nx) nx.textContent = 'next in ' + Math.max(0, tt - j.prog).toFixed(1) + 's'; });
       if (S.make && $('mk-bar')) { $('mk-bar').style.width = pct(S.make.t, S.make.need); $('mk-left').textContent = fmt(Math.max(0, S.make.need - S.make.t)); }
       if (current === 'jobs') S.exped.forEach((e, i) => { const left = (e.end - now()) / 1000, b = document.querySelector(`[data-ex="${i}"]`), tx = document.querySelector(`[data-exleft="${i}"]`); if (b) b.style.width = pct(e.dur - Math.max(0, left), e.dur); if (tx) { if (left > 0) tx.textContent = fmt(left); else if (!$('modal').classList.contains('on')) renderJobs(); } });
       if (current === 'summon') renderSummon(); slow -= .1; if (slow <= 0) { slow = 1; if (['training', 'raids', 'home'].includes(current) && !$('modal').classList.contains('on')) renderers[current](); if (got.length && current === 'bag') renderBag(); } }

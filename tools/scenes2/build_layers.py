@@ -24,7 +24,7 @@ def boxes_mask(shape, boxes):
     for x0, y0, x1, y1 in boxes: m[y0:y1, x0:x1] = True
     return m
 
-def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, force=None):
+def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, force=None, fade=None):
     H, W = base.shape[:2]
     out = os.path.join(ROOT, scene, 'layers', name); os.makedirs(out, exist_ok=True)
     for f in glob.glob(out + '/*.png'): os.remove(f)
@@ -38,6 +38,7 @@ def write_layer(scene, name, base, ox, oy, clip, allow, fps, extra_reject=None, 
         lay = np.zeros((H, W, 4), np.uint8)
         sub = lay[oy:oy+h, ox:ox+w]
         sub[keep, :3] = fr[keep, :3]; sub[keep, 3] = 255
+        if fade is not None: sub[..., 3] = (sub[..., 3] * fade).astype(np.uint8)  # soft edge where the crop cuts open water
         if name == 'water':  # ripple rings in the hole came out beige; make them icy blue
             warm = keep & (fr[..., 0] > fr[..., 2])
             sub[warm, :3] = (150, 190, 232)
@@ -163,4 +164,90 @@ hy, hx = np.mgrid[0:90, 0:200]
 L = [write_layer('outback', 'gum', ob, 0, 0, ot, ty < 80, 4, trunk)]
 # the horizon clip (ohoriz) recoloured the big rock, so it isn't used
 save_meta('outback', L, {'size': [456, 256]})
+
+# ---------- bondi (version B: rebuilt so the beach jobs make sense) ----------
+# bondi_b2 = bondi_b with the swimmers, the surfer and the tower flag painted out (Pixel Lab inpaint),
+# so open water sits under all of them; each comes back as its own animated layer on top.
+bd = load(f'{G}/bondi_b2.png')
+orig = load(f'{G}/bondi_b.png')
+# Sea: two chained clips from the empty sea, base -> wave state (bbseaD1) -> base (bbseaD2), so the
+# waves run one way round the loop. Single clips pinned start = end (bosea, bbseaA/B/C) pulled the
+# tide right out in their second half, so they're not used.
+sea = frames('bbseaL')                       # origin (240,64) 216x144, 16 frames
+def wetish(a):  # water or foam, not dry sand
+    a = a[..., :3].astype(int); r, g, bl = a[..., 0], a[..., 1], a[..., 2]
+    return ((bl > r + 10) & (a.max(2) > 80)) | ((a.min(2) > 200) & (bl >= r - 8))   # dark blue-black outlines are not water
+def sandish(a):
+    a = a[..., :3].astype(int); r, g, bl = a[..., 0], a[..., 1], a[..., 2]
+    return (r >= g) & (g >= bl) & (r - bl > 30) & (g > 0.55 * r)
+from scipy import ndimage as _nd
+sy, sx = np.mgrid[0:144, 0:216]
+_w = _nd.binary_fill_holes(_nd.binary_closing(wetish(bd[64:208, 240:456]), np.ones((3, 3)), iterations=2))
+_lab, _ = _nd.label(_w)
+the_sea = _lab == (np.bincount(_lab.ravel())[1:].argmax() + 1)
+sea_allow = _nd.binary_dilation(the_sea, np.ones((3, 3)), iterations=2) & (sy > 8)
+def sea_reject(fr, b):
+    out = ~wetish(fr) & ~wetish(b)                       # never redraw dry sand or the tower
+    out |= ~wetish(fr) & ~sandish(fr)                    # odd colours (clip glitches) never land on the water
+    out |= ~wetish(fr) & wetish(b) & (sx + 2 * sy > 380) # bottom-right: sea runs on below the crop, tide stays in
+    out |= ~wetish(b) & tower                            # nothing ever paints over the lifeguard tower
+    return out
+tower = (sx < 68) & (sy > 52)                         # the tower's box inside the sea crop
+fade = np.clip(np.minimum((143 - sy) / 14, sx / 12), 0, 1) * np.clip((sy - 8) / 8, 0, 1)
+
+# People in the water: Pixel Lab animations of the sprites cut from the original art.
+def sprite_layer(name, clip, x, y, fps, path=lambda i, n: (0, 0)):
+    H, W = bd.shape[:2]
+    out = os.path.join(ROOT, 'bondi', 'layers', name); os.makedirs(out, exist_ok=True)
+    for f in glob.glob(out + '/*.png'): os.remove(f)
+    n = len(clip)
+    for i, fr in enumerate(clip):
+        dx, dy = path(i, n)
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        a = fr.astype(np.uint8).copy(); a[..., 3] = np.where(a[..., 3] > 127, 255, 0)
+        lay.alpha_composite(Image.fromarray(a), (x + dx, y + dy))
+        lay.save(f'{out}/{i:02d}.png')
+    return {'name': name, 'frames': n, 'fps': fps}
+import math
+surfer = frames('bbsurfer') * 2              # 16 frames: two crouches per carve
+def carve(i, n):                             # rides along the wave face and back (the crest runs down-right)
+    t = 2 * math.pi * i / n
+    return (round(5 * math.sin(t)), round(2 * math.sin(t)))
+far = np.zeros((24, 24, 4), np.int16); far[:, :] = 0
+fz = orig[82:94, 292:310]; fm = ~wetish(fz)
+far = np.zeros(fz.shape[:2] + (4,), np.int16); far[fm, :3] = fz[fm, :3]; far[fm, 3] = 255
+far_clip = [far if i % 4 < 2 else np.roll(far, 1, axis=0) for i in range(8)]   # two far heads bobbing
+
+# Flag: from the clip of the original, only real flag and pole pixels (water never comes along).
+def flag_reject(fr, b):   # water is bright; the pole and outlines are dark blue-grey, so keep those
+    return (wetish(fr) & (fr[..., :3].max(2) > 150)) | (np.abs(fr[..., :3] - b[..., :3]).sum(2) < 60)
+flag = frames('bbflag')                      # origin (200,50) 132x132
+fl_allow = boxes_mask((132, 132), [(48, 40, 76, 72)])
+
+# Far crowd: only the people, umbrellas and the beach flag move; big smears from the clip are dropped.
+crowd = frames('bbcrowd')                    # origin (134,56) 132x68
+cb = bd[56:124, 134:266]
+_c = cb[..., :3].astype(int)
+_sand = (_c[..., 0] > 190) & (_c[..., 1] > 140) & (_c[..., 2] > 80) & (_c[..., 2] < 150) & (_c[..., 0] - _c[..., 2] > 60)
+cr_allow = boxes_mask((68, 132), [(46, 32, 60, 50), (54, 32, 82, 52), (68, 26, 86, 42), (72, 18, 132, 36), (89, 38, 100, 52)]) \
+    & _nd.binary_dilation(~_sand, np.ones((3, 3)))
+def crowd_reject(fr, b):
+    ch = (np.abs(fr[..., :3] - b[..., :3]).sum(2) > 24) & cr_allow
+    lab, n = _nd.label(ch); sz = np.bincount(lab.ravel()); sz[0] = 0
+    return np.isin(lab, np.where(sz > 70)[0])
+
+L = [write_layer('bondi', 'sea', bd, 240, 64, sea, sea_allow, 8, sea_reject, fade=fade),
+     sprite_layer('far_swimmers', far_clip, 292, 82, 4),
+     sprite_layer('swimmers', frames('bbpair'), 274, 89, 4),
+     sprite_layer('swimmer', frames('bbright'), 362, 99, 8),
+     sprite_layer('surfer', surfer, 314, 87, 8, carve),
+     write_layer('bondi', 'flag', bd, 200, 50, flag, fl_allow, 8, flag_reject),
+     write_layer('bondi', 'crowd', bd, 134, 56, crowd, cr_allow, 8, crowd_reject)]
+save_meta('bondi', L, {'size': [456, 256]})
+
+# ---------- vault (busy outside the window) ----------
+vt = load(f'{G}/vault_a.png')
+win = frames('vawin')   # origin (170,30) 132x132
+L = [write_layer('vault', 'canal', vt, 170, 30, win, boxes_mask((132, 132), [(27, 21, 99, 110)]), 6)]
+save_meta('vault', L, {'size': [456, 256]})
 print('ok')

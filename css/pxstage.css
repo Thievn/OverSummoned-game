@@ -1,0 +1,25 @@
+/* The pixel archive stage (js/pxstage.js) for the game. Copied from mock2.css and mock3.css so the landing page's files stay untouched. */
+.pxstage{position:relative;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;background:#0d0806}
+.pxstage .world{position:absolute;left:0;top:0;transform-origin:0 0}
+.pxstage .world img,.pxstage .world canvas,.pxstage .flames{image-rendering:pixelated;image-rendering:crisp-edges}
+.pxstage .world .bg{position:absolute;left:0;top:0;display:block}
+.pxstage .flames{position:absolute;left:0;top:0;width:100%;height:100%;background-repeat:no-repeat;background-size:100% 800%;animation:m2fl 1.05s steps(8) infinite;pointer-events:none}
+@keyframes m2fl{to{background-position:0 calc(var(--h) * -8)}}
+.pxstage .smudge{position:absolute;inset:0}
+.pxstage .bfan{position:absolute;inset:0;pointer-events:none}
+.pxstage .bfan .base{position:absolute;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55));animation:m3bob 4.6s ease-in-out infinite;will-change:transform;backface-visibility:hidden}
+.pxstage .bfan .b0{animation-delay:-1.4s;filter:brightness(.78) drop-shadow(0 4px 0 rgba(0,0,0,.55))}
+.pxstage .bfan .b1{animation-delay:-2.8s;filter:brightness(.78) drop-shadow(0 4px 0 rgba(0,0,0,.55))}
+@keyframes m3bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+.pxstage .circ{position:absolute;pointer-events:none}
+.pxstage .circ>*{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:screen}
+.pxstage .circ .idle{animation:m3idle 2.6s ease-in-out infinite alternate}
+@keyframes m3idle{from{opacity:.82}to{opacity:1}}
+.pxstage .circ .core{opacity:.08;transition:opacity .5s}
+.pxstage .circ.full .ring,.pxstage .circ.full .core{animation:m3pulse .7s ease-in-out infinite alternate}
+@keyframes m3pulse{from{filter:brightness(1)}to{filter:brightness(1.45)}}
+.pxstage .circ .burst{opacity:0;background:url(/assets/v2/mock3/burst.png?v=m4a) 0 0/2500% 100% no-repeat;image-rendering:pixelated}
+.pxstage .circ .burst.go{animation:m3burst 2.2s steps(24) forwards}
+@keyframes m3burst{0%{opacity:1;background-position:0 0}99%{opacity:1}100%{opacity:0;background-position:100% 0}}
+.pxstage{border-radius:6px;box-shadow:0 0 0 2px #4a3220,0 0 0 4px #1c120d,0 10px 30px rgba(0,0,0,.6)}
+.pxstage .card.rising{z-index:6}

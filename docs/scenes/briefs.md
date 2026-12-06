@@ -253,3 +253,81 @@ Then (Dean): the boat's dark outline stood still while the boat moved. The cut-o
 outline and rope pixels that are close to the dark water, and those stayed in the background. Now the
 whole painted-out area uses the boat-free plate, and the cut-out grows into faint pixels touching the
 boat, so the full outline and every rope move. The gangplank's top end now rides with the boat.
+
+## Bondi (busy)
+
+**What it is.** One whole Sydney beach on a sunny day: a sandstone cliff path on the left, golden
+sand in a curve, rolling surf with white foam, the red-and-yellow lifesaver flag, the town and
+Norfolk pines along the back. A surfboard stuck in the sand, an esky, a beach umbrella.
+
+**How you get in.** A path with a few steps comes down the sandstone cliff on the left to the sand.
+
+**Where Smudge works.** Digging for treasure in the sand, centre-left, a little hole and a sand pile.
+
+**Helpers.** Carry a surfboard; wave from the flag; sit under the umbrella; (optional) build a
+sandcastle.
+
+**The crowd (water and far sand only).** Swimmers bobbing in the surf, a surfer riding a wave,
+sunbathers on towels further along the beach. They never come into Smudge's corner.
+
+**What moves.** Waves rolling in and foam washing up the sand; the flag flapping; the swimmers and
+surfer; gulls; sparkles on the water. Effects: a sparkle when treasure turns up.
+
+## Vault (busy outside)
+
+**What it is.** A Venetian treasure room: stone walls, a red-and-cream checked marble floor,
+red curtains, candelabras, carnival masks on the wall, gold coins and goblets in piles, and a big
+ornate iron-banded chest against the back wall. A tall arched window shows a canal outside.
+
+**How you get in.** A heavy wooden door on the left, open a crack.
+
+**Where Smudge works.** Kneeling at the chest, picking its lock.
+
+**Helpers.** Count coins at a small table; try on a mask by the wall of masks; sweep the floor;
+(optional) keep watch at the door.
+
+**The crowd (outside the window only).** A gondolier poling past on the canal, and guards with
+lanterns doing their rounds on the far bank. They never come inside.
+
+**What moves.** Candle flames; the gondola and the water in the canal; the guards' lanterns;
+curtains moving a little; glints on the gold. Effects: the lock-pick sparkle at the chest.
+
+**Built (5 Dec, raw material): Bondi and Vault.** One base each (15 + 15). Bondi: first surf clip
+(2) recoloured the whole sea and couldn't be saved; a smaller, gentler retry (1) is used, plus the
+flag (1). Vault: canal window clip (1), candle and door light in code. Pair cost 35 generations;
+running total about 213. To do: candle flames, curtain sway and gold glints in the vault with the
+free effects tool.
+
+Bondi box (Dean): the surf clip only covered part of the sea, so its edges showed as a square. Redone
+as one clip of the whole sea (2 generations), colours fitted back to the scene on the water only, and
+only water and foam may change (dry sand never does), so the only edge is the real shoreline.
+Running total about 215.
+
+## Bondi, version B (Dean: rebuild so the activities make sense)
+
+Laid out around the jobs: Smudge digs on open dry sand front-left (spade, sand pile, a treasure map
+held down by a rock), away from the water. Umbrella, towel and esky in the middle (sit). A lifeguard
+tower with the red-and-yellow flag (wave from its foot) and a surfboard rack beside it (carry a board
+to the water). Wet sand at the waterline front-right with a half-built sandcastle (build). Way in:
+steps down the sandstone cliff on the left. Crowd stays in the water between two flags, a surfer
+further out, sunbathers far down the beach.
+
+**Built (5 Dec, raw material): Bondi version B.** New base `bondi_b.png` (15). Two clips (1 each): the
+whole sea, crop (240,64) 216x144 reaching the right edge, and the tower flag at (200,50). The sea
+clip turned murky green from frame 8, and fitting the colours back tinted the tower green, so only
+frames 1-7 are used, played forward then back at 7 fps (a 2 s slosh). The layer is masked to the one
+body of water (holes filled so swimmers and surfer come along), fades out over a few pixels where
+the crop cuts open water (bottom and left), and the tide may not pull back in the bottom-right corner,
+where the sea runs on below the crop. New spots.json: Smudge at the hole, helpers on the towel, at
+the tower foot, at the board rack and at the sandcastle; the crew enters down the cliff steps.
+Version A (bondi_a) is retired.
+
+**Bondi flaws fixed (5 Dec, Dean: "nothing half-assed").** New base `bondi_b2.png`: the swimmers, surfer
+and tower flag were painted out with Pixel Lab (6 + 5), so open water sits under them. Sea: single clips
+pinned start = end (bbseaA, B, C) all pulled the tide right out in their second half, so the loop is
+two chained clips, base -> wave state (bbseaD1) -> base (bbseaD2), 16 frames played one way. Separate
+Pixel Lab animations (1 each): the surfer (crouch, moved along the wave face in a short carve), the waving
+pair, the freestyle swimmer. Two far heads bob 1 px. The flag layer keeps only flag and pole pixels.
+The far-crowd clip (bbcrowd) is masked to the people, umbrellas and beach flag; its paint smears (any
+change bigger than 70 px) are dropped. Dark blue-black outlines no longer count as water, which had let
+foam onto the tower. Total for this round: about 21 generations.

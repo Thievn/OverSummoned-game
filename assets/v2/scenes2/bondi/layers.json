@@ -1,0 +1,43 @@
+{
+ "layers": [
+  {
+   "name": "sea",
+   "frames": 16,
+   "fps": 8
+  },
+  {
+   "name": "far_swimmers",
+   "frames": 8,
+   "fps": 4
+  },
+  {
+   "name": "swimmers",
+   "frames": 8,
+   "fps": 4
+  },
+  {
+   "name": "swimmer",
+   "frames": 8,
+   "fps": 8
+  },
+  {
+   "name": "surfer",
+   "frames": 16,
+   "fps": 8
+  },
+  {
+   "name": "flag",
+   "frames": 16,
+   "fps": 8
+  },
+  {
+   "name": "crowd",
+   "frames": 16,
+   "fps": 8
+  }
+ ],
+ "size": [
+  456,
+  256
+ ]
+}

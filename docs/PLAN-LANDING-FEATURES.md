@@ -4,7 +4,7 @@ Dean picked mock-up **A2**. He wants it longer, showing more of the game's featu
 companion, what's in the game now and what's coming soon. The rest of the site will get the same
 look later; that's a separate job, not this one.
 
-**Status: built as `/mock/a3` on the branch (5 Dec). Not live.** Built on the branch as `/mock/a3`, so A2 stays as it is
+**Status: LIVE on oversummoned.com (5 Dec 2026, commit 83051488 on `main`, deployed by hand).** Old `main` backed up as `backup-pre-landing-a3-2026-12-05` in Thievn/oversummoned. Built on the branch as `/mock/a3`, so A2 stays as it is
 to compare. Nothing goes live until Dean says so.
 
 ## The page, top to bottom
