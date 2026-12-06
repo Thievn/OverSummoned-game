@@ -277,5 +277,7 @@ h1,h2,h3{color:#ecc979}
 .sumgrid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
 .sumgrid #sstage{max-width:100%}
 /* os.css has two .odds rules (summon and raids); the raid one squashed the summon odds into one line */
-#s-odds{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;font-weight:800;font-size:.9rem}
-#s-odds i{background:#120b08}
+#s-odds,#e-odds{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;font-weight:800;font-size:.9rem}
+#s-odds i,#e-odds i{background:#120b08}
+/* admin on a phone: the top bar wraps onto two rows instead of squashing the buttons */
+@media(max-width:600px){.admin .gbar .wrap{flex-wrap:wrap;row-gap:.4rem}.admin .gbar .brand{width:140px;height:32px}.admin .gbar .btn{white-space:nowrap}.admin .gbar .res{margin-left:auto}}

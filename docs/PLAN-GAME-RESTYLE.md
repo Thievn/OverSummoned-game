@@ -147,3 +147,10 @@ On the branch; the live landing page still has it until this goes live.
   the stats that hero has, then POW; her duel, raid, farm and help grades; the signature's name and the energy
   cost. The signature's type, keywords and duel text are in the back's "i" panel (the front box is too small for
   them). Landing only (`poppy()` in `js/mock3.js`); the game's cards are untouched until the card step.
+
+## Admin panel themed (Dean, 6 Dec)
+
+`admin.html` now loads `game2.css` like the game. The theme script already covered its tabs, tables and stat
+tiles. Two fixes in `tools/theme_game.py`: the Economy tab's summon odds were squashed onto one line (the same
+`.odds` clash as the summon screen), and on a phone the top bar wraps onto two rows. Charts keep their teal and
+orange lines. Not themed yet: lore, `/new`, the story page's big picture, the work screen, the game's cards.
