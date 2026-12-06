@@ -116,8 +116,8 @@ C.update(
     rested={"hours": 4, "mult": 2.0, "base": 0.65},
     # every duplicate summon gives a shard; shards call a missing hero by name. The odds themselves never change.
     shards={"per_dupe": 1, "cost": {"common": 2, "uncommon": 4, "rare": 8, "epic": 15, "legendary": 30, "absurd": 45, "unhinged": 80}},
-    # rebirth: at 99, start the skill again at 1 for a permanent bonus
-    rebirth={"max": 10, "xp_per": 0.10, "ink_per": 0.03},
+    # rebirth: at 99, start the skill again at 1 for a permanent bonus. Switched off 6 Dec; earned bonuses still count
+    rebirth={"on": False, "max": 10, "xp_per": 0.10, "ink_per": 0.03},  # off for now (6 Dec): back later, reworked
     # weekly contracts: three hauling goals, new every Monday
     contracts={"count": 3, "need": [120, 250, 400], "shards": [2, 3, 5]},
     # the cabinet: one of each treasure on display. Each piece makes all ink worth a bit more; a finished place set speeds work there

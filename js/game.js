@@ -118,12 +118,14 @@
   const CAB = R.cabinet || { ink_per: 0.005, set_speed: 0.1 };
   // ---- pacing: fresh crew, rebirth, shards, weekly contracts
   const REST = R.rested || { hours: 4, mult: 2, base: 0.65 }, RB = R.rebirth || { max: 10, xp_per: 0.1, ink_per: 0.03 }, SH = R.shards, CT = R.contracts;
+  // Rebirth is switched off for now (Dean, 6 Dec): no button, no reset. Anyone who already reborn keeps the bonus.
+  const REBIRTH_ON = !!(R.rebirth && R.rebirth.on);
   const rebirths = sk => (S.rebirth && S.rebirth[sk]) || 0, rebirthTotal = () => R.skills.reduce((a, k) => a + rebirths(k), 0);
   function freshUp() { const d = new Date().toISOString().slice(0, 10); if (S.restDay !== d) { S.restDay = d; S.rest = REST.hours * 3600; } }
   // how much work `dt` seconds is worth: double while the crew is fresh, plain after
   function worked(dt) { freshUp(); if (!S.jobs.some(j => j)) return 0; const f = Math.min(dt, S.rest || 0); S.rest -= f; return (f * REST.mult + (dt - f)) * REST.base; }
   function rebirth(sk) {
-    if (level(sk) < 99 || rebirths(sk) >= RB.max) return;
+    if (!REBIRTH_ON || level(sk) < 99 || rebirths(sk) >= RB.max) return;
     if (!confirm(`Rebirth ${sk}? It goes back to level 1 and its places lock again until you re-earn them. In return: +${RB.xp_per * 100}% ${sk} xp and +${RB.ink_per * 100}% ink, for good.`)) return;
     S.rebirth[sk] = rebirths(sk) + 1; S.xp[sk] = 0;
     S.jobs.forEach((j, i) => { if (j && places[j.place] && !unlocked(places[j.place])) { const o = openPlaces().find(p => p.skill === sk) || openPlaces()[0]; if (o) j.place = o.id; else S.jobs[i] = null; } });
@@ -158,7 +160,7 @@
   const owns = id => (S.bag[id] || 0) > 0 || Object.values(S.equip).some(e => e.includes(id)) || Object.values(S.gear).some(g => Object.values(g).includes(id));
   function gainXP(sk, n, quiet) {
     const b = level(sk); S.xp[sk] = (S.xp[sk] || 0) + Math.round(n * (1 + rebirths(sk) * RB.xp_per)); const a = level(sk);
-    if (a >= 99 && b < 99 && !quiet && rebirths(sk) < RB.max) toast(`${sk} has hit 99. Rebirth is open in your account.`);
+    if (REBIRTH_ON && a >= 99 && b < 99 && !quiet && rebirths(sk) < RB.max) toast(`${sk} has hit 99. Rebirth is open in your account.`);
     if (a > b && !quiet) { SND('levelup'); note(`${sk} is now level ${a}.`, 'lv:' + sk); R.perks.forEach(p => { if (p.level > b && p.level <= a) note(`New perk: ${p.name}. ${p.text}.`); }); R.places.forEach(p => { if (p.skill === sk && p.level > b && p.level <= a) note(`New place open: ${p.name}.`); }); }
   }
   // one finished action of one job
@@ -1207,7 +1209,7 @@
       const lv = level(k), rb = rebirths(k), cur = S.xp[k] || 0, at = lv > 1 ? R.xp_table[lv - 1] : 0, next = R.xp_table[lv] || cur, pc = lv >= 99 ? 100 : Math.max(0, Math.min(100, (cur - at) / Math.max(1, next - at) * 100));
       const w = el('div', 'skrow'); w.innerHTML = `<div class="spread"><b>${k}${rb ? ' <em>' + '★'.repeat(rb) + '</em>' : ''}</b><span>Level ${lv}</span></div>
         <div class="skbar"><i style="width:${pc}%"></i></div><span class="mut">${OS.num(Math.floor(cur))} xp</span>`;
-      if (lv >= 99 && rb < RB.max) w.appendChild(btn('small', 'Rebirth', () => rebirth(k)));
+      if (REBIRTH_ON && lv >= 99 && rb < RB.max) w.appendChild(btn('small', 'Rebirth', () => rebirth(k)));
       sg.appendChild(w);
     });
     skills.appendChild(sg); box.appendChild(skills);
@@ -1219,7 +1221,7 @@
         ['Cabinet', Object.keys(S.cabinet).length + ' / ' + treasures.length], ['Gear found', gearOwned + ' / ' + gearAll], ['Full kits', kits],
         ['Duplicates', L.dupes || 0], ['Shards', S.bag.x_shard || 0], ['Strongest', best ? short(best) : '—']]],
       ['Work', 'wrk', [['Hauls', OS.num(S.actions)], ['Finds', OS.num(L.finds || 0)], ['Expeditions', L.expeditions || 0], ['Crafted', L.made || 0],
-        ['Rare+ found', OS.num(RAR.slice(2).reduce((t, r) => t + (L['finds_' + r] || 0), 0))], ['Mastery', mTot], ['Contracts', L.contracts || 0], ['Rebirths', rebirthTotal()]]],
+        ['Rare+ found', OS.num(RAR.slice(2).reduce((t, r) => t + (L['finds_' + r] || 0), 0))], ['Mastery', mTot], ['Contracts', L.contracts || 0]].concat(rebirthTotal() ? [['Rebirths', rebirthTotal()]] : [])],
       ['Ink and gold', 'gld', [['Ink earned', OS.num(L.ink || 0)], ['Ink spent', OS.num(L.ink_spent || 0)], ['Ink bonus', '+' + Math.round((inkBonus() - 1) * 1000) / 10 + '%'],
         ['Stamps', OS.num(L.stamps || 0)], ['Summons', OS.num(S.summons)], ['Gold earned', OS.num(L.gold || 0)], ['Sold for', OS.num(L.gold_sold || 0)], ['Gold spent', OS.num(L.gold_spent || 0)]]],
       ['Fights', 'fgt', [['Raids won', L.raids_won || 0], ['Bosses', Object.keys(S.raids).length + ' / ' + RD.bosses.length], ['Crates', L.crates || 0],

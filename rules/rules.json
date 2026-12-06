@@ -506,6 +506,7 @@
   }
  },
  "rebirth": {
+  "on": false,
   "max": 10,
   "xp_per": 0.1,
   "ink_per": 0.03
