@@ -1,0 +1,203 @@
+{
+  "id": "sable",
+  "name": "Sable Quickpaw",
+  "title": "Master Thief",
+  "species": "Raccoon",
+  "gender": "male",
+  "rarity": "rare",
+  "archetype": "rogue",
+  "traits": [
+    "Thief",
+    "Pirate"
+  ],
+  "energy_cost": 4,
+  "stats": {
+    "attack": 37,
+    "defense": 4,
+    "health": 7,
+    "speed": 27
+  },
+  "power": 75,
+  "stats_carried": [
+    "attack",
+    "defense",
+    "health",
+    "speed"
+  ],
+  "mode_ratings": {
+    "duel": "A",
+    "raid": "B",
+    "farm": "B",
+    "helper": "B"
+  },
+  "abilities": {
+    "signature": {
+      "name": "Rinsed",
+      "type": "Triggered",
+      "keywords": [
+        "Lock"
+      ],
+      "duel": "Lock 1. The other player cannot play 1 of their cards next turn.",
+      "raid": "Pick the Lock. The first room choice cannot fail.",
+      "farm": "Light Fingers. Expeditions have a 8% chance to bring back an extra Loot item.",
+      "helper": {
+        "lane": "Haste",
+        "l1": "Quick Hands. Smudge works 7% faster.",
+        "l3": "Quick Hands. Smudge works 11% faster.",
+        "template": "Quick Hands. Smudge works {7}% faster."
+      }
+    },
+    "level7": {
+      "name": "Fast Hands",
+      "type": "Activated",
+      "cost": 2,
+      "text": "Spend ◆2: Lock one more card next turn."
+    },
+    "awakened": {
+      "name": "Master of the Heist",
+      "text": "Lock 1. Also steals 1 energy from the other player."
+    }
+  },
+  "gear": [
+    {
+      "id": "sable_weapon",
+      "name": "Stiletto Dagger",
+      "slot": "weapon",
+      "rarity": "rare",
+      "stats": {
+        "attack": 8,
+        "speed": 6
+      }
+    },
+    {
+      "id": "sable_armor",
+      "name": "Carnival Half-Mask",
+      "slot": "armor",
+      "rarity": "rare",
+      "stats": {
+        "defense": 6,
+        "health": 9
+      }
+    },
+    {
+      "id": "sable_trinket",
+      "name": "Skeleton Key Ring",
+      "slot": "trinket",
+      "rarity": "rare",
+      "stats": {
+        "attack": 2,
+        "speed": 6,
+        "luck": 8
+      }
+    }
+  ],
+  "gear_synergies": [
+    {
+      "item": "Skeleton Key Ring",
+      "id": "sable_trinket",
+      "slot": "trinket",
+      "effect": "Trinket. Lock gets +1 on Speed turns."
+    }
+  ],
+  "card_back_example_loot": {
+    "place": "vault",
+    "note": "example finds from this place loot table (rules.json items), not a fixed drop list",
+    "items": [
+      {
+        "id": "vault_7",
+        "name": "Doge's Signet",
+        "rarity": "rare"
+      },
+      {
+        "id": "j_vault_3",
+        "name": "Pigeon Feather",
+        "rarity": "common"
+      },
+      {
+        "id": "j_vault_6",
+        "name": "Counterfeit Ducat",
+        "rarity": "common"
+      },
+      {
+        "id": "vault_3",
+        "name": "Sealing Wax",
+        "rarity": "common"
+      }
+    ]
+  },
+  "flavor": "Nothing was locked. Everything simply wanted to be borrowed.",
+  "backdrop": "venice",
+  "files": {
+    "cutout": "sable_cutout.png",
+    "card_front": "sable_card_front.png",
+    "card_back": "sable_card_back.png",
+    "card_back_anim": "sable_card_back_anim.mp4",
+    "raid_idle": {
+      "east": "raid/sable_raid_east.png",
+      "west": "raid/sable_raid_west.png",
+      "south": "raid/sable_raid_south.png"
+    },
+    "walk_sheet": {
+      "file": "raid/sable_walk_east_sheet.png",
+      "frames": 6,
+      "fps": 8,
+      "direction": "east"
+    },
+    "attack_sheet": {
+      "file": "raid/sable_attack_east_sheet.png",
+      "frames": 9,
+      "fps": 12,
+      "direction": "east",
+      "note": "frame 0 is the rest pose"
+    },
+    "idle_sheet": {
+      "file": "raid/sable_idle_south_sheet.png",
+      "frames": 4,
+      "fps": 5,
+      "direction": "south"
+    },
+    "vfx": {
+      "sheet": "vfx/sable_vfx_sheet.png",
+      "gif": "vfx/sable_vfx.gif",
+      "meta": "vfx/sable_vfx.json",
+      "frames": 32,
+      "fps": 8,
+      "frame_w": 168,
+      "frame_h": 128,
+      "cols": 8,
+      "effect": "glint_scatter",
+      "what": "Pick the Lock: lockpick sparks"
+    },
+    "idle_east_sheet": {
+      "file": "raid/sable_idle_east_sheet.png",
+      "frames": 4,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 5,
+      "direction": "east"
+    },
+    "hurt_east_sheet": {
+      "file": "raid/sable_hurt_east_sheet.png",
+      "frames": 6,
+      "frame_w": 64,
+      "frame_h": 64,
+      "fps": 12,
+      "direction": "east"
+    },
+    "ko_east_sheet": {
+      "file": "raid/sable_ko_east_sheet.png",
+      "frames": 9,
+      "frame_w": 88,
+      "frame_h": 88,
+      "fps": 10,
+      "direction": "east",
+      "note": "canvas left as Pixel Lab returned it (not cropped); figure centred"
+    }
+  },
+  "pixellab": {
+    "raid_character_id": "1713cb4f-20b9-4bb0-83d4-7e60ac951840"
+  },
+  "raid_sprites": "done",
+  "source": "abilities.json / OverSummoned-Card-Abilities.pdf (draft, stats are the proposed new numbers)",
+  "pixellab_id": "1713cb4f-20b9-4bb0-83d4-7e60ac951840"
+}

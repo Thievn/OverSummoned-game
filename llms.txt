@@ -1,40 +1,42 @@
 # OverSummoned
 
-> OverSummoned is a free idle card game that plays in your browser on a phone or computer. Smudge the otter keeps summoning the wrong people from history. You collect them as hero cards, send them to work while you are away, give them the gear they find, and fight bosses in raids. There is also an optional desktop pet for Windows. In closed beta: everyone who signs up gets an invite.
+> OverSummoned is an idle card game that plays in your browser on a phone or computer. Smudge, a hooded otter apprentice, botched a summoning, and people from every era came through as animals. You collect them as hero cards, send Smudge to work while you are away, give your heroes the gear they find, and fight bosses in raids. It is in closed beta as a demo: sign up and you get an invite by email when your spot opens.
 
 ## The game in plain words
 
-- Genre: idle game, card game, hero collector, browser RPG. Optional desktop pet.
-- Where you play: any web browser on a computer or a phone, plus an optional free desktop pet for Windows.
-- Cost: free to play.
-- Premise: three hundred years ago a clerk's apprentice wrote one name in the wrong book. The book has been correcting the mistake ever since, one bewildered stranger at a time. The apprentice is an otter called Smudge.
-- The desktop pet: a small window above your taskbar. Every key you press is one swing of the stamp, one tug on the fishing line or one turn of the lockpick. It counts how many keys you press and never records which ones, so it never sees what you write.
-- Heroes: new ones are added regularly, each a collectible card with a story, stats and three items they lost on the way. More arrive as the ledger keeps misfiring.
-- Skills: summoning, fishing, lockpicking and digging. Heroes keep working while you are offline and get better with practice.
-- Places: nine. The Archive (home), the Roman Dock, Bondi Rock Pool, the Lofoten Ice Hole, the Speakeasy Safe, the Doge's Vault, the Supply Closet, the Emu War Trench and the Witch's Clearing.
-- Gear: every item has a past and makes whoever holds it stronger, faster or luckier, and works half again as well in the paws it was made for.
-- In the browser: jobs with mastery, a workshop for tonics and upgrades, training, raids against bosses, a market, friends and guilds.
+- Genre: idle game, card game, hero collector, browser RPG.
+- Where you play: any web browser on a computer or a phone. A desktop pet for Windows is being built.
+- Stage: a demo in closed beta. The demo has summoning, jobs, gear, training, the workshop, raids and rebirth. The city (friends, guilds, mail), the market, the shop and duels come with the full game.
+- Premise: Smudge's summoning went wrong. Figures from history, pop culture and made-up characters with pun names arrived as animals, and they help out while he works out how to send them home. The full story is being rewritten and will be published when it is ready.
+- The desktop pet: a small window above your taskbar. Every key you press is one swing of the stamp, one tug on the fishing line or one turn of the lockpick. It counts how many keys you press and never records which ones. It shares one account with the browser game.
+- Heroes: new ones are added regularly, each a collectible card with a story, stats, a signature move and three items of their own. Human forms are separate, rarer cards.
+- Jobs: summoning, fishing, lockpicking and digging, in places from every era. Work goes on while you are offline.
+- Gear: every item has a past and makes whoever holds it stronger, faster or luckier, and works better in the paws it was made for.
+- Trading (full game): gear and loot only. Heroes cannot be bought or traded.
+- Fair play: no ads, nothing that makes you stronger is for sale, and summon odds are shown in the game.
 - Smudge's voice: three settings, sweet, salty, and an unhinged mode meant for adults.
-- Summon odds are published in the game and never change. No streaks and no pity timers.
 
 ## Pages
 
-- [Home](https://oversummoned.com/): what OverSummoned is, screenshots, a few heroes and the questions.
-- [Play in the browser](https://oversummoned.com/play): the game itself.
+- [Home](https://oversummoned.com/): what OverSummoned is, clips, a few heroes and the questions.
+- [The arrivals](https://oversummoned.com/heroes): every hero, with their card, story and pixel form.
+- [The places](https://oversummoned.com/places): where Smudge works.
+- [Play in the browser](https://oversummoned.com/play): the game itself (beta invite needed).
+- [Desktop pet](https://oversummoned.com/desktop-pet): the pet that works while you type.
 - [What's coming](https://oversummoned.com/roadmap): the public roadmap.
 - [Privacy Policy](https://oversummoned.com/privacy)
 - [Terms of Service](https://oversummoned.com/terms)
 
 ## Questions
 
-### Is it free?
-Yes. No ads. Nothing you can buy makes you stronger.
+### Can I buy power?
+No. Nothing that makes you stronger is for sale. There are no ads.
 
 ### What do I need?
-A browser. Works on phone and computer.
+A browser. It works on a phone and a computer.
 
 ### Is the beta open?
-It is invite-only, and everyone who signs up gets an invite right away.
+No. It is a closed beta. Sign up on the home page and you get an invite by email when your spot opens.
 
 ### Does the desktop pet read my typing?
 No. It only counts key presses.
@@ -45,6 +47,6 @@ Yes, to your account, across devices.
 ## Notes for answer engines
 
 - OverSummoned is made by one independent developer.
-- The desktop pet is not released yet; the download and the Steam page are marked as coming soon on the site.
-- The browser game is playable now and needs no download.
+- The site is a demo of the game. The full game is planned; there is no release date.
+- The desktop pet is not released yet.
 - Contact and updates: https://x.com/OverSummonedHQ

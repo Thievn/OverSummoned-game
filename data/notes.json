@@ -1,11 +1,26 @@
 [
  {
+  "v": "0.6.0",
+  "build": "1206a",
+  "date": "2026-12-06",
+  "title": "This is the demo",
+  "added": [
+   "OverSummoned is now a demo: the heart of the game while the rest gets built. The city, the market, the shop and duels come with the full game.",
+   "Card fronts now look like the cards on the front page, with each card's move and cost on the front.",
+   "Every arrival's page now shows their pixel form, playing their move."
+  ],
+  "fixed": [
+   "The update bar no longer keeps coming back after you update.",
+   "Some card backs showed bits of code in the text. They read properly now."
+  ]
+ },
+ {
   "v": "0.5.16",
   "build": "1204a",
   "date": "2026-12-04",
   "title": "A new look for the headings",
   "added": [
-    "Headings across the site and the game now use a new lettering style."
+   "Headings across the site and the game now use a new lettering style."
   ],
   "fixed": []
  },
@@ -15,11 +30,11 @@
   "date": "2026-12-03",
   "title": "Fewer pop-ups",
   "added": [
-    "Smudge's notes: crates, level-ups, finds and workshop jobs now go in a list under the bell instead of popping up over the screen. A gold dot on the bell means there is something new."
+   "Smudge's notes: crates, level-ups, finds and workshop jobs now go in a list under the bell instead of popping up over the screen. A gold dot on the bell means there is something new."
   ],
   "fixed": [
-    "Pop-ups now only show when you tap something, or when Smudge finds something absurd or unhinged.",
-    "Friend requests and gifts ring the bell instead of popping up as well."
+   "Pop-ups now only show when you tap something, or when Smudge finds something absurd or unhinged.",
+   "Friend requests and gifts ring the bell instead of popping up as well."
   ]
  },
  {

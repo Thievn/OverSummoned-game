@@ -378,3 +378,73 @@ effects. First results are raw material. Details: `docs/PLAN-SCENES-CARDS.md` se
   this: `backup-pre-landing-fixes-2026-12-05` in Thievn/oversummoned.
 - The game and site pages restyled in the landing look are on the branch and the preview link, not live.
   Details and flaws: `docs/PLAN-GAME-RESTYLE.md`. Waiting for Dean's OK to go live.
+
+## 6 Dec 2026: full audit, and the plan to a demo and then Godot
+
+- Dean asked for a full audit and said the web game will stop at a demo so the real game can be built
+  in Godot. The audit and plan are in `docs/AUDIT-2026-12-06.md`. Nothing in it has been changed or
+  built; it ends with eight questions for Dean.
+- Biggest findings: the desktop pet doesn't sync ink or gold with the account; two sets of hero stats
+  are live (the game's and Poppy's); public pages still say "free" and state a hero count; internal
+  plan files are probably served on the live site; Sable is `raccoonthief` in the pixel kit.
+- This file's sections 2 and 7, `CLAUDE.md` and `docs/lore.md` are out of date against Dean's 3 to
+  5 Dec decisions. They get updated once he answers the audit's questions.
+
+## 6 Dec 2026 (later): Dean's answers, and the first demo fixes on the branch
+
+Dean's answers to the audit's eight questions (these are now standing decisions):
+
+1. **Stats:** the demo keeps the game's own basic stats. Poppy's detailed stats (sets, grades) go on the
+   roadmap for the full game. Card fronts must look as good as the landing cards.
+2. **Card shape:** the TCG card exactly as the landing page shows it now (5:7, 201 x 282 px).
+3. **Humans and animals:** Dolly stays a full deer, never a human with deer ears. Humans and animals are
+   separate cards, never dual portraits. Many of these ideas came from the Thievn's Den plan, now folded
+   into OverSummoned. Dolly's pixel sprite must be redone as a full deer: needs a Pixel Lab price and his OK.
+4. **Desktop pet:** in the demo or in the Godot game, for sure.
+5. **Trading:** gear and loot only. Heroes are never traded or sold.
+6. **Story page:** "coming soon" until Dean approves the new lore (draft: `lore.html`).
+7. **Demo scope:** the city (friends, guilds, mail), the market, the shop, duels and the map come with the
+   full game. The site must say clearly that this is a demo.
+8. **Go:** start the bug fixes on the branch, do what can be done for the web now, then the Godot plan.
+
+Done on branch `ccr-c6df6866-sxg336` (PR #16, not live):
+- Game card fronts now use the landing card look (`css/cardfront.css`), with the move and the card's cost.
+- Hero pages show the pixel form front-facing, auto-playing its move (`js/hpx.js`, `css/heropx.css`).
+- Landing raid clip re-recorded: the volley now flies from the boat and lands on the heroes. New ram clip.
+- Demo labels: a "Demo" tag in the game's top bar; City, Market and Shop show a "comes with the full game"
+  sign to players (the owner still sees the real screens); landing and roadmap split into demo and full game.
+- Story page is "coming soon" and out of the sitemap. Update bar loop fixed (one build number, 1206a).
+- Text: "free", Steam promises and objects that talk removed; `llms.txt` rewritten; Sable renamed in the kit.
+- `.vercelignore` now keeps CLAUDE.md, plan files, `tools/`, `backup/`, `art/` and `desktop-pet2/` off the site.
+
+Still open: Dolly's full-deer pixel redo (price first); Brokk's pixel sprite reads as a raccoon; nine
+heroes have no front idle (Cleocatra, Dolly, Gladius, Quack, Selene, B33-P, Tut, Eagleton, Zorp); a new
+`og-share.jpg`; the pet's ink and gold sync; the Godot plan (`docs/PLAN-GODOT.md`).
+
+## 6 Dec 2026 (evening): first Godot test
+
+Dean asked to see our pixel art in Godot with proper lighting: Smudge fishing on a pier, and Smudge just
+standing. Both are in `godot-test/` (open in Godot 4.3+, F5), with recordings in `godot-test/video/`.
+Dean's notes while it was built: fishing is really a farming activity, so the catch can be any loot
+(fish, a crate that pops open, coins...); Smudge can be 3/4 instead of side-on; he liked the
+expressions of Grok's fishing set and wanted those on the real Smudge.
+- Fishing Smudge made in Pixel Lab from his real side view (head pixels kept): idle, yawn, bite,
+  reel, cheer, cast. Plus a lantern. 45 generations, subscription only.
+- Flaws (full list in `godot-test/README.md`): two pixel sizes (scenes are half Smudge's resolution),
+  still side-on, loot icons are shrunk paintings, normal maps are worked out by a script.
+- Kept off the live site (`.vercelignore`).
+
+## 6 Dec 2026 (night): Godot test, second version
+
+Dean said the first test looked flat or stretched and asked for a redo, built without asking him
+anything (he was away from his PC). Done in the cloud and pushed to the branch; his PC only needs a
+`git pull` into `C:\Godot` and Godot opened on `godot-test/`.
+- One pixel size everywhere (scenes at 448 x 252, camera zoom 3x). That was the main cause of "flat".
+- New 3/4 fishing Smudge from Smudge C, with the Grok-style faces (yawn, gasp, gritted teeth, grin),
+  a cast back over the shoulder and a long heave. Pixel Lab normal maps for Smudge, loot and scenes.
+  Real pixel loot, including a chest that opens with coins and a Rift Crate.
+- 52 generations (97 for the whole test), subscription only.
+- Flaws in `godot-test/README.md`: bite cut short (fox ears after frame 6), rod not quite in his paw in
+  the cheer, small jumps between animations, his face still a bit dark.
+- Open: whether this look is the one for the Godot full game; if yes, the next step is the same
+  method on one more activity (lock-picking or digging).

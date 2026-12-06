@@ -130,7 +130,7 @@ button.on{background:#5a4bd1;border-color:#8f83ff}
       onSound: (n, o) => { if (soundOn && window.OSSound) OSSound.play(n, o); } });
     stage.speed = speed; stage.calm = calm;
     raid = RaidSim.create({ team: team.map(id => M.heroes[id]), boss: BOSS, rooms: ROOMS, seed, potions: { heal: 1, shield: 1, fury: 1 } });
-    const names = {}; team.forEach(id => { const w = M.heroes[id].name.split(' '); names[id] = ['Captain', 'Pixel', 'Doctor', 'General', 'Frau', 'Will'].includes(w[0]) && w[1] ? w[1] : w[0]; }); names.florida = 'Florida Man'; names.madjack = 'Mad Jack'; names.raccoonthief = 'the Master Thief';
+    const names = {}; team.forEach(id => { const w = M.heroes[id].name.split(' '); names[id] = ['Captain', 'Pixel', 'Doctor', 'General', 'Frau', 'Will'].includes(w[0]) && w[1] ? w[1] : w[0]; }); names.florida = 'Florida Man'; names.madjack = 'Mad Jack';
     const text = RaidText.create(seed, names, BOSS.id), mine = stage; let room = null;
     if (soundOn && window.OSSound) OSSound.music && OSSound.music('b_ancient');
     for (;;) {

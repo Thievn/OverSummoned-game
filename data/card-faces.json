@@ -488,5 +488,15 @@
   "keys": "Twist",
   "line": "Twist. This card always scores its highest stat, whatever the turn calls.",
   "lv7": "Universal Translator. Zorp always plays as if the turn is calling his best stat."
+ },
+ "sable": {
+  "gif": "/assets/v2/chibi/sable.webp",
+  "still": "/game-assets/characters/sable/raid/sable_raid_south.png",
+  "facing": "south",
+  "name": "Rinsed",
+  "kind": "Triggered",
+  "keys": "Lock",
+  "line": "Lock 1. The other player cannot play 1 of their cards next turn.",
+  "lv7": "Fast Hands. Spend ◆2: Lock one more card next turn."
  }
 }

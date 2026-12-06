@@ -2,7 +2,7 @@
   "id": "/play",
   "name": "OverSummoned",
   "short_name": "OverSummoned",
-  "description": "Summon animal heroes from every era, put them to work, gear them up. An otter, a cursed ledger, and everyone history lost.",
+  "description": "Summon animal heroes from every era, put them to work, gear them up. One otter, one botched summoning, and everyone history lost.",
   "start_url": "/play",
   "scope": "/",
   "display": "standalone",

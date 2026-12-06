@@ -1,0 +1,28 @@
+/* Hero pages: the painting and its pixel form side by side (tools/build_pages.py, pixel_panel(); js/hpx.js).
+   The pixel form stands front-facing on the hero's era backdrop at 3x and plays its effect every few seconds. */
+.hero-pg .hstage:has(.hpx){max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:1.1rem;padding:1rem 1.1rem}
+.hero-pg .hstage:has(.hpx) .hpaint{justify-self:center}
+.hpx{margin:0;width:300px;justify-self:center}
+.hpx-scene{position:relative;height:400px;background-color:#0c0912;background-size:cover;background-position:center bottom;border:3px solid var(--c,#c9a25a);border-radius:14px;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,231,184,.25);cursor:pointer}
+.hpx-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,rgba(8,5,4,.55));pointer-events:none}
+.hpx-hero{position:absolute;left:50%;bottom:24px;width:192px;height:192px;max-width:none;margin:0;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));z-index:2}
+.hpx-hero.still{display:none}
+.hpx-hero.still.only{display:block}
+.hpx-fx{position:absolute;z-index:3;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;background-repeat:no-repeat;opacity:0;transition:opacity .08s}
+.hpx-fx.on{opacity:1}
+.hpx-say{position:absolute;left:50%;top:14px;z-index:4;transform:translate(-50%,-6px);padding:.3rem .75rem;border-radius:99px;white-space:nowrap;font:700 .95rem/1.1 "Cinzel",Georgia,serif;color:#2a160c;background:linear-gradient(#f0d595,#c39a4c);box-shadow:0 2px 0 #000,0 6px 14px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.hpx-say.on{opacity:1;transform:translate(-50%,0)}
+.hpx figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .6rem;margin:.55rem .1rem 0}
+.hpx figcaption b{font:800 .7rem/1 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d9c08a}
+.hpx-move{flex:1 1 auto;font:700 .95rem/1.15 "Cinzel",Georgia,serif;color:#fff4d6}
+.hpx-move i{font:900 .62rem/1 Nunito,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:#ecdcb6;background:color-mix(in srgb,var(--c,#c9a25a) 45%,#1a110c);border-radius:99px;padding:.22rem .5rem;margin-left:.3rem;vertical-align:2px}
+.hpx-play{font:800 .78rem/1 Nunito,sans-serif;color:#2a160c;background:linear-gradient(#f0d595,#b98d43);border:1px solid #5a3a1a;border-radius:99px;padding:.4rem .8rem;cursor:pointer;box-shadow:0 2px 0 #000}
+.hpx-play:hover{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){
+  .hpx-hero.anim{display:none}
+  .hpx-hero.still{display:block}
+}
+@media(max-width:760px){
+  .hero-pg .hstage:has(.hpx){grid-template-columns:1fr}
+  .hpx{width:min(100%,340px)}
+}

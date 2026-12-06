@@ -3,7 +3,7 @@ window.OS = (function () {
   const A = '/assets/v2/';
   const OS = { R: null, rig: null, voice: null, items: {}, heroes: {} };
 
-  OS.VER = '?v=1205c';   // bump when art or data changes, so browsers drop their cached copies
+  OS.VER = '?v=1206a';   // bump when art or data changes, so browsers drop their cached copies
   OS.load = async function () {
     const [R, rig, voice] = await Promise.all(['rules', 'rig', 'voice'].map(n => fetch('/data/' + n + '.json' + OS.VER).then(r => r.json())));
     OS.R = R; OS.rig = rig; OS.voice = voice; OS.items = R.items;
@@ -206,7 +206,8 @@ window.OS = (function () {
   OS.card = function (h, opt) {
     opt = opt || {}; const owned = opt.owned !== false, R = OS.R, L = opt.load || {}, g = L.g || {}, own = L.own || [null, null, null];
     const bought = owned ? (opt.frame !== undefined ? opt.frame : (OS.frameOf ? OS.frameOf(h.id) : null)) : null;
-    const c = OS.el('div', 'card r-' + h.rarity + (owned ? '' : ' locked') + (opt.mini ? ' mini' : '') + (opt.mini && opt.stats ? ' showstats' : '') + (bought ? ' framed fr-' + bought : ''));
+    const c = OS.el('div', 'card cf r-' + h.rarity + (owned ? '' : ' locked') + (opt.mini ? ' mini' : '') + (opt.mini && opt.stats ? ' showstats' : '') + (bought ? ' framed fr-' + bought : ''));
+    if (R.rarity_color) c.style.setProperty('--rc', R.rarity_color[h.rarity]);
     const stats = opt.stats || h.stats, base = opt.base || stats, power = L.power != null ? L.power : stats.attack + stats.defense + stats.health;
     const hi = opt.hi || (owned ? OS.spread(stats) : null);
     const col = id => id && OS.items[id] ? R.rarity_color[OS.items[id].rarity] : '';
@@ -229,15 +230,19 @@ window.OS = (function () {
     const critLuck = stats.luck;
     const critText = owned && window.OSCrit ? OSCrit.label(critLuck) : '?';
     const critTip = window.OSCrit ? OSCrit.note + '. Luck / 300, capped at 50%.' : '';
-    const nums = ['attack','defense','health','speed','luck'].map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?')).join('')
-      + statTile('crit', 'Crit', critText, critTip);
-    const meta = owned ? `${OS.cap(h.rarity)} · ${OS.cap(h.arch || '')} · ${h.species}` : 'Not yet summoned';
-    const abil = (!opt.mini && owned && face.name) ? `<div class="vabil"><b>${esc(face.name)}</b>${face.kind ? `<i>${esc(face.kind)}${face.keys ? ' · ' + esc(face.keys) : ''}</i>` : ''}${face.line ? `<p>${esc(face.line)}</p>` : ''}${face.lv7 ? `<p class="lv7">Lv 7 · ${esc(face.lv7)}</p>` : ''}</div>` : '';
+    // The front works like the landing cards: five stats and Power in brass, then the duel move's name and what
+    // kind of move it is. The move's full text and the crit chance are on the back, and in the tooltips.
+    const nums = ['attack','defense','health','speed','luck'].map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?', k === 'luck' && owned && window.OSCrit ? 'Crit chance ' + critText + '. ' + critTip : '')).join('')
+      + `<div class="pow" title="Power: attack, defense and health added up"><b>${owned ? power : '?'}</b><span>Pow</span></div>`;
+    const mv = (R.duel && R.duel.moves && R.duel.moves[h.id]) || null;
+    const cost = R.duel && R.duel.cost ? R.duel.cost[h.rarity] : null;
+    const meta = owned ? `<span>${esc(OS.cap(h.rarity) + ' · ' + OS.cap(h.arch || '') + ' · ' + h.species)}</span>${cost ? `<em class="cost" title="Energy it costs to play in a duel">Cost ${cost}</em>` : ''}` : '<span>Not yet summoned</span>';
+    const abil = (owned && mv) ? `<div class="vabil sigline" title="${esc(mv.name + ': ' + mv.text)}"><b>${esc(mv.name)}</b>${mv.tag ? `<em class="kind">${esc(mv.tag)}</em>` : ''}</div>` : '';
     let front = `<div class="face front vault">
       <img class="vframe" src="${frameSrc}" alt="">
       <div class="vwin">${bgi}${figure}</div>
       <div class="vname"><span class="vnm">${owned ? esc(h.name) : '???'}</span>${lv}</div>
-      <div class="vbox"><div class="vmeta">${esc(meta)}</div><div class="vstats">${nums}</div>${abil}</div></div>`;
+      <div class="vbox"><div class="vmeta">${meta}</div><div class="vstats">${nums}</div>${abil}</div></div>`;
     let back = '';
     if (!opt.mini) {
       const cell = (k, label, id, cls) => `<div class="gs ${cls || ''}${id ? ' has' : ''}${L.avail && L.avail[k] ? ' avail' : ''}" data-slot="${k}" style="${id ? '--q:' + col(id) : ''}"><u>${esc(label)}</u>${id ? `<img src="${OS.img('loot', OS.items[id].icon)}" alt="${esc(OS.items[id].name)}">` : ''}</div>`;
@@ -252,7 +257,9 @@ window.OS = (function () {
       // the back: gear slots stand around the hero like a paper doll (found gear on the left, the hero's own three
       // pieces and the charm on the right); the panel underneath shows what matching gear does
       const setRow = (name, two, three) => `<div class="vset"><b>${esc(name)}</b><span><i>2</i>${esc(two)}</span><span><i>3</i>${esc(three)}</span></div>`;
-      const setBox = L.lines ? `<div class="vg-h">Gear sets</div>${L.lines.map(t => `<p class="vline">${esc(t)}</p>`).join('')}`
+      // L.lines come from the game (js/game.js, cardLoad) and carry their own <b>, <i> and <s> marks; the
+      // names in them are from rules.json, so they are shown as they are, not escaped into visible tags.
+      const setBox = L.lines ? `<div class="vg-h">Gear sets</div>${L.lines.map(t => `<p class="vline">${t}</p>`).join('')}`
         : st ? `<div class="vg-h">Gear sets</div>` + setRow(st.name + ' set', `+${st.two[k2]} ${OS.statWord[k2]}`, `+${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`)
           + setRow(h.name.split(' ')[0] + '’s kit', `+${Math.round(R.kit.two * 100)}% all stats`, `+${Math.round(R.kit.three * 100)}% all stats`) : '';
       const cp = L.copies ? `Level ${opt.level || 1}. ${L.copies[0]} of ${L.copies[1]} copies toward the next level.` : `Level ${opt.level || 1}.`;
@@ -262,7 +269,7 @@ window.OS = (function () {
         <div class="vname"><span class="vnm">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
         <div class="doll"><div class="dcol found"><b class="dh">Found</b>${found}</div><div class="dcol own"><b class="dh">Signature</b>${sig}${charm}</div></div>
         <div class="vbox gear sets">${setBox}<p class="vline lvl">${esc(cp)} Power ${power}.</p></div>
-        <div class="story"><h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(esc).join(' ')}</p>` : ''}${window.OSCrit ? `<p>${esc(OSCrit.note)}.</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
+        <div class="story">${mv ? `<h4 class="mv">${esc(mv.name)}${mv.tag ? ' · ' + esc(mv.tag) : ''}</h4><p class="mv">${esc(mv.text)}</p>` : ''}<h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(t => esc(String(t).replace(/<[^>]+>/g, ''))).join(' ')}</p>` : ''}${window.OSCrit ? `<p>${esc(OSCrit.note)}.</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
     }
     c.innerHTML = front + back;
     if (!opt.mini) {
