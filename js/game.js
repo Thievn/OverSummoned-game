@@ -385,8 +385,10 @@
       const r = card.querySelector('.row'); r.append(btn('small', 'Move him', placeSheet), btn('small ghost', 'What drops here', () => lootSheet(p, modal.close)), btn('small ghost', 'Bring him home', () => { S.jobs = []; save(true); render(); }));
       box.appendChild(card);
       // everybody's spot and size come from the stage (js/stage.js), the same table the dashboard uses
-      const host = card.querySelector('.who'), H = host.clientHeight, pose = POSE[p.skill] || 'stamp', lay = OS.Stage.layout(p.id, OS.Stage.rect(p.id, host.clientWidth, H), pose);
-      const rect = OS.Stage.rect(p.id, host.clientWidth, H); FX = new OS.SceneFX(host, p.id, rect);
+      // ?px=1 swaps in the pixel remake of the place (js/pxscene.js); sk is the stage name for whichever is shown
+      const sk = OS.Px ? OS.Px.key(p.id) : p.id; if (sk !== p.id) OS.Px.mount(card.querySelector('.jscene .sc'), p.id);
+      const host = card.querySelector('.who'), H = host.clientHeight, pose = POSE[p.skill] || 'stamp', lay = OS.Stage.layout(sk, OS.Stage.rect(sk, host.clientWidth, H), pose);
+      const rect = OS.Stage.rect(sk, host.clientWidth, H); FX = new OS.SceneFX(host, sk, rect);
       // back to front, so whoever stands lower in the picture is drawn in front
       const cast = crew().map((id, k) => ({ id, q: lay.crew[k] })).concat([{ q: lay.smudge }]).sort((a, c) => a.q.at[1] - c.q.at[1]);
       cast.forEach(m => { const [x, y] = m.q.at;

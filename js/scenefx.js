@@ -96,5 +96,6 @@
     destroy() { this.dead = true; cancelAnimationFrame(this.raf); this.cv.remove(); this.topcv.remove(); }
   }
   ((typeof OS !== 'undefined' ? OS : (window.OS = window.OS || {}))).SceneFX = SceneFX;
+  SceneFX.CFG = FX;
   window.SceneFX = SceneFX;
 })();
