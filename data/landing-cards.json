@@ -1,373 +1,450 @@
 {
- "kevin": {
-  "name": "Kevin Latham",
-  "title": "Office Worker",
-  "species": "Sloth",
-  "rarity": "common",
-  "arch": "tank",
-  "traits": [
-   "Day Job"
-  ],
-  "cost": 2,
-  "stats": {
-   "attack": 8,
-   "defense": 16,
-   "health": 24
+  "kevin": {
+    "name": "Kevin Latham",
+    "title": "Office Worker",
+    "species": "Sloth",
+    "rarity": "common",
+    "arch": "tank",
+    "traits": [
+      "Day Job"
+    ],
+    "cost": 2,
+    "stats": {
+      "attack": 8,
+      "defense": 16,
+      "health": 24
+    },
+    "power": 48,
+    "modes": {
+      "duel": "B",
+      "raid": "C",
+      "farm": "A",
+      "helper": "B"
+    },
+    "sig": {
+      "name": "Circling Back",
+      "type": "Triggered",
+      "keys": [
+        "Boomerang",
+        "Surge"
+      ],
+      "duel": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Health).",
+      "raid": "Slow and Steady. Brace 8%: the boss hits 8% softer while Kevin is still standing.",
+      "farm": "Long Nap. Sent on an expedition, he brings back 10% more gold. The trip takes 5% longer.",
+      "helper": {
+        "lane": "Scholar",
+        "text": "Meeting Notes. Smudge earns 5% more skill xp."
+      }
+    },
+    "flavor": "One more sip, then he will get right on it.",
+    "card": "/game-assets/characters/kevin/kevin_cutout.png",
+    "cardBox": {
+      "x": 5,
+      "y": 3,
+      "w": 98,
+      "h": 186,
+      "iw": 107,
+      "ih": 192
+    },
+    "chibi": "/assets/v2/chibi/kevin.webp",
+    "chibiBox": {
+      "x": 36,
+      "y": 0,
+      "w": 188,
+      "h": 236,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/office.webp",
+    "lv7": {
+      "name": "Fresh Pot",
+      "type": "Passive",
+      "text": "Kevin gains Guard. The mug is never empty, so neither is his patience."
+    }
   },
-  "power": 48,
-  "modes": {
-   "duel": "B",
-   "raid": "C",
-   "farm": "A",
-   "helper": "B"
+  "brokk": {
+    "name": "Brokk",
+    "title": "Ice Age Hunter",
+    "species": "Badger",
+    "rarity": "uncommon",
+    "arch": "bruiser",
+    "traits": [
+      "Warrior",
+      "Frost"
+    ],
+    "cost": 3,
+    "stats": {
+      "attack": 21,
+      "defense": 7,
+      "health": 28
+    },
+    "power": 56,
+    "modes": {
+      "duel": "B",
+      "raid": "A",
+      "farm": "B",
+      "helper": "C"
+    },
+    "sig": {
+      "name": "Stick, Mostly",
+      "type": "Triggered",
+      "keys": [
+        "Surge"
+      ],
+      "duel": "Surge 5 (Attack). +5 points when the turn calls Attack.",
+      "raid": "Spear Throw. Breach 10% on the first round of a boss fight.",
+      "farm": "Cave Cache. Expeditions to the Fjord bring back 10% more loot.",
+      "helper": {
+        "lane": "Double Haul",
+        "text": "Dig In. 5% chance Smudge pulls up a second item."
+      }
+    },
+    "flavor": "He found fire and a stick. He has not asked for more.",
+    "card": "/game-assets/characters/brokk/brokk_cutout.png",
+    "cardBox": {
+      "x": 4,
+      "y": 3,
+      "w": 142,
+      "h": 186,
+      "iw": 150,
+      "ih": 192
+    },
+    "chibi": "/assets/v2/chibi/brokk.webp",
+    "chibiBox": {
+      "x": 28,
+      "y": 0,
+      "w": 228,
+      "h": 232,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/iceage.webp",
+    "lv7": {
+      "name": "First Fire",
+      "type": "Triggered",
+      "text": "When you play Brokk with another Frost card, both get +3 points."
+    }
   },
-  "sig": {
-   "name": "Circling Back",
-   "type": "Triggered",
-   "keys": [
-    "Boomerang",
-    "Surge"
-   ],
-   "duel": "Boomerang. When this card leaves play it goes on top of your deck. Surge 5 (Health)."
+  "kenji": {
+    "name": "Kenji Shibata",
+    "title": "Ronin",
+    "species": "Shiba Inu",
+    "rarity": "rare",
+    "arch": "fast",
+    "traits": [
+      "Warrior"
+    ],
+    "cost": 4,
+    "stats": {
+      "attack": 28,
+      "defense": 6,
+      "health": 10,
+      "speed": 34
+    },
+    "power": 78,
+    "modes": {
+      "duel": "B",
+      "raid": "C",
+      "farm": "B",
+      "helper": "A"
+    },
+    "sig": {
+      "name": "For the Biscuit",
+      "type": "Triggered",
+      "keys": [
+        "Surge"
+      ],
+      "duel": "Surge 4 (Speed). +4 points when the turn calls Speed.",
+      "raid": "Single Strike. The first hit of every boss fight is a guaranteed crit.",
+      "farm": "Wandering Blade. Short expeditions take 10% less time.",
+      "helper": {
+        "lane": "Haste",
+        "text": "Quick Paws. Smudge works 8% faster."
+      }
+    },
+    "flavor": "A good dog never draws first. A good dog finishes.",
+    "card": "/game-assets/characters/kenji/kenji_cutout.png",
+    "cardBox": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 188,
+      "iw": 108,
+      "ih": 188
+    },
+    "chibi": "/assets/v2/chibi/kenji.webp",
+    "chibiBox": {
+      "x": 36,
+      "y": 12,
+      "w": 180,
+      "h": 208,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/japan.webp",
+    "lv7": {
+      "name": "Honorable Rice Ball",
+      "type": "Triggered",
+      "text": "When you play Kenji on a Speed turn, draw a card."
+    }
   },
-  "flavor": "One more sip, then he will get right on it.",
-  "card": "/game-assets/characters/kevin/kevin_cutout.png",
-  "cardBox": {
-   "x": 5,
-   "y": 3,
-   "w": 98,
-   "h": 186,
-   "iw": 107,
-   "ih": 192
+  "lola": {
+    "name": "Lola Vixen",
+    "title": "Cabaret Star",
+    "species": "Fox",
+    "rarity": "epic",
+    "arch": "rogue",
+    "traits": [
+      "Showbiz",
+      "Thief"
+    ],
+    "cost": 5,
+    "stats": {
+      "attack": 21,
+      "defense": 6,
+      "health": 20,
+      "speed": 23,
+      "luck": 26
+    },
+    "power": 96,
+    "modes": {
+      "duel": "B",
+      "raid": "C",
+      "farm": "B",
+      "helper": "A"
+    },
+    "sig": {
+      "name": "Encore, Monsieur",
+      "type": "Triggered",
+      "keys": [
+        "Sap"
+      ],
+      "duel": "Sap 6. The other player's best card this turn loses 6 points.",
+      "raid": "Distraction. The boss misses 10% of its attacks while Lola is on the team.",
+      "farm": "Encore Haul. Expeditions have a 8% chance to bring back stolen treasure.",
+      "helper": {
+        "lane": "Fortune",
+        "text": "Pick-Pocket. Smudge finds 8% better loot."
+      }
+    },
+    "flavor": "She will take a bow. She will also take your watch. Both are lovely.",
+    "card": "/game-assets/characters/lola/lola_cutout.png",
+    "cardBox": {
+      "x": 2,
+      "y": 2,
+      "w": 145,
+      "h": 188,
+      "iw": 150,
+      "ih": 192
+    },
+    "chibi": "/assets/v2/chibi/lola.webp",
+    "chibiBox": {
+      "x": 40,
+      "y": 8,
+      "w": 188,
+      "h": 236,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/paris.webp",
+    "lv7": {
+      "name": "Fan Dance",
+      "type": "Activated",
+      "text": "Spend ◆2: Sap hits again for half."
+    }
   },
-  "chibi": "/assets/v2/chibi/kevin.webp",
-  "chibiBox": {
-   "x": 36,
-   "y": 0,
-   "w": 188,
-   "h": 236,
-   "iw": 256,
-   "ih": 256
+  "cleocatra": {
+    "name": "Cleocatra",
+    "title": "Queen of the Nile",
+    "species": "Egyptian Cat",
+    "rarity": "legendary",
+    "arch": "star",
+    "traits": [
+      "Royal",
+      "Showbiz"
+    ],
+    "cost": 6,
+    "stats": {
+      "attack": 22,
+      "defense": 18,
+      "health": 26,
+      "speed": 25,
+      "luck": 20
+    },
+    "power": 111,
+    "modes": {
+      "duel": "S",
+      "raid": "B",
+      "farm": "B",
+      "helper": "A"
+    },
+    "sig": {
+      "name": "Royal Audience",
+      "type": "Triggered",
+      "keys": [
+        "Lift"
+      ],
+      "duel": "Lift 4. Your other cards this turn get +4.",
+      "raid": "Nine Lives. Once per raid, if the team would be wiped out, everyone is back up at 30% health.",
+      "farm": "Tribute. Expeditions bring back 10% more of every drop.",
+      "helper": {
+        "lane": "Fortune",
+        "text": "Royal Favor. Smudge finds 9% better loot."
+      }
+    },
+    "flavor": "Nine lives, nine palaces, and not one dull afternoon.",
+    "card": "/game-assets/characters/cleocatra/cleocatra_cutout.png",
+    "cardBox": {
+      "x": 3,
+      "y": 2,
+      "w": 92,
+      "h": 188,
+      "iw": 98,
+      "ih": 192
+    },
+    "chibi": "/assets/v2/chibi/cleocatra.webp",
+    "chibiBox": {
+      "x": 36,
+      "y": 8,
+      "w": 140,
+      "h": 236,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/egypt.webp",
+    "lv7": {
+      "name": "The Court Rises",
+      "type": "Activated",
+      "text": "Spend ◆3: Royal cards you play this turn get Lift 3 too."
+    }
   },
-  "bg": "/assets/v2/bg/office.webp"
- },
- "brokk": {
-  "name": "Brokk",
-  "title": "Ice Age Hunter",
-  "species": "Badger",
-  "rarity": "uncommon",
-  "arch": "bruiser",
-  "traits": [
-   "Warrior",
-   "Frost"
-  ],
-  "cost": 3,
-  "stats": {
-   "attack": 21,
-   "defense": 7,
-   "health": 28
+  "emu": {
+    "name": "General Emu",
+    "title": "Undefeated Commander",
+    "species": "Emu",
+    "rarity": "absurd",
+    "arch": "fast",
+    "traits": [
+      "Soldier",
+      "Aussie"
+    ],
+    "cost": 7,
+    "stats": {
+      "attack": 39,
+      "defense": 13,
+      "health": 26,
+      "speed": 48
+    },
+    "power": 126,
+    "modes": {
+      "duel": "A",
+      "raid": "B",
+      "farm": "A",
+      "helper": "A"
+    },
+    "sig": {
+      "name": "Never Lost a War",
+      "type": "Triggered",
+      "keys": [
+        "Spark"
+      ],
+      "duel": "Spark 2. Gain 2 extra energy next turn.",
+      "raid": "Rout. Breach 12% for any team with a Speed total over 60.",
+      "farm": "Run Them Down. Expeditions finish 12% sooner.",
+      "helper": {
+        "lane": "Haste",
+        "text": "Charge. Smudge works 9% faster."
+      }
+    },
+    "flavor": "The enemy had tanks. We had enthusiasm. We both ran out of tanks.",
+    "card": "/game-assets/characters/emu/emu_cutout.png",
+    "cardBox": {
+      "x": 0,
+      "y": 0,
+      "w": 92,
+      "h": 188,
+      "iw": 92,
+      "ih": 188
+    },
+    "chibi": "/assets/v2/chibi/emu.webp",
+    "chibiBox": {
+      "x": 64,
+      "y": 12,
+      "w": 108,
+      "h": 240,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/outback.webp",
+    "lv7": {
+      "name": "Victory Lap",
+      "type": "Activated",
+      "text": "Spend ◆3: Spark 2 more. If you win the turn, draw a card."
+    }
   },
-  "power": 56,
-  "modes": {
-   "duel": "B",
-   "raid": "A",
-   "farm": "B",
-   "helper": "C"
-  },
-  "sig": {
-   "name": "Stick, Mostly",
-   "type": "Triggered",
-   "keys": [
-    "Surge"
-   ],
-   "duel": "Surge 5 (Attack). +5 points when the turn calls Attack."
-  },
-  "flavor": "He found fire and a stick. He has not asked for more.",
-  "card": "/game-assets/characters/brokk/brokk_cutout.png",
-  "cardBox": {
-   "x": 4,
-   "y": 3,
-   "w": 142,
-   "h": 186,
-   "iw": 150,
-   "ih": 192
-  },
-  "chibi": "/assets/v2/chibi/brokk.webp",
-  "chibiBox": {
-   "x": 28,
-   "y": 0,
-   "w": 228,
-   "h": 232,
-   "iw": 256,
-   "ih": 256
-  },
-  "bg": "/assets/v2/bg/iceage.webp"
- },
- "kenji": {
-  "name": "Kenji Shibata",
-  "title": "Ronin",
-  "species": "Shiba Inu",
-  "rarity": "rare",
-  "arch": "fast",
-  "traits": [
-   "Warrior"
-  ],
-  "cost": 4,
-  "stats": {
-   "attack": 28,
-   "defense": 6,
-   "health": 10,
-   "speed": 34
-  },
-  "power": 78,
-  "modes": {
-   "duel": "B",
-   "raid": "C",
-   "farm": "B",
-   "helper": "A"
-  },
-  "sig": {
-   "name": "For the Biscuit",
-   "type": "Triggered",
-   "keys": [
-    "Surge"
-   ],
-   "duel": "Surge 4 (Speed). +4 points when the turn calls Speed."
-  },
-  "flavor": "A good dog never draws first. A good dog finishes.",
-  "card": "/game-assets/characters/kenji/kenji_cutout.png",
-  "cardBox": {
-   "x": 0,
-   "y": 0,
-   "w": 108,
-   "h": 188,
-   "iw": 108,
-   "ih": 188
-  },
-  "chibi": "/assets/v2/chibi/kenji.webp",
-  "chibiBox": {
-   "x": 36,
-   "y": 12,
-   "w": 180,
-   "h": 208,
-   "iw": 256,
-   "ih": 256
-  },
-  "bg": "/assets/v2/bg/japan.webp"
- },
- "lola": {
-  "name": "Lola Vixen",
-  "title": "Cabaret Star",
-  "species": "Fox",
-  "rarity": "epic",
-  "arch": "rogue",
-  "traits": [
-   "Showbiz",
-   "Thief"
-  ],
-  "cost": 5,
-  "stats": {
-   "attack": 21,
-   "defense": 6,
-   "health": 20,
-   "speed": 23,
-   "luck": 26
-  },
-  "power": 96,
-  "modes": {
-   "duel": "B",
-   "raid": "C",
-   "farm": "B",
-   "helper": "A"
-  },
-  "sig": {
-   "name": "Encore, Monsieur",
-   "type": "Triggered",
-   "keys": [
-    "Sap"
-   ],
-   "duel": "Sap 6. The other player's best card this turn loses 6 points."
-  },
-  "flavor": "She will take a bow. She will also take your watch. Both are lovely.",
-  "card": "/game-assets/characters/lola/lola_cutout.png",
-  "cardBox": {
-   "x": 2,
-   "y": 2,
-   "w": 145,
-   "h": 188,
-   "iw": 150,
-   "ih": 192
-  },
-  "chibi": "/assets/v2/chibi/lola.webp",
-  "chibiBox": {
-   "x": 40,
-   "y": 8,
-   "w": 188,
-   "h": 236,
-   "iw": 256,
-   "ih": 256
-  },
-  "bg": "/assets/v2/bg/paris.webp"
- },
- "cleocatra": {
-  "name": "Cleocatra",
-  "title": "Queen of the Nile",
-  "species": "Egyptian Cat",
-  "rarity": "legendary",
-  "arch": "star",
-  "traits": [
-   "Royal",
-   "Showbiz"
-  ],
-  "cost": 6,
-  "stats": {
-   "attack": 22,
-   "defense": 18,
-   "health": 26,
-   "speed": 25,
-   "luck": 20
-  },
-  "power": 111,
-  "modes": {
-   "duel": "S",
-   "raid": "B",
-   "farm": "B",
-   "helper": "A"
-  },
-  "sig": {
-   "name": "Royal Audience",
-   "type": "Triggered",
-   "keys": [
-    "Lift"
-   ],
-   "duel": "Lift 4. Your other cards this turn get +4."
-  },
-  "flavor": "Nine lives, nine palaces, and not one dull afternoon.",
-  "card": "/game-assets/characters/cleocatra/cleocatra_cutout.png",
-  "cardBox": {
-   "x": 3,
-   "y": 2,
-   "w": 92,
-   "h": 188,
-   "iw": 98,
-   "ih": 192
-  },
-  "chibi": "/assets/v2/chibi/cleocatra.webp",
-  "chibiBox": {
-   "x": 36,
-   "y": 8,
-   "w": 140,
-   "h": 236,
-   "iw": 256,
-   "ih": 256
-  },
-  "bg": "/assets/v2/bg/egypt.webp"
- },
- "emu": {
-  "name": "General Emu",
-  "title": "Undefeated Commander",
-  "species": "Emu",
-  "rarity": "absurd",
-  "arch": "fast",
-  "traits": [
-   "Soldier",
-   "Aussie"
-  ],
-  "cost": 7,
-  "stats": {
-   "attack": 39,
-   "defense": 13,
-   "health": 26,
-   "speed": 48
-  },
-  "power": 126,
-  "modes": {
-   "duel": "A",
-   "raid": "B",
-   "farm": "A",
-   "helper": "A"
-  },
-  "sig": {
-   "name": "Never Lost a War",
-   "type": "Triggered",
-   "keys": [
-    "Spark"
-   ],
-   "duel": "Spark 2. Gain 2 extra energy next turn."
-  },
-  "flavor": "The enemy had tanks. We had enthusiasm. We both ran out of tanks.",
-  "card": "/game-assets/characters/emu/emu_cutout.png",
-  "cardBox": {
-   "x": 0,
-   "y": 0,
-   "w": 92,
-   "h": 188,
-   "iw": 92,
-   "ih": 188
-  },
-  "chibi": "/assets/v2/chibi/emu.webp",
-  "chibiBox": {
-   "x": 64,
-   "y": 12,
-   "w": 108,
-   "h": 240,
-   "iw": 256,
-   "ih": 256
-  },
-  "bg": "/assets/v2/bg/outback.webp"
- },
- "raspawtin": {
-  "name": "Raspawtin",
-  "title": "Unkillable Mystic",
-  "species": "Borzoi",
-  "rarity": "unhinged",
-  "arch": "mystic",
-  "traits": [
-   "Hex",
-   "Frost"
-  ],
-  "cost": 8,
-  "stats": {
-   "attack": 45,
-   "defense": 18,
-   "health": 21,
-   "speed": 33,
-   "luck": 42
-  },
-  "power": 159,
-  "modes": {
-   "duel": "S",
-   "raid": "B",
-   "farm": "A",
-   "helper": "B"
-  },
-  "sig": {
-   "name": "Seconds, Please",
-   "type": "Triggered",
-   "keys": [
-    "Comeback"
-   ],
-   "duel": "Comeback 10. +10 points if you are losing the round when you play it."
-  },
-  "flavor": "Poisoned, shot, drowned. He asked for seconds.",
-  "card": "/game-assets/characters/raspawtin/raspawtin_cutout.png",
-  "cardBox": {
-   "x": 3,
-   "y": 2,
-   "w": 108,
-   "h": 188,
-   "iw": 114,
-   "ih": 192
-  },
-  "chibi": "/assets/v2/chibi/raspawtin.webp",
-  "chibiBox": {
-   "x": 36,
-   "y": 4,
-   "w": 188,
-   "h": 236,
-   "iw": 256,
-   "ih": 256
-  },
-  "bg": "/assets/v2/bg/russia.webp"
- }
+  "raspawtin": {
+    "name": "Raspawtin",
+    "title": "Unkillable Mystic",
+    "species": "Borzoi",
+    "rarity": "unhinged",
+    "arch": "mystic",
+    "traits": [
+      "Hex",
+      "Frost"
+    ],
+    "cost": 8,
+    "stats": {
+      "attack": 45,
+      "defense": 18,
+      "health": 21,
+      "speed": 33,
+      "luck": 42
+    },
+    "power": 159,
+    "modes": {
+      "duel": "S",
+      "raid": "B",
+      "farm": "A",
+      "helper": "B"
+    },
+    "sig": {
+      "name": "Seconds, Please",
+      "type": "Triggered",
+      "keys": [
+        "Comeback"
+      ],
+      "duel": "Comeback 10. +10 points if you are losing the round when you play it.",
+      "raid": "Cannot Be Killed. The first time a team member falls each room, they get back up at 25% health.",
+      "farm": "Miraculous Survival. Expeditions never fail and bring back 10% more of every drop.",
+      "helper": {
+        "lane": "Fortune",
+        "text": "Unnatural Luck. Smudge finds 10% better loot."
+      }
+    },
+    "flavor": "Poisoned, shot, drowned. He asked for seconds.",
+    "card": "/game-assets/characters/raspawtin/raspawtin_cutout.png",
+    "cardBox": {
+      "x": 3,
+      "y": 2,
+      "w": 108,
+      "h": 188,
+      "iw": 114,
+      "ih": 192
+    },
+    "chibi": "/assets/v2/chibi/raspawtin.webp",
+    "chibiBox": {
+      "x": 36,
+      "y": 4,
+      "w": 188,
+      "h": 236,
+      "iw": 256,
+      "ih": 256
+    },
+    "bg": "/assets/v2/bg/russia.webp",
+    "lv7": {
+      "name": "Another Cup, Thank You",
+      "type": "Activated",
+      "text": "Spend ◆3: Comeback 5 more, and Raspawtin cannot be Locked."
+    }
+  }
 }

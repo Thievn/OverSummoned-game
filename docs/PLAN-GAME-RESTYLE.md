@@ -154,3 +154,7 @@ On the branch; the live landing page still has it until this goes live.
 tiles. Two fixes in `tools/theme_game.py`: the Economy tab's summon odds were squashed onto one line (the same
 `.odds` clash as the summon screen), and on a phone the top bar wraps onto two rows. Charts keep their teal and
 orange lines. Not themed yet: lore, `/new`, the story page's big picture, the work screen, the game's cards.
+- **Grade hover (Dean, 6 Dec):** on a landing card, hover a grade (Duel, Raid, Farm, Help) or tap it on a phone to
+  see what the card does in that mode. Hovering the signature line shows its type, keywords, duel and raid text and
+  the level 7 move. The text is Poppy's, copied from each `character.json` into `data/landing-cards.json`
+  (`sig.raid`, `sig.farm`, `sig.helper`, `lv7`). Landing only for now; the game's cards get it in the card step.

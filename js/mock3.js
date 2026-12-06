@@ -89,6 +89,37 @@
   // own card: the stats that hero has, then POW; her duel/raid/farm/help grades and the energy cost; and the
   // signature with its type, keywords and duel text. The live game's Speed, Luck and Crit are not shown here.
   const ESC = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  // Hover a grade (or tap it on a phone) to see what the card does in that mode; the signature line shows the
+  // signature and the level 7 move. One shared pop-up, placed above the thing you're pointing at.
+  const MODE = { duel: 'Duel', raid: 'Raid', farm: 'Farm', helper: 'Help' };
+  function modeTip(h, k) {
+    const t = k === 'helper' ? h.sig.helper.lane + '. ' + h.sig.helper.text : h.sig[k];
+    return '<div class="mt-h"><i class="g' + h.modes[k] + '">' + h.modes[k] + '</i>' + MODE[k] + '<span>' + ESC(h.sig.name) + '</span></div><p>' + ESC(t) + '</p>';
+  }
+  function sigTip(h) {
+    return '<div class="mt-h">' + ESC(h.sig.name) + '<span>' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</span></div>'
+      + '<p><b>Duel</b> ' + ESC(h.sig.duel) + '</p><p><b>Raid</b> ' + ESC(h.sig.raid) + '</p>'
+      + (h.lv7 ? '<div class="mt-h lv">Lv 7 · ' + ESC(h.lv7.name) + '<span>' + ESC(h.lv7.type) + '</span></div><p>' + ESC(h.lv7.text) + '</p>' : '');
+  }
+  let modeTipEl = null, tipFor = null;
+  function showTip(el, html) {
+    if (!modeTipEl) { modeTipEl = document.createElement('div'); modeTipEl.className = 'modetip'; document.body.appendChild(modeTipEl); }
+    modeTipEl.innerHTML = html; modeTipEl.classList.add('on'); tipFor = el;
+    const r = el.getBoundingClientRect(), w = modeTipEl.offsetWidth, hh = modeTipEl.offsetHeight;
+    let x = r.left + r.width / 2 - w / 2; x = Math.max(8, Math.min(innerWidth - w - 8, x));
+    let y = r.top - hh - 10; if (y < 8) y = r.bottom + 10;
+    modeTipEl.style.left = Math.round(x) + 'px'; modeTipEl.style.top = Math.round(y) + 'px';
+  }
+  function hideTip() { if (modeTipEl) modeTipEl.classList.remove('on'); tipFor = null; }
+  function tipOn(el, html) {
+    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') showTip(el, html()); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideTip(); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) showTip(el, html()); }); el.addEventListener('blur', hideTip);   // keyboard only; taps are handled below
+    // a tap shows it (and doesn't turn the card over); a second tap hides it
+    el.addEventListener('click', e => { e.stopPropagation(); if (tipFor === el && e.pointerType === 'touch') hideTip(); else showTip(el, html()); });
+  }
+  document.addEventListener('pointerdown', e => { if (tipFor && !tipFor.contains(e.target)) hideTip(); });
+  addEventListener('scroll', hideTip, { passive: true });
   function poppy(c, id) {
     const h = CARDS[id], f = c.querySelector('.front'); if (!f) return;
     const LAB = { attack: 'Atk', defense: 'Def', health: 'Hp', speed: 'Spd', luck: 'Lck' };
@@ -100,12 +131,13 @@
         + '<div class="pow"><b>' + h.power + '</b><span>Pow</span></div>';
       const m = document.createElement('div'); m.className = 'vmodes';
       m.innerHTML = [['duel', 'Duel'], ['raid', 'Raid'], ['farm', 'Farm'], ['helper', 'Help']]
-        .map(([k, l]) => '<span><i class="g' + h.modes[k] + '">' + h.modes[k] + '</i>' + l + '</span>').join('');
+        .map(([k, l]) => '<span class="gr" data-mode="' + k + '" tabindex="0"><i class="g' + h.modes[k] + '">' + h.modes[k] + '</i>' + l + '</span>').join('');
       vs.after(m);
+      m.querySelectorAll('.gr').forEach(g => tipOn(g, () => modeTip(h, g.dataset.mode)));
     }
     const ab = f.querySelector('.vabil') || (() => { const d = document.createElement('div'); d.className = 'vabil'; f.querySelector('.vbox').appendChild(d); return d; })();
     // the front has room for the signature's name and keywords; its full duel text goes in the back's "i" panel
-    ab.classList.add('sigline'); ab.title = h.sig.type + (h.sig.keys.length ? ' · ' + h.sig.keys.join(' · ') : '') + '. ' + h.sig.duel;
+    ab.classList.add('sigline'); ab.tabIndex = 0; tipOn(ab, () => sigTip(h));
     ab.innerHTML = '<b>' + ESC(h.sig.name) + '</b><em class="cost">Cost ' + h.cost + '</em>';
     const story = c.querySelector('.back .story');
     if (story) story.insertAdjacentHTML('afterbegin', '<h4>' + ESC(h.sig.name) + ' · ' + ESC(h.sig.type) + (h.sig.keys.length ? ' · ' + ESC(h.sig.keys.join(' · ')) : '') + '</h4><p>' + ESC(h.sig.duel) + '</p>');

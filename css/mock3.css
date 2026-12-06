@@ -281,3 +281,14 @@ body.m3{background:#120b08}
 .lcard .vmodes i.gS{background:#d9a21b}.lcard .vmodes i.gA{background:#2f9a4c}.lcard .vmodes i.gB{background:#3c6fd1}.lcard .vmodes i.gC{background:#7d7f8c}
 .lcard .vabil.sigline{display:flex;align-items:baseline;justify-content:space-between;gap:.6cqw;white-space:nowrap;overflow:hidden;flex:none}
 .lcard .vabil.sigline .cost{font:900 max(7px,1.9cqw)/1 Nunito,sans-serif;text-transform:uppercase;font-style:normal;color:#24180c;flex:none}
+/* hover a grade or the signature line on a landing card: what it does in that mode (js/mock3.js, tipOn()) */
+.lcard .vmodes .gr,.lcard .vabil.sigline{cursor:help;border-radius:3px}
+.lcard .vmodes .gr:hover,.lcard .vmodes .gr:focus,.lcard .vabil.sigline:hover,.lcard .vabil.sigline:focus{background:rgba(120,82,18,.18);outline:none}
+.modetip{position:fixed;z-index:60;max-width:270px;padding:.55rem .7rem .6rem;background:#f4e7c8;color:#24180c;border:2px solid #8a6a35;border-radius:6px;box-shadow:0 0 0 2px #1a1008,0 10px 24px rgba(0,0,0,.6);font:700 .82rem/1.3 Nunito,sans-serif;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.modetip.on{opacity:1;transform:none}
+.modetip .mt-h{display:flex;align-items:center;gap:.4rem;font:700 .9rem/1.1 "Cinzel",Georgia,serif;color:#24180c;margin-bottom:.25rem}
+.modetip .mt-h span{margin-left:auto;font:800 .62rem/1 Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#6b3d12}
+.modetip .mt-h.lv{margin-top:.45rem;padding-top:.4rem;border-top:1px solid #c9b48a}
+.modetip p{margin:0 0 .2rem}.modetip p b{font:900 .66rem Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#6b3d12;margin-right:.2rem}
+.modetip i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font:900 .7rem/1 Nunito,sans-serif;font-style:normal;color:#fff;background:#7d7f8c}
+.modetip i.gS{background:#d9a21b}.modetip i.gA{background:#2f9a4c}.modetip i.gB{background:#3c6fd1}.modetip i.gC{background:#7d7f8c}
