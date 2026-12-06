@@ -1,0 +1,74 @@
+# Posts one patch note when a push to main changes the live game.
+# Smudge's intro follows the day's mood. The change lines stay factual.
+# At most three player-facing lines, gameplay files before styling and assets.
+# Messages and changed files come from the push event. A full clone is not
+# needed, and this file does not call Discord unless there is a real update.
+# The webhook URL stays in DISCORD_PATCH_WEBHOOK. Never echo it, and never
+# print a response body.
+
+name: Smudge patch notes
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  patch-notes:
+    name: Post patch notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github
+          sparse-checkout-cone-mode: true
+
+      - name: Build the note
+        id: note
+        run: |
+          python3 .github/scripts/smudge_patch_notes.py \
+            --event "$GITHUB_EVENT_PATH" \
+            --run-id "$GITHUB_RUN_ID" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --payload-out "$RUNNER_TEMP/discord-payload.json" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Post to Discord
+        if: "success() && steps.note.outputs.should_post == 'true'"
+        env:
+          DISCORD_PATCH_WEBHOOK: ${{ secrets.DISCORD_PATCH_WEBHOOK }}
+        run: |
+          set -euo pipefail
+          payload="${RUNNER_TEMP}/discord-payload.json"
+          if [[ -z "${DISCORD_PATCH_WEBHOOK:-}" ]]; then
+            echo "Discord webhook secret is missing."
+            exit 1
+          fi
+          case "${DISCORD_PATCH_WEBHOOK}" in
+            https://*) ;;
+            *) echo "Discord webhook secret is not an https URL." ; exit 1 ;;
+          esac
+          if [[ ! -f "${payload}" ]]; then
+            echo "Patch note payload is missing."
+            exit 1
+          fi
+          code="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 20 \
+            --max-redirs 0 \
+            --proto '=https' \
+            --header 'Content-Type: application/json' \
+            --data-binary @"${payload}" \
+            --url "${DISCORD_PATCH_WEBHOOK}" 2>/dev/null)" || {
+              echo "Discord webhook request failed."
+              exit 1
+            }
+          case "${code}" in
+            2??) echo "Posted the patch note." ;;
+            *) echo "Discord webhook returned HTTP ${code}." ; exit 1 ;;
+          esac
