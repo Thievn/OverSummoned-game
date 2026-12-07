@@ -16,7 +16,12 @@ folder the first time; don't commit it.
 ## What changed from the first version
 
 - **One pixel size.** Every piece (scene, Smudge, loot, lantern, float, splashes, sparks) is now drawn at the
-  scenes' own size, 448 x 252. Godot's camera zooms in 3x. In the first version the scenes were blown up to
+  scenes' own size, 448 x 252. Godot's camera shows the whole scene at 2x (it was 3x until 7 Dec, which
+  blew the painting up too far).
+- **Compatibility renderer (7 Dec).** On Dean's PC Godot ran the scenes with its Compatibility renderer and
+  they came out pale and washed out, because the lights were tuned for Forward+. The project is now set to
+  Compatibility, which is also what a web export uses, so what's recorded is what he sees. Lights are toned
+  for it (`common.gd`, `lk()` and `shade()`). Bloom on bright things is gone with Forward+. In the first version the scenes were blown up to
   twice Smudge's size, so their pixels were twice as big as his. That was most of the "flat or stretched" look.
 - **Smudge fishing is new, in 3/4 view,** facing the water and partly toward you. Made in Pixel Lab from his
   approved front drawing (Smudge C), at the scene's size.
@@ -77,6 +82,7 @@ All from the subscription; no cash credits.
   on a few frames (mostly the yawn and the cast) it lands a pixel or two off.
 - **The idle rod sways more than I asked for**, so the float swings a bit while he waits.
 - **Small jumps between animations:** from the end of the pull into the cheer, and from the cheer back to sitting.
+- **His seat was too low** (he looked sunk into the pier's front beam); fixed 7 Dec.
 - **He's a little big next to the amphorae.** At the scene's own pixel size, a smaller Smudge would lose his
   face. I kept him readable.
 - **Standing Smudge is a reduced copy**, not redrawn at that size. His face holds up; fine lines (belt,
@@ -85,5 +91,6 @@ All from the subscription; no cash credits.
   the picture (sun and lantern behind him, the circle below him). A stronger front light would fix it but
   would flatten him again.
 - **"Sunken Chest" isn't a real item** in `data/rules.json`. It's in the test to show a chest opening.
-- The glow on bright things only works with Godot's Forward+ or Mobile renderer, not Compatibility
-  (the web export).
+- **No bloom.** The soft glow around bright things needs Forward+; in Compatibility the lights still work.
+- **Detail up close is limited by the paintings.** The dock and the Archive are 448 x 252. Showing them
+  bigger than 2x makes them look blown up; more detail needs the scenes painted at a larger size.

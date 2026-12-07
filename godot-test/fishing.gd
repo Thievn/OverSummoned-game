@@ -2,17 +2,17 @@
 # with a splash and bobs, he gets bored and yawns, something nibbles, it bites (he gasps), he heaves
 # (gritted teeth), and whatever comes up flies onto the pier with a light in its rarity colour. Crates
 # and chests rattle and pop open. He cheers every catch.
-# Everything is at the scene's own pixel size (448 x 252); the camera zooms in 3x.
+# Everything is at the scene's own pixel size (448 x 252); the camera shows the whole scene at 2x.
 extends Node2D
 
 const T = preload("res://common.gd")
-const ZOOM := 3.0
-const SEAT := Vector2(215, 172)              # where he sits, on the near edge of the pier
+const ZOOM := 2.0
+const SEAT := Vector2(215, 166)              # where he sits, on the near edge of the pier
 const SM := SEAT - Vector2(65, 102)          # top-left of his 160 x 128 frames
 const LANTERN := Vector2(78, 98)             # top-left of the lantern post (64 x 64)
 const CAST_TO := Vector2(330, 222)           # where the float lands
 const PILE := [Vector2(308, 160), Vector2(334, 152), Vector2(288, 150)]
-const CAM := Vector2(240, 150)
+const CAM := Vector2(224, 126)          # the whole scene, at its own proportions
 const RARITY := {"common": Color("#c9cfdc"), "uncommon": Color("#3ecf6b"), "rare": Color("#4a8dff"), "epic": Color("#b06bff")}
 # what comes up, in order (a fixed list so the recording always shows a chest and a crate).
 # [art, name, rarity, opens into]. Names and rarities from data/rules.json, except the chest (test only).
@@ -72,7 +72,7 @@ func _ready() -> void:
 	font = T.font()
 	T.environment(self, 0.8)
 	var cm := CanvasModulate.new()
-	cm.color = Color(0.78, 0.72, 0.8)
+	cm.color = T.shade(Color(0.78, 0.72, 0.8))
 	add_child(cm)
 
 	var cam := Camera2D.new(); cam.zoom = Vector2(ZOOM, ZOOM); cam.position = CAM; add_child(cam)
@@ -105,8 +105,8 @@ func _ready() -> void:
 	T.light(self, SEAT + Vector2(60, 10), Color(1.0, 0.78, 0.58), 1.6, 0.75, 70)
 
 	ui = CanvasLayer.new(); ui.layer = 1; add_child(ui)
-	T.specks(ui, Rect2(0, 0, 300, 330), 14, Color(1.6, 1.3, 0.55, 1), 5.0, 14.0, Vector2.ZERO, 3)          # fireflies by the shore
-	T.specks(ui, Rect2(0, 0, 896, 330), 16, Color(1.1, 0.9, 0.7, 0.5), 6.0, 9.0, Vector2.ZERO, 3)      # dust in the sunset
+	T.specks(ui, Rect2(0, 0, 300, 330), 14, Color(1.6, 1.3, 0.55, 1), 5.0, 14.0, Vector2.ZERO, 2)          # fireflies by the shore
+	T.specks(ui, Rect2(0, 0, 896, 330), 16, Color(1.1, 0.9, 0.7, 0.5), 6.0, 9.0, Vector2.ZERO, 2)      # dust in the sunset
 
 	for n in ["plop", "whoosh", "catch", "sparkle", "unlock", "blip"]:
 		snd[n] = T.sound(self, n, -4.0)
@@ -137,7 +137,7 @@ func _process(d: float) -> void:
 			anim_done.emit()
 		smudge.frame = fi
 	# the lantern flickers
-	lantern_light.energy = 1.5 + 0.18 * sin(t * 13.0) + 0.12 * sin(t * 31.0 + 1.0)
+	lantern_light.energy = (1.5 + 0.18 * sin(t * 13.0) + 0.12 * sin(t * 31.0 + 1.0)) * T.lk()
 	# the float
 	match float_mode:
 		"hang":
@@ -178,7 +178,7 @@ func burst(at: Vector2, col: Color, n := 30) -> void:
 	p.position = scr(at); p.one_shot = true; p.explosiveness = 0.9; p.amount = n; p.lifetime = 1.1
 	p.direction = Vector2(0, -1); p.spread = 70
 	p.initial_velocity_min = 90; p.initial_velocity_max = 300; p.gravity = Vector2(0, 420)
-	p.scale_amount_min = 3; p.scale_amount_max = 3
+	p.scale_amount_min = 2; p.scale_amount_max = 2
 	p.color = col
 	ui.add_child(p); p.emitting = true
 	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
@@ -289,7 +289,7 @@ func one_catch(c: Array, i: int) -> void:
 		var bc := Color(1.8, 1.4, 0.5, 1) if gold else Color(0.6, 1.8, 1.7, 1)
 		burst(land + Vector2(0, -8), bc, 40)
 		glow.color = Color(1.0, 0.8, 0.4) if gold else Color(0.4, 1.0, 0.95)
-		var fl := create_tween(); fl.tween_property(glow, "energy", 3.0, 0.08); fl.tween_property(glow, "energy", 1.0, 0.6)
+		var fl := create_tween(); fl.tween_property(glow, "energy", 3.0 * T.lk(), 0.08); fl.tween_property(glow, "energy", 1.0 * T.lk(), 0.6)
 		if gold:
 			# a handful of coins hops out of the chest
 			var coins := loot_sprite("coins"); add_child(coins)

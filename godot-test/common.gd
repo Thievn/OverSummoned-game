@@ -31,12 +31,24 @@ static func glow_tex(size := 256, hard := 0.0) -> GradientTexture2D:
 	t.height = size
 	return t
 
+# Godot has two ways of drawing. Forward+ (the full one) keeps colours brighter than white and blooms them;
+# Compatibility (older graphics cards, and every web export) clips them, so the same lights wash the
+# picture out. Lights are toned down there so both look alike.
+static func lk() -> float:
+	return 0.55 if RenderingServer.get_rendering_device() == null else 1.0   # no rendering device = Compatibility
+
+# How dark the scene's shade is: Forward+ needs less, or it comes out muddy next to Compatibility.
+static func shade(c: Color) -> Color:
+	if RenderingServer.get_rendering_device() == null:
+		return c
+	return c.lerp(Color(1, 1, 1), 0.55)
+
 static func light(parent: Node, pos: Vector2, col: Color, energy: float, scale: float, height := 40.0) -> PointLight2D:
 	var l := PointLight2D.new()
 	l.texture = glow_tex()
 	l.position = pos
 	l.color = col
-	l.energy = energy
+	l.energy = energy * lk()
 	l.texture_scale = scale
 	l.height = height
 	parent.add_child(l)
