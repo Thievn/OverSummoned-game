@@ -582,3 +582,9 @@ seconds of. So cake as his weapon fits his lore, as long as he does something wi
 Around 400 to 700 for everyone. That is inside the current Pixel Lab balance (resets 2 Jan).
 
 **Move list draft:** `docs/MOVES.md` (8 Dec, waiting for Dean to pick). The 16-frame moves are not live yet: still waiting for Dean to say whether they go live now or after the signature moves.
+
+**Dean decided (8 Dec, later):** two animations per hero. The **personality animation** plays on the card
+back when it is turned over and can match the front pose (the 16-frame moves count as these). The
+**fighting move** is a real attack with effects, played by a small button on the card back, and later in
+raids and duels. Both lists are in `docs/MOVES.md`. Next: Dean picks fighting moves, then a pilot of
+three (Kevin, Beep, Raspawtin), then the button.

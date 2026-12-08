@@ -1,6 +1,13 @@
-# Signature moves: draft for Dean to pick from (8 Dec 2026)
+# Hero animations: personality and fighting (8 Dec 2026, drafts for Dean)
 
-This is a first draft. Nothing has been animated yet. Change anything, cross out what you don't like,
+**Decided by Dean (8 Dec):** every hero has two animations.
+- **Personality animation:** plays on the back of the card when it is turned over. It can match the
+  front pose. Fun and in character. The 16-frame moves made on 8 Dec are the first version of these.
+  Part 1 below is a list of richer personality ideas for later.
+- **Fighting move:** a real attack with effects, more over the top the rarer the card is. On the card
+  back it plays when you press a small button. Raids and duels use it later. Part 2 below.
+
+Nothing in either list has been animated yet. Change anything, cross out what you don't like,
 or just say "yes" to a hero.
 
 **How a move is built.** The hero's body does the action (Pixel Lab, front view, 16 frames). The effect is a
@@ -20,6 +27,8 @@ Smudge isn't on the list. He's the apprentice who did the summoning, not a fight
 unless you want him to have one.
 
 ---
+
+# Part 1: personality animation ideas
 
 ## Common
 
@@ -187,3 +196,81 @@ poison clouds across the whole window. He asks for seconds.
 
 **Zorp (Alien), "Definitely a Human".** Lifts his hat. Underneath, a tiny flying saucer beams down. Effect:
 a tractor beam fills the window, abducting a calendar page that says TUESDAY, which explodes.
+
+---
+
+# Part 2: fighting moves (draft)
+
+Real attacks. Cool first, with at most a wink of each hero's lore. The body does the attack (Pixel Lab,
+16 frames, no effects), and the effect is its own layer on top.
+
+## Common: one strong hit, small effect
+
+- **Kevin, "Circling Back":** hurls his mug like a discus. A trail of scalding coffee follows it, and it bursts in a splash of steam.
+- **Bjorn, "Declared Dead":** smashes the ice with his fishing club. Frozen spikes burst up in front of him.
+- **Chad, "Buying the Dip":** dives forward and slams down. A crash of red chart lines, then a green spike erupts upward.
+- **Doug, "Denied":** swings his heavy ledger shut on the enemy. Red "DENIED" stamp shockwave.
+- **Marco, "Out for Delivery":** dashes across in a blur and drop-kicks. Speed lines and a dust burst.
+- **Pam, "Extra Life":** fires a volley of pixel blasts from an arcade joystick. Chunky 8-bit explosions.
+
+## Uncommon: stronger hit, effect that travels
+
+- **Brokk, "Stick, Mostly":** hurls his stone spear with a roar. It streaks across and shatters into rock shards.
+- **Dusty, "Eleven Years of Opinions":** drives her pickaxe into the ground. A line of rock spikes rips toward the enemy.
+- **Jacko, "Between the Flags":** swings the rescue board. A crashing wave sweeps across.
+- **Jazzmin, "And Again!":** a flurry of fast kicks. Pink impact bursts with each one.
+- **Joost, "One More Bulb":** throws a tulip bulb grenade. It explodes in a burst of petals and gold coins.
+- **Maya, "Triage":** slams down a defibrillator. An electric pulse shocks the enemy and heals allies (green ring).
+- **Mona, "Whatever You See":** vanishes into the background, reappears behind the enemy and strikes. Paint-stroke slash.
+- **Rex, "Power Ballad":** hits one huge keytar chord. A sound-wave blast knocks everything back.
+- **Frau Troffea, "Catching":** spins in a whirling dance. A tornado of tambourine strikes.
+
+## Rare: big effect across the card window
+
+- **Doctor Albrecht, "More Leeches":** throws a vial. It bursts into a green plague cloud full of leeches.
+- **Astrid, "Bored of Winning":** throws her axe. It spins across trailing frost and returns to her hand.
+- **Bella, "Do It for the Feed":** one leg planted, a spinning kick. A blinding flash blinds the enemy.
+- **Dolly, "Singing to You":** sings one high note. A golden sound wave shatters glass and stuns.
+- **Edith, "Before Breakfast":** throws her wrench. It ricochets off three points in a bright metal arc.
+- **Commander Flap, "Thirty Years Late":** fires the rocket pack and rams the enemy. Rocket flame and an explosion.
+- **Gaius, "Hold the Line":** shield bash forward. A red energy shield wall slams into the enemy.
+- **Gladius, "No Shirt Required":** a leaping sword slash. A golden arc and an arena crowd roar.
+- **Inspector Hootsworth, "The Stare":** locks eyes. Two piercing beams of light, and the enemy freezes in place.
+- **Kenji, "For the Biscuit":** a single lightning-fast draw cut. A white slash line across the window, then the hit lands a beat later.
+- **Morwenna, "Wrong Candle":** raises her lantern. A swarm of glowing moths and purple hex fire.
+- **Roxy, "Soundcheck":** slams a power chord. A green toxic blast from the amp with lightning.
+- **Sable, "Rinsed":** dashes through the enemy with twin daggers. A water-splash slash.
+- **Agent Sterling, "Whose Side":** draws a silenced pistol. Three quick muzzle flashes and a smoke puff.
+
+## Epic: dramatic, effects fill most of the window
+
+- **Unit B33-P, "Slightly On Fire":** his chest plate opens and a flamethrower roars across the window. Eyes glow red.
+- **Captain Blackbear, "Lit Fuse":** pulls lit bombs from his beard and hurls them. A chain of explosions.
+- **Lola, "Encore, Monsieur":** a spinning fan dance. Razor-sharp pink feathers fly out like knives.
+- **Sgt. Max Carnage, "Out of Retirement":** fires the bazooka. A rocket trail and a huge explosion.
+- **Napoleon, "Top Shelf":** points his sword forward. A cannon volley fires across the window.
+- **Dr. Quackenstein, "More Lightning":** lightning strikes his rod. He fires a chain-lightning bolt.
+- **Selene, "Invited Back":** vanishes into shadow and strikes from three sides. Purple shadow slashes.
+- **Vesper, "Not on the List":** spreads her wings. A swarm of bats tears across with sonar rings.
+- **Vincenzo, "A Friendly Word":** snaps his fingers. A tommy-gun burst from the shadows behind him.
+
+## Legendary: big effect plus a finishing flourish
+
+- **El Ajolote Dorado, "Grows Back":** leaps up and lands in a golden body slam. Shockwave ring, then he glows as he heals.
+- **Cleocatra, "Royal Audience":** raises her staff. A giant golden ankh beam and a sandstorm.
+- **Will Slapton, "Top Billing":** fans his tail. A spotlight burst of colour, then one massive slap shockwave.
+- **Captain Stella Comet, "Next Week's Episode":** fires the ray gun at full power. A retro ray beam with rings and an explosion.
+- **Pharaoh Tutankhamoose, "Wrong Continent":** raises his arms. Golden hieroglyphs swirl into a pyramid of light that crushes down.
+
+## Absurd: over the top, fills the window, maybe shakes it
+
+- **President Eagleton, "Recount":** dives from the sky talons first. Red, white and blue fireworks explode around the impact.
+- **General Emu, "Never Lost a War":** charges. A stampede of emu silhouettes thunders across the whole window.
+- **Florida Man, "Hold My Drink":** something reckless and random each time: a jet-ski ram, a firework barrage or a flying shopping trolley. Ends in chaos.
+- **Gorm the Mighty, "Immediate Area":** shouts "GORM!" and slams his sword down. The window shakes and a shockwave cracks the ground in a ring.
+
+## Unhinged: the biggest, the whole window
+
+- **Mad Jack Ramsbottom, "Longbow, 1944":** a flaming arrow volley, then a broadsword charge, all to bagpipe notes. The window shakes.
+- **Raspawtin, "Seconds, Please":** rises off the ground with glowing eyes, summons a ring of poisoned cakes and hurls them in a barrage. Each one bursts into green poison fire, and the window flashes green.
+- **Zorp, "Definitely a Human":** tips his hat. A flying saucer appears above and fires a death ray that sweeps the whole window.
