@@ -55,7 +55,7 @@ def nearest(rgb, pal):
     return idx, dist
 
 
-def clean(frame, pal, off=55, inside=None):
+def clean(frame, pal, off=55, inside=None, keep_frac=0.15, thin=False):
     a = np.array(frame).astype(int)
     mask = a[..., 3] > 127
     if inside is not None:                  # idle frames may not leave the still's outline (plus a few pixels)
@@ -68,11 +68,13 @@ def clean(frame, pal, off=55, inside=None):
     for _ in range(2):
         n = np.zeros(mask.shape, int)
         n[1:] += mask[:-1]; n[:-1] += mask[1:]; n[:, 1:] += mask[:, :-1]; n[:, :-1] += mask[:, 1:]
+        if thin:                            # count corner neighbours too, so a diagonal 1 px line survives
+            n[1:, 1:] += mask[:-1, :-1]; n[:-1, :-1] += mask[1:, 1:]; n[1:, :-1] += mask[:-1, 1:]; n[:-1, 1:] += mask[1:, :-1]
         mask &= n >= 2
     lab, k = ndimage.label(mask)
     if k > 1:
         sizes = ndimage.sum(mask, lab, range(1, k + 1))
-        keep = [i + 1 for i, s in enumerate(sizes) if s >= 0.15 * sizes.max()]
+        keep = [i + 1 for i, s in enumerate(sizes) if s >= keep_frac * sizes.max()]
         mask = np.isin(lab, keep)
     idx, _ = nearest(a[..., :3][mask], pal)
     snapped = pal[idx]
@@ -95,7 +97,8 @@ def main(hid, still_p, idle_d, move_d):
     sp = os.path.join(ROOT, 'art2', 'pixel', 'heroes-front', 'skips.json')
     if os.path.exists(sp):
         skips = json.load(io.open(sp, encoding='utf-8'))
-    idle = [clean(f, pal, inside=inside) for f in frames_in(idle_d)] if idle_d and os.path.isdir(idle_d) else []
+    kf, th = skips.get(hid + '_keep', 0.15), hid in skips.get('thin', [])   # smaller for a hero with a real hanging piece (Bjorn's fish)
+    idle = [clean(f, pal, inside=inside, keep_frac=kf, thin=th) for f in frames_in(idle_d)] if idle_d and os.path.isdir(idle_d) else []
     # idle frames listed under "<id>_idle" in skips.json (a spark the AI added) are swapped for the first frame,
     # so the loop keeps its timing
     for i in skips.get(hid + '_idle', []):
@@ -111,7 +114,7 @@ def main(hid, still_p, idle_d, move_d):
     # frames to leave out, by file number, when the AI put a spark or flash in one frame
     drop = set(skips.get(hid, []))
     raw = frames_in(move_d) if move_d and os.path.isdir(move_d) else []
-    move = [clean(f, pal) for i, f in enumerate(raw) if i not in drop]
+    move = [clean(f, pal, keep_frac=kf, thin=th) for i, f in enumerate(raw) if i not in drop]
     if move:
         move = move[1:] + [still]               # skip the input copy, end on the still
         w, h = still.size

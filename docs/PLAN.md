@@ -493,3 +493,25 @@ white specks, and colours that match the paintings, 10 heroes first with screens
   AI attached to a hero stay (morwenna's hat glint, beep's flaming tray, quack's staff sparks are from the
   painting); Smudge's face drifts slightly between stamp frames; Bjorn holds a rod rather than a fish;
   Dolly is still the deer lady (full-deer redo is a separate to-do); old effect sheets unchanged.
+
+## 8 Dec 2026 (later): flaw fixes, Dolly's card back, and the front/back question (branch, not live)
+
+Dean asked to fix the flaws, make Dolly match her hero, and asked whether cards should be painting on the
+front and pixel on the back.
+- **Dolly:** her painting and new pixel form already matched. The off-model piece was the game's card back,
+  which still used the old chibi (a girl with deer ears). Card backs now use each hero's new pixel form
+  (`tools/build_pages.py` sprite_record → `data/sprites.json`), so every back is on-model (Dolly, Brokk's
+  raccoon look, Emu's hat, Raspawtin). Her raid sprites are still the old girl, but raids only run on
+  `raid-test.html`; redo them with the full game's raid work.
+- **Moves redone:** Kevin, Morwenna, Beep, Pam, Flap, Ajolote, Sterling, Bjorn (32 gens). Pam and Morwenna
+  are now clean with no frames cut. Beep's move is "Slightly On Fire", so his flaming tray fits, but the
+  big flames are cut (5-frame move).
+- **Bjorn's fish:** `tools/pixel_cut.py` kept only the biggest piece, which dropped the fish on its line.
+  It now keeps any piece over 3% of the body. Bjorn re-cut, new idle and move (6 gens). Per-hero settings
+  in `skips.json`: `"<id>_keep"` (smallest piece kept) and `"thin"` (keeps diagonal 1 px lines).
+- **Effects:** Gorm, Cleocatra and Tut's near-white light pillars recoloured to each hero's page colour
+  (originals in `art2/pixel/heroes-front/vfx-original/`).
+- **Smudge:** a blink idle. Only his eyes were repainted (Pixel Lab inpaint, 6 gens, 147 pixels); the rest
+  is his real drawing. The stamp frames' face changes are left: his head bows and tilts there, so pasting
+  his still face back would look wrong.
+- Build number now 1208b so browsers fetch the new card data.

@@ -4,8 +4,8 @@ Usage: python3 tools/pixel_cut.py <converted.png> <painting_square_src.png> <out
 
 The converter (Pixel Lab image_to_pixelart, faithful mode) returns an opaque image laid out like the
 source painting. We take the painting's own alpha, shrink it to the sprite size, and use it with a
-background-colour check to cut the sprite out. Then: keep only the largest connected body (drops
-floating bits like steam), remove edge pixels with fewer than 2 solid neighbours (single specks),
+background-colour check to cut the sprite out. Then: keep the body and any sizeable piece (drops
+small floating bits like steam), remove edge pixels with fewer than 2 solid neighbours (single specks),
 and fill pinholes. Alpha ends up strictly 0 or 255 and see-through pixels are pure (0,0,0,0).
 """
 import sys
@@ -40,7 +40,10 @@ def cut(conv_path, src_path, out_path):
     lab, k = ndimage.label(mask)
     if k > 1:
         sizes = ndimage.sum(mask, lab, range(1, k + 1))
-        mask = lab == (sizes.argmax() + 1)
+        # keep the body and any sizeable piece hanging off it on a thin line (Bjorn's fish on its fishing
+        # line); drop small floating bits such as steam
+        keep = [i + 1 for i, sz in enumerate(sizes) if sz >= max(40, 0.03 * sizes.max())]
+        mask = np.isin(lab, keep)
     out = np.zeros((h, w, 4), np.uint8)
     out[mask, :3] = rgb[mask]
     out[mask, 3] = 255

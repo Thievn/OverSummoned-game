@@ -156,6 +156,19 @@ def sprite_record(hid):
                 if box:
                     rec["chibiStillBox"] = box
             break
+    # 8 Dec 2026: the card back shows the new pixel form (converted from the hero's own painting, so it is
+    # always on-model) instead of the old chibi. Its breathing idle loops; the still is the reduced-motion copy.
+    fd = "game-assets/characters/%s/front/" % hid
+    fpng, fidle = fd + "%s_front.png" % hid, fd + "%s_front_idle.webp" % hid
+    if os.path.exists(fpng):
+        anim = fidle if os.path.exists(fidle) else fpng
+        rec["chibi"], rec["chibiStill"] = "/" + anim, "/" + fpng
+        box = _anim_box(anim)
+        if box:
+            rec["chibiBox"] = box
+        box = _still_box(fpng)
+        if box:
+            rec["chibiStillBox"] = box
     return rec
 
 def chibi(hid):
@@ -201,8 +214,8 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140d0a">
-<link rel="stylesheet" href="/css/os.css?v=1206a">
-<link rel="stylesheet" href="/css/game2.css?v=1206a">
+<link rel="stylesheet" href="/css/os.css?v=1208b">
+<link rel="stylesheet" href="/css/game2.css?v=1208b">
 <link rel="stylesheet" href="/css/heropx.css?v=1208a">
 {extra_css}</head>
 <body>
@@ -226,8 +239,8 @@ FOOT = """</main>
   <span>OverSummoned. Made by one human and one very patient otter.</span>
   <span><a href="/heroes">Arrivals</a> · <a href="/places">Places</a> · <a href="/story">The story</a> · <a href="/desktop-pet">Desktop pet</a> · <a href="/roadmap">What's coming</a> · <a href="https://x.com/OverSummonedHQ" target="_blank" rel="noopener">@OverSummonedHQ on X</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
 </div></footer>
-<script src="/js/track.js?v=1206a" defer></script>
-<script src="/js/sound.js?v=1206a" defer></script>
+<script src="/js/track.js?v=1208b" defer></script>
+<script src="/js/sound.js?v=1208b" defer></script>
 <script src="/js/hpx.js?v=1208a" defer></script>
 </body>
 </html>
@@ -396,7 +409,7 @@ def hero_page(h):
 </div>
 </article>
 """
-    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1206a"></script>\n' + FOOT
+    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1208b"></script>\n' + FOOT
 
 def place_page(p):
     pid = p['id']
