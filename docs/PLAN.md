@@ -532,7 +532,7 @@ fronts first.
   arms), Pam (orange splash again), Sterling (smoke from the glass) and Dusty (the pan glows). Smudge
   keeps his 12-frame cast.
 - The raw frames for every hero are in `art2/pixel/heroes-front/<id>/mv/`.
-- About 390 Pixel Lab generations used. About 1,570 left until 2 Jan.
+- About 370 Pixel Lab generations used. 1,591 left until 2 Jan.
 
 **Flaws, in my own words:** Beep, Bella, Flap, Gaius, Stella and Tut have 3 or 4 frames cut, so their
 move has a slightly quicker jump in the middle. Zorp's cane disappears while he holds his hat. Dusty,
