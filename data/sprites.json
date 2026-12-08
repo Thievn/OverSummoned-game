@@ -76,8 +76,8 @@
   },
   "move": {
    "src": "/game-assets/characters/marco/front/marco_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -122,8 +122,8 @@
   },
   "move": {
    "src": "/game-assets/characters/maya/front/maya_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -168,8 +168,8 @@
   },
   "move": {
    "src": "/game-assets/characters/brokk/front/brokk_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -214,8 +214,8 @@
   },
   "move": {
    "src": "/game-assets/characters/gaius/front/gaius_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 14,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -260,8 +260,8 @@
   },
   "move": {
    "src": "/game-assets/characters/edith/front/edith_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -306,8 +306,8 @@
   },
   "move": {
    "src": "/game-assets/characters/albrecht/front/albrecht_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -352,8 +352,8 @@
   },
   "move": {
    "src": "/game-assets/characters/vincenzo/front/vincenzo_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -398,8 +398,8 @@
   },
   "move": {
    "src": "/game-assets/characters/slapton/front/slapton_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -444,8 +444,8 @@
   },
   "move": {
    "src": "/game-assets/characters/napoleon/front/napoleon_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -490,8 +490,8 @@
   },
   "move": {
    "src": "/game-assets/characters/cleocatra/front/cleocatra_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -536,8 +536,8 @@
   },
   "move": {
    "src": "/game-assets/characters/blackbear/front/blackbear_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -582,8 +582,8 @@
   },
   "move": {
    "src": "/game-assets/characters/astrid/front/astrid_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -628,8 +628,8 @@
   },
   "move": {
    "src": "/game-assets/characters/kenji/front/kenji_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -674,8 +674,8 @@
   },
   "move": {
    "src": "/game-assets/characters/emu/front/emu_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -720,8 +720,8 @@
   },
   "move": {
    "src": "/game-assets/characters/troffea/front/troffea_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -766,8 +766,8 @@
   },
   "move": {
    "src": "/game-assets/characters/joost/front/joost_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -812,8 +812,8 @@
   },
   "move": {
    "src": "/game-assets/characters/chad/front/chad_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -858,8 +858,8 @@
   },
   "move": {
    "src": "/game-assets/characters/bella/front/bella_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 13,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -904,8 +904,8 @@
   },
   "move": {
    "src": "/game-assets/characters/florida/front/florida_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -950,8 +950,8 @@
   },
   "move": {
    "src": "/game-assets/characters/lola/front/lola_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -996,8 +996,8 @@
   },
   "move": {
    "src": "/game-assets/characters/morwenna/front/morwenna_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1042,8 +1042,8 @@
   },
   "move": {
    "src": "/game-assets/characters/sable/front/sable_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 15,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1088,8 +1088,8 @@
   },
   "move": {
    "src": "/game-assets/characters/jacko/front/jacko_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1134,8 +1134,8 @@
   },
   "move": {
    "src": "/game-assets/characters/raspawtin/front/raspawtin_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 16,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1180,8 +1180,8 @@
   },
   "move": {
    "src": "/game-assets/characters/madjack/front/madjack_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1226,8 +1226,8 @@
   },
   "move": {
    "src": "/game-assets/characters/vesper/front/vesper_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 16,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1272,8 +1272,8 @@
   },
   "move": {
    "src": "/game-assets/characters/roxy/front/roxy_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1318,8 +1318,8 @@
   },
   "move": {
    "src": "/game-assets/characters/jazzmin/front/jazzmin_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1364,8 +1364,8 @@
   },
   "move": {
    "src": "/game-assets/characters/stella/front/stella_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 14,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1410,8 +1410,8 @@
   },
   "move": {
    "src": "/game-assets/characters/pam/front/pam_front_move.png",
-   "n": 17,
-   "fps": 12,
+   "n": 9,
+   "fps": 9,
    "w": 160,
    "h": 160
   },
@@ -1502,8 +1502,8 @@
   },
   "move": {
    "src": "/game-assets/characters/flap/front/flap_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 13,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1548,8 +1548,8 @@
   },
   "move": {
    "src": "/game-assets/characters/max/front/max_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1594,8 +1594,8 @@
   },
   "move": {
    "src": "/game-assets/characters/rex/front/rex_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1686,8 +1686,8 @@
   },
   "move": {
    "src": "/game-assets/characters/doug/front/doug_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1732,8 +1732,8 @@
   },
   "move": {
    "src": "/game-assets/characters/bjorn/front/bjorn_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1778,8 +1778,8 @@
   },
   "move": {
    "src": "/game-assets/characters/mona/front/mona_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1870,8 +1870,8 @@
   },
   "move": {
    "src": "/game-assets/characters/hootsworth/front/hootsworth_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1962,8 +1962,8 @@
   },
   "move": {
    "src": "/game-assets/characters/dolly/front/dolly_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 15,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2008,8 +2008,8 @@
   },
   "move": {
    "src": "/game-assets/characters/gladius/front/gladius_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 15,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2054,8 +2054,8 @@
   },
   "move": {
    "src": "/game-assets/characters/quack/front/quack_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2100,8 +2100,8 @@
   },
   "move": {
    "src": "/game-assets/characters/selene/front/selene_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2146,8 +2146,8 @@
   },
   "move": {
    "src": "/game-assets/characters/beep/front/beep_front_move.png",
-   "n": 5,
-   "fps": 9,
+   "n": 14,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2192,8 +2192,8 @@
   },
   "move": {
    "src": "/game-assets/characters/tut/front/tut_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 15,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2238,8 +2238,8 @@
   },
   "move": {
    "src": "/game-assets/characters/eagleton/front/eagleton_front_move.png",
-   "n": 8,
-   "fps": 9,
+   "n": 16,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2284,8 +2284,8 @@
   },
   "move": {
    "src": "/game-assets/characters/zorp/front/zorp_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },

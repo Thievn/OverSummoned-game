@@ -515,3 +515,27 @@ front and pixel on the back.
   is his real drawing. The stamp frames' face changes are left: his head bows and tilts there, so pasting
   his still face back would look wrong.
 - Build number now 1208b so browsers fetch the new card data.
+
+## 8 Dec 2026 (evening): painted fronts, moves play when a card is turned, 16-frame moves (branch, not live)
+
+**Decided by Dean:** the painting stays on the front of every card. The pixel form is on the back, and
+turning the card over plays the hero's move once, then they go back to breathing. He doesn't mind how
+many frames a move has, as long as it looks solid and smooth. Side-view sprites for raids come later;
+fronts first.
+
+**Done on the branch (PR #17):**
+- Every move except Smudge's was remade at 16 frames (12 fps, about 1.4 s) in Pixel Lab, using the same
+  prompts as before plus "smooth, continuous motion".
+- When the AI added an effect (a flash, spark or splash), I cut those frames or made the move again.
+  The cuts are in `art2/pixel/heroes-front/skips.json`. Redone: Bella, Flap, Florida and Mona.
+- **Kept on their old 8-frame move:** Ajolote (both tries flashed white and the second had huge
+  arms), Pam (orange splash again), Sterling (smoke from the glass) and Dusty (the pan glows). Smudge
+  keeps his 12-frame cast.
+- The raw frames for every hero are in `art2/pixel/heroes-front/<id>/mv/`.
+- About 390 Pixel Lab generations used. About 1,570 left until 2 Jan.
+
+**Flaws, in my own words:** Beep, Bella, Flap, Gaius, Stella and Tut have 3 or 4 frames cut, so their
+move has a slightly quicker jump in the middle. Zorp's cane disappears while he holds his hat. Dusty,
+Ajolote, Pam and Sterling are still on the choppier 8-frame move and could get another try later.
+
+**Still open:** push live when Dean says so. Side-view raid sprites, and Dolly's raid sprites, come later.
