@@ -324,3 +324,13 @@ body.m3{background:#120b08}
 .lcard .vault .story h4{font:800 max(6px,1.8cqw)/1.2 Nunito,sans-serif;letter-spacing:.06em;color:#f0d595;text-shadow:0 1px 0 #000;margin:0 0 .3cqw;padding-top:.5cqw;border-top:1px solid color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220)}
 .lcard .vault .story h4:first-child{border-top:0;padding-top:0}
 .lcard .vault .story p{color:#ecdcb6;margin:0 0 1cqw}
+/* 9 Dec 2026: the bottom box sat lower than the frame's panel, so the ability line ran over the frame's
+   bottom edge and corner ornaments. The box now ends inside the panel and keeps clear of the corners. */
+.lcard .front .vbox{top:71.4%;height:15.6%;left:16.2%;right:16.2%;gap:.4cqw;padding-top:.3cqw;justify-content:center}
+.lcard .front .vstats{gap:.6cqw}
+.lcard .front .vstats div{padding:.2cqw 0 .1cqw}
+.lcard .front .vstats b{line-height:1}
+.lcard .front .vstats span{font-size:max(6px,1.8cqw);line-height:1.05}
+.lcard .front .vabil.sigline{padding-top:.3cqw;line-height:1.1}
+.lcard .front .vabil.sigline b{font-size:max(7px,2.6cqw)}
+.lcard .front .vabil.sigline .kind{font-size:max(5.5px,1.6cqw);padding:.2cqw .9cqw}

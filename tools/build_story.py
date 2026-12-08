@@ -70,7 +70,7 @@ page = '''<!doctype html>
     <a class="hide-s" href="/places">Places</a>
     <a class="hide-s" href="/story">The story</a>
     <a class="hide-s" href="/desktop-pet">Desktop pet</a>
-    <a class="hide-s" href="/play">Sign in</a>
+    <a class="signin" href="/play">Sign in</a>
     <a class="btn small" href="/#wishlist">Save my spot</a>
   </nav>
 </div></header>

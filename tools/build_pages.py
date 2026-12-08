@@ -227,8 +227,8 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140d0a">
-<link rel="stylesheet" href="/css/os.css?v=1208b">
-<link rel="stylesheet" href="/css/game2.css?v=1208b">
+<link rel="stylesheet" href="/css/os.css?v=1209a">
+<link rel="stylesheet" href="/css/game2.css?v=1209a">
 <link rel="stylesheet" href="/css/heropx.css?v=1208a">
 {extra_css}</head>
 <body>
@@ -240,7 +240,7 @@ def head(title, desc, path, image, ld, extra_css=""):
     <a class="hide-s" href="/story">The story</a>
     <a class="hide-s" href="/desktop-pet">Desktop pet</a>
     <a class="hide-s" href="https://x.com/OverSummonedHQ" target="_blank" rel="noopener">Follow on X</a>
-    <a class="hide-s" href="/play">Sign in</a>
+    <a class="signin" href="/play">Sign in</a>
     <a class="btn small" href="/#wishlist">Save my spot</a>
   </nav>
 </div></header>
@@ -252,8 +252,8 @@ FOOT = """</main>
   <span>OverSummoned. Made by one human and one very patient otter.</span>
   <span><a href="/heroes">Arrivals</a> · <a href="/places">Places</a> · <a href="/story">The story</a> · <a href="/desktop-pet">Desktop pet</a> · <a href="/roadmap">What's coming</a> · <a href="https://x.com/OverSummonedHQ" target="_blank" rel="noopener">@OverSummonedHQ on X</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
 </div></footer>
-<script src="/js/track.js?v=1208b" defer></script>
-<script src="/js/sound.js?v=1208b" defer></script>
+<script src="/js/track.js?v=1209a" defer></script>
+<script src="/js/sound.js?v=1209a" defer></script>
 <script src="/js/hpx.js?v=1208a" defer></script>
 </body>
 </html>
@@ -422,7 +422,7 @@ def hero_page(h):
 </div>
 </article>
 """
-    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1208b"></script>\n' + FOOT
+    return head(title, desc, "/heroes/" + hid, img, ld) + body + '<script src="/js/crit.js?v=1209a"></script>\n' + FOOT
 
 def place_page(p):
     pid = p['id']

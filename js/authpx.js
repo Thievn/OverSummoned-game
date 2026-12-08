@@ -1,7 +1,7 @@
-// The login page's Smudge: the pixel Smudge from the landing page (5 Dec 2026), replacing the DragonBones one.
+// The login page's Smudge, also the game's loading screen (9 Dec 2026): the pixel Smudge from the landing page (5 Dec 2026), replacing the DragonBones one.
 // Stamps, waits, now and then polishes the stamp or reads. Same sheet as js/pxstage.js (192px frames, 10 a row).
 (function () {
-  const box = document.getElementById('authpup'); if (!box) return;
+  const box = document.getElementById('authpup') || document.getElementById('bootpx'); if (!box) return;
   const cv = document.createElement('canvas'); cv.width = 192; cv.height = 192;
   cv.style.cssText = 'width:100%;height:100%;image-rendering:pixelated;display:block';
   box.innerHTML = ''; box.appendChild(cv);
@@ -9,7 +9,8 @@
   const x = cv.getContext('2d'), sheet = new Image(); sheet.src = '/assets/v2/mock3/smudge_px.webp?v=m6g';
   const CLIPS = [[0, 24], [0, 24], [25, 48], [0, 24], [49, 72]];
   let k = 0, f = 0, wait = 0;
-  setInterval(() => {
+  const tick = setInterval(() => {
+    if (!box.isConnected) { clearInterval(tick); return; }
     if (!sheet.complete || !sheet.naturalWidth) return;
     const [a, b] = CLIPS[k % CLIPS.length];
     let g = 0;

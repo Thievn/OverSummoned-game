@@ -17,3 +17,13 @@
 /* gear lines on the back: <s> marks a bonus not reached yet, <i> the hero's own kit */
 .card .vline s{text-decoration:none;opacity:.55}
 .card .vline i{font-style:normal;font-weight:800}
+/* 9 Dec 2026: the bottom box sat lower than the frame's panel, so the ability line ran over the frame's
+   bottom edge and corner ornaments. The box now ends inside the panel and keeps clear of the corners. */
+.card.cf .front .vbox{top:71.4%;height:15.6%;left:16.2%;right:16.2%;gap:.4cqw;padding-top:.3cqw;justify-content:center}
+.card.cf .front .vstats{gap:.6cqw}
+.card.cf .front .vstats div{padding:.2cqw 0 .1cqw}
+.card.cf .front .vstats b{line-height:1}
+.card.cf .front .vstats span{font-size:max(6px,1.8cqw);line-height:1.05}
+.card.cf .front .vabil.sigline{padding-top:.3cqw;line-height:1.1}
+.card.cf .front .vabil.sigline b{font-size:max(7px,2.6cqw)}
+.card.cf .front .vabil.sigline .kind{font-size:max(5.5px,1.6cqw);padding:.2cqw .9cqw}

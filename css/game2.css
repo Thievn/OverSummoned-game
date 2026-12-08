@@ -316,3 +316,48 @@ h1,h2,h3{color:#ecc979}
 .card .vname .ib{background:linear-gradient(#f0d595,#b98d43);color:#2a160c;box-shadow:0 0 0 1px #3a2310,0 1px 2px rgba(0,0,0,.6);font-weight:900}
 /* admin on a phone: the top bar wraps onto two rows instead of squashing the buttons */
 @media(max-width:600px){.admin .gbar .wrap{flex-wrap:wrap;row-gap:.4rem}.admin .gbar .brand{width:140px;height:32px}.admin .gbar .btn{white-space:nowrap}.admin .gbar .res{margin-left:auto}}
+/* ---------- login page, 9 Dec 2026: the landing page's library behind everything, Smudge on his summoning
+   circle with his line in a speech bubble, and the form in the same gold double frame as the landing stage. */
+body.auth2{background:#0d0806;position:relative;isolation:isolate}
+body.auth2::before{content:"";position:fixed;inset:0;z-index:-2;background:url(/assets/v2/mock2/stage_wide.png?v=m6g) center 40%/cover no-repeat;image-rendering:pixelated;filter:blur(2px) brightness(.38) saturate(.9);transform:scale(1.04)}
+body.auth2::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 45%,transparent,rgba(10,6,4,.85) 85%),linear-gradient(180deg,rgba(10,6,4,.6),transparent 25%,transparent 75%,rgba(10,6,4,.8))}
+.auth2 .authwrap{grid-template-columns:1fr minmax(320px,420px)}
+.auth2 .authstage{position:relative;width:384px;max-width:100%;aspect-ratio:1;margin:0 auto}
+.auth2 .authstage .authpup{position:absolute;left:0;top:0;width:100%;height:100%}
+.auth2 .authcirc{position:absolute;left:7%;width:86%;bottom:-6%;height:auto;mix-blend-mode:screen;image-rendering:pixelated;animation:authcirc 2.6s ease-in-out infinite alternate;pointer-events:none;filter:none;margin:0}
+@keyframes authcirc{from{opacity:.55}to{opacity:1}}
+.auth2 .authsay{position:relative;display:inline-block;text-align:left;max-width:21em;margin:1.4rem auto 0;padding:.75rem 1rem .8rem;background:#fbf3df;color:#2a1a10;border-radius:14px;border:2px solid #2a1a10;box-shadow:0 0 0 2px #8a6a35,0 10px 30px rgba(0,0,0,.5);font:700 1.02rem/1.4 Nunito,sans-serif}
+.auth2 .authsay::before{content:"";position:absolute;left:50%;top:-11px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:11px solid #2a1a10}
+.auth2 .authsay .who{position:absolute;top:-.85rem;left:.9rem;background:linear-gradient(#f0d595,#c39a4c);color:#2a160c;border:2px solid #2a1a10;border-radius:99px;padding:0 .6rem;font:700 .8rem/1.5 "Cinzel",Georgia,serif;letter-spacing:.04em}
+.auth2 .authcard{background:linear-gradient(180deg,#2a1a10,#1a100a);border:2px solid #6b4f2a;border-radius:6px;box-shadow:0 0 0 2px #120b08,0 0 0 4px #8a6a35,0 30px 70px rgba(0,0,0,.7)}
+.auth2 .authcard input{background:#140d09;border-color:#5a4026}
+.auth2 .authcard input:focus{border-color:#e2bf72}
+.auth2 .authbrand img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+@media(max-width:800px){
+  .auth2 .authwrap{grid-template-columns:1fr;gap:.6rem;padding-top:0}
+  .auth2 .authstage{width:190px}
+  .auth2 .authsay{font-size:.9rem;margin-top:.9rem}
+  .auth2 .authbrand{text-align:center;padding:.9rem 4vw .3rem}.auth2 .authbrand img{margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){.auth2 .authcirc{animation:none}}
+@media(max-width:800px){
+  .auth2 .authstage{width:150px}
+  .auth2 .authsay{font-size:.85rem;padding:.6rem .85rem .65rem;margin-top:.7rem}
+  .auth2 .authcard{padding:1.1rem}
+  .auth2 .seg button{font-size:.85rem;padding:.55rem .3rem;white-space:nowrap}
+  .auth2 .authcard label{margin-bottom:.55rem}
+}
+/* ---------- the game's loading screen, 9 Dec 2026: the pixel Smudge stamping on his circle over the library,
+   in the site's warm browns (it was the old painted Smudge, cut off square, on the old navy). */
+.boot.boot2{background:radial-gradient(60% 45% at 50% 50%,rgba(255,170,80,.10),transparent 70%),#100a07;color:#ede3d0;gap:.6rem}
+.boot2::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/v2/mock2/stage_wide.png?v=m6g) center 40%/cover no-repeat;image-rendering:pixelated;filter:blur(2px) brightness(.3);opacity:0;animation:bootbg .8s ease .1s forwards}
+.boot2{isolation:isolate}
+@keyframes bootbg{to{opacity:1}}
+.bootstage{position:relative;width:220px;aspect-ratio:1}
+.bootstage .bootpx{animation:boothi 1.2s cubic-bezier(.2,1.2,.3,1) both}
+.bootstage .bootpx{position:absolute;inset:0}
+.bootstage .bootcirc{position:absolute;left:7%;width:86%;bottom:-6%;mix-blend-mode:screen;image-rendering:pixelated;animation:authcirc 1.3s ease-in-out infinite alternate}
+.boot2 p{margin:.6rem 0 0;font:700 1.15rem "Cinzel",Georgia,serif;letter-spacing:.04em;color:#e9d3a0;text-shadow:0 2px 0 #000}
+.boot2 .dots i{font-style:normal;animation:bootdot 1.2s infinite both}.boot2 .dots i:nth-child(2){animation-delay:.2s}.boot2 .dots i:nth-child(3){animation-delay:.4s}
+@keyframes bootdot{0%,20%{opacity:0}50%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bootstage .bootpx,.bootstage .bootcirc,.boot2 .dots i{animation:none}}

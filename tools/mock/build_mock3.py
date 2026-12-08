@@ -24,7 +24,7 @@ def head(title, cls):
     <a class="hide-s" href="/heroes">Heroes</a>
     <a class="hide-s" href="/places">Places</a>
     <a class="hide-s" href="/story">The story</a>
-    <a class="hide-s" href="/play">Sign in</a>
+    <a class="signin" href="/play">Sign in</a>
     <a class="btn small" href="#join">Join the beta</a>
   </nav>
 </div></header>
