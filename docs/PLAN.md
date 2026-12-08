@@ -448,3 +448,15 @@ anything (he was away from his PC). Done in the cloud and pushed to the branch; 
   the cheer, small jumps between animations, his face still a bit dark.
 - Open: whether this look is the one for the Godot full game; if yes, the next step is the same
   method on one more activity (lock-picking or digging).
+
+## 8 Dec 2026: hero pages, front-facing pixel forms doing their move (planned, waiting for Dean's OK)
+
+Dean asked for every hero page's pixel sprite (bottom-right corner of the painting) to face front and do
+the hero's special move. Live site: all 50 corner sprites are side-on. Branch: a "Pixel form" side panel
+with front idles for 41 heroes (9 have only a front still) plus the move's effect and name.
+Plan: Pixel Lab animates each hero's own front frame doing their duel move (ends back on the frame),
+plus front idles for the 9 missing ones (Cleocatra, Dolly, Gladius, Quack, Selene, Beep, Tut, Eagleton,
+Zorp). About 60-90 generations, up to 30 more for re-dos. Every one checked; contact sheet to Dean before
+it goes on the site. Shown in the corner at 2x (128 px), idle looping, move every few seconds and on click.
+Open: replace the side panel or keep both; corner size.
+The Godot test is on hold until Dean asks again.
