@@ -203,6 +203,12 @@ window.OS = (function () {
     const cx = (box.x + box.w / 2) / box.iw;
     return 'height:' + imgH.toFixed(2) + '%;bottom:' + bottom.toFixed(2) + '%;left:50%;transform:translateX(' + (-cx * 100).toFixed(2) + '%)';
   }
+  // the same spot as place(), with an explicit width, for a box that shows one frame of a strip as its background
+  function placeBox(box, target) {
+    const st = place(box, target); if (!st) return '';
+    const imgH = parseFloat(st.slice(7));
+    return st + ';width:' + (imgH * WIN_HW * (box.iw / box.ih)).toFixed(2) + '%';
+  }
   OS.card = function (h, opt) {
     opt = opt || {}; const owned = opt.owned !== false, R = OS.R, L = opt.load || {}, g = L.g || {}, own = L.own || [null, null, null];
     const bought = owned ? (opt.frame !== undefined ? opt.frame : (OS.frameOf ? OS.frameOf(h.id) : null)) : null;
@@ -217,11 +223,17 @@ window.OS = (function () {
     const bg = spr.bg || ('/assets/v2/bg/' + (h.bg || 'city') + '.webp');
     const bgi = `<div class="bgi" style="background-image:url(${esc(bg)})"></div>`;
     // Front: full-proportion cutout, scaled from its opaque pixels. Back: the same looping chibi as the hero page.
-    const figure = spr.card
+    // Front: the hero's painting (Dean, 8 Dec). Heroes without one fall back to the pixel cutout.
+    const figure = spr.paint
+      ? `<img class="sprite paint" src="${spr.paint}${OS.VER}" alt="" style="${place(spr.paintBox, 0.94)}">`
+      : spr.card
       ? `<img class="sprite figure" src="${spr.card}" alt="" style="${place(spr.cardBox, 0.88)}">`
       : `<span class="nosprite">No full-size sprite yet</span>`;
+    // Back: the pixel form breathing; turning the card over plays its move once (a frame strip), then it idles again
+    const mvs = spr.move && spr.move.n ? spr.move : null;
     const chibi = spr.chibi
       ? `<img class="sprite chibi anim" src="${spr.chibi}" alt="" style="${place(spr.chibiBox, 0.76)}">${spr.chibiStill ? `<img class="sprite chibi still" src="${spr.chibiStill}" alt="" style="${place(spr.chibiStillBox || spr.chibiBox, 0.76)}">` : ''}`
+        + (mvs ? `<div class="sprite act" aria-hidden="true" style="${placeBox(spr.chibiBox, 0.76)};background-image:url(${mvs.src}${OS.VER});background-size:${mvs.n * 100}% 100%"></div>` : '')
       : (spr.card
         ? `<img class="sprite figure" src="${spr.card}" alt="" style="${place(spr.cardBox, 0.72)}">`
         : `<span class="nosprite">No pixel form yet</span>`);
@@ -281,8 +293,24 @@ window.OS = (function () {
       });
       c.querySelector('.ib').addEventListener('click', e => { e.stopPropagation(); const bk = c.querySelector('.back'); bk.classList.toggle('info'); e.currentTarget.textContent = bk.classList.contains('info') ? '×' : 'i'; });
       c.wake = () => {}; c.sleep = () => {};
+      // play the move on the back once: frame by frame from the strip, then back to the breathing idle
+      c.playMove = () => {
+        const act = c.querySelector('.back .act'); if (!act || !mvs) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        clearInterval(c._mt); let f = 0;
+        const show = () => { act.style.backgroundPosition = (mvs.n > 1 ? f / (mvs.n - 1) * 100 : 0) + '% 0'; };
+        show(); c.classList.add('acting');
+        c._mt = setInterval(() => { f++; if (f >= mvs.n) { clearInterval(c._mt); c.classList.remove('acting'); return; } show(); }, 1000 / (mvs.fps || 9));
+      };
+      // whatever turns the card over (a click here, the landing page's own flip), the move plays once it's facing you
+      if (mvs && window.MutationObserver) new MutationObserver(() => {
+        const on = c.classList.contains('flip');
+        if (on && !c._was) { clearTimeout(c._pt); c._pt = setTimeout(() => c.playMove(), 380); }
+        if (!on && c._was) { clearTimeout(c._pt); clearInterval(c._mt); c.classList.remove('acting'); }
+        c._was = on;
+      }).observe(c, { attributes: true, attributeFilter: ['class'] });
       if (!opt.noflip && owned) c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; clearTimeout(c._ft);
-        if (c.classList.contains('flip')) { c.classList.remove('flat'); void c.offsetWidth; c.classList.remove('flip'); }
+        if (c.classList.contains('flip')) { c.classList.remove('flat'); void c.offsetWidth; c.classList.remove('flip'); clearInterval(c._mt); c.classList.remove('acting'); }
         else { c.classList.add('flip'); c._ft = setTimeout(() => c.classList.add('flat'), 720); } });
       if (opt.back) c.classList.add('flip', 'flat');
     }

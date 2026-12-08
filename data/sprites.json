@@ -27,6 +27,22 @@
    "h": 122,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/kevin/front/kevin_front_move.png",
+   "n": 17,
+   "fps": 12,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/kevin.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 229,
+   "h": 422,
+   "iw": 237,
+   "ih": 430
   }
  },
  "marco": {
@@ -57,6 +73,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/marco/front/marco_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/marco.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 328,
+   "h": 422,
+   "iw": 336,
+   "ih": 430
   }
  },
  "maya": {
@@ -87,6 +119,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/maya/front/maya_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/maya.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 284,
+   "h": 422,
+   "iw": 292,
+   "ih": 430
   }
  },
  "brokk": {
@@ -117,6 +165,22 @@
    "h": 122,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/brokk/front/brokk_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/brokk.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 327,
+   "h": 422,
+   "iw": 335,
+   "ih": 430
   }
  },
  "gaius": {
@@ -147,6 +211,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/gaius/front/gaius_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/gaius.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 286,
+   "h": 422,
+   "iw": 294,
+   "ih": 430
   }
  },
  "edith": {
@@ -177,6 +257,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/edith/front/edith_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/edith.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 294,
+   "h": 422,
+   "iw": 302,
+   "ih": 430
   }
  },
  "albrecht": {
@@ -207,6 +303,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/albrecht/front/albrecht_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/albrecht.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 260,
+   "h": 422,
+   "iw": 268,
+   "ih": 430
   }
  },
  "vincenzo": {
@@ -237,6 +349,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/vincenzo/front/vincenzo_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/vincenzo.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 191,
+   "h": 422,
+   "iw": 199,
+   "ih": 430
   }
  },
  "slapton": {
@@ -267,6 +395,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/slapton/front/slapton_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/slapton.webp",
+  "paintBox": {
+   "x": 5,
+   "y": 4,
+   "w": 336,
+   "h": 422,
+   "iw": 349,
+   "ih": 430
   }
  },
  "napoleon": {
@@ -297,6 +441,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/napoleon/front/napoleon_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/napoleon.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 312,
+   "h": 555,
+   "iw": 320,
+   "ih": 560
   }
  },
  "cleocatra": {
@@ -327,6 +487,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/cleocatra/front/cleocatra_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/cleocatra.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 277,
+   "h": 552,
+   "iw": 285,
+   "ih": 560
   }
  },
  "blackbear": {
@@ -357,6 +533,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/blackbear/front/blackbear_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/blackbear.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 399,
+   "h": 552,
+   "iw": 407,
+   "ih": 560
   }
  },
  "astrid": {
@@ -387,6 +579,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/astrid/front/astrid_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/astrid.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 381,
+   "h": 552,
+   "iw": 390,
+   "ih": 560
   }
  },
  "kenji": {
@@ -417,6 +625,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/kenji/front/kenji_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/kenji.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 326,
+   "h": 552,
+   "iw": 334,
+   "ih": 560
   }
  },
  "emu": {
@@ -447,6 +671,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/emu/front/emu_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/emu.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 275,
+   "h": 552,
+   "iw": 283,
+   "ih": 560
   }
  },
  "troffea": {
@@ -477,6 +717,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/troffea/front/troffea_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/troffea.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 359,
+   "h": 552,
+   "iw": 367,
+   "ih": 560
   }
  },
  "joost": {
@@ -507,6 +763,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/joost/front/joost_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/joost.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 369,
+   "h": 552,
+   "iw": 377,
+   "ih": 560
   }
  },
  "chad": {
@@ -537,6 +809,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/chad/front/chad_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/chad.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 560,
+   "iw": 390,
+   "ih": 560
   }
  },
  "bella": {
@@ -567,6 +855,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/bella/front/bella_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/bella.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 246,
+   "h": 560,
+   "iw": 246,
+   "ih": 560
   }
  },
  "florida": {
@@ -597,6 +901,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/florida/front/florida_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/florida.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 350,
+   "h": 552,
+   "iw": 358,
+   "ih": 560
   }
  },
  "lola": {
@@ -627,6 +947,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/lola/front/lola_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/lola.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 430,
+   "h": 552,
+   "iw": 438,
+   "ih": 560
   }
  },
  "morwenna": {
@@ -657,6 +993,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/morwenna/front/morwenna_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/morwenna.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 435,
+   "h": 560,
+   "iw": 435,
+   "ih": 560
   }
  },
  "sable": {
@@ -687,6 +1039,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/sable/front/sable_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/sable.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 424,
+   "h": 552,
+   "iw": 432,
+   "ih": 560
   }
  },
  "jacko": {
@@ -717,6 +1085,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/jacko/front/jacko_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/jacko.webp",
+  "paintBox": {
+   "x": 4,
+   "y": 4,
+   "w": 337,
+   "h": 552,
+   "iw": 345,
+   "ih": 560
   }
  },
  "raspawtin": {
@@ -747,6 +1131,22 @@
    "h": 122,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/raspawtin/front/raspawtin_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/raspawtin.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 329,
+   "h": 560,
+   "iw": 329,
+   "ih": 560
   }
  },
  "madjack": {
@@ -777,6 +1177,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/madjack/front/madjack_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/madjack.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 464,
+   "h": 560,
+   "iw": 464,
+   "ih": 560
   }
  },
  "vesper": {
@@ -807,6 +1223,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/vesper/front/vesper_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/vesper.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 253,
+   "h": 560,
+   "iw": 253,
+   "ih": 560
   }
  },
  "roxy": {
@@ -837,6 +1269,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/roxy/front/roxy_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/roxy.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 327,
+   "h": 560,
+   "iw": 327,
+   "ih": 560
   }
  },
  "jazzmin": {
@@ -867,6 +1315,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/jazzmin/front/jazzmin_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/jazzmin.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 310,
+   "h": 560,
+   "iw": 310,
+   "ih": 560
   }
  },
  "stella": {
@@ -897,6 +1361,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/stella/front/stella_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/stella.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 294,
+   "h": 560,
+   "iw": 294,
+   "ih": 560
   }
  },
  "pam": {
@@ -927,6 +1407,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/pam/front/pam_front_move.png",
+   "n": 17,
+   "fps": 12,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/pam.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 318,
+   "h": 560,
+   "iw": 318,
+   "ih": 560
   }
  },
  "gorm": {
@@ -957,6 +1453,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/gorm/front/gorm_front_move.png",
+   "n": 15,
+   "fps": 12,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/gorm.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 371,
+   "h": 560,
+   "iw": 371,
+   "ih": 560
   }
  },
  "flap": {
@@ -987,6 +1499,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/flap/front/flap_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/flap.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 378,
+   "h": 560,
+   "iw": 378,
+   "ih": 560
   }
  },
  "max": {
@@ -1017,6 +1545,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/max/front/max_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/max.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 405,
+   "h": 560,
+   "iw": 405,
+   "ih": 560
   }
  },
  "rex": {
@@ -1047,6 +1591,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/rex/front/rex_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/rex.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 347,
+   "h": 560,
+   "iw": 347,
+   "ih": 560
   }
  },
  "ajolote": {
@@ -1077,6 +1637,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/ajolote/front/ajolote_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/ajolote.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 399,
+   "h": 560,
+   "iw": 399,
+   "ih": 560
   }
  },
  "doug": {
@@ -1107,6 +1683,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/doug/front/doug_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/doug.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 395,
+   "h": 560,
+   "iw": 395,
+   "ih": 560
   }
  },
  "bjorn": {
@@ -1137,6 +1729,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/bjorn/front/bjorn_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/bjorn.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 442,
+   "h": 560,
+   "iw": 442,
+   "ih": 560
   }
  },
  "mona": {
@@ -1167,6 +1775,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/mona/front/mona_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/mona.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 341,
+   "h": 560,
+   "iw": 341,
+   "ih": 560
   }
  },
  "dusty": {
@@ -1197,6 +1821,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/dusty/front/dusty_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/dusty.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 407,
+   "h": 560,
+   "iw": 407,
+   "ih": 560
   }
  },
  "hootsworth": {
@@ -1227,6 +1867,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/hootsworth/front/hootsworth_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/hootsworth.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 385,
+   "h": 560,
+   "iw": 385,
+   "ih": 560
   }
  },
  "sterling": {
@@ -1257,6 +1913,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/sterling/front/sterling_front_move.png",
+   "n": 7,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/sterling.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 340,
+   "h": 560,
+   "iw": 340,
+   "ih": 560
   }
  },
  "dolly": {
@@ -1287,6 +1959,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/dolly/front/dolly_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/dolly.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 228,
+   "h": 560,
+   "iw": 228,
+   "ih": 560
   }
  },
  "gladius": {
@@ -1317,6 +2005,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/gladius/front/gladius_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/gladius.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 394,
+   "h": 560,
+   "iw": 394,
+   "ih": 560
   }
  },
  "quack": {
@@ -1347,6 +2051,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/quack/front/quack_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/quack.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 347,
+   "h": 560,
+   "iw": 347,
+   "ih": 560
   }
  },
  "selene": {
@@ -1377,6 +2097,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/selene/front/selene_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/selene.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 262,
+   "h": 560,
+   "iw": 262,
+   "ih": 560
   }
  },
  "beep": {
@@ -1407,6 +2143,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/beep/front/beep_front_move.png",
+   "n": 5,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/beep.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 348,
+   "h": 560,
+   "iw": 348,
+   "ih": 560
   }
  },
  "tut": {
@@ -1437,6 +2189,22 @@
    "h": 124,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/tut/front/tut_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/tut.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 337,
+   "h": 560,
+   "iw": 337,
+   "ih": 560
   }
  },
  "eagleton": {
@@ -1467,6 +2235,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/eagleton/front/eagleton_front_move.png",
+   "n": 8,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/eagleton.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 376,
+   "h": 560,
+   "iw": 376,
+   "ih": 560
   }
  },
  "zorp": {
@@ -1497,6 +2281,22 @@
    "h": 123,
    "iw": 160,
    "ih": 160
+  },
+  "move": {
+   "src": "/game-assets/characters/zorp/front/zorp_front_move.png",
+   "n": 9,
+   "fps": 9,
+   "w": 160,
+   "h": 160
+  },
+  "paint": "/assets/v2/heroes/zorp.webp",
+  "paintBox": {
+   "x": 0,
+   "y": 0,
+   "w": 392,
+   "h": 560,
+   "iw": 392,
+   "ih": 560
   }
  }
 }

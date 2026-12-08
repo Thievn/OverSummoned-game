@@ -125,7 +125,7 @@ def main(hid, still_p, idle_d, move_d):
 
     bb = still.getbbox()
     meta = {"w": still.width, "h": still.height, "feet": still.height - bb[3], "cx": (bb[0] + bb[2]) / 2,
-            "body": bb[3] - bb[1], "idle": len(idle), "move": len(move), "moveFps": 9}
+            "body": bb[3] - bb[1], "idle": len(idle), "move": len(move), "moveFps": 12 if len(move) > 10 else 9}
     with io.open(os.path.join(dst, '%s_front.json' % hid), 'w', encoding='utf-8') as fh:
         json.dump(meta, fh)
     print(hid, meta)

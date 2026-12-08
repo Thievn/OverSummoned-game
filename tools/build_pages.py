@@ -169,6 +169,19 @@ def sprite_record(hid):
         box = _still_box(fpng)
         if box:
             rec["chibiStillBox"] = box
+        fj = fd + "%s_front.json" % hid
+        fmv = fd + "%s_front_move.png" % hid
+        if os.path.exists(fj) and os.path.exists(fmv):
+            j = json.load(open(fj))
+            # the move plays by itself when the card is turned over (Dean, 8 Dec)
+            rec["move"] = {"src": "/" + fmv, "n": j.get("move", 0), "fps": j.get("moveFps", 9),
+                           "w": j.get("w", 160), "h": j.get("h", 160)}
+    # 8 Dec 2026 (Dean): the painting goes on the card front, the pixel form on the back
+    paint = "assets/v2/heroes/%s.webp" % hid
+    if os.path.exists(paint) and Image is not None:
+        box = _opaque_box(Image.open(paint))
+        if box:
+            rec["paint"], rec["paintBox"] = "/" + paint, box
     return rec
 
 def chibi(hid):

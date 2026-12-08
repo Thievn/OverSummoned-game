@@ -16,9 +16,8 @@
   // The game's own card (js/os.js, OS.card): relic-vault frame, stats and crit on the front, chibi and gear on
   // the back. The numbers are Poppy's (character.json). Where she left Speed or Luck out, the live game's value fills in.
   const OS = await window.OS.load();
-  // Landing only: no chibis on the backs (off-model, and the plan drops them). OS.card then shows the hero's own
-  // front pixel art, smaller, until the new full-size sprites are made (docs/PLAN-SCENES-CARDS.md section 10).
-  Object.values(OS.sprites || {}).forEach(s => { delete s.chibi; delete s.chibiStill; });
+  // 8 Dec: the backs now carry the new pixel forms (converted from the paintings, so on-model), which idle and
+  // play their move when the card turns over. The old off-model chibis are gone, so nothing is removed here.
   function statsOf(id) {
     const live = (OS.heroes[id] && OS.heroes[id].stats) || {};
     // Dean, 6 Dec: the demo keeps the game's own stats everywhere, so the landing cards show the same numbers as
