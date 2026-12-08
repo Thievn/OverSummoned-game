@@ -203,7 +203,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta name="theme-color" content="#140d0a">
 <link rel="stylesheet" href="/css/os.css?v=1206a">
 <link rel="stylesheet" href="/css/game2.css?v=1206a">
-<link rel="stylesheet" href="/css/heropx.css?v=1206a">
+<link rel="stylesheet" href="/css/heropx.css?v=1208a">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -228,7 +228,7 @@ FOOT = """</main>
 </div></footer>
 <script src="/js/track.js?v=1206a" defer></script>
 <script src="/js/sound.js?v=1206a" defer></script>
-<script src="/js/hpx.js?v=1206a" defer></script>
+<script src="/js/hpx.js?v=1208a" defer></script>
 </body>
 </html>
 """
@@ -263,6 +263,20 @@ def pixel_panel(h):
     box = rec.get("chibiStillBox") or {"x": 0, "y": 0, "w": 64, "h": 64, "iw": 64, "ih": 64}
     feet = box["ih"] - (box["y"] + box["h"])          # empty rows under the feet, in sprite pixels
     data = {"zoom": PX_ZOOM, "feet": feet, "body": box["h"], "cx": box["x"] + box["w"] / 2}
+    size = 192
+    # new front set made from the painting (tools/pixel_cut.py, tools/pixel_frames.py): 160 px canvas shown at 2x,
+    # a breathing idle, and the move itself as a frame strip that plays with the effect
+    fj = base + "front/%s_front.json" % hid
+    if os.path.exists(fj):
+        f = json.load(io.open(fj, encoding='utf-8'))
+        size = f["w"] * 2
+        data = {"zoom": 2, "feet": f["feet"], "body": f["body"], "cx": f["cx"]}
+        still = base + "front/%s_front.png" % hid
+        idle = base + "front/%s_front_idle.webp" % hid
+        front_idle = f.get("idle", 0) > 1 and os.path.exists(idle)
+        if f.get("move", 0) > 1:
+            data["act"] = {"src": "/" + base + "front/%s_front_move.png" % hid, "n": f["move"],
+                           "fps": f.get("moveFps", 9), "w": f["w"], "h": f["h"]}
     fxj = base + "vfx/%s_vfx.json" % hid
     if os.path.exists(fxj):
         j = json.load(io.open(fxj, encoding='utf-8'))
@@ -272,10 +286,12 @@ def pixel_panel(h):
     mv = (R.get('duel', {}).get('moves', {}) or {}).get(hid) or {}
     move = E(mv.get('name', ''))
     tag = (' <i>%s</i>' % E(mv['tag'])) if mv.get('tag') else ''
-    imgs = ('<img class="hpx-hero anim" src="/%s" alt="Pixel form of %s" width="192" height="192">' % (idle, E(name))
+    imgs = ('<img class="hpx-hero anim" src="/%s" alt="Pixel form of %s" width="%d" height="%d">' % (idle, E(name), size, size)
             if front_idle else '')
-    imgs += '<img class="hpx-hero still%s" src="/%s" alt="%s" width="192" height="192">' % (
-        '' if front_idle else ' only', still, '' if front_idle else 'Pixel form of ' + E(name))
+    imgs += '<img class="hpx-hero still%s" src="/%s" alt="%s" width="%d" height="%d">' % (
+        '' if front_idle else ' only', still, '' if front_idle else 'Pixel form of ' + E(name), size, size)
+    if data.get("act"):
+        imgs += '<div class="hpx-hero hpx-act" aria-hidden="true" style="width:%dpx;height:%dpx"></div>' % (size, size)
     return ('<figure class="hpx" data-px=\'%s\'><div class="hpx-scene" style="background-image:url(%s)">%s<div class="hpx-fx" aria-hidden="true"></div>'
             '<span class="hpx-say" aria-hidden="true">%s</span></div>'
             '<figcaption><b>Pixel form</b>%s<button class="hpx-play" type="button">Play the move</button></figcaption></figure>'

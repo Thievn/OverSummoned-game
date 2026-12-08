@@ -460,3 +460,20 @@ Zorp). About 60-90 generations, up to 30 more for re-dos. Every one checked; con
 it goes on the site. Shown in the corner at 2x (128 px), idle looping, move every few seconds and on click.
 Open: replace the side panel or keep both; corner size.
 The Godot test is on hold until Dean asks again.
+
+**Update, same day.** Dean chose the side panel (branch only). He asked for cleaner, tighter edges with no
+white specks, and colours that match the paintings, 10 heroes first with screenshots.
+- The white specks came from the old animated chibi idles (loose white pixels the AI added), not the stills.
+- New method: each sprite is converted from the hero's own painting (Pixel Lab image_to_pixelart, faithful,
+  128 px), so the colours come from the painting. `tools/pixel_cut.py` cuts it out of the grey background
+  using the painting's own outline, keeps only the solid body and strips single-pixel specks.
+- Each hero gets a 4-frame breathing idle and an 8-frame move that ends on the still (animate_image, 160 px
+  canvas). `tools/pixel_frames.py` cleans every frame: hard edges only, colours snapped to the still's palette,
+  colours the hero doesn't have dropped (the AI's white swoosh trails), floating bits dropped, idles kept
+  inside the still's outline. Files: `game-assets/characters/<id>/front/`. Shown at exactly 2x.
+- Panel: idle loops; when the move plays the hero acts it out and the old effect plays behind them.
+- Done: kevin, napoleon, gorm, blackbear, bella, madjack, roxy, cleocatra, gladius, zorp. 89 generations
+  (incl. a 96 px trial and 2 re-dos: Gladius's arms ballooned, Roxy had white burst lines).
+- Flaws: the old effect sheets are still the old art (Gorm's light pillar is bright white); Kevin keeps a
+  steam curl over his head mid-sip; Roxy's strum is small; the paintings are three-quarter view, so the
+  sprites are too (front-ish, not dead front). Remaining 40 heroes about 7 generations each once approved.
