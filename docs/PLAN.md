@@ -593,3 +593,35 @@ three (Kevin, Beep, Raspawtin), then the button.
 (side by side or facing each other, whatever looks best on the page), with two small buttons with proper
 icons: one for the personality animation and one for the fighting move. The personality animation is the
 default. The card back gets the same two buttons. The 16-frame personality animations went live on 8 Dec.
+
+## 9 Dec 2026: site fixes, and the first three fighting moves (branch, not live)
+
+**Site fixes (Dean asked):**
+- Card fronts: the bottom box ended below the frame's panel, so the ability line ran over the frame's bottom
+  edge and corner ornaments. It now sits inside the panel, on the landing cards and the game cards. The
+  stats themselves are unchanged. Dean wants to talk about simpler stats later (open question: fewer stats,
+  and whether Luck/crit should show on the card).
+- Sign in was hidden on phones (under 760px). It now shows in the top bar on every page, and there is a
+  "Already invited? Sign in here" link under both beta forms. Login itself works (Google sign-ins on 4 and 6 Dec).
+- Login page restyled: the landing page's library behind it, the pixel Smudge on his summoning circle, his
+  line in a speech bubble, the form in the landing page's gold double frame.
+- The game's loading screen (what shows when the app opens) was the old painted Smudge cut off square on the
+  old navy. It is now the pixel Smudge stamping on his circle over the library, in the site's browns.
+- App icons rebuilt from the pixel Smudge (`tools/make_icons.py`). Splash colours in `site.webmanifest`
+  changed from navy to warm brown. Phones keep the old icon until the app is reinstalled or the browser
+  refreshes it (Android does this on its own after a while).
+
+**Fighting moves, pilot (Kevin, Beep, Raspawtin).** Raw material for Dean to judge, in `art2/pixel/fight/`.
+- How they are made: the body attack is a Pixel Lab animation of the hero's front still (16 frames, plus a
+  6-frame return to standing where needed), cleaned of the AI's own sparks. The effect is made separately in
+  Pixel Lab's effects tool (free) around the hero, exported as behind/front layers, and the two are put
+  together by `art2/pixel/fight/compose.py`. The effects are saved in Dean's Pixel Lab "My effects".
+- Kevin: lunges and blasts a jet of scalding coffee out of his mug; it splashes with steam.
+- Beep: braces and his teapot fires a flamethrower, with a recoil shake; smoke after.
+- Raspawtin: rises in green poison flames with skulls round him, then hurls a poisoned cake that bursts
+  into green poison fire.
+- Flaws: Beep's body barely moves (the effect carries it). Kevin's coffee doesn't loop back like the
+  "Circling Back" name. Raspawtin's throw has a stray green dot under the trail. The move plays wider than
+  the card window, so the card button will need a wider stage (or a smaller hero) to show it.
+- Cost: about 40 Pixel Lab generations (tries and returns). 1,496 left until 2 Jan.
+- Next, if Dean likes them: the fight button on the card back and the hero pages, then the rest of the roster.

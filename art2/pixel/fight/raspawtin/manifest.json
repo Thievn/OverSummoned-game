@@ -1,0 +1,289 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Raspawtin - Seconds, Please (poison cake)",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 24,
+ "loop": false,
+ "canvas": {
+  "w": 288,
+  "h": 142
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 43,
+  "y": 127
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 23,
+   "frame": {
+    "w": 282,
+    "h": 136
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 23,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -40,
+    "y": -124
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 24,
+   "frame": {
+    "w": 282,
+    "h": 136
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 24,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -40,
+    "y": -124
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 23,
+   "frame": {
+    "w": 282,
+    "h": 136
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 23,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -40,
+    "y": -124
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 19,
+   "frame": {
+    "w": 210,
+    "h": 121
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -37,
+    "y": -112
+   }
+  },
+  {
+   "name": "part-shadow_flames",
+   "title": "the shadow flames part",
+   "role": "cast",
+   "part": "shadow_flames",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 62,
+    "h": 118
+   },
+   "sheets": [
+    {
+     "file": "part-shadow_flames.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -32,
+    "y": -106
+   }
+  },
+  {
+   "name": "part-curse_skulls",
+   "title": "the curse skulls part",
+   "role": "cast",
+   "part": "curse_skulls",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 13,
+   "frame": {
+    "w": 74,
+    "h": 86
+   },
+   "sheets": [
+    {
+     "file": "part-curse_skulls.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -40,
+    "y": -124
+   }
+  },
+  {
+   "name": "part-projectile",
+   "title": "the projectile part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 15,
+   "frames": 4,
+   "frame": {
+    "w": 19,
+    "h": 19
+   },
+   "sheets": [
+    {
+     "file": "part-projectile.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 24,
+    "y": -76
+   },
+   "moves": [
+    {
+     "x": 19.57,
+     "y": -7.1
+    },
+    {
+     "x": 57.93,
+     "y": -15.52
+    },
+    {
+     "x": 96.29,
+     "y": -16.62
+    },
+    {
+     "x": 134.65,
+     "y": -10.4
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 15,
+   "frames": 4,
+   "frame": {
+    "w": 42,
+    "h": 76
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -5,
+    "y": -71
+   },
+   "moves": [
+    {
+     "x": 19.57,
+     "y": -7.1
+    },
+    {
+     "x": 57.93,
+     "y": -15.52
+    },
+    {
+     "x": 96.29,
+     "y": -16.62
+    },
+    {
+     "x": 134.65,
+     "y": -10.4
+    }
+   ]
+  },
+  {
+   "name": "part-fire_blast",
+   "title": "the fire blast part",
+   "role": "impact",
+   "part": "fire_blast",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 19,
+   "frames": 4,
+   "frame": {
+    "w": 112,
+    "h": 100
+   },
+   "sheets": [
+    {
+     "file": "part-fire_blast.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 130,
+    "y": -123
+   }
+  }
+ ]
+}
