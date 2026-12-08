@@ -114,6 +114,11 @@ def main(hid, still_p, idle_d, move_d):
     # frames to leave out, by file number, when the AI put a spark or flash in one frame
     drop = set(skips.get(hid, []))
     raw = frames_in(move_d) if move_d and os.path.isdir(move_d) else []
+    # "<id>_erase": boxes [x0, y0, x1, y1] wiped in every move frame, for an effect that always rises from the
+    # same spot (steam off a glass that stays still)
+    for box in skips.get(hid + '_erase', []):
+        for f in raw:
+            f.paste((0, 0, 0, 0), tuple(box))
     move = [clean(f, pal, keep_frac=kf, thin=th) for i, f in enumerate(raw) if i not in drop]
     if move:
         move = move[1:] + [still]               # skip the input copy, end on the still

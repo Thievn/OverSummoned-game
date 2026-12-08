@@ -534,8 +534,49 @@ fronts first.
 - The raw frames for every hero are in `art2/pixel/heroes-front/<id>/mv/`.
 - About 370 Pixel Lab generations used. 1,591 left until 2 Jan.
 
-**Flaws, in my own words:** Beep, Bella, Flap, Gaius, Stella and Tut have 3 or 4 frames cut, so their
-move has a slightly quicker jump in the middle. Zorp's cane disappears while he holds his hat. Dusty,
-Ajolote, Pam and Sterling are still on the choppier 8-frame move and could get another try later.
+**Fixed the same evening:** Ajolote, Pam, Sterling, Dusty and Zorp were made again with new wording, so
+every hero except Smudge now has a 16-frame move. Pam's and Sterling's wisps (a flame off the cup, smoke
+off the glass) are wiped out above the cup and glass: Pam's frames are edited in her `mv/` folder (the
+untouched AI frames are in `mv_raw/`), and Sterling's uses the new `<id>_erase` box in `skips.json`. Bella,
+Flap and Tut had their cut frames replaced with new in-between frames (Pixel Lab, 2 generations each), so
+they no longer jump.
+
+**Flaws still there:** Beep, Gaius, Gladius and Sable still have 2 or 3 frames cut. Their in-between
+tries added flames, a pale shield, a white puff and a glint. Zorp now lifts his hat with his mind (it
+floats above his head) instead of losing his cane. I kept that because it suits an alien.
 
 **Still open:** push live when Dean says so. Side-view raid sprites, and Dolly's raid sprites, come later.
+
+## 8 Dec 2026 (night): Dean's direction for moves, and the plan for signature moves (waiting for Dean's OK)
+
+**Dean said (record for all future card making):**
+- The front of the card is just a pose: a standing pose, an action pose, whatever suits the hero. New
+  cards can use action poses. An action-pose front could also be something players unlock later.
+- The move does **not** have to copy the front pose. The current moves look like the painting turned into
+  a GIF (Kevin sipping, Rasputin eating cake), which is lame for a fighter. Moves should be creative,
+  real attacks with visual effects, and more over the top the rarer the card is.
+- The card game (heroes fighting each other) comes later, but the moves should be built with fighting in
+  mind.
+
+**Answer to "why is there cake?":** Rasputin's bio is about the poisoned cakes he ate and asked for
+seconds of. So cake as his weapon fits his lore, as long as he does something with it, not just eat it.
+
+**The plan (nothing made yet):**
+1. **Write a move for each hero first, on paper.** Name, what the body does, what the effect is. Base it
+   on the signature ability already in each `character.json` and on the bio. Example: Kevin throws his
+   coffee in a scalding arc ("circling back" loops it round like a boomerang). Rasputin eats a poisoned
+   cake, glows green, shrugs it off and hurls the next one. Dean picks or changes them before any art.
+2. **Scale with rarity.** Common: one clear action and a small effect, about 1 second. Rare/epic: a
+   bigger effect. Absurd/unhinged: over the top, the effect fills the card window.
+3. **Body and effect are made separately.** The hero's attack motion comes from Pixel Lab (front view,
+   16 frames), with the effects left out. The effect (coffee splash, flames, green poison glow) is its own
+   sprite sheet, laid on top. The cleaner keeps stripping effects out of the body, which is how the
+   current moves lost their sparks. Separate effects also get reused for raids and duels. Effects are made
+   with Pixel Lab's effects tool (free to use) or its animation tool, never drawn with code.
+4. **Pilot 3 heroes of different rarity first** (for example Kevin common, Beep epic, Rasputin
+   unhinged) and show Dean before doing the rest.
+5. **Where it plays:** card back when turned over and on the hero page. The current breathing idle stays.
+   Raids and duels use the same moves later (side view comes later, as decided).
+
+**Cost estimate:** about 7 to 14 generations a hero for the body (one or two tries), effects mostly free.
+Around 400 to 700 for everyone. That is inside the current Pixel Lab balance (resets 2 Jan).

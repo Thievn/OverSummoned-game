@@ -858,7 +858,7 @@
   },
   "move": {
    "src": "/game-assets/characters/bella/front/bella_front_move.png",
-   "n": 13,
+   "n": 19,
    "fps": 12,
    "w": 160,
    "h": 160
@@ -1410,8 +1410,8 @@
   },
   "move": {
    "src": "/game-assets/characters/pam/front/pam_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1502,7 +1502,7 @@
   },
   "move": {
    "src": "/game-assets/characters/flap/front/flap_front_move.png",
-   "n": 13,
+   "n": 16,
    "fps": 12,
    "w": 160,
    "h": 160
@@ -1640,8 +1640,8 @@
   },
   "move": {
    "src": "/game-assets/characters/ajolote/front/ajolote_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1824,8 +1824,8 @@
   },
   "move": {
    "src": "/game-assets/characters/dusty/front/dusty_front_move.png",
-   "n": 9,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -1916,8 +1916,8 @@
   },
   "move": {
    "src": "/game-assets/characters/sterling/front/sterling_front_move.png",
-   "n": 7,
-   "fps": 9,
+   "n": 17,
+   "fps": 12,
    "w": 160,
    "h": 160
   },
@@ -2192,7 +2192,7 @@
   },
   "move": {
    "src": "/game-assets/characters/tut/front/tut_front_move.png",
-   "n": 15,
+   "n": 18,
    "fps": 12,
    "w": 160,
    "h": 160
