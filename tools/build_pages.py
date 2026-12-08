@@ -255,9 +255,9 @@ def pixel_panel(h):
     hid, name = h['id'], h['name']
     base = "game-assets/characters/%s/" % hid
     still = base + "raid/%s_raid_south.png" % hid
-    if not os.path.exists(still):
+    if not os.path.exists(still) and not os.path.exists(base + "front/%s_front.json" % hid):
         return ""
-    rec = SPRITES.get(hid) or sprite_record(hid)
+    rec = h.get('_rec') or SPRITES.get(hid) or sprite_record(hid)
     idle = "assets/v2/chibi/%s.webp" % hid
     front_idle = os.path.exists(base + "raid/%s_idle_south.gif" % hid) and os.path.exists(idle)
     box = rec.get("chibiStillBox") or {"x": 0, "y": 0, "w": 64, "h": 64, "iw": 64, "ih": 64}
@@ -283,7 +283,7 @@ def pixel_panel(h):
         data.update({"fx": "/" + base + "vfx/%s_vfx_sheet.png" % hid, "w": j["w"], "h": j["h"], "n": j["frames"],
                      "cols": j.get("sheet_cols", j["frames"]), "fps": j.get("fps", 10),
                      "centre": j.get("effect") in FX_CENTRED})
-    mv = (R.get('duel', {}).get('moves', {}) or {}).get(hid) or {}
+    mv = h.get('_move') or (R.get('duel', {}).get('moves', {}) or {}).get(hid) or {}
     move = E(mv.get('name', ''))
     tag = (' <i>%s</i>' % E(mv['tag'])) if mv.get('tag') else ''
     imgs = ('<img class="hpx-hero anim" src="/%s" alt="Pixel form of %s" width="%d" height="%d">' % (idle, E(name), size, size)
@@ -428,6 +428,88 @@ def place_page(p):
 """
     return head(title, desc, "/places/" + pid, img, ld) + body + FOOT
 
+# ---- Smudge's own page. He is not a card: he's the one doing the summoning. Same layout as a hero page.
+# Art: his real stamping drawing (assets/v2/smudge/stamp.webp) and his pixel stamp, which was converted from
+# that drawing (art2/pixel/smudge, cleaned into game-assets/characters/smudge/front by tools/pixel_frames.py).
+SMUDGE = {
+    "id": "smudge", "name": "Smudge", "title": "The apprentice who started all this",
+    "species": "Otter", "era": "Apprenticed in the 1400s",
+    "bio": ("A hooded otter apprentice with a teal hood, a cursed ledger and a stamp he really should not "
+            "be trusted with. One botched summoning later, people from every corner of history are tumbling "
+            "out of the book as animals, and Smudge is the one who has to look after them. He fishes, digs "
+            "and picks locks to pay for it all, and he keeps snacks in his hood."),
+    "lines": ["Three hundred years guarding a book. Great career move, Smudge.",
+              "Oh! Hello! Please don't be mad, it was an accident."],
+    "_move": {"name": "Just One More Stamp", "tag": "Summons"},
+    "_rec": {"bg": "/assets/v2/scenes/archive.webp"},
+}
+
+def smudge_page():
+    h = SMUDGE
+    hid, name = h['id'], h['name']
+    img = "/assets/v2/smudge/stamp.webp"
+    col = "#3fa7a3"
+    title = "Smudge · %s in OverSummoned" % h['title']
+    desc = clip(re.sub(r'\s+', ' ', "Smudge, the hooded otter apprentice behind OverSummoned. " + h['bio']), 185)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": "%s/heroes/smudge#webpage" % SITE,
+         "url": "%s/heroes/smudge" % SITE, "name": title, "description": desc,
+         "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
+         "about": {"@id": "%s/heroes/smudge#char" % SITE}},
+        crumbs([("Home", "/"), ("The arrivals", "/heroes"), (name, "/heroes/smudge")]),
+        {"@type": "Person", "@id": "%s/heroes/smudge#char" % SITE, "name": name,
+         "alternateName": h['title'], "description": h['bio'], "image": SITE + img,
+         "url": "%s/heroes/smudge" % SITE}]}
+    saying = "".join('<blockquote class="say">%s</blockquote>' % E(s) for s in h['lines'])
+    jobs = [p for p in PLACES if p['id'] != 'archive']
+    jobrow = "".join('<a class="kin" href="/places/%s"><img src="/assets/v2/scenes/%s.webp" alt="%s" loading="lazy" width="96" height="96" style="object-fit:cover"><span>%s</span></a>'
+                     % (p['id'], p['id'], E(p['name']), E(p['name'])) for p in jobs)
+    some = sorted(HEROES, key=lambda x: x['name'])[:6]
+    kin = "".join('<a class="kin" href="/heroes/%s"><img src="/assets/v2/heroes/thumb/%s.webp" alt="%s" loading="lazy" width="96" height="96"><span>%s</span></a>'
+                  % (k['id'], k['id'], E(k['name']), E(k['name'])) for k in some)
+    ink = badge_ink(col)
+    body = f"""<article class="hero-pg" style="--c:{col}">
+<div class="wrap">
+  <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>{E(name)}</span></nav>
+  <div class="hstage">
+    <img class="hpaint" src="{img}" alt="Smudge the otter stamping the ledger" width="570" height="569">
+    {pixel_panel(h)}
+  </div>
+  <div class="hmeta">
+      <span class="rare" style="background:{col};color:{ink}">The apprentice</span>
+      <h1>{E(name)}</h1>
+      <p class="htitle">{E(h['title'])}</p>
+      <ul class="facts">
+        <li><span>Era</span><b>{E(h['era'])}</b></li>
+        <li><span>Species</span><b>{E(h['species'])}</b></li>
+        <li><span>Lives at</span><b><a href="/places/archive">The Archive</a></b></li>
+        <li><span>Day jobs</span><b>Fishing, digging, lock-picking</b></li>
+      </ul>
+      <p class="bio">{E(h['bio'])}</p>
+      {saying}
+      <a class="btn" href="/#wishlist">Save my spot</a>
+    </div>
+
+  <section class="hsec"><h2>Not a card, just the clerk</h2>
+    <p>Smudge isn't one of the arrivals you collect. He's the one stamping the ledger, saying sorry to whoever falls out of it, and going off to work so there's ink for the next one. You send him fishing, digging or picking locks, and whatever he brings back helps your arrivals.</p>
+    <p>He also comes home with you, if you like. The <a href="/desktop-pet">desktop pet</a> puts Smudge on your taskbar, and he earns for the same account while you type.</p>
+  </section>
+
+  <section class="hsec"><h2>Where Smudge works</h2><div class="kinrow">{jobrow}</div></section>
+
+  <section class="hsec"><h2>A few of the people he's summoned</h2><div class="kinrow">{kin}</div>
+    <p class="mut"><a href="/heroes">See every arrival</a></p></section>
+
+  <section class="hsec cta-end">
+    <h2>Meet Smudge in the ledger</h2>
+    <p class="mut">OverSummoned is in closed beta, opening soon. Save your spot and Smudge will email your way in when the doors open.</p>
+    <a class="btn" href="/#wishlist">Save my spot</a>
+  </section>
+</div>
+</article>
+"""
+    return head(title, desc, "/heroes/smudge", img, ld) + body + FOOT
+
 def hub(kind):
     if kind == 'heroes':
         title = "Every arrival in OverSummoned"
@@ -437,6 +519,8 @@ def hub(kind):
             '<a class="hcard" href="/heroes/%s" style="--c:%s"><img src="/assets/v2/heroes/thumb/%s.webp" alt="%s" loading="lazy" width="200" height="200"><b>%s</b><i>%s</i><span>%s</span></a>'
             % (h['id'], RC.get(h['rarity'], '#9aa3b8'), h['id'], E(h['name']), E(h['name']), E(h['title']), E(h['era']))
             for h in items)
+        cards = ('<a class="hcard" href="/heroes/smudge" style="--c:#3fa7a3"><img src="/assets/v2/heroes/thumb/smudge.webp" alt="Smudge" loading="lazy" width="200" height="200"><b>Smudge</b><i>%s</i><span>The apprentice</span></a>'
+                 % E(SMUDGE['title'])) + cards
         path, image = "/heroes", "/assets/og-share.jpg"
         lead = "The ledger keeps misfiring. These are the people it has coughed up so far."
     else:
@@ -497,6 +581,7 @@ for h in HEROES:
     write('heroes/%s.html' % h['id'], hero_page(h)); n += 1
 for p in PLACES:
     write('places/%s.html' % p['id'], place_page(p)); n += 1
+write('heroes/smudge.html', smudge_page()); n += 1
 write('heroes/index.html', hub('heroes'))
 write('places/index.html', hub('places'))
 n += 2
@@ -515,6 +600,7 @@ x += url(SITE + "/", "weekly", "1.0",
          [(SITE + "/assets/v2/scenes/%s.webp" % s, "OverSummoned place: " + PLACE_BY_ID[s]['name']) for s in scenes])
 x += url(SITE + "/heroes", "weekly", "0.9")
 x += url(SITE + "/places", "monthly", "0.8")
+x += url(SITE + "/heroes/smudge", "monthly", "0.8", [(SITE + "/assets/v2/smudge/stamp.webp", "Smudge, the apprentice")])
 for h in sorted(HEROES, key=lambda h: h['id']):
     x += url("%s/heroes/%s" % (SITE, h['id']), "monthly", "0.7",
              [(SITE + "/assets/v2/heroes/%s.webp" % h['id'], "%s, %s" % (h['name'], h['title']))])

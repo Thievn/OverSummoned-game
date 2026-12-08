@@ -477,3 +477,19 @@ white specks, and colours that match the paintings, 10 heroes first with screens
 - Flaws: the old effect sheets are still the old art (Gorm's light pillar is bright white); Kevin keeps a
   steam curl over his head mid-sip; Roxy's strum is small; the paintings are three-quarter view, so the
   sprites are too (front-ish, not dead front). Remaining 40 heroes about 7 generations each once approved.
+
+**Update, same day (all heroes, live).** Dean OK'd the 10 and asked for the rest, a Smudge page, then live.
+- All the other heroes done the same way. About 330 generations this round (one conversion each, a move each,
+  an idle each, plus re-dos for marco, astrid, stella, rex, dusty, hootsworth and sterling).
+- The AI still adds sparks and smoke to some frames. `art2/pixel/heroes-front/skips.json` lists frames to
+  leave out, by file number (`"<id>": [..]` for the move; `"<id>_idle": [..]` swaps an idle frame for the
+  first one so the loop keeps its timing). Re-run `tools/pixel_frames.py` after editing it.
+- Raw material for every hero (converted image, still, raw idle and move frames) is in
+  `art2/pixel/heroes-front/<id>/`.
+- **Smudge has his own page**, `/heroes/smudge`, in the same style and first on the heroes hub. His pixel
+  form comes only from his real drawing (the stamp sheet converted earlier), no new AI redraw. No idle loop
+  (a still), and his move is "Just One More Stamp" in the teal circle on the Archive backdrop.
+- Flaws: skipped frames make a few moves a bit choppier (pam, flap, ajolote, sterling); small effects the
+  AI attached to a hero stay (morwenna's hat glint, beep's flaming tray, quack's staff sparks are from the
+  painting); Smudge's face drifts slightly between stamp frames; Bjorn holds a rod rather than a fish;
+  Dolly is still the deer lady (full-deer redo is a separate to-do); old effect sheets unchanged.

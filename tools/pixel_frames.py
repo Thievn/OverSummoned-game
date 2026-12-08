@@ -91,7 +91,16 @@ def main(hid, still_p, idle_d, move_d):
     still.save(os.path.join(dst, '%s_front.png' % hid), optimize=True)
 
     inside = ndimage.binary_dilation(np.array(still)[..., 3] > 127, iterations=3)
+    skips = {}
+    sp = os.path.join(ROOT, 'art2', 'pixel', 'heroes-front', 'skips.json')
+    if os.path.exists(sp):
+        skips = json.load(io.open(sp, encoding='utf-8'))
     idle = [clean(f, pal, inside=inside) for f in frames_in(idle_d)] if idle_d and os.path.isdir(idle_d) else []
+    # idle frames listed under "<id>_idle" in skips.json (a spark the AI added) are swapped for the first frame,
+    # so the loop keeps its timing
+    for i in skips.get(hid + '_idle', []):
+        if 0 < i < len(idle):
+            idle[i] = idle[0]
     if idle:
         # the last generated frame was pinned to the still, so drop it to avoid a double frame at the loop
         if len(idle) > 2:
@@ -99,7 +108,10 @@ def main(hid, still_p, idle_d, move_d):
         idle[0].save(os.path.join(dst, '%s_front_idle.webp' % hid), save_all=True, append_images=idle[1:],
                      duration=220, loop=0, lossless=True, quality=100, method=6)
 
-    move = [clean(f, pal) for f in frames_in(move_d)] if move_d and os.path.isdir(move_d) else []
+    # frames to leave out, by file number, when the AI put a spark or flash in one frame
+    drop = set(skips.get(hid, []))
+    raw = frames_in(move_d) if move_d and os.path.isdir(move_d) else []
+    move = [clean(f, pal) for i, f in enumerate(raw) if i not in drop]
     if move:
         move = move[1:] + [still]               # skip the input copy, end on the still
         w, h = still.size

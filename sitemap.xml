@@ -59,6 +59,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://oversummoned.com/heroes/smudge</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oversummoned.com/assets/v2/smudge/stamp.webp</image:loc>
+      <image:title>Smudge, the apprentice</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://oversummoned.com/heroes/ajolote</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
