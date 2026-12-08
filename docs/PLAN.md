@@ -580,3 +580,5 @@ seconds of. So cake as his weapon fits his lore, as long as he does something wi
 
 **Cost estimate:** about 7 to 14 generations a hero for the body (one or two tries), effects mostly free.
 Around 400 to 700 for everyone. That is inside the current Pixel Lab balance (resets 2 Jan).
+
+**Move list draft:** `docs/MOVES.md` (8 Dec, waiting for Dean to pick). The 16-frame moves are not live yet: still waiting for Dean to say whether they go live now or after the signature moves.
