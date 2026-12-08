@@ -588,3 +588,8 @@ back when it is turned over and can match the front pose (the 16-frame moves cou
 **fighting move** is a real attack with effects, played by a small button on the card back, and later in
 raids and duels. Both lists are in `docs/MOVES.md`. Next: Dean picks fighting moves, then a pilot of
 three (Kevin, Beep, Raspawtin), then the button.
+
+**Dean decided (8 Dec, night), for when the fighting moves exist:** every hero page shows both animations
+(side by side or facing each other, whatever looks best on the page), with two small buttons with proper
+icons: one for the personality animation and one for the fighting move. The personality animation is the
+default. The card back gets the same two buttons. The 16-frame personality animations went live on 8 Dec.
