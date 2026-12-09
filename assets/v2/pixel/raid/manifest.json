@@ -3962,5 +3962,29 @@
    "x1": 243,
    "y1": 248
   }
+ },
+ "mobs": {
+  "rat": {
+   "walk": {
+    "src": "mobs/rat_walk.png",
+    "w": 64,
+    "h": 64,
+    "n": 6,
+    "fps": 9,
+    "ax": 32,
+    "ay": 55
+   }
+  },
+  "crab": {
+   "walk": {
+    "src": "mobs/crab_walk.png",
+    "w": 64,
+    "h": 64,
+    "n": 6,
+    "fps": 9,
+    "ax": 35,
+    "ay": 51
+   }
+  }
  }
 }

@@ -18,9 +18,15 @@
     const M = await fetch(base + 'manifest.json' + (opts.ver || '')).then(r => r.json());
     const imgs = {}, need = new Set();
     opts.team.forEach(id => { const h = M.heroes[id]; Object.values(h.anims).forEach(a => need.add(a.src)); need.add(h.vfx.src); });
-    Object.values(M.fx).forEach(f => need.add(f.src)); Object.values(M.boss).forEach(c => { if (c.src) need.add(c.src); });
+    Object.values(M.fx).forEach(f => need.add(f.src)); Object.values(M.mobs || {}).forEach(k => Object.values(k).forEach(a => need.add(a.src))); Object.values(M.boss).forEach(c => { if (c.src) need.add(c.src); });
     need.add(M.stage.far.src); need.add(M.stage.ground.src); Object.values(M.stage.props).forEach(p => need.add(p.src));
     await Promise.all([...need].map(s => loadImg(base + s + (opts.ver || '')).then(i => imgs[s] = i)));
+    // each hero's fighting move (js/raidstage reads the parts of the Pixel Lab effect: what flies, what lands)
+    const FB = opts.fightBase || '/assets/v2/pixel/fight/', FM = {};
+    await Promise.all(opts.team.map(id => fetch(FB + id + '/manifest.json' + (opts.ver || '')).then(r => r.ok ? r.json() : null).then(m => {
+      if (!m) return; FM[id] = m;
+      return Promise.all(m.clips.flatMap(c => c.sheets.map(s => loadImg(FB + id + '/' + s.file + (opts.ver || '')).then(i => { imgs['F:' + id + '/' + s.file] = i; }))));
+    }).catch(() => { delete FM[id]; })));
 
     canvas.width = W; canvas.height = H; const g = canvas.getContext('2d'); g.imageSmoothingEnabled = false;
     const hg = hud.getContext('2d'); let HS = 3;
@@ -28,7 +34,7 @@
     fit(); window.addEventListener('resize', fit);
 
     const S = { speed: 1, calm: false, cam: 0, shake: 0, zoom: 1, zx: W / 2, zy: H / 2, t: 0, slow: 1, dark: 0, partyX: -60, boss: null, bossBar: null,
-      fx: [], nums: [], banner: null, props: [], won: false, lost: false };
+      fx: [], nums: [], banner: null, props: [], won: false, lost: false, moves: [], mobs: [] };
     const heroes = opts.team.map((id, i) => ({ id, def: M.heroes[id], slot: i, anim: 'idle', at: 0, ox: 0, oy: 0, flash: 0, down: false, hold: false, hp: 1, max: 1, hop: 0 }));
     const hero = id => heroes.find(h => h.id === id);
     const hx = h => S.partyX - h.slot * GAP + h.ox, hy = h => FEET + (h.slot % 2 ? 3 : 0) + h.oy;
@@ -49,6 +55,8 @@
       for (let i = waits.length - 1; i >= 0; i--) { waits[i].left -= dt; if (waits[i].left <= 0) { waits[i].ok(); waits.splice(i, 1); } }
       heroes.forEach(h => { h.at += dt; if (h.flash > 0) h.flash -= dt; });
       if (S.boss) { S.boss.at += dt; if (S.boss.flash > 0) S.boss.flash -= dt; }
+      S.moves.forEach(m => m.at += dt); S.moves = S.moves.filter(m => m.at < m.len);
+      S.mobs.forEach(m => { m.at += dt; if (m.flash > 0) m.flash -= dt; if (m.dead) m.gone += dt; }); S.mobs = S.mobs.filter(m => !m.dead || m.gone < 1400);
       S.fx.forEach(f => f.at += dt); S.fx = S.fx.filter(f => f.loop ? !f.done : f.at < f.def.n / f.def.fps * 1000);
       S.nums.forEach(n => n.at += dt); S.nums = S.nums.filter(n => n.at < n.life);
       if (S.banner) { S.banner.at += dt; if (S.banner.at > S.banner.life) S.banner = null; }
@@ -74,18 +82,56 @@
       const f = { def: { src: v.src, w: v.w, h: v.h, n: v.n, fps: v.fps, cols: v.cols, ax, ay }, img: imgs[v.src], x: px, y: py, at: 0, scale: 1.3, front: true }; S.fx.push(f); return f;
     }
     function num(x, y, text, color, big) { S.nums.push({ x: x + (Math.random() * 10 - 5), y, text: String(text), color, big, at: 0, life: big ? 1100 : 850 }); }
-    function banner(text, sub, color, life) { S.banner = { text, sub, color: color || '#ffe9a8', at: 0, life: life || 1500 }; }
+    function banner(text, sub, color, life) { if (opts.noBanners) return; S.banner = { text, sub, color: color || '#ffe9a8', at: 0, life: life || 1500 }; }
     function shake(n) { if (!S.calm) S.shake = Math.max(S.shake, n); }
     async function hitStop(ms) { if (S.calm) return; const s = S.slow; S.slow = 0.05; await new Promise(r => setTimeout(r, ms / S.speed)); S.slow = s; }
     const bossAt = () => ({ x: S.boss.x + S.boss.ox, y: S.boss.y + S.boss.oy });
     const bossPoint = () => { const b = bossAt(); return { x: b.x - 75 + Math.random() * 85, y: b.y - 105 - Math.random() * 85 }; };
     const bossAnim = n => { const b = S.boss; if (b && M.boss[n]) { b.anim = n; b.at = 0; } };
+    // The fighting move's effect, from the hero to the target. Its parts are drawn as the effect's maker placed them,
+    // at half size, and the flying and landing parts are spread out so the throw ends on the target however far away
+    // it is. Returns the ms until it lands, or 0 when this hero has no fighting move yet.
+    const FSC = 0.5, FSP = opts.fxScale || 0.7;   // the hero-side part at body size, what flies and lands a bit bigger so it reads
+    function fightFx(h, tx, ty) {
+      const m = FM[h.id]; if (!m) return 0;
+      const at = (c, k) => c.moves ? c.moves[Math.max(0, Math.min(k, c.moves.length - 1))] : { x: 0, y: 0 };
+      const cx = (c, k) => c.offset.x + c.frame.w / 2 + at(c, k).x, cy = (c, k) => c.offset.y + c.frame.h / 2 + at(c, k).y;
+      const imp = m.clips.filter(c => c.role === 'impact').sort((a, b) => a.start_frame - b.start_frame);
+      const proj = m.clips.filter(c => c.role === 'projectile' && !/^part-comet/.test(c.name));
+      let reach, reachY, hitF;
+      if (imp.length) { reach = cx(imp[0], 0); reachY = cy(imp[0], 0); hitF = imp[0].start_frame; }
+      else if (proj.length) { const p = proj.reduce((a, c) => cx(c, c.frames - 1) > cx(a, a.frames - 1) ? c : a); reach = cx(p, p.frames - 1); reachY = cy(p, p.frames - 1); hitF = p.start_frame + p.frames - 1; }
+      else return 0;
+      if (reach < 8) return 0;
+      const x0 = hx(h) + 6, y0 = hy(h);
+      S.moves.push({ m, id: h.id, x0, y0, reach, kx: Math.max(0.35, (tx - x0) / (reach * FSP)), dy: (ty - y0) - reachY * FSP, at: 0, len: m.frames / m.fps * 1000 + 60 });
+      return hitF / m.fps * 1000;
+    }
+    function drawMove(mv, front) {
+      const m = mv.m, f = Math.floor(mv.at / 1000 * m.fps), cam = Math.round(S.cam);
+      m.clips.forEach(c => {
+        if ((c.depth === 'behind') === front) return;
+        const k = f - c.start_frame; if (k < 0 || k >= c.frames) return;
+        const sh = c.sheets.find(s => k >= s.first_frame && k < s.first_frame + s.frames); if (!sh) return;
+        const img = imgs['F:' + mv.id + '/' + sh.file]; if (!img) return;
+        const kk = k - sh.first_frame, w = c.frame.w, hh = c.frame.h, mvk = c.moves ? c.moves[Math.min(k, c.moves.length - 1)] : { x: 0, y: 0 };
+        const lx = c.offset.x + w / 2 + mvk.x, ly = c.offset.y + hh / 2 + mvk.y;
+        let X, Y, sc = c.role === 'cast' ? FSC : FSP;
+        if (c.role === 'cast') { X = mv.x0 + lx * FSC; Y = mv.y0 + ly * FSC; }
+        else { const p = Math.max(0, Math.min(1, lx / mv.reach)); X = mv.x0 + lx * FSP * mv.kx; Y = mv.y0 + ly * FSP + mv.dy * p; }
+        g.drawImage(img, (kk % sh.columns) * w, Math.floor(kk / sh.columns) * hh, w, hh, Math.round(X - w * sc / 2 - cam), Math.round(Y - hh * sc / 2), Math.round(w * sc), Math.round(hh * sc));
+      });
+    }
+    // small enemies on the way to the boss
+    const mob = id => S.mobs.find(m => m.id === id);
+    const mobDef = (m, a) => (M.mobs[m.kind] || {})[a] || M.mobs[m.kind].walk;
+    function mobAnim(m, a) { m.anim = a; m.at = 0; }
 
     // ---------------------------------------------------------------- one event at a time
     const P = {
       async start(e) { e.team.forEach(t => { const h = hero(t.id); h.hp = h.max = t.hp; }); S.partyX = -40; S.cam = 0; heroes.forEach(h => setAnim(h, 'walk'));
         await tween(S, 'partyX', LEAD, 1900, x => x); heroes.forEach(h => setAnim(h, 'idle')); await wait(500); },
-      async walk(e) { const to = e.to === 'boss' ? arenaX(nRooms) : roomX(e.i), dist = to - S.partyX, ms = dist / 0.11;
+      async walk(e) { const to = e.to === 'boss' ? arenaX(nRooms) : roomX(e.i), dist = to - S.partyX, ms = dist / (opts.walkSpeed || 0.11);
         heroes.forEach(h => { if (!h.down) setAnim(h, 'walk'); });
         await Promise.all([tween(S, 'partyX', to, ms, x => x), tween(S, 'cam', to - LEAD, ms, x => x)]);
         heroes.forEach(h => { if (!h.down) setAnim(h, 'idle'); }); await wait(200); },
@@ -110,14 +156,36 @@
         const h = hero(e.who), b = S.boss, a = h.def.anims.attack, total = animMs(h, 'attack'), quick = e.second ? 0.6 : 1;
         if (e.sig) banner(h.def.name, h.def.move, RAR[h.def.rarity], 1200);
         setAnim(h, 'attack'); tween(h, 'ox', 14, total * 0.45 * quick);
-        if (e.sig || (e.crit && !e.second && !h.def.full)) heroFx(h, bossAt().x - 70);
-        await wait(total * 0.62 * quick);
-        const p = bossPoint(), last = e.bossHp <= 0;
+        const p = bossPoint(), last = e.bossHp <= 0, hitMs = e.second ? 0 : fightFx(h, p.x, p.y);
+        if (!hitMs && (e.sig || (e.crit && !e.second && !h.def.full))) heroFx(h, bossAt().x - 70);
+        await wait(hitMs ? Math.max(hitMs, total * 0.3) : total * 0.62 * quick);
         addFx(e.crit || last ? 'crit' : 'hit', p.x, p.y, { scale: e.crit || last ? 2.4 : 1.6 }); b.flash = 150; b.hp = e.bossHp; b.ox = 5; tween(b, 'ox', 0, 220);
         num(p.x, p.y - 12, e.dmg, e.crit ? '#ffd24a' : e.fury ? '#ff9d5c' : '#ffffff', e.crit); snd('hit', { vol: e.crit ? 1 : 0.7 });
         if (last) { shake(10); if (!S.calm) { S.slow = 0.25; S.zoom = 1.12; S.zx = p.x - S.cam; S.zy = p.y; } await new Promise(r => setTimeout(r, 900)); S.slow = 1; }
         else if (e.crit) { shake(6); await hitStop(110); } else await hitStop(45);
-        await wait(total * 0.38 * quick); tween(h, 'ox', 0, 160); setAnim(h, 'idle'); await wait(e.second ? 80 : 160); },
+        await wait(hitMs ? 260 : total * 0.38 * quick); tween(h, 'ox', 0, 160); setAnim(h, 'idle'); await wait(e.second ? 80 : 160); },
+      // a wave of small enemies comes down the dock to meet the team
+      async mobs(e) {
+        const front = S.partyX + 120;
+        e.list.forEach((q, i) => S.mobs.push({ id: q.id, kind: q.kind, x: front + 260 + i * 46, y: FEET + (i % 2 ? 3 : 0), anim: 'walk', at: i * 90, hp: q.hp, max: q.hp, flash: 0, dead: false, gone: 0 }));
+        await Promise.all(e.list.map((q, i) => tween(mob(q.id), 'x', front + i * 40, 1500, x => x)));
+        e.list.forEach(q => mobAnim(mob(q.id), 'stand')); await wait(150); },
+      // a hero's fighting move at one small enemy
+      async hit(e) {
+        const h = hero(e.who), m = mob(e.target); if (!h || !m) return;
+        setAnim(h, 'attack'); const total = animMs(h, 'attack'), hitMs = fightFx(h, m.x, m.y - 24);
+        await wait(hitMs || total * 0.6);
+        if (!hitMs) addFx('hit', m.x, m.y - 26, { scale: 1.2 });
+        m.flash = 160; m.hp = Math.max(0, m.hp - e.dmg); snd('hit', { vol: 0.6 });
+        num(m.x, m.y - 50, e.dmg, e.crit ? '#ffd24a' : '#ffffff', e.crit); if (e.crit) shake(4);
+        if (m.hp <= 0) { m.dead = true; tween(m, 'x', m.x + 14, 300); } else tween(m, 'x', m.x + 6, 120);
+        await wait(e.fast ? 220 : 420); setAnim(h, 'idle'); },
+      // a small enemy jabs the hero in front
+      async mob_attack(e) {
+        const m = mob(e.id), h = hero(e.who); if (!m || !h || m.dead) return;
+        const x = m.x; await tween(m, 'x', x - 18, 140, k => k * k); h.flash = 220; setAnim(h, 'hurt'); h.hp = e.hp; snd('hit', { vol: 0.5 });
+        addFx('hit', hx(h) + 8, hy(h) - 30, { scale: 0.9 }); num(hx(h), hy(h) - 60, '-' + e.dmg, '#ff8a80');
+        await tween(m, 'x', x, 220); await wait(200); setAnim(h, 'idle'); },
       async boss_windup() { const b = S.boss; snd('deny'); banner('RAMMING SPEED', 'It is winding up. Shield now!', '#ff6b6b', 1900);
         if (!S.calm) { S.zx = b.x - S.cam - 70; S.zy = FEET - 110; tween(S, 'zoom', 1.1, 500); }
         bossAnim('roar'); snd('raid_roar', { rate: 0.85 }); addFx('charge', b.x - 80, b.y - 185, { scale: 2.4 }); tween(b, 'ox', 30, 900); b.tremble = true; shake(5); await wait(1100); addFx('charge', b.x - 50, b.y - 185, { scale: 2.8 }); await wait(700);
@@ -190,6 +258,12 @@
       const gy = GROUND_Y - gr.top; for (let x = -(cam % gr.w) - gr.w; x < W + gr.w; x += gr.w) g.drawImage(imgs[gr.src], x, gy);
       // things standing on the quay
       S.props.forEach(p => { const d = M.stage.props[p.n], x = Math.round(p.x - cam - d.w / 2); if (x > W || x + d.w < 0) return; g.drawImage(imgs[d.src], x, GROUND_Y + 3 - d.h); });
+      S.moves.forEach(mv => drawMove(mv, false));
+      // small enemies, facing the team
+      S.mobs.forEach(m => { const a = m.anim === 'stand' ? 'walk' : m.anim, def = mobDef(m, a), f = m.anim === 'stand' ? 0 : frameOf(def, m.at, a !== 'walk'), x = m.x - cam;
+        if (m.dead && m.gone > 900) g.globalAlpha = Math.max(0, 1 - (m.gone - 900) / 500);
+        if (m.dead) { const k = Math.min(1, m.gone / 260); g.save(); g.translate(Math.round(x - 14 * k), Math.round(m.y - 6 * k)); g.rotate(Math.PI / 2 * k); sprite(imgs[def.src], def, 0, 0, 0); g.restore(); g.globalAlpha = 1; return; }
+        sprite(imgs[def.src], def, f, x, m.y); if (m.flash > 0) white(imgs[def.src], def, f, x, m.y, { alpha: Math.min(0.85, m.flash / 200) }); g.globalAlpha = 1; });
       // heroes, back of the line first
       heroes.slice().sort((a, b) => hy(a) - hy(b)).forEach(h => { const def = h.def.anims[h.anim] || h.def.anims.idle, f = frameOf(def, h.at, h.hold || h.anim === 'attack' || h.anim === 'hurt');
         let y = hy(h); if (h.hop > 0) { y -= Math.round(Math.sin(h.hop * Math.PI) * 7); h.hop = Math.max(0, h.hop - 0.06 * S.speed); } if (h.cheer) y -= Math.round(Math.abs(Math.sin(S.t / 170 + h.slot)) * 9);
@@ -197,7 +271,7 @@
         if (h.down && !h.def.anims.ko) { // no death clip for this hero yet: the standing sprite laid flat on the stones
           h.fall = Math.min(1, (h.fall || 0) + 0.07 * S.speed); g.save(); g.translate(x + 16 * h.fall, y - 10 * h.fall); g.rotate(-Math.PI / 2 * h.fall); sprite(imgs[def.src], def, 0, 0, 0); g.restore(); return; }
         h.fall = 0; sprite(imgs[def.src], def, f, x, y); if (h.flash > 0) white(imgs[def.src], def, f, x, y, { alpha: Math.min(0.85, h.flash / 200) }); });
-      S.fx.filter(q => q.front).forEach(drawFx);
+      S.fx.filter(q => q.front).forEach(drawFx); S.moves.forEach(mv => drawMove(mv, true));
       if (S.dark) { g.fillStyle = 'rgba(8,10,24,' + S.dark + ')'; g.fillRect(-20, -20, W + 40, H + 40); }
       g.restore(); drawHud(cam);
     }
@@ -207,6 +281,7 @@
       const s = HS; hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, hud.width, hud.height); hg.textAlign = 'center'; hg.lineJoin = 'round';
       const bar = (x, y, w, h, k, col) => { hg.fillStyle = 'rgba(10,12,26,.85)'; hg.fillRect((x - 1) * s, (y - 1) * s, (w + 2) * s, (h + 2) * s); hg.fillStyle = '#2a2f45'; hg.fillRect(x * s, y * s, w * s, h * s); hg.fillStyle = col; hg.fillRect(x * s, y * s, Math.max(0, w * k) * s, h * s); };
       heroes.forEach(h => { if (h.max <= 1) return; const x = hx(h) - cam, y = hy(h) - 66 - (h.slot % 2 ? 0 : 5), k = h.hp / h.max; bar(x - 13, y, 26, 3, k, h.down ? '#555' : k > 0.5 ? '#5fe08a' : k > 0.25 ? '#ffc04a' : '#ff5d5d'); });
+      S.mobs.forEach(m => { if (m.dead) return; bar(m.x - cam - 11, m.y - 52, 22, 2, m.hp / m.max, '#e2574c'); });
       if (S.boss && S.bossBar) { const b = S.boss; b.shown += (b.hp - b.shown) * 0.12; bar(W / 2 - 110, 12, 220, 6, b.shown / b.max, '#e2574c'); hg.font = `${7 * s}px "Lilita One", sans-serif`; hg.lineWidth = 3 * s / 2; hg.strokeStyle = '#0b0d1c'; hg.fillStyle = '#fff';
         const t = (opts.bossName || 'Boss') + '   ' + Math.max(0, Math.round(b.hp)) + ' / ' + b.max; hg.strokeText(t, W / 2 * s, 30 * s); hg.fillText(t, W / 2 * s, 30 * s); }
       S.nums.forEach(n => { const k = n.at / n.life, y = n.y - 22 * (1 - Math.pow(1 - k, 2)), pop = n.at < 120 ? 1 + (1 - n.at / 120) * 0.6 : 1, px = (n.big ? 13 : 9) * pop;

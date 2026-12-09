@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raid clip recorder</title>
+<style>
+html,body{margin:0;background:#05060d}
+.stage{position:relative;width:768px;height:448px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{image-rendering:auto;pointer-events:none}
+</style></head>
+<body>
+<!-- Plays one raid for the landing page clips (9 Dec 2026). The small enemies at the start are scripted, because
+     the raid rules don't have them yet; from the boss onward it is the real raid (js/raidsim.js) with a fixed seed. -->
+<div class="stage"><canvas id="cv"></canvas><canvas id="hud"></canvas></div>
+<script src="/js/raidsim.js"></script>
+<script src="/js/raidstage.js"></script>
+<script>
+(async function () {
+  const VER = '?v=rs1', base = '/assets/v2/pixel/raid/', q = new URLSearchParams(location.search);
+  const team = (q.get('team') || 'kevin,astrid,edith,pam,raspawtin').split(','), seed = +(q.get('seed') || 4242);
+  const BOSS = { id: 'ninth', name: 'The Drowned Ninth', sub: '', hp: 900, attack: 78, defense: 10, weak: 'speed', resist: null,
+    phase2: { at: 0.4, attack: 1.25 }, big: { id: 'ram', power: 1.3, every: 4 }, moves: { rake: { power: 1 }, volley: { power: 0.65 } } };
+  const M = await fetch(base + 'manifest.json' + VER).then(r => r.json());
+  const raids = await fetch('/data/raids.json' + VER).then(r => r.json());
+  const ROOMS = [raids.bosses.tiber.rooms.find(r => r.id === 'nets')];
+  const stage = await RaidStage.create(document.getElementById('cv'), document.getElementById('hud'),
+    { base, ver: VER, team, rooms: ['nets'], bossName: BOSS.name, noBanners: true, walkSpeed: 0.35 });
+  const raid = RaidSim.create({ team: team.map(id => M.heroes[id]), boss: BOSS, rooms: ROOMS, seed });
+  const atk = id => M.heroes[id].stats.attack || 10, dmg = (id, k) => Math.round(atk(id) * (1.4 + 0.15 * k));
+  window.__ready = true; await new Promise(r => { window.__go = r; if (q.get('auto')) r(); });
+  const P = e => stage.play(e);
+  // the team walks in and meets a wave from the wreck
+  let step = raid.next(); const first = step.events.find(e => e.t === 'start'); await P(first);
+  await P({ t: 'mobs', list: [{ id: 'r1', kind: 'rat', hp: 30 }, { id: 'c1', kind: 'crab', hp: 26 }, { id: 'r2', kind: 'rat', hp: 30 }] });
+  await P({ t: 'hit', who: team[1], target: 'r1', dmg: dmg(team[1], 0) });
+  await P({ t: 'mob_attack', id: 'r1', who: team[0], dmg: 6, hp: first.team[0].hp - 6 });
+  await P({ t: 'hit', who: team[0], target: 'r1', dmg: 31, crit: true });
+  await P({ t: 'hit', who: team[2], target: 'c1', dmg: 27 });
+  await P({ t: 'hit', who: team[3], target: 'r2', dmg: 18 });
+  await P({ t: 'hit', who: team[4], target: 'r2', dmg: 22 });
+  // then the real raid, from the walk to the boss onward
+  const skip = new Set(['room', 'pick', 'room_result', 'start', 'ability', 'round']);
+  for (;;) {
+    for (const e of step.events) { if (skip.has(e.t) || (e.t === 'walk' && e.to !== 'boss')) continue; window.__last = e.t; await P(e); }
+    if (step.wait === 'done') break;
+    if (step.wait === 'choice') raid.choose(0);
+    step = raid.next();
+  }
+  window.__done = true;
+})();
+</script>
+</body></html>
