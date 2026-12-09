@@ -227,7 +227,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140d0a">
-<link rel="stylesheet" href="/css/os.css?v=1209a">
+<link rel="stylesheet" href="/css/os.css?v=1209c">
 <link rel="stylesheet" href="/css/game2.css?v=1209a">
 <link rel="stylesheet" href="/css/heropx.css?v=1208a">
 {extra_css}</head>

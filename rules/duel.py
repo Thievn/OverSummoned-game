@@ -73,7 +73,7 @@ ARENAS = {
 #     burn (their side -x for the next n turns), lock (n cards in their hand cannot be played next turn),
 #     spark (+x energy next turn), tax (their dearest card costs x more next turn), twist (this card counts its best stat),
 #     guard (sap and burn miss your side this turn), mend (clear burn on your side, your other cards +x),
-#     gamble (luck out of 200 is the chance this card counts 1.5 times), top (exit: back to the top of the deck, not the bottom),
+#     gamble (doubles this card's crit chance; every card crits at Luck / 300, up to 50%, for double), top (exit: back to the top of the deck, not the bottom),
 #     peek (see n cards in their hand; the house AI cannot use it).
 # x is in points before card level and arena bonus; the engine scales nothing, so tune x here.
 MOVES = {
@@ -125,10 +125,10 @@ MOVES = {
     "hootsworth":dict(name="The Stare", text="Your other cards this turn get +3 points.", fx="peek", n=2, x=3),
     "quack":     dict(name="More Lightning", text="The other player's most expensive card costs 1 more energy next turn.", fx="tax", x=1),
     # lucky: dice
-    "joost":     dict(name="One More Bulb", text="Has a chance to score 1.5 times its points. The higher this card's Luck, the better the chance.", fx="gamble"),
-    "chad":      dict(name="Buying the Dip", text="Has a chance to score 1.5 times its points. The higher this card's Luck, the better the chance.", fx="gamble"),
+    "joost":     dict(name="One More Bulb", text="Doubles this card's crit chance this turn. A crit scores double, and the higher its Luck, the better the odds.", fx="gamble"),
+    "chad":      dict(name="Buying the Dip", text="Doubles this card's crit chance this turn. A crit scores double, and the higher its Luck, the better the odds.", fx="gamble"),
     "pam":       dict(name="Extra Life", text="After you play this card it goes back on top of your deck, so you draw it again soon. +5 points on a Luck turn.", on="exit", fx="top", plus=dict(stat="luck", x=5)),
-    "eagleton":  dict(name="Recount", text="Has a chance to score 1.5 times its points. The higher this card's Luck, the better the chance.", fx="gamble"),
+    "eagleton":  dict(name="Recount", text="Doubles this card's crit chance this turn. A crit scores double, and the higher its Luck, the better the odds.", fx="gamble"),
     "zorp":      dict(name="Definitely a Human", text="Always scores its highest stat, no matter which stat the turn is using.", fx="twist"),
     # stars: lift their crowd
     "slapton":   dict(name="Top Billing", text="Your other Wartime cards this turn get +8 points.", fx="rally", group=("age", "wartime"), x=8),
@@ -160,7 +160,7 @@ def tag_for(hid, m, stats):
     if fx == "tax":     return f"Tax +{x}"
     if fx == "twist":   return "Best stat"
     if fx == "peek":    return (f"+{x} {st}" if m.get("stat") else f"Allies +{x}")   # the peek itself is not shown on the table yet, so the card only promises what it does
-    if fx == "gamble":  return "Lucky x1.5"
+    if fx == "gamble":  return "Lucky crit"
     if fx == "top":     return "Comes back"
     return ""
 
@@ -231,13 +231,12 @@ DUEL = dict(
     # Every card should give about the same points for each point of energy. Dear cards get a little less, because
     # three cards a turn is the limit, so the dear ones already pack more into a turn (sim, 27 Nov). So a hero's own stats are scaled by rarity in duels only. Filled in below.
     rarity_scale={},
-    premium=-0.0195,         # per point of cost above 2 (negative: the slot limit already favours dear cards)
+    premium=-0.032,         # per point of cost above 2 (negative: the slot limit already favours dear cards)
     # A trained point counts `train_weight` times half the card's cost, so training doubles any card at about the
     # same cap whatever its rarity, and never makes a cheap card worth more per energy than a dear one.
     train_weight=0.5,
     train_soft=15, train_after=0.5,   # in a duel, trained points past 15 on a stat count half (sim: one maxed hero must not carry a deck)
     kit=dict(two=0.1, three=0.25),
-    gamble=dict(div=250, mult=1.5, cap=0.30),
     brackets=[               # card level counts up to `level`; training up to `train` per stat (before train_weight)
         dict(id="copper", name="Copper", level=3, train=10, rating=0),
         dict(id="silver", name="Silver", level=5, train=25, rating=1100),
@@ -261,11 +260,23 @@ DUEL = dict(
 )
 
 
-def fill_scale(hero_total):
-    """rarity_scale[r] = (cost / 2) * (common total / this total) * (1 + premium * (cost - 2))."""
+def crit(luck):
+    """The one crit rule everywhere (js/crit.js): Luck / 300, capped at 50%; a crit counts double."""
+    return min(0.5, max(0, luck) / 300)
+
+
+def fill_scale(hero_total, heroes=None):
+    """rarity_scale[r] = (cost / 2) * (common total / this total) * (1 + premium * (cost - 2)) * crit share.
+    Crit share (9 Dec): rarer cards carry more Luck, so they crit more; their scale is trimmed by their average crit
+    edge over commons, keeping a card's expected points per cost even once crits are counted."""
     c = DUEL["cost"]
+    avg = {}
+    for r in c:
+        lk = [crit(h["stats"]["luck"]) for h in (heroes or []) if h["rarity"] == r]
+        avg[r] = sum(lk) / len(lk) if lk else 0
     for r, cost in c.items():
-        DUEL["rarity_scale"][r] = round((cost / 2) * (hero_total["common"] / hero_total[r]) * (1 + DUEL["premium"] * (cost - 2)), 3)
+        share = (1 + avg.get("common", 0)) / (1 + avg[r])
+        DUEL["rarity_scale"][r] = round((cost / 2) * (hero_total["common"] / hero_total[r]) * (1 + DUEL["premium"] * (cost - 2)) * share, 3)
 
 
 def check(hero_ids, arch_of):

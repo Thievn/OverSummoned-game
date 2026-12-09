@@ -4,6 +4,8 @@
 // Rules: PLAN-CITY-DUELS.md section 3. Numbers: R.duel in rules.json (rules/duel.py).
 
 export const STATS = ['attack', 'defense', 'health', 'speed', 'luck'];
+// the same crit rule as raids and the cards (js/crit.js): Luck / 300, capped at 50%, a crit counts double
+export const critChance = luck => Math.min(0.5, Math.max(0, +luck || 0) / 300);
 
 // ---- seeded dice (mulberry32). The state is a number kept on the duel, so a duel can be saved and resumed.
 function rand(st) { st.rng = (st.rng + 0x6D2B79F5) >>> 0; let t = st.rng; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
@@ -148,12 +150,14 @@ export function play(R, s, picks) {
       case 'tax': them.taxNext += m.x || 1; break;
       case 'twist': break;
       case 'peek': me.peek = m.n || 2; if (m.stat) { if (m.stat === k) x.add += m.x; } else if (m.x) mine.forEach(y => { y.add += m.x; }); break;
-      case 'gamble': { const ch = Math.min(D.gamble.cap, x.c.st.luck / D.gamble.div); if (rand(s) < ch) x.mult = D.gamble.mult; else did = false; break; }
+      case 'gamble': x.critUp = 2; break; // Lucky: this card's crit chance is doubled this turn
       default: did = false;
     }
     if (m.plus && m.plus.stat === k) { x.add += m.plus.x; did = true; }
     if (did) ev.push({ t: 'move', side: i, id: x.id, fx: m.fx });
   }
+  // crits: one rule everywhere (js/crit.js): chance Luck / 300, up to 50%, and a crit scores double
+  board.flat().forEach(x => { const ch = critChance(x.c.st.luck * (x.critUp || 1)); if (ch > 0 && rand(s) < ch) { x.mult *= 2; ev.push({ t: 'crit', side: x.side, id: x.id }); } });
   // the captain's doubling lands last, on top of every Move
   board.forEach((b, i) => { if (!s.sides[i].callNow) return; const x = b.find(y => y.id === s.sides[i].captain);
     if (x) { x.add += (R.duel.captain_per_cost || 6) * x.c.cost; ev.push({ t: 'captain', side: i, id: x.id }); } });
@@ -279,7 +283,7 @@ function estimate(R, s, i, ids, k) {
       case 'tax': t += (m.x || 1) * lam * 0.7; break;
       case 'guard': t += 3; break;
       case 'peek': if (m.stat) { if (m.stat === k) t += m.x; } else if (m.x) t += m.x * others.length; break;
-      case 'gamble': t += baseOf(R, s, i, c, k) * (D.gamble.mult - 1) * Math.min(D.gamble.cap, c.st.luck / D.gamble.div); break;
+      case 'gamble': t += baseOf(R, s, i, c, k) * (critChance(c.st.luck * 2) - critChance(c.st.luck)); break;
     }
   }
   return t;

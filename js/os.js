@@ -184,6 +184,32 @@ window.OS = (function () {
     const out = {}; out[best] = 'good'; out[worst] = 'bad'; return out;
   };
 
+  // Power (Dean, 9 Dec): all five stats added up, so a rarer card always reads stronger
+  OS.power = s => ['attack', 'defense', 'health', 'speed', 'luck'].reduce((t, k) => t + (+s[k] || 0), 0);
+  // "Best at" (Dean, 9 Dec): one to three pips for raids, duels and jobs, worked out from the hero's own stats with the
+  // game's real formulas, then compared with the other heroes of the same rarity. Nothing is written by hand.
+  const crit = l => Math.min(0.5, (+l || 0) / 300);
+  const MODE = {
+    raid: s => s.attack * (1 + crit(s.luck)) * (1 + Math.min(0.5, s.speed / 400)) + s.health * 0.5 + s.defense * 0.3,
+    duel: s => OS.power(s) / 5 * (1 + crit(s.luck)),
+    jobs: s => s.speed + s.luck
+  };
+  let BEST = null;
+  OS.bestAt = function (h) {
+    const R = OS.R; if (!R || !h || !h.stats) return null;
+    if (!BEST) {
+      BEST = {};
+      Object.keys(MODE).forEach(m => {
+        const byR = {}; R.heroes.forEach(x => (byR[x.rarity] = byR[x.rarity] || []).push(x));
+        Object.values(byR).forEach(list => {
+          const sorted = list.map(x => [x.id, MODE[m](x.stats)]).sort((a, b) => a[1] - b[1]);
+          sorted.forEach(([id], i) => { const q = sorted.length > 1 ? i / (sorted.length - 1) : 0.5; (BEST[id] = BEST[id] || {})[m] = q >= 2 / 3 ? 3 : q >= 1 / 3 ? 2 : 1; });
+        });
+      });
+    }
+    return BEST[h.id] || null;
+  };
+
   // Poppy's relic-vault frames with clean transparent edges, as small WebP (680x1024, about 80 KB each).
   // The 1360x2048 PNG originals stay in art/frames/relic-vault/ and assets/v2/mock3/frames/.
   const VAULT = {common:'rv_1common.webp', uncommon:'rv_2uncommon.webp', rare:'rv_3rare.webp', epic:'rv_4epic.webp', legendary:'rv_5legendary.webp', absurd:'rv_6absurd.webp', unhinged:'rv_7unhinged.webp'};
@@ -214,7 +240,7 @@ window.OS = (function () {
     const bought = owned ? (opt.frame !== undefined ? opt.frame : (OS.frameOf ? OS.frameOf(h.id) : null)) : null;
     const c = OS.el('div', 'card cf r-' + h.rarity + (owned ? '' : ' locked') + (opt.mini ? ' mini' : '') + (opt.mini && opt.stats ? ' showstats' : '') + (bought ? ' framed fr-' + bought : ''));
     if (R.rarity_color) c.style.setProperty('--rc', R.rarity_color[h.rarity]);
-    const stats = opt.stats || h.stats, base = opt.base || stats, power = L.power != null ? L.power : stats.attack + stats.defense + stats.health;
+    const stats = opt.stats || h.stats, base = opt.base || stats, power = L.power != null ? L.power : OS.power(stats);
     const hi = opt.hi || (owned ? OS.spread(stats) : null);
     const col = id => id && OS.items[id] ? R.rarity_color[OS.items[id].rarity] : '';
     const face = (OS.faces && OS.faces[h.id]) || {};
@@ -245,16 +271,18 @@ window.OS = (function () {
     // The front works like the landing cards: five stats and Power in brass, then the duel move's name and what
     // kind of move it is. The move's full text and the crit chance are on the back, and in the tooltips.
     const nums = ['attack','defense','health','speed','luck'].map(k => statTile(k, {attack:'Atk',defense:'Def',health:'Hp',speed:'Spd',luck:'Lck'}[k], owned ? (stats[k] != null ? stats[k] : '—') : '?', k === 'luck' && owned && window.OSCrit ? 'Crit chance ' + critText + '. ' + critTip : '')).join('')
-      + `<div class="pow" title="Power: attack, defense and health added up"><b>${owned ? power : '?'}</b><span>Pow</span></div>`;
+      + `<div class="pow" title="Power: all five stats added up"><b>${owned ? power : '?'}</b><span>Pow</span></div>`;
     const mv = (R.duel && R.duel.moves && R.duel.moves[h.id]) || null;
     const cost = R.duel && R.duel.cost ? R.duel.cost[h.rarity] : null;
     const meta = owned ? `<span>${esc(OS.cap(h.rarity) + ' · ' + OS.cap(h.arch || '') + ' · ' + h.species)}</span>${cost ? `<em class="cost" title="Energy it costs to play in a duel">Cost ${cost}</em>` : ''}` : '<span>Not yet summoned</span>';
     const abil = (owned && mv) ? `<div class="vabil sigline" title="${esc(mv.name + ': ' + mv.text)}"><b>${esc(mv.name)}</b>${mv.tag ? `<em class="kind">${esc(mv.tag)}</em>` : ''}</div>` : '';
+    const ba = owned ? OS.bestAt(h) : null, BL = { raid: ['Raids', 'swords'], duel: ['Duels', 'trophy'], jobs: ['Jobs', 'shovel'] };
+    const best = ba ? `<div class="vbest" title="${esc('Best at, compared with other ' + h.rarity + ' heroes')}"><b>Best at</b>${Object.keys(BL).map(m => `<span class="m p${ba[m]}" title="${esc(BL[m][0] + ': ' + ['', 'okay', 'good', 'great'][ba[m]] + ' for a ' + h.rarity + ' hero')}">${BL[m][0]}<i>${'<u></u>'.repeat(3)}</i></span>`).join('')}</div>` : '';
     let front = `<div class="face front vault">
       <img class="vframe" src="${frameSrc}" alt="">
       <div class="vwin">${bgi}${figure}</div>
       <div class="vname"><span class="vnm">${owned ? esc(h.name) : '???'}</span>${lv}</div>
-      <div class="vbox"><div class="vmeta">${meta}</div><div class="vstats">${nums}</div>${abil}</div></div>`;
+      <div class="vbox"><div class="vmeta">${meta}</div><div class="vstats">${nums}</div>${abil}${best}</div></div>`;
     let back = '';
     if (!opt.mini) {
       const cell = (k, label, id, cls) => `<div class="gs ${cls || ''}${id ? ' has' : ''}${L.avail && L.avail[k] ? ' avail' : ''}" data-slot="${k}" style="${id ? '--q:' + col(id) : ''}"><u>${esc(label)}</u>${id ? `<img src="${OS.img('loot', OS.items[id].icon)}" alt="${esc(OS.items[id].name)}">` : ''}</div>`;

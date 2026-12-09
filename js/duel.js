@@ -394,6 +394,10 @@
       const c = cardIn(e.side, e.id); if (!c) continue; const m = D().moves[e.id];
       c.insertAdjacentHTML('beforeend', `<em class="stampmv">${m ? m.name : W.fx[e.fx]}</em>`); c.classList.add('fired'); X.SND('stamp', { vol: .6 }); await wait(520);
     }
+    for (const e of ev.filter(e => e.t === 'crit')) {
+      const c = cardIn(e.side, e.id); if (!c) continue;
+      c.insertAdjacentHTML('beforeend', '<em class="stampmv crit">Crit! x2</em>'); c.classList.add('fired'); X.SND('stamp', { vol: .7 }); await wait(480);
+    }
     // the numbers settle, then fly into the bars
     const sc = ev.find(e => e.t === 'score');
     if (!sc) { busy = false; $('dt-ready').disabled = false; return; }

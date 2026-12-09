@@ -27,3 +27,8 @@
 .card.cf .front .vabil.sigline{padding-top:.3cqw;line-height:1.1}
 .card.cf .front .vabil.sigline b{font-size:max(7px,2.6cqw)}
 .card.cf .front .vabil.sigline .kind{font-size:max(5.5px,1.6cqw);padding:.2cqw .9cqw}
+.card.cf .vbest{color:#c9ad7a;border-top-color:color-mix(in srgb,var(--rc,#c9a25a) 35%,#4a3220);text-shadow:0 1px 0 #000;font-size:max(5.5px,1.4cqw);letter-spacing:0;padding-right:.6cqw}
+.card.cf .vbest>b{color:#f0d595;margin-right:.6cqw}
+.card.cf .vbest i{gap:.2cqw}
+.card.cf .vbest u{width:max(4px,1.15cqw);height:max(4px,1.15cqw);background:rgba(255,231,184,.12);box-shadow:inset 0 0 0 1px rgba(255,231,184,.35)}
+.card.cf .vbest .p1 u:nth-child(-n+1),.card.cf .vbest .p2 u:nth-child(-n+2),.card.cf .vbest .p3 u{background:#e8b84a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}

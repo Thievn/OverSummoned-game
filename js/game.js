@@ -55,7 +55,7 @@
     const sc = setCount(id); for (const k in sc) if (sc[k] >= 2) { const two = R.gear_sets[k].two; for (const q in two) out[q] += two[q]; }
     const kb = 1 + kitBonus(id); R.stats.forEach(k => out[k] = Math.round(out[k] * kb)); return out;
   }
-  const power = id => { const s = heroStats(id); return s.attack + s.defense + s.health; };
+  const power = id => OS.power(heroStats(id));
   const mastery = (id, sk) => Math.min(R.jobs.mastery_cap, lvlOf(((S.mastery[id] || {})[sk]) || 0) - 1);
   function jobSpeed(j) {
     const p = places[j.place]; let sp = 0;
