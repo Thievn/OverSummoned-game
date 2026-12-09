@@ -1,0 +1,254 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Frau Troffea - Catching",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 22,
+ "loop": false,
+ "canvas": {
+  "w": 185,
+  "h": 138
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 81,
+  "y": 135
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 21,
+   "frame": {
+    "w": 181,
+    "h": 126
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 21,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -78,
+    "y": -126
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 22,
+   "frame": {
+    "w": 181,
+    "h": 132
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -78,
+    "y": -132
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 7,
+   "frame": {
+    "w": 123,
+    "h": 81
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -59,
+    "y": -116
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 19,
+   "frame": {
+    "w": 181,
+    "h": 126
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -78,
+    "y": -126
+   }
+  },
+  {
+   "name": "part-whirl",
+   "title": "the spin slash part",
+   "role": "cast",
+   "part": "spin_slash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 9,
+   "frame": {
+    "w": 161,
+    "h": 71
+   },
+   "sheets": [
+    {
+     "file": "part-whirl.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -78,
+    "y": -101
+   }
+  },
+  {
+   "name": "part-whirl2",
+   "title": "the spin slash part",
+   "role": "cast",
+   "part": "spin_slash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 7,
+   "frame": {
+    "w": 144,
+    "h": 61
+   },
+   "sheets": [
+    {
+     "file": "part-whirl2.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -72,
+    "y": -126
+   }
+  },
+  {
+   "name": "part-whirl3",
+   "title": "the spin slash part",
+   "role": "cast",
+   "part": "spin_slash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 7,
+   "frame": {
+    "w": 175,
+    "h": 77
+   },
+   "sheets": [
+    {
+     "file": "part-whirl3.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -76,
+    "y": -77
+   }
+  },
+  {
+   "name": "part-hit",
+   "title": "the crit hit part",
+   "role": "impact",
+   "part": "crit_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 9,
+   "frame": {
+    "w": 84,
+    "h": 86
+   },
+   "sheets": [
+    {
+     "file": "part-hit.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 19,
+    "y": -126
+   }
+  },
+  {
+   "name": "part-stars",
+   "title": "the star burst part",
+   "role": "linger",
+   "part": "star_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 12,
+   "frame": {
+    "w": 73,
+    "h": 92
+   },
+   "sheets": [
+    {
+     "file": "part-stars.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 28,
+    "y": -123
+   }
+  }
+ ]
+}

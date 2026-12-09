@@ -1,0 +1,200 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Marco - Out for Delivery",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 18,
+ "loop": false,
+ "canvas": {
+  "w": 226,
+  "h": 140
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 128,
+  "y": 137
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 17,
+   "frame": {
+    "w": 220,
+    "h": 79
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -125,
+    "y": -104
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 18,
+   "frame": {
+    "w": 220,
+    "h": 134
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -125,
+    "y": -134
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 17,
+   "frame": {
+    "w": 214,
+    "h": 69
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -119,
+    "y": -101
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 13,
+   "frame": {
+    "w": 219,
+    "h": 79
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -125,
+    "y": -104
+   }
+  },
+  {
+   "name": "part-speed_lines",
+   "title": "the speed lines part",
+   "role": "cast",
+   "part": "speed_lines",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 9,
+   "frame": {
+    "w": 172,
+    "h": 72
+   },
+   "sheets": [
+    {
+     "file": "part-speed_lines.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -125,
+    "y": -104
+   }
+  },
+  {
+   "name": "part-hit_star",
+   "title": "the hit star part",
+   "role": "impact",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 5,
+   "frame": {
+    "w": 70,
+    "h": 64
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 24,
+    "y": -89
+   }
+  },
+  {
+   "name": "part-dust_puff",
+   "title": "the dust puff part",
+   "role": "impact",
+   "part": "dust_puff",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 9,
+   "frame": {
+    "w": 62,
+    "h": 44
+   },
+   "sheets": [
+    {
+     "file": "part-dust_puff.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 33,
+    "y": -80
+   }
+  }
+ ]
+}

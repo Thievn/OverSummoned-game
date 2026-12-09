@@ -1,0 +1,281 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Maya - Triage",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 19,
+ "loop": false,
+ "canvas": {
+  "w": 306,
+  "h": 225
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 56,
+  "y": 187
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 17,
+   "frame": {
+    "w": 278,
+    "h": 150
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -31,
+    "y": -116
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 19,
+   "frame": {
+    "w": 300,
+    "h": 150
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -53,
+    "y": -116
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 11,
+   "frame": {
+    "w": 139,
+    "h": 89
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -31,
+    "y": -64
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 17,
+   "frame": {
+    "w": 266,
+    "h": 150
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -19,
+    "y": -116
+   }
+  },
+  {
+   "name": "part-zap",
+   "title": "the zap hit part",
+   "role": "impact",
+   "part": "zap_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 8,
+   "frame": {
+    "w": 64,
+    "h": 46
+   },
+   "sheets": [
+    {
+     "file": "part-zap.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -1,
+    "y": -29
+   }
+  },
+  {
+   "name": "part-heal_ring",
+   "title": "the shockwave ring part",
+   "role": "cast",
+   "part": "shockwave_ring",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 10,
+   "frame": {
+    "w": 110,
+    "h": 44
+   },
+   "sheets": [
+    {
+     "file": "part-heal_ring.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -31,
+    "y": -22
+   }
+  },
+  {
+   "name": "part-cracks",
+   "title": "the ground cracks part",
+   "role": "cast",
+   "part": "ground_cracks",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 11,
+   "frame": {
+    "w": 135,
+    "h": 49
+   },
+   "sheets": [
+    {
+     "file": "part-cracks.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -27,
+    "y": -24
+   }
+  },
+  {
+   "name": "part-heal",
+   "title": "the heal plus part",
+   "role": "linger",
+   "part": "heal_plus",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 13,
+   "frame": {
+    "w": 44,
+    "h": 74
+   },
+   "sheets": [
+    {
+     "file": "part-heal.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -22,
+    "y": -94
+   }
+  },
+  {
+   "name": "part-bolt",
+   "title": "the bolt strike part",
+   "role": "impact",
+   "part": "bolt_strike",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 11,
+   "frame": {
+    "w": 58,
+    "h": 138
+   },
+   "sheets": [
+    {
+     "file": "part-bolt.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 162,
+    "y": -116
+   }
+  },
+  {
+   "name": "part-zap2",
+   "title": "the zap hit part",
+   "role": "impact",
+   "part": "zap_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 9,
+   "frame": {
+    "w": 112,
+    "h": 77
+   },
+   "sheets": [
+    {
+     "file": "part-zap2.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 135,
+    "y": -43
+   }
+  }
+ ]
+}

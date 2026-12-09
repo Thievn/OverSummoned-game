@@ -1,0 +1,264 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Doctor Albrecht - More Leeches",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 26,
+ "loop": false,
+ "canvas": {
+  "w": 299,
+  "h": 169
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 58,
+  "y": 118
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 24,
+   "frame": {
+    "w": 189,
+    "h": 154
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 24,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 49,
+    "y": -104
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 26,
+   "frame": {
+    "w": 293,
+    "h": 165
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 26,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -55,
+    "y": -115
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 16,
+   "frame": {
+    "w": 131,
+    "h": 154
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 107,
+    "y": -104
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 20,
+   "frame": {
+    "w": 175,
+    "h": 125
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 49,
+    "y": -96
+   }
+  },
+  {
+   "name": "part-vial",
+   "title": "the vial part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 9,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-vial.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 49,
+    "y": -83
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 15.2,
+     "y": -8.3
+    },
+    {
+     "x": 30.4,
+     "y": -12.63
+    },
+    {
+     "x": 45.6,
+     "y": -13
+    },
+    {
+     "x": 60.8,
+     "y": -9.4
+    },
+    {
+     "x": 76,
+     "y": -1.83
+    },
+    {
+     "x": 91.2,
+     "y": 9.7
+    },
+    {
+     "x": 106.4,
+     "y": 25.2
+    },
+    {
+     "x": 114,
+     "y": 34
+    }
+   ]
+  },
+  {
+   "name": "part-burst",
+   "title": "the fire blast part",
+   "role": "impact",
+   "part": "fire_blast",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 11,
+   "frame": {
+    "w": 131,
+    "h": 128
+   },
+   "sheets": [
+    {
+     "file": "part-burst.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 107,
+    "y": -104
+   }
+  },
+  {
+   "name": "part-cloud",
+   "title": "the poison cloud part",
+   "role": "linger",
+   "part": "poison_cloud",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 11,
+   "frame": {
+    "w": 131,
+    "h": 72
+   },
+   "sheets": [
+    {
+     "file": "part-cloud.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 107,
+    "y": -43
+   }
+  },
+  {
+   "name": "part-fadeout",
+   "title": "the smoke puff part",
+   "role": "linger",
+   "part": "smoke_puff",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 16,
+   "frames": 8,
+   "frame": {
+    "w": 123,
+    "h": 130
+   },
+   "sheets": [
+    {
+     "file": "part-fadeout.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 108,
+    "y": -80
+   }
+  }
+ ]
+}
