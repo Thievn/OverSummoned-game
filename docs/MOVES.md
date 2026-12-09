@@ -209,32 +209,32 @@ Real attacks. Cool first, with at most a wink of each hero's lore. The body does
 ## Common: one strong hit, small effect
 
 - **Kevin, "Circling Back":** hurls his mug like a boomerang. It trails coffee, splashes on the enemy and loops back into his hand. (Made 9 Dec.)
-- **Bjorn, "Declared Dead":** smashes the ice with his fishing club. Frozen spikes burst up in front of him.
-- **Chad, "Buying the Dip":** dives forward and slams down. A crash of red chart lines, then a green spike erupts upward.
-- **Doug, "Denied":** swings his heavy ledger shut on the enemy. Red "DENIED" stamp shockwave.
-- **Marco, "Out for Delivery":** dashes across in a blur and drop-kicks. Speed lines and a dust burst.
-- **Pam, "Extra Life":** fires a volley of pixel blasts from an arcade joystick. Chunky 8-bit explosions.
+- **Bjorn, "Declared Dead":** smashes the ice with his fishing club. Frozen spikes burst up in front of him. (Made 9 Dec.)
+- **Chad, "Buying the Dip":** dives forward and slams down. A crash of red chart lines, then a green spike erupts upward. (Made 9 Dec. Made as a hop and slam.)
+- **Doug, "Denied":** swings his heavy ledger shut on the enemy. Red "DENIED" stamp shockwave. (Made 9 Dec. Made with his clipboard instead of a ledger.)
+- **Marco, "Out for Delivery":** dashes across in a blur and drop-kicks. Speed lines and a dust burst. (Made 9 Dec. Made as a running kick.)
+- **Pam, "Extra Life":** fires a volley of pixel blasts from an arcade joystick. Chunky 8-bit explosions. (Made 9 Dec. Made as a finger blaster, no joystick.)
 
 ## Uncommon: stronger hit, effect that travels
 
-- **Brokk, "Stick, Mostly":** hurls his stone spear with a roar. It streaks across and shatters into rock shards.
-- **Dusty, "Eleven Years of Opinions":** drives her pickaxe into the ground. A line of rock spikes rips toward the enemy.
-- **Jacko, "Between the Flags":** swings the rescue board. A crashing wave sweeps across.
-- **Jazzmin, "And Again!":** a flurry of fast kicks. Pink impact bursts with each one.
-- **Joost, "One More Bulb":** throws a tulip bulb grenade. It explodes in a burst of petals and gold coins.
-- **Maya, "Triage":** slams down a defibrillator. An electric pulse shocks the enemy and heals allies (green ring).
-- **Mona, "Whatever You See":** vanishes into the background, reappears behind the enemy and strikes. Paint-stroke slash.
-- **Rex, "Power Ballad":** hits one huge keytar chord. A sound-wave blast knocks everything back.
-- **Frau Troffea, "Catching":** spins in a whirling dance. A tornado of tambourine strikes.
+- **Brokk, "Stick, Mostly":** hurls his stone spear with a roar. It streaks across and shatters into rock shards. (Made 9 Dec.)
+- **Dusty, "Eleven Years of Opinions":** drives her pickaxe into the ground. A line of rock spikes rips toward the enemy. (Made 9 Dec.)
+- **Jacko, "Between the Flags":** swings the rescue board. A crashing wave sweeps across. (Made 9 Dec. No flags.)
+- **Jazzmin, "And Again!":** a flurry of fast kicks. Pink impact bursts with each one. (Made 9 Dec.)
+- **Joost, "One More Bulb":** throws a tulip bulb grenade. It explodes in a burst of petals and gold coins. (Made 9 Dec.)
+- **Maya, "Triage":** slams down a defibrillator. An electric pulse shocks the enemy and heals allies (green ring). (Made 9 Dec.)
+- **Mona, "Whatever You See":** vanishes into the background, reappears behind the enemy and strikes. Paint-stroke slash. (Made 9 Dec.)
+- **Rex, "Power Ballad":** hits one huge keytar chord. A sound-wave blast knocks everything back. (Made 9 Dec.)
+- **Frau Troffea, "Catching":** spins in a whirling dance. A tornado of tambourine strikes. (Made 9 Dec.)
 
 ## Rare: big effect across the card window
 
-- **Doctor Albrecht, "More Leeches":** throws a vial. It bursts into a green plague cloud full of leeches.
-- **Astrid, "Bored of Winning":** throws her axe. It spins across trailing frost and returns to her hand.
-- **Bella, "Do It for the Feed":** one leg planted, a spinning kick. A blinding flash blinds the enemy.
-- **Dolly, "Singing to You":** sings one high note. A golden sound wave shatters glass and stuns.
-- **Edith, "Before Breakfast":** throws her wrench. It ricochets off three points in a bright metal arc.
-- **Commander Flap, "Thirty Years Late":** fires the rocket pack and rams the enemy. Rocket flame and an explosion.
+- **Doctor Albrecht, "More Leeches":** throws a vial. It bursts into a green plague cloud full of leeches. (Made 9 Dec. No leeches, just the plague cloud.)
+- **Astrid, "Bored of Winning":** throws her axe. It spins across trailing frost and returns to her hand. (Made 9 Dec.)
+- **Bella, "Do It for the Feed":** one leg planted, a spinning kick. A blinding flash blinds the enemy. (Made 9 Dec. Made as a side kick.)
+- **Dolly, "Singing to You":** sings one high note. A golden sound wave shatters glass and stuns. (Made 9 Dec.)
+- **Edith, "Before Breakfast":** throws her wrench. It ricochets off three points in a bright metal arc. (Made 9 Dec.)
+- **Commander Flap, "Thirty Years Late":** fires the rocket pack and rams the enemy. Rocket flame and an explosion. (Made 9 Dec.)
 - **Gaius, "Hold the Line":** shield bash forward. A red energy shield wall slams into the enemy.
 - **Gladius, "No Shirt Required":** a leaping sword slash. A golden arc and an arena crowd roar.
 - **Inspector Hootsworth, "The Stare":** locks eyes. Two piercing beams of light, and the enemy freezes in place.

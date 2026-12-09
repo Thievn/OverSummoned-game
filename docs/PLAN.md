@@ -649,3 +649,17 @@ default. The card back gets the same two buttons. The 16-frame personality anima
   Raspawtin's dark plate streak is gone (an empty paw after the throw) and so is a white speck on his robe.
 - Cost: 13 generations (Beep's body 7, his return 3, Kevin's return 3). The effects tool is free.
 - **Standing rule from Dean (9 Dec):** if a move has a flaw, fix it before showing it, even if it costs credits.
+
+## 9 Dec 2026 (night): the next 20 fighting moves (branch, not live)
+
+Dean asked for the next 20 before bed. Made: Bjorn, Chad, Doug, Marco, Pam (common); Brokk, Dusty, Jacko,
+Jazzmin, Joost, Maya, Mona, Rex, Frau Troffea (uncommon); Doctor Albrecht, Astrid, Bella, Dolly, Edith,
+Commander Flap (rare). Files: `art2/pixel/fight/<id>_fight.{gif,png,json}` plus each hero's layer folder.
+Preview of all 20: `art2/pixel/fight/fight_batch2_preview.gif`. Effects are in Pixel Lab "My effects".
+- Simplified from `docs/MOVES.md`: Chad hop-slam, Doug's clipboard, Marco running kick, Pam finger blaster,
+  Bella side kick, no leeches for Albrecht, no flags for Jacko.
+- Every move was checked frame by frame and sent back where it had flaws (Doug's tail, Pam's blink,
+  Albrecht's vial, Astrid's face, Dolly's wind-up, Edith's snap, Flap's flame, Brokk's spear return).
+- Cost: about 340 generations. Still to make: the rest of the rares (Gaius onward), epics, legendaries,
+  absurd and unhinged.
+- Not wired into the site yet. Hero page playback (two icon buttons) and fights come later.
