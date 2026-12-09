@@ -1,6 +1,6 @@
 {
  "app": "PixelLab VFX Creator",
- "name": "Raspawtin - Seconds, Please (poison cake)",
+ "name": "Raspawtin - Seconds, Please",
  "fps": 12,
  "frame_ms": 83,
  "frames": 24,
@@ -218,13 +218,13 @@
    "title": "the comet trail part, in place",
    "role": "projectile",
    "part": "comet_trail",
-   "depth": "both",
+   "depth": "behind",
    "loop": false,
    "start_frame": 15,
    "frames": 4,
    "frame": {
-    "w": 42,
-    "h": 76
+    "w": 8,
+    "h": 8
    },
    "sheets": [
     {
@@ -236,7 +236,7 @@
     }
    ],
    "offset": {
-    "x": -5,
+    "x": 29,
     "y": -71
    },
    "moves": [

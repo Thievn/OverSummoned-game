@@ -625,3 +625,25 @@ default. The card back gets the same two buttons. The 16-frame personality anima
   the card window, so the card button will need a wider stage (or a smaller hero) to show it.
 - Cost: about 40 Pixel Lab generations (tries and returns). 1,496 left until 2 Jan.
 - Next, if Dean likes them: the fight button on the card back and the hero pages, then the rest of the roster.
+
+## 9 Dec 2026 (later): fighting moves cleaned up, and where they play (branch, not live)
+
+**Decided by Dean (9 Dec):**
+- Fighting moves are **not on the cards**. No fight button on the card back. They show on the hero page and in
+  fights, so they're a surprise. Cards keep the personality animation. Hero pages still get both, with the two
+  icon buttons (personality plays by default).
+- Every move must work facing either way. Made facing right; the game mirrors it (`faces: "right"` in each
+  move's json). If a map comes later, these are the references for 8-direction versions.
+- Kevin keeps the name "Circling Back" now that the mug really comes back.
+
+**The three pilot moves, second pass** (raw material, `art2/pixel/fight/`):
+- **Kevin:** winds up and throws his mug. It spins out trailing coffee, splashes on the enemy, loops back
+  and he catches it, then settles with it. The mug is cut from his own frame, so it's the same mug.
+- **Beep:** new body animation. The old one had the AI's garbled black teapot and a half-black head. Now he
+  braces wide while the tray catches fire, the flamethrower fires from the teapot with a recoil shake, the
+  fire dies and he settles back to standing.
+- **Raspawtin:** the stray green dot is gone (it was the trail's "head" piece, which didn't follow the cake).
+- Flaws: Kevin's coffee splash looks a bit like flying clods at small size. Kevin's settle back still has a
+  small jump into his standing pose (two frames with AI steam were cut). Raspawtin's empty plate reads as a
+  dark streak for two frames. The moves are still wider than a card, which no longer matters as they're not on cards.
+- Cost: 10 generations (Beep's body 7, his return 3). The effects tool is free.

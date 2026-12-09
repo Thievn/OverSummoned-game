@@ -25,14 +25,14 @@ def clip_frames(pack, name):
     return c['start_frame'], out, (c['offset']['x'], c['offset']['y'])
 
 
-def build(hero, body, timeline, fx_start, fx_ref, mirror=False, shift=(0, 0), shake=None):
+def build(hero, body, timeline, fx_start, fx_ref, mirror=False, shift=(0, 0), shake=None, pack_dir=None, flip=False):
     """timeline: list of body frame indexes (-1 = the still). fx_start: timeline index where the effect's frame 0 plays.
     fx_ref: the image the effect was built around (its feet anchor). shift: move the effect (after mirroring)."""
     still = Image.open(F + f'../hp/{hero}_f160.png').convert('RGBA')
     bodies = [Image.open(F + f'{body}/{n}').convert('RGBA') for n in sorted(os.listdir(F + body))]
     ref = Image.open(fx_ref).convert('RGBA') if isinstance(fx_ref, str) else fx_ref
     ax, ay = feet_of(ref)
-    pack = F + f'vfx_{hero}/x/'
+    pack = F + (pack_dir or f'vfx_{hero}') + '/x/'
     layers = {}
     for nm in ('behind', 'front'):
         st, fr, (ox, oy) = clip_frames(pack, nm)
@@ -65,7 +65,7 @@ def build(hero, body, timeline, fx_start, fx_ref, mirror=False, shift=(0, 0), sh
             dx = (1 if t % 2 else -1)
         c.alpha_composite(b, (-x0 + dx, -y0))
         put('front')
-        frames.append(c)
+        frames.append(c.transpose(Image.FLIP_LEFT_RIGHT) if flip else c)
     os.makedirs(F + 'out', exist_ok=True)
     # preview: dark card-window colour, 3x
     prev = []
@@ -79,17 +79,20 @@ def build(hero, body, timeline, fx_start, fx_ref, mirror=False, shift=(0, 0), sh
     for i, f in enumerate(frames):
         strip.paste(f, (i * W, 0))
     strip.save(F + f'out/{hero}_fight.png', optimize=True)
-    json.dump({"w": W, "h": H, "frames": n, "fps": 12, "body_x": -x0, "body_y": -y0}, open(F + f'out/{hero}_fight.json', 'w'))
+    json.dump({"w": W, "h": H, "frames": n, "fps": 12, "body_x": (W - (-x0) - 160) if flip else -x0, "body_y": -y0, "faces": "right"}, open(F + f'out/{hero}_fight.json', 'w'))
     print(hero, W, H, n)
 
 
 if __name__ == '__main__':
-    # Kevin: wind-up and lunge (0..15), hold the lunge while the coffee pours, come back (16..20), still
-    tl = list(range(16)) + [15] * 7 + list(range(16, 21)) + [-1]
-    build('kevin', 'b2_kevin', tl, 13, F + 'kevin_end16.png')
-    # Beep: brace (0..3), hold with a recoil shake while the teapot fires, settle (11..15), still
-    tl = [0, 1, 2, 3] + [3] * 12 + list(range(11, 16)) + [-1]
-    build('beep', 'b2_beep', tl, 3, F + '../hp/beep_f160.png', mirror=True, shift=(-27, -31), shake=(5, 15))
+    # Every fight move faces RIGHT; the site mirrors it (CSS scaleX(-1)) when the hero stands on the right.
+    # Kevin: wind-up and lunge (0..14), throws the mug (20 = empty hand) while it flies out, splashes and
+    # loops back, catches it (15), settles (16..19), still.
+    tl = list(range(15)) + [20] * 19 + [15, 16, 17, 18, 19] + [-1]
+    build('kevin', 'b3_kevin', tl, 15, F + 'k15_empty.png', pack_dir='vfx_kevin2')
+    # Beep: braces while the tray catches fire (0..11), flamethrower while the tray fire flickers, settles (17..21), still.
+    # Drawn facing left, so the finished move is flipped to face right.
+    tl = list(range(12)) + [12, 13, 14, 15, 16, 15, 14, 13, 14, 15, 16, 16] + list(range(17, 22)) + [-1]
+    build('beep', 'b3_beep', tl, 11, F + '../hp/beep_f160.png', mirror=True, shift=(-44, -23), shake=(12, 24), flip=True)
     # Raspawtin: rises with the poison aura (0..14), throws (15), recovers (16..18), still while the cake lands
     tl = list(range(19)) + [-1] * 6
     build('raspawtin', 'b2_raspawtin', tl, 0, F + '../hp/raspawtin_f160.png')

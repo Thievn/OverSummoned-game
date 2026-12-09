@@ -4,8 +4,10 @@
 - **Personality animation:** plays on the back of the card when it is turned over. It can match the
   front pose. Fun and in character. The 16-frame moves made on 8 Dec are the first version of these.
   Part 1 below is a list of richer personality ideas for later.
-- **Fighting move:** a real attack with effects, more over the top the rarer the card is. On the card
-  back it plays when you press a small button. Raids and duels use it later. Part 2 below.
+- **Fighting move:** a real attack with effects, more over the top the rarer the card is. **Not on the
+  card** (Dean, 9 Dec): it's a surprise you see on the hero page and in fights. Part 2 below.
+- **Direction (9 Dec):** every fighting move is made facing right. The game mirrors it when the hero stands
+  on the right. If a map comes later, these are the references for 8-direction versions.
 
 Nothing in either list has been animated yet. Change anything, cross out what you don't like,
 or just say "yes" to a hero.
@@ -206,7 +208,7 @@ Real attacks. Cool first, with at most a wink of each hero's lore. The body does
 
 ## Common: one strong hit, small effect
 
-- **Kevin, "Circling Back":** hurls his mug like a discus. A trail of scalding coffee follows it, and it bursts in a splash of steam.
+- **Kevin, "Circling Back":** hurls his mug like a boomerang. It trails coffee, splashes on the enemy and loops back into his hand. (Made 9 Dec.)
 - **Bjorn, "Declared Dead":** smashes the ice with his fishing club. Frozen spikes burst up in front of him.
 - **Chad, "Buying the Dip":** dives forward and slams down. A crash of red chart lines, then a green spike erupts upward.
 - **Doug, "Denied":** swings his heavy ledger shut on the enemy. Red "DENIED" stamp shockwave.
