@@ -679,3 +679,35 @@ Dean: "remove the demo portions anywhere in the site or in the game." Done on th
 
 Full list in `docs/AUDIT-2026-12-09.md`. Waiting for Dean's OK on the order and the card front idea
 ("Best at" row, Pow counting all five stats, one crit rule everywhere).
+
+Dean said yes to the order, the "Best at" row and one crit rule (9 Dec), and said to put it all live at once,
+the "demo" wording included.
+
+## 9 Dec 2026 (later): the audit's fixes
+
+- **Breathing idles:** every hero's card back now breathes in 16 frames at 9 frames a second (was 4).
+  Smudge keeps his own.
+- **Personality moves redone:** Tut (antlers held their shape), Emu (new salute, hat and beak stay the same),
+  Selene (no white speck, head stays the same size). Beep: his two dull-eyed end frames and the one frame
+  with a flaming teapot were swapped for his own clean frames; two new tries both added steam, so neither was used.
+- **Smudge's stamp:** the AI in-betweens redrew his face, so none were used (the rule about AI and Smudge).
+  The slam stays a one-frame hit. The little Smudge by the desktop pet section now plays at 20 fps with a short
+  rest between stamps.
+- **Card front:**
+  - **"Best at" row:** raids, duels and jobs, with one to three pips each. The game works the pips out from the
+    hero's stats compared with heroes of the same rarity, so they always match the numbers.
+  - **Pow:** all five stats added up.
+  - **One crit rule everywhere:** crit chance is Luck ÷ 300, up to 50%, and a crit scores double. Duels use it
+    too now. The gamble moves (Joost, Chad, Eagleton) double crit chance for the turn.
+  - **Rarity:** each rarity's duel scale takes its crit share into account. All 18 duel balance checks pass
+    (`node rules/sim_duel.mjs`).
+- **Raids:**
+  - Fighting moves now fly from the hero and land on the target, boss or small enemy. The throw stretches to
+    reach whatever it hits.
+  - Two small enemies from Pixel Lab walk in before the boss: a rat legionary and a crab legionary. Only their
+    walks are used; their hurt and fall clips drifted off-model, so they flash, get knocked back and tip over.
+  - New landing clips, recorded with `raid-show.html`. The small enemies are scripted (the raid rules don't have
+    them yet); from the boss on it is the real raid sim. Banners are off in the clips.
+  - The fighting-move teams win this boss only about 12% of the time even with good play, because the boss is
+    tuned for heroes whose raid abilities are finished. The clips don't show the end of the fight.
+- **Still to do:** the last 27 fighting moves (rare Gaius onward), and the hero pages showing both animations.

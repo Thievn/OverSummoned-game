@@ -16,7 +16,7 @@
   "epic": "#b06bff",
   "legendary": "#ff9a2e",
   "absurd": "#ff4fb4",
-  "unhinged": "#ff3b30"
+  "unhinged": "#9e1b2a"
  },
  "stats": [
   "attack",
@@ -13878,25 +13878,20 @@
   "arena_bonus": 0.2,
   "rarity_scale": {
    "common": 1.0,
-   "uncommon": 1.186,
-   "rare": 1.264,
-   "epic": 1.279,
-   "legendary": 1.257,
-   "absurd": 1.215,
-   "unhinged": 1.139
+   "uncommon": 1.167,
+   "rare": 1.218,
+   "epic": 1.199,
+   "legendary": 1.171,
+   "absurd": 1.08,
+   "unhinged": 0.976
   },
-  "premium": -0.0195,
+  "premium": -0.032,
   "train_weight": 0.5,
   "train_soft": 15,
   "train_after": 0.5,
   "kit": {
    "two": 0.1,
    "three": 0.25
-  },
-  "gamble": {
-   "div": 250,
-   "mult": 1.5,
-   "cap": 0.3
   },
   "brackets": [
    {
@@ -14460,16 +14455,16 @@
    },
    "joost": {
     "name": "One More Bulb",
-    "text": "Has a chance to score 1.5 times its points. The higher this card's Luck, the better the chance.",
+    "text": "Doubles this card's crit chance this turn. A crit scores double, and the higher its Luck, the better the odds.",
     "fx": "gamble",
-    "tag": "Lucky x1.5",
+    "tag": "Lucky crit",
     "icon": "\u2684"
    },
    "chad": {
     "name": "Buying the Dip",
-    "text": "Has a chance to score 1.5 times its points. The higher this card's Luck, the better the chance.",
+    "text": "Doubles this card's crit chance this turn. A crit scores double, and the higher its Luck, the better the odds.",
     "fx": "gamble",
-    "tag": "Lucky x1.5",
+    "tag": "Lucky crit",
     "icon": "\u2684"
    },
    "pam": {
@@ -14486,9 +14481,9 @@
    },
    "eagleton": {
     "name": "Recount",
-    "text": "Has a chance to score 1.5 times its points. The higher this card's Luck, the better the chance.",
+    "text": "Doubles this card's crit chance this turn. A crit scores double, and the higher its Luck, the better the odds.",
     "fx": "gamble",
-    "tag": "Lucky x1.5",
+    "tag": "Lucky crit",
     "icon": "\u2684"
    },
    "zorp": {

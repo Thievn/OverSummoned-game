@@ -2,104 +2,86 @@
  {
   "id": "eagleton",
   "rarity": "absurd",
-  "win": 0.575,
+  "win": 0.565,
   "move": "gamble"
  },
  {
   "id": "jazzmin",
   "rarity": "uncommon",
-  "win": 0.556,
-  "move": "spark"
- },
- {
-  "id": "tut",
-  "rarity": "legendary",
-  "win": 0.555,
-  "move": "burn"
- },
- {
-  "id": "marco",
-  "rarity": "common",
-  "win": 0.553,
-  "move": "spark"
- },
- {
-  "id": "emu",
-  "rarity": "absurd",
   "win": 0.542,
   "move": "spark"
  },
  {
+  "id": "joost",
+  "rarity": "uncommon",
+  "win": 0.538,
+  "move": "gamble"
+ },
+ {
+  "id": "tut",
+  "rarity": "legendary",
+  "win": 0.537,
+  "move": "burn"
+ },
+ {
   "id": "morwenna",
   "rarity": "rare",
-  "win": 0.541,
+  "win": 0.535,
   "move": "twist"
+ },
+ {
+  "id": "marco",
+  "rarity": "common",
+  "win": 0.534,
+  "move": "spark"
  },
  {
   "id": "mona",
   "rarity": "uncommon",
-  "win": 0.54,
+  "win": 0.529,
   "move": "twist"
  },
  {
-  "id": "joost",
-  "rarity": "uncommon",
-  "win": 0.529,
-  "move": "gamble"
- },
- {
-  "id": "ajolote",
-  "rarity": "legendary",
-  "win": 0.529,
-  "move": "mend"
- },
- {
-  "id": "blackbear",
+  "id": "selene",
   "rarity": "epic",
-  "win": 0.521,
-  "move": "sap"
- },
- {
-  "id": "gaius",
-  "rarity": "rare",
-  "win": 0.513,
-  "move": "guard"
- },
- {
-  "id": "roxy",
-  "rarity": "rare",
-  "win": 0.51,
-  "move": "sap"
- },
- {
-  "id": "zorp",
-  "rarity": "unhinged",
-  "win": 0.51,
-  "move": "twist"
- },
- {
-  "id": "bjorn",
-  "rarity": "common",
-  "win": 0.508,
-  "move": "boost"
- },
- {
-  "id": "sable",
-  "rarity": "rare",
-  "win": 0.507,
+  "win": 0.519,
   "move": "lock"
  },
  {
-  "id": "chad",
-  "rarity": "common",
-  "win": 0.505,
-  "move": "gamble"
+  "id": "emu",
+  "rarity": "absurd",
+  "win": 0.518,
+  "move": "spark"
  },
  {
   "id": "maya",
   "rarity": "uncommon",
-  "win": 0.504,
+  "win": 0.516,
   "move": "mend"
+ },
+ {
+  "id": "zorp",
+  "rarity": "unhinged",
+  "win": 0.512,
+  "move": "twist"
+ },
+ {
+  "id": "gaius",
+  "rarity": "rare",
+  "win": 0.512,
+  "move": "guard"
+ },
+ {
+  "id": "blackbear",
+  "rarity": "epic",
+  "win": 0.507,
+  "move": "sap"
+ },
+ {
+  "id": "chad",
+  "rarity": "common",
+  "win": 0.504,
+  "move": "gamble"
  },
  {
   "id": "beep",
@@ -108,28 +90,76 @@
   "move": "twist"
  },
  {
-  "id": "napoleon",
-  "rarity": "epic",
-  "win": 0.502,
-  "move": "boost"
- },
- {
-  "id": "selene",
-  "rarity": "epic",
-  "win": 0.502,
-  "move": "lock"
+  "id": "ajolote",
+  "rarity": "legendary",
+  "win": 0.503,
+  "move": "mend"
  },
  {
   "id": "albrecht",
   "rarity": "rare",
-  "win": 0.502,
+  "win": 0.503,
   "move": "burn"
  },
  {
-  "id": "sterling",
+  "id": "dusty",
+  "rarity": "uncommon",
+  "win": 0.501,
+  "move": "burn"
+ },
+ {
+  "id": "napoleon",
+  "rarity": "epic",
+  "win": 0.501,
+  "move": "boost"
+ },
+ {
+  "id": "edith",
   "rarity": "rare",
-  "win": 0.499,
-  "move": "peek"
+  "win": 0.5,
+  "move": "lift"
+ },
+ {
+  "id": "rex",
+  "rarity": "uncommon",
+  "win": 0.498,
+  "move": "rally"
+ },
+ {
+  "id": "kenji",
+  "rarity": "rare",
+  "win": 0.498,
+  "move": "boost"
+ },
+ {
+  "id": "lola",
+  "rarity": "epic",
+  "win": 0.498,
+  "move": "sap"
+ },
+ {
+  "id": "jacko",
+  "rarity": "uncommon",
+  "win": 0.497,
+  "move": "mend"
+ },
+ {
+  "id": "roxy",
+  "rarity": "rare",
+  "win": 0.497,
+  "move": "sap"
+ },
+ {
+  "id": "vesper",
+  "rarity": "epic",
+  "win": 0.497,
+  "move": "sap"
+ },
+ {
+  "id": "dolly",
+  "rarity": "rare",
+  "win": 0.497,
+  "move": "lift"
  },
  {
   "id": "hootsworth",
@@ -138,22 +168,22 @@
   "move": "peek"
  },
  {
-  "id": "dusty",
+  "id": "brokk",
   "rarity": "uncommon",
-  "win": 0.497,
-  "move": "burn"
+  "win": 0.496,
+  "move": "boost"
+ },
+ {
+  "id": "bjorn",
+  "rarity": "common",
+  "win": 0.495,
+  "move": "boost"
  },
  {
   "id": "troffea",
   "rarity": "uncommon",
-  "win": 0.496,
+  "win": 0.494,
   "move": "lift"
- },
- {
-  "id": "vesper",
-  "rarity": "epic",
-  "win": 0.495,
-  "move": "sap"
  },
  {
   "id": "max",
@@ -162,52 +192,34 @@
   "move": "ramp"
  },
  {
-  "id": "edith",
+  "id": "sterling",
   "rarity": "rare",
-  "win": 0.492,
-  "move": "lift"
+  "win": 0.493,
+  "move": "peek"
  },
  {
-  "id": "vincenzo",
-  "rarity": "epic",
+  "id": "sable",
+  "rarity": "rare",
   "win": 0.492,
+  "move": "lock"
+ },
+ {
+  "id": "florida",
+  "rarity": "absurd",
+  "win": 0.488,
+  "move": "boost"
+ },
+ {
+  "id": "quack",
+  "rarity": "epic",
+  "win": 0.488,
   "move": "tax"
  },
  {
-  "id": "lola",
-  "rarity": "epic",
-  "win": 0.491,
-  "move": "sap"
- },
- {
-  "id": "kenji",
+  "id": "flap",
   "rarity": "rare",
-  "win": 0.491,
+  "win": 0.487,
   "move": "boost"
- },
- {
-  "id": "rex",
-  "rarity": "uncommon",
-  "win": 0.49,
-  "move": "rally"
- },
- {
-  "id": "madjack",
-  "rarity": "unhinged",
-  "win": 0.49,
-  "move": "boost"
- },
- {
-  "id": "jacko",
-  "rarity": "uncommon",
-  "win": 0.488,
-  "move": "mend"
- },
- {
-  "id": "gladius",
-  "rarity": "rare",
-  "win": 0.488,
-  "move": "rally"
  },
  {
   "id": "pam",
@@ -216,87 +228,75 @@
   "move": "top"
  },
  {
-  "id": "astrid",
+  "id": "gladius",
   "rarity": "rare",
-  "win": 0.485,
+  "win": 0.484,
   "move": "rally"
  },
  {
-  "id": "flap",
-  "rarity": "rare",
+  "id": "vincenzo",
+  "rarity": "epic",
   "win": 0.484,
-  "move": "boost"
- },
- {
-  "id": "gorm",
-  "rarity": "absurd",
-  "win": 0.483,
-  "move": "ramp"
- },
- {
-  "id": "kevin",
-  "rarity": "common",
-  "win": 0.48,
-  "move": "top"
- },
- {
-  "id": "dolly",
-  "rarity": "rare",
-  "win": 0.48,
-  "move": "lift"
- },
- {
-  "id": "florida",
-  "rarity": "absurd",
-  "win": 0.48,
-  "move": "boost"
+  "move": "tax"
  },
  {
   "id": "doug",
   "rarity": "common",
-  "win": 0.479,
+  "win": 0.483,
   "move": "guard"
  },
  {
-  "id": "brokk",
-  "rarity": "uncommon",
-  "win": 0.476,
+  "id": "astrid",
+  "rarity": "rare",
+  "win": 0.482,
+  "move": "rally"
+ },
+ {
+  "id": "raspawtin",
+  "rarity": "unhinged",
+  "win": 0.48,
   "move": "boost"
  },
  {
   "id": "bella",
   "rarity": "rare",
-  "win": 0.475,
+  "win": 0.48,
   "move": "rally"
- },
- {
-  "id": "quack",
-  "rarity": "epic",
-  "win": 0.474,
-  "move": "tax"
- },
- {
-  "id": "raspawtin",
-  "rarity": "unhinged",
-  "win": 0.467,
-  "move": "boost"
  },
  {
   "id": "cleocatra",
   "rarity": "legendary",
-  "win": 0.466,
+  "win": 0.479,
   "move": "lift"
+ },
+ {
+  "id": "kevin",
+  "rarity": "common",
+  "win": 0.477,
+  "move": "top"
  },
  {
   "id": "stella",
   "rarity": "legendary",
-  "win": 0.452,
+  "win": 0.476,
   "move": "rally"
+ },
+ {
+  "id": "madjack",
+  "rarity": "unhinged",
+  "win": 0.476,
+  "move": "boost"
+ },
+ {
+  "id": "gorm",
+  "rarity": "absurd",
+  "win": 0.47,
+  "move": "ramp"
  },
  {
   "id": "slapton",
   "rarity": "legendary",
-  "win": 0.427,
+  "win": 0.46,
   "move": "rally"
  }
 ]
