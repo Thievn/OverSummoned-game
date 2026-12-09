@@ -6,40 +6,15 @@
  "frames": 16,
  "loop": false,
  "canvas": {
-  "w": 350,
-  "h": 133
+  "w": 355,
+  "h": 125
  },
  "anchor": {
   "kind": "feet",
   "x": 59,
-  "y": 119
+  "y": 122
  },
  "clips": [
-  {
-   "name": "behind",
-   "title": "everything behind the sprite (empty: this effect is all in front)",
-   "depth": "behind",
-   "loop": false,
-   "start_frame": 0,
-   "frames": 1,
-   "frame": {
-    "w": 260,
-    "h": 127
-   },
-   "sheets": [
-    {
-     "file": "behind.png",
-     "first_frame": 0,
-     "frames": 1,
-     "columns": 1,
-     "rows": 1
-    }
-   ],
-   "offset": {
-    "x": 28,
-    "y": -116
-   }
-  },
   {
    "name": "whole",
    "title": "the whole effect, no sprite",
@@ -48,8 +23,8 @@
    "start_frame": 0,
    "frames": 15,
    "frame": {
-    "w": 260,
-    "h": 127
+    "w": 265,
+    "h": 110
    },
    "sheets": [
     {
@@ -62,7 +37,7 @@
    ],
    "offset": {
     "x": 28,
-    "y": -116
+    "y": -119
    }
   },
   {
@@ -73,8 +48,8 @@
    "start_frame": 0,
    "frames": 16,
    "frame": {
-    "w": 344,
-    "h": 127
+    "w": 349,
+    "h": 119
    },
    "sheets": [
     {
@@ -87,7 +62,7 @@
    ],
    "offset": {
     "x": -56,
-    "y": -116
+    "y": -119
    }
   },
   {
@@ -98,8 +73,8 @@
    "start_frame": 0,
    "frames": 15,
    "frame": {
-    "w": 260,
-    "h": 127
+    "w": 265,
+    "h": 110
    },
    "sheets": [
     {
@@ -112,7 +87,7 @@
    ],
    "offset": {
     "x": 28,
-    "y": -116
+    "y": -119
    }
   },
   {
@@ -124,8 +99,8 @@
    "start_frame": 0,
    "frames": 15,
    "frame": {
-    "w": 257,
-    "h": 127
+    "w": 262,
+    "h": 110
    },
    "sheets": [
     {
@@ -138,7 +113,7 @@
    ],
    "offset": {
     "x": 31,
-    "y": -116
+    "y": -119
    }
   },
   {
