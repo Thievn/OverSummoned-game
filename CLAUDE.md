@@ -85,8 +85,9 @@ desktop pet syncing with the web game is the whole point.** Nothing is sold that
 
 ## The demo (decided 6 Dec 2026)
 
-The web game is a **demo** until the full game (planned in Godot). The city, market, shop, duels and
-map come with the full game; players see a "comes with the full game" sign. Trading is gear and loot
+The web game is the first part of the game while the rest (planned in Godot) gets built. The city,
+market, shop, duels and map aren't open yet; players see a "coming soon" sign. **Never call it a demo
+anywhere players can see** (Dean, 9 Dec). Trading is gear and loot
 only. The story page says "coming soon" until Dean approves the new lore. Details: `docs/PLAN.md`.
 
 ## Money and fairness

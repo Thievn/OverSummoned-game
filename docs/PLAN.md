@@ -663,3 +663,14 @@ Preview of all 20: `art2/pixel/fight/fight_batch2_preview.gif`. Effects are in P
 - Cost: about 340 generations. Still to make: the rest of the rares (Gaius onward), epics, legendaries,
   absurd and unhinged.
 - Not wired into the site yet. Hero page playback (two icon buttons) and fights come later.
+
+## 9 Dec 2026: no more "demo" wording (branch until Dean says)
+
+Dean: "remove the demo portions anywhere in the site or in the game." Done on the branch:
+- The "Demo" badge next to the logo in the game is gone.
+- Landing page, roadmap, FAQ, desktop pet page, game tiles, the city and shop signs and the update notes no
+  longer say "demo", "full game" or "full release". They say "playable now" and "coming soon" instead.
+- The city, market and shop stay closed to players (owner still sees them). Only the wording changed.
+- Left alone: "The full game lives on your computer" (about the computer version, not the demo), real-world
+  uses of the word in hero lore ("demo tape", "demolition"), the old mock-up pages in `mock/`, and the code
+  names (`demoLock`, `.demolock`), which players never see.

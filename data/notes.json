@@ -3,9 +3,9 @@
   "v": "0.6.0",
   "build": "1208b",
   "date": "2026-12-06",
-  "title": "This is the demo",
+  "title": "A smaller game for now",
   "added": [
-   "OverSummoned is now a demo: the heart of the game while the rest gets built. The city, the market, the shop and duels come with the full game.",
+   "The heart of the game is here while the rest gets built. The city, the market, the shop and duels are coming soon.",
    "Card fronts now look like the cards on the front page, with each card's move and cost on the front.",
    "Every arrival's page now shows their pixel form, playing their move."
   ],
