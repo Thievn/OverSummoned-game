@@ -23,8 +23,8 @@
    "start_frame": 0,
    "frames": 23,
    "frame": {
-    "w": 271,
-    "h": 123
+    "w": 255,
+    "h": 105
    },
    "sheets": [
     {
@@ -48,8 +48,8 @@
    "start_frame": 0,
    "frames": 24,
    "frame": {
-    "w": 367,
-    "h": 123
+    "w": 351,
+    "h": 112
    },
    "sheets": [
     {
@@ -71,23 +71,23 @@
    "depth": "behind",
    "loop": false,
    "start_frame": 0,
-   "frames": 19,
+   "frames": 22,
    "frame": {
-    "w": 190,
-    "h": 60
+    "w": 222,
+    "h": 73
    },
    "sheets": [
     {
      "file": "behind.png",
      "first_frame": 0,
-     "frames": 19,
+     "frames": 22,
      "columns": 5,
-     "rows": 4
+     "rows": 5
     }
    ],
    "offset": {
     "x": 52,
-    "y": -100
+    "y": -102
    }
   },
   {
@@ -98,8 +98,8 @@
    "start_frame": 0,
    "frames": 23,
    "frame": {
-    "w": 271,
-    "h": 123
+    "w": 255,
+    "h": 105
    },
    "sheets": [
     {
@@ -122,7 +122,7 @@
    "depth": "front",
    "loop": false,
    "start_frame": 0,
-   "frames": 9,
+   "frames": 10,
    "frame": {
     "w": 24,
     "h": 24
@@ -131,8 +131,8 @@
     {
      "file": "part-out.png",
      "first_frame": 0,
-     "frames": 9,
-     "columns": 3,
+     "frames": 10,
+     "columns": 4,
      "rows": 3
     }
    ],
@@ -176,6 +176,10 @@
     {
      "x": 166.59,
      "y": -18.04
+    },
+    {
+     "x": 182,
+     "y": -10
     }
    ]
   },
@@ -243,33 +247,6 @@
      "y": -18.04
     }
    ]
-  },
-  {
-   "name": "part-blood_splat",
-   "title": "the blood splat part",
-   "role": "impact",
-   "part": "blood_splat",
-   "depth": "front",
-   "loop": false,
-   "start_frame": 9,
-   "frames": 14,
-   "frame": {
-    "w": 95,
-    "h": 123
-   },
-   "sheets": [
-    {
-     "file": "part-blood_splat.png",
-     "first_frame": 0,
-     "frames": 14,
-     "columns": 4,
-     "rows": 4
-    }
-   ],
-   "offset": {
-    "x": 221,
-    "y": -112
-   }
   },
   {
    "name": "part-back",
@@ -399,6 +376,33 @@
      "y": 13.07
     }
    ]
+  },
+  {
+   "name": "part-water_splash",
+   "title": "the water splash part",
+   "role": "impact",
+   "part": "water_splash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 10,
+   "frames": 13,
+   "frame": {
+    "w": 128,
+    "h": 105
+   },
+   "sheets": [
+    {
+     "file": "part-water_splash.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 172,
+    "y": -112
+   }
   }
  ]
 }

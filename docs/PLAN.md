@@ -643,7 +643,9 @@ default. The card back gets the same two buttons. The 16-frame personality anima
   braces wide while the tray catches fire, the flamethrower fires from the teapot with a recoil shake, the
   fire dies and he settles back to standing.
 - **Raspawtin:** the stray green dot is gone (it was the trail's "head" piece, which didn't follow the cake).
-- Flaws: Kevin's coffee splash looks a bit like flying clods at small size. Kevin's settle back still has a
-  small jump into his standing pose (two frames with AI steam were cut). Raspawtin's empty plate reads as a
-  dark streak for two frames. The moves are still wider than a card, which no longer matters as they're not on cards.
-- Cost: 10 generations (Beep's body 7, his return 3). The effects tool is free.
+- Third pass (Dean: "if there's a flaw, just fix it", whatever it costs): Kevin's splash is now coffee
+  droplets instead of clods, the mug no longer vanishes for a frame at the far end, the white steam specks
+  and the white coffee in his mug are gone, and a new 6-frame return makes his step back to standing smooth.
+  Raspawtin's dark plate streak is gone (an empty paw after the throw) and so is a white speck on his robe.
+- Cost: 13 generations (Beep's body 7, his return 3, Kevin's return 3). The effects tool is free.
+- **Standing rule from Dean (9 Dec):** if a move has a flaw, fix it before showing it, even if it costs credits.

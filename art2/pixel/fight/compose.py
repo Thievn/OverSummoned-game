@@ -25,10 +25,10 @@ def clip_frames(pack, name):
     return c['start_frame'], out, (c['offset']['x'], c['offset']['y'])
 
 
-def build(hero, body, timeline, fx_start, fx_ref, mirror=False, shift=(0, 0), shake=None, pack_dir=None, flip=False):
+def build(hero, body, timeline, fx_start, fx_ref, mirror=False, shift=(0, 0), shake=None, pack_dir=None, flip=False, still_path=None):
     """timeline: list of body frame indexes (-1 = the still). fx_start: timeline index where the effect's frame 0 plays.
     fx_ref: the image the effect was built around (its feet anchor). shift: move the effect (after mirroring)."""
-    still = Image.open(F + f'../hp/{hero}_f160.png').convert('RGBA')
+    still = Image.open(still_path or F + f'../hp/{hero}_f160.png').convert('RGBA')
     bodies = [Image.open(F + f'{body}/{n}').convert('RGBA') for n in sorted(os.listdir(F + body))]
     ref = Image.open(fx_ref).convert('RGBA') if isinstance(fx_ref, str) else fx_ref
     ax, ay = feet_of(ref)
@@ -87,12 +87,12 @@ if __name__ == '__main__':
     # Every fight move faces RIGHT; the site mirrors it (CSS scaleX(-1)) when the hero stands on the right.
     # Kevin: wind-up and lunge (0..14), throws the mug (20 = empty hand) while it flies out, splashes and
     # loops back, catches it (15), settles (16..19), still.
-    tl = list(range(15)) + [20] * 19 + [15, 16, 17, 18, 19] + [-1]
-    build('kevin', 'b3_kevin', tl, 15, F + 'k15_empty.png', pack_dir='vfx_kevin2')
+    tl = list(range(15)) + [20] * 19 + [15, 16, 17, 18, 19, 21, 22, 23, 24, 25] + [-1]
+    build('kevin', 'b3_kevin', tl, 15, F + 'k15_empty.png', pack_dir='vfx_kevin3', still_path=F + 'kevin_still_clean.png')
     # Beep: braces while the tray catches fire (0..11), flamethrower while the tray fire flickers, settles (17..21), still.
     # Drawn facing left, so the finished move is flipped to face right.
     tl = list(range(12)) + [12, 13, 14, 15, 16, 15, 14, 13, 14, 15, 16, 16] + list(range(17, 22)) + [-1]
     build('beep', 'b3_beep', tl, 11, F + '../hp/beep_f160.png', mirror=True, shift=(-44, -23), shake=(12, 24), flip=True)
     # Raspawtin: rises with the poison aura (0..14), throws (15), recovers (16..18), still while the cake lands
     tl = list(range(19)) + [-1] * 6
-    build('raspawtin', 'b2_raspawtin', tl, 0, F + '../hp/raspawtin_f160.png')
+    build('raspawtin', 'b3_raspawtin', tl, 0, F + '../hp/raspawtin_f160.png')
