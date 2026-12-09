@@ -3,11 +3,11 @@
  "name": "Doctor Albrecht - More Leeches",
  "fps": 12,
  "frame_ms": 83,
- "frames": 26,
+ "frames": 20,
  "loop": false,
  "canvas": {
   "w": 299,
-  "h": 169
+  "h": 171
  },
  "anchor": {
   "kind": "feet",
@@ -21,22 +21,22 @@
    "depth": "both",
    "loop": false,
    "start_frame": 0,
-   "frames": 24,
+   "frames": 19,
    "frame": {
-    "w": 189,
+    "w": 199,
     "h": 154
    },
    "sheets": [
     {
      "file": "whole.png",
      "first_frame": 0,
-     "frames": 24,
+     "frames": 19,
      "columns": 5,
-     "rows": 5
+     "rows": 4
     }
    ],
    "offset": {
-    "x": 49,
+    "x": 39,
     "y": -104
    }
   },
@@ -46,7 +46,7 @@
    "depth": "both",
    "loop": false,
    "start_frame": 0,
-   "frames": 26,
+   "frames": 20,
    "frame": {
     "w": 293,
     "h": 165
@@ -55,9 +55,9 @@
     {
      "file": "whole-with-sprite.png",
      "first_frame": 0,
-     "frames": 26,
-     "columns": 6,
-     "rows": 5
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
     }
    ],
    "offset": {
@@ -70,23 +70,23 @@
    "title": "everything behind the sprite",
    "depth": "behind",
    "loop": false,
-   "start_frame": 8,
-   "frames": 16,
+   "start_frame": 0,
+   "frames": 19,
    "frame": {
-    "w": 131,
+    "w": 188,
     "h": 154
    },
    "sheets": [
     {
      "file": "behind.png",
      "first_frame": 0,
-     "frames": 16,
-     "columns": 4,
+     "frames": 19,
+     "columns": 5,
      "rows": 4
     }
    ],
    "offset": {
-    "x": 107,
+    "x": 50,
     "y": -104
    }
   },
@@ -96,23 +96,23 @@
    "depth": "front",
    "loop": false,
    "start_frame": 0,
-   "frames": 20,
+   "frames": 14,
    "frame": {
-    "w": 175,
-    "h": 125
+    "w": 185,
+    "h": 119
    },
    "sheets": [
     {
      "file": "front.png",
      "first_frame": 0,
-     "frames": 20,
-     "columns": 5,
+     "frames": 14,
+     "columns": 4,
      "rows": 4
     }
    ],
    "offset": {
-    "x": 49,
-    "y": -96
+    "x": 39,
+    "y": -91
    }
   },
   {
@@ -122,23 +122,23 @@
    "depth": "front",
    "loop": false,
    "start_frame": 0,
-   "frames": 9,
+   "frames": 5,
    "frame": {
-    "w": 10,
-    "h": 10
+    "w": 30,
+    "h": 30
    },
    "sheets": [
     {
      "file": "part-vial.png",
      "first_frame": 0,
-     "frames": 9,
+     "frames": 5,
      "columns": 3,
-     "rows": 3
+     "rows": 2
     }
    ],
    "offset": {
-    "x": 49,
-    "y": -83
+    "x": 39,
+    "y": -91
    },
    "moves": [
     {
@@ -146,36 +146,69 @@
      "y": 0
     },
     {
-     "x": 15.2,
-     "y": -8.3
+     "x": 26.09,
+     "y": 7.61
     },
     {
-     "x": 30.4,
-     "y": -12.63
+     "x": 52.17,
+     "y": 15.32
     },
     {
-     "x": 45.6,
-     "y": -13
+     "x": 78.26,
+     "y": 23.13
     },
     {
-     "x": 60.8,
-     "y": -9.4
+     "x": 104.35,
+     "y": 31.05
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 5,
+   "frame": {
+    "w": 8,
+    "h": 8
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 50,
+    "y": -80
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
     },
     {
-     "x": 76,
-     "y": -1.83
+     "x": 26.09,
+     "y": 7.61
     },
     {
-     "x": 91.2,
-     "y": 9.7
+     "x": 52.17,
+     "y": 15.32
     },
     {
-     "x": 106.4,
-     "y": 25.2
+     "x": 78.26,
+     "y": 23.13
     },
     {
-     "x": 114,
-     "y": 34
+     "x": 104.35,
+     "y": 31.05
     }
    ]
   },
@@ -186,8 +219,8 @@
    "part": "fire_blast",
    "depth": "behind",
    "loop": false,
-   "start_frame": 8,
-   "frames": 11,
+   "start_frame": 5,
+   "frames": 8,
    "frame": {
     "w": 131,
     "h": 128
@@ -196,13 +229,13 @@
     {
      "file": "part-burst.png",
      "first_frame": 0,
-     "frames": 11,
-     "columns": 4,
+     "frames": 8,
+     "columns": 3,
      "rows": 3
     }
    ],
    "offset": {
-    "x": 107,
+    "x": 106,
     "y": -104
    }
   },
@@ -213,8 +246,8 @@
    "part": "poison_cloud",
    "depth": "both",
    "loop": false,
-   "start_frame": 9,
-   "frames": 11,
+   "start_frame": 5,
+   "frames": 9,
    "frame": {
     "w": 131,
     "h": 72
@@ -223,14 +256,14 @@
     {
      "file": "part-cloud.png",
      "first_frame": 0,
-     "frames": 11,
-     "columns": 4,
+     "frames": 9,
+     "columns": 3,
      "rows": 3
     }
    ],
    "offset": {
     "x": 107,
-    "y": -43
+    "y": -44
    }
   },
   {
@@ -240,10 +273,10 @@
    "part": "smoke_puff",
    "depth": "behind",
    "loop": false,
-   "start_frame": 16,
+   "start_frame": 11,
    "frames": 8,
    "frame": {
-    "w": 123,
+    "w": 124,
     "h": 130
    },
    "sheets": [
@@ -256,7 +289,7 @@
     }
    ],
    "offset": {
-    "x": 108,
+    "x": 107,
     "y": -80
    }
   }
