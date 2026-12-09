@@ -1,0 +1,682 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Edith - Before Breakfast",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 30,
+ "loop": false,
+ "canvas": {
+  "w": 336,
+  "h": 139
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 53,
+  "y": 130
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 28,
+   "frame": {
+    "w": 248,
+    "h": 133
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 28,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 32,
+    "y": -127
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 30,
+   "frame": {
+    "w": 330,
+    "h": 133
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 30,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -50,
+    "y": -127
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 19,
+   "frame": {
+    "w": 218,
+    "h": 99
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 39,
+    "y": -112
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 28,
+   "frame": {
+    "w": 248,
+    "h": 133
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 28,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 32,
+    "y": -127
+   }
+  },
+  {
+   "name": "part-t1",
+   "title": "the t1 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 6,
+   "frame": {
+    "w": 35,
+    "h": 35
+   },
+   "sheets": [
+    {
+     "file": "part-t1.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 27,
+    "y": -85
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 25.43,
+     "y": -8.41
+    },
+    {
+     "x": 50.86,
+     "y": -16.81
+    },
+    {
+     "x": 76.29,
+     "y": -25.22
+    },
+    {
+     "x": 101.72,
+     "y": -33.62
+    },
+    {
+     "x": 118,
+     "y": -39
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 6,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 39,
+    "y": -73
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 25.43,
+     "y": -8.41
+    },
+    {
+     "x": 50.86,
+     "y": -16.81
+    },
+    {
+     "x": 76.29,
+     "y": -25.22
+    },
+    {
+     "x": 101.72,
+     "y": -33.62
+    },
+    {
+     "x": 118,
+     "y": -39
+    }
+   ]
+  },
+  {
+   "name": "part-hit_star",
+   "title": "the hit star part",
+   "role": "impact",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 23,
+   "frame": {
+    "w": 43,
+    "h": 39
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star.png",
+     "first_frame": 0,
+     "frames": 23,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 142,
+    "y": -127
+   }
+  },
+  {
+   "name": "part-t2",
+   "title": "the t2 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 4,
+   "frame": {
+    "w": 35,
+    "h": 35
+   },
+   "sheets": [
+    {
+     "file": "part-t2.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 145,
+    "y": -124
+   },
+   "moves": [
+    {
+     "x": 4.86,
+     "y": 9.21
+    },
+    {
+     "x": 18.37,
+     "y": 34.78
+    },
+    {
+     "x": 31.87,
+     "y": 60.36
+    },
+    {
+     "x": 45.38,
+     "y": 85.93
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail2",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 4,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail2.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 157,
+    "y": -112
+   },
+   "moves": [
+    {
+     "x": 4.86,
+     "y": 9.21
+    },
+    {
+     "x": 18.37,
+     "y": 34.78
+    },
+    {
+     "x": 31.87,
+     "y": 60.36
+    },
+    {
+     "x": 45.38,
+     "y": 85.93
+    }
+   ]
+  },
+  {
+   "name": "part-sparks_shower",
+   "title": "the sparks shower part",
+   "part": "sparks_shower",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 9,
+   "frame": {
+    "w": 39,
+    "h": 38
+   },
+   "sheets": [
+    {
+     "file": "part-sparks_shower.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 158,
+    "y": -125
+   }
+  },
+  {
+   "name": "part-hit_star2",
+   "title": "the hit star part",
+   "role": "impact",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 20,
+   "frame": {
+    "w": 31,
+    "h": 47
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star2.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 193,
+    "y": -41
+   }
+  },
+  {
+   "name": "part-t3",
+   "title": "the t3 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 5,
+   "frame": {
+    "w": 35,
+    "h": 35
+   },
+   "sheets": [
+    {
+     "file": "part-t3.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 192,
+    "y": -35
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10.87,
+     "y": -17.7
+    },
+    {
+     "x": 23.23,
+     "y": -37.82
+    },
+    {
+     "x": 35.59,
+     "y": -57.93
+    },
+    {
+     "x": 43,
+     "y": -70
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail3",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 5,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail3.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 204,
+    "y": -23
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10.87,
+     "y": -17.7
+    },
+    {
+     "x": 23.23,
+     "y": -37.82
+    },
+    {
+     "x": 35.59,
+     "y": -57.93
+    },
+    {
+     "x": 43,
+     "y": -70
+    }
+   ]
+  },
+  {
+   "name": "part-sparks_showe2",
+   "title": "the sparks shower part",
+   "part": "sparks_shower",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 9,
+   "frame": {
+    "w": 34,
+    "h": 42
+   },
+   "sheets": [
+    {
+     "file": "part-sparks_showe2.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 204,
+    "y": -41
+   }
+  },
+  {
+   "name": "part-hit_star3",
+   "title": "the hit star part",
+   "role": "impact",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 16,
+   "frame": {
+    "w": 38,
+    "h": 35
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star3.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 237,
+    "y": -105
+   }
+  },
+  {
+   "name": "part-t4",
+   "title": "the t4 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 7,
+   "frame": {
+    "w": 35,
+    "h": 35
+   },
+   "sheets": [
+    {
+     "file": "part-t4.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 235,
+    "y": -105
+   },
+   "moves": [
+    {
+     "x": -13.04,
+     "y": -3.13
+    },
+    {
+     "x": -45.64,
+     "y": -9.08
+    },
+    {
+     "x": -78.24,
+     "y": -11.24
+    },
+    {
+     "x": -110.85,
+     "y": -9.01
+    },
+    {
+     "x": -143.45,
+     "y": -3.02
+    },
+    {
+     "x": -176.05,
+     "y": 6.75
+    },
+    {
+     "x": -208,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail4",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 7,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail4.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 247,
+    "y": -93
+   },
+   "moves": [
+    {
+     "x": -13.04,
+     "y": -3.13
+    },
+    {
+     "x": -45.64,
+     "y": -9.08
+    },
+    {
+     "x": -78.24,
+     "y": -11.24
+    },
+    {
+     "x": -110.85,
+     "y": -9.01
+    },
+    {
+     "x": -143.45,
+     "y": -3.02
+    },
+    {
+     "x": -176.05,
+     "y": 6.75
+    },
+    {
+     "x": -208,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "name": "part-sparks_showe3",
+   "title": "the sparks shower part",
+   "part": "sparks_shower",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 10,
+   "frame": {
+    "w": 31,
+    "h": 38
+   },
+   "sheets": [
+    {
+     "file": "part-sparks_showe3.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 249,
+    "y": -108
+   }
+  }
+ ]
+}

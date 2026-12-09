@@ -1,0 +1,170 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Dolly - Singing to You",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 24,
+ "loop": false,
+ "canvas": {
+  "w": 247,
+  "h": 187
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 39,
+  "y": 184
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 22,
+   "frame": {
+    "w": 173,
+    "h": 172
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 32,
+    "y": -181
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 24,
+   "frame": {
+    "w": 241,
+    "h": 181
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 24,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -36,
+    "y": -181
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 7,
+   "frame": {
+    "w": 66,
+    "h": 66
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 139,
+    "y": -132
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 22,
+   "frame": {
+    "w": 163,
+    "h": 172
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 32,
+    "y": -181
+   }
+  },
+  {
+   "name": "part-rest",
+   "title": "the layers in no part",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 18,
+   "frame": {
+    "w": 152,
+    "h": 172
+   },
+   "sheets": [
+    {
+     "file": "part-rest.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 32,
+    "y": -181
+   }
+  },
+  {
+   "name": "part-ice_shatter",
+   "title": "the ice shatter part",
+   "part": "ice_shatter",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 14,
+   "frame": {
+    "w": 71,
+    "h": 93
+   },
+   "sheets": [
+    {
+     "file": "part-ice_shatter.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 134,
+    "y": -132
+   }
+  }
+ ]
+}

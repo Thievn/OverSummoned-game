@@ -1,0 +1,388 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Astrid - Bored of Winning",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 28,
+ "loop": false,
+ "canvas": {
+  "w": 302,
+  "h": 127
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 52,
+  "y": 124
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 22,
+   "frame": {
+    "w": 226,
+    "h": 111
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 21,
+    "y": -121
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 28,
+   "frame": {
+    "w": 296,
+    "h": 121
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 28,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -49,
+    "y": -121
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 205,
+    "h": 82
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 38,
+    "y": -121
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 22,
+   "frame": {
+    "w": 226,
+    "h": 107
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 21,
+    "y": -117
+   }
+  },
+  {
+   "name": "part-out",
+   "title": "the out part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 8,
+   "frame": {
+    "w": 47,
+    "h": 47
+   },
+   "sheets": [
+    {
+     "file": "part-out.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 21,
+    "y": -99
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 23.41,
+     "y": -0.59
+    },
+    {
+     "x": 46.81,
+     "y": -1.19
+    },
+    {
+     "x": 70.22,
+     "y": -1.78
+    },
+    {
+     "x": 93.63,
+     "y": -2.37
+    },
+    {
+     "x": 117.04,
+     "y": -2.96
+    },
+    {
+     "x": 140.44,
+     "y": -3.56
+    },
+    {
+     "x": 158,
+     "y": -4
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 8,
+   "frame": {
+    "w": 12,
+    "h": 12
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 38,
+    "y": -82
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 23.41,
+     "y": -0.59
+    },
+    {
+     "x": 46.81,
+     "y": -1.19
+    },
+    {
+     "x": 70.22,
+     "y": -1.78
+    },
+    {
+     "x": 93.63,
+     "y": -2.37
+    },
+    {
+     "x": 117.04,
+     "y": -2.96
+    },
+    {
+     "x": 140.44,
+     "y": -3.56
+    },
+    {
+     "x": 158,
+     "y": -4
+    }
+   ]
+  },
+  {
+   "name": "part-ice_shatter",
+   "title": "the ice shatter part",
+   "role": "impact",
+   "part": "ice_shatter",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 15,
+   "frame": {
+    "w": 91,
+    "h": 111
+   },
+   "sheets": [
+    {
+     "file": "part-ice_shatter.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 156,
+    "y": -121
+   }
+  },
+  {
+   "name": "part-back",
+   "title": "the back part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 8,
+   "frame": {
+    "w": 47,
+    "h": 47
+   },
+   "sheets": [
+    {
+     "file": "part-back.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 179,
+    "y": -103
+   },
+   "moves": [
+    {
+     "x": -5.35,
+     "y": -1.78
+    },
+    {
+     "x": -26.75,
+     "y": -8.17
+    },
+    {
+     "x": -48.15,
+     "y": -12.17
+    },
+    {
+     "x": -69.55,
+     "y": -13.78
+    },
+    {
+     "x": -90.95,
+     "y": -13
+    },
+    {
+     "x": -112.35,
+     "y": -9.84
+    },
+    {
+     "x": -133.74,
+     "y": -4.28
+    },
+    {
+     "x": -155.14,
+     "y": 3.67
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail2",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 8,
+   "frame": {
+    "w": 12,
+    "h": 12
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail2.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 196,
+    "y": -86
+   },
+   "moves": [
+    {
+     "x": -5.35,
+     "y": -1.78
+    },
+    {
+     "x": -26.75,
+     "y": -8.17
+    },
+    {
+     "x": -48.15,
+     "y": -12.17
+    },
+    {
+     "x": -69.55,
+     "y": -13.78
+    },
+    {
+     "x": -90.95,
+     "y": -13
+    },
+    {
+     "x": -112.35,
+     "y": -9.84
+    },
+    {
+     "x": -133.74,
+     "y": -4.28
+    },
+    {
+     "x": -155.14,
+     "y": 3.67
+    }
+   ]
+  }
+ ]
+}
