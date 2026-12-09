@@ -674,3 +674,8 @@ Dean: "remove the demo portions anywhere in the site or in the game." Done on th
 - Left alone: "The full game lives on your computer" (about the computer version, not the demo), real-world
   uses of the word in hero lore ("demo tape", "demolition"), the old mock-up pages in `mock/`, and the code
   names (`demoLock`, `.demolock`), which players never see.
+
+## 9 Dec 2026: audit of pixel heroes, cards, stats, raid clip and smoothness
+
+Full list in `docs/AUDIT-2026-12-09.md`. Waiting for Dean's OK on the order and the card front idea
+("Best at" row, Pow counting all five stats, one crit rule everywhere).
