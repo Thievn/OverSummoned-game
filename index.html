@@ -205,7 +205,7 @@
 <script src="/js/stage.js?v=1209a"></script>
 <script src="/js/mock3.js?v=1209a"></script>
 <script src="/js/wish.js?v=1209a"></script>
-<script>(function(){const c=document.querySelector(".petpx");if(!c)return;const x=c.getContext("2d"),s=new Image();s.src="/assets/v2/mock3/smudge_px.webp?v=m6g";let f=0;setInterval(()=>{if(!s.complete||!s.naturalWidth)return;x.clearRect(0,0,192,192);x.imageSmoothingEnabled=false;x.drawImage(s,(f%10)*192,Math.floor(f/10)*192,192,192,0,0,192,192);f=(f+1)%25},1000/12)})();</script>
+<script>(function(){const c=document.querySelector(".petpx");if(!c)return;const x=c.getContext("2d"),s=new Image();s.src="/assets/v2/mock3/smudge_px.webp?v=m6g";let f=0;setInterval(()=>{if(!s.complete||!s.naturalWidth)return;x.clearRect(0,0,192,192);x.imageSmoothingEnabled=false;const g=f<25?f:0;x.drawImage(s,(g%10)*192,Math.floor(g/10)*192,192,192,0,0,192,192);f=(f+1)%45},1000/20)})();</script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));</script>
 </body>
 </html>
