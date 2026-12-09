@@ -1,0 +1,224 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Jazzmin - And Again!",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 24,
+ "loop": false,
+ "canvas": {
+  "w": 253,
+  "h": 147
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 53,
+  "y": 144
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 21,
+   "frame": {
+    "w": 187,
+    "h": 95
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 21,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 10,
+    "y": -142
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 24,
+   "frame": {
+    "w": 247,
+    "h": 142
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 24,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -50,
+    "y": -142
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 21,
+   "frame": {
+    "w": 187,
+    "h": 95
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 21,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 10,
+    "y": -142
+   }
+  },
+  {
+   "name": "part-hit_star",
+   "title": "the hit star part",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 4,
+   "frame": {
+    "w": 38,
+    "h": 60
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 31,
+    "y": -129
+   }
+  },
+  {
+   "name": "part-hit_star2",
+   "title": "the hit star part",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 4,
+   "frame": {
+    "w": 56,
+    "h": 84
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star2.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 10,
+    "y": -142
+   }
+  },
+  {
+   "name": "part-wave_slash",
+   "title": "the wave slash part",
+   "part": "wave_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 13,
+   "frames": 10,
+   "frame": {
+    "w": 142,
+    "h": 68
+   },
+   "sheets": [
+    {
+     "file": "part-wave_slash.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 55,
+    "y": -121
+   }
+  },
+  {
+   "name": "part-flash_burst",
+   "title": "the flash burst part",
+   "part": "flash_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 13,
+   "frames": 4,
+   "frame": {
+    "w": 56,
+    "h": 56
+   },
+   "sheets": [
+    {
+     "file": "part-flash_burst.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 36,
+    "y": -116
+   }
+  },
+  {
+   "name": "part-hit_star3",
+   "title": "the hit star part",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 13,
+   "frames": 6,
+   "frame": {
+    "w": 90,
+    "h": 82
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star3.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 27,
+    "y": -129
+   }
+  }
+ ]
+}

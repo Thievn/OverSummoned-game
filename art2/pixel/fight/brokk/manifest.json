@@ -1,0 +1,313 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Brokk - Stick, Mostly",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 20,
+ "loop": false,
+ "canvas": {
+  "w": 421,
+  "h": 197
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 363,
+  "y": 194
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 19,
+   "frame": {
+    "w": 395,
+    "h": 184
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -360,
+    "y": -191
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 20,
+   "frame": {
+    "w": 415,
+    "h": 191
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -360,
+    "y": -191
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 4,
+   "frame": {
+    "w": 218,
+    "h": 26
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -276,
+    "y": -94
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 19,
+   "frame": {
+    "w": 395,
+    "h": 184
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -360,
+    "y": -191
+   }
+  },
+  {
+   "name": "part-out",
+   "title": "the out part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 4,
+   "frame": {
+    "w": 126,
+    "h": 12
+   },
+   "sheets": [
+    {
+     "file": "part-out.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -125,
+    "y": -96
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": -69.97,
+     "y": 1.16
+    },
+    {
+     "x": -139.94,
+     "y": 6.74
+    },
+    {
+     "x": -209.91,
+     "y": 17.08
+    }
+   ]
+  },
+  {
+   "name": "part-comet_trail",
+   "title": "the comet trail part, in place",
+   "role": "projectile",
+   "part": "comet_trail",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 4,
+   "frame": {
+    "w": 8,
+    "h": 8
+   },
+   "sheets": [
+    {
+     "file": "part-comet_trail.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -66,
+    "y": -94
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": -69.97,
+     "y": 1.16
+    },
+    {
+     "x": -139.94,
+     "y": 6.74
+    },
+    {
+     "x": -209.91,
+     "y": 17.08
+    }
+   ]
+  },
+  {
+   "name": "part-debris_burst",
+   "title": "the debris burst part",
+   "role": "impact",
+   "part": "debris_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 16,
+   "frame": {
+    "w": 137,
+    "h": 86
+   },
+   "sheets": [
+    {
+     "file": "part-debris_burst.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -360,
+    "y": -101
+   }
+  },
+  {
+   "name": "part-flash_burst",
+   "title": "the flash burst part",
+   "part": "flash_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 3,
+   "frame": {
+    "w": 56,
+    "h": 56
+   },
+   "sheets": [
+    {
+     "file": "part-flash_burst.png",
+     "first_frame": 0,
+     "frames": 3,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -315,
+    "y": -99
+   }
+  },
+  {
+   "name": "part-back",
+   "title": "the back part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 6,
+   "frame": {
+    "w": 12,
+    "h": 126
+   },
+   "sheets": [
+    {
+     "file": "part-back.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -294,
+    "y": -133
+   },
+   "moves": [
+    {
+     "x": 15.09,
+     "y": -9.82
+    },
+    {
+     "x": 75.44,
+     "y": -42.52
+    },
+    {
+     "x": 135.79,
+     "y": -58.03
+    },
+    {
+     "x": 196.14,
+     "y": -55.57
+    },
+    {
+     "x": 256.49,
+     "y": -37.3
+    },
+    {
+     "x": 316.84,
+     "y": 0
+    }
+   ]
+  }
+ ]
+}

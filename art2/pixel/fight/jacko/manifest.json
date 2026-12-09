@@ -1,0 +1,223 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Jacko - Between the Flags",
+ "fps": 14,
+ "frame_ms": 71,
+ "frames": 15,
+ "loop": false,
+ "canvas": {
+  "w": 244,
+  "h": 144
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 42,
+  "y": 109
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 229,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -80
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 238,
+    "h": 138
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -39,
+    "y": -106
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 13,
+   "frame": {
+    "w": 201,
+    "h": 72
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -20,
+    "y": -45
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 229,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -80
+   }
+  },
+  {
+   "name": "part-water_splash",
+   "title": "the water splash part",
+   "part": "water_splash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 104,
+    "h": 86
+   },
+   "sheets": [
+    {
+     "file": "part-water_splash.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -54
+   }
+  },
+  {
+   "name": "part-wave_slash",
+   "title": "the wave slash part",
+   "part": "wave_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 186,
+    "h": 86
+   },
+   "sheets": [
+    {
+     "file": "part-wave_slash.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 13,
+    "y": -80
+   }
+  },
+  {
+   "name": "part-sp1",
+   "title": "the water splash part",
+   "part": "water_splash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 10,
+   "frame": {
+    "w": 72,
+    "h": 53
+   },
+   "sheets": [
+    {
+     "file": "part-sp1.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 44,
+    "y": -30
+   }
+  },
+  {
+   "name": "part-sp2",
+   "title": "the water splash part",
+   "part": "water_splash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 10,
+   "frame": {
+    "w": 87,
+    "h": 77
+   },
+   "sheets": [
+    {
+     "file": "part-sp2.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 94,
+    "y": -48
+   }
+  }
+ ]
+}

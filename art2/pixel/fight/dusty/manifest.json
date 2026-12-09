@@ -1,0 +1,249 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Dusty - Eleven Years of Opinions",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 18,
+ "loop": false,
+ "canvas": {
+  "w": 282,
+  "h": 138
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 60,
+  "y": 117
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 205,
+    "h": 106
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 14,
+    "y": -88
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 18,
+   "frame": {
+    "w": 276,
+    "h": 132
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -57,
+    "y": -114
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 182,
+    "h": 106
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 14,
+    "y": -88
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 200,
+    "h": 52
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 19,
+    "y": -38
+   }
+  },
+  {
+   "name": "part-slam_dust",
+   "title": "the slam dust part",
+   "part": "slam_dust",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 8,
+   "frame": {
+    "w": 54,
+    "h": 38
+   },
+   "sheets": [
+    {
+     "file": "part-slam_dust.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 14,
+    "y": -24
+   }
+  },
+  {
+   "name": "part-earth_spike",
+   "title": "the earth spike part",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 9,
+   "frame": {
+    "w": 92,
+    "h": 62
+   },
+   "sheets": [
+    {
+     "file": "part-earth_spike.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 15,
+    "y": -49
+   }
+  },
+  {
+   "name": "part-earth_spike2",
+   "title": "the earth spike part",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 9,
+   "frame": {
+    "w": 85,
+    "h": 75
+   },
+   "sheets": [
+    {
+     "file": "part-earth_spike2.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 36,
+    "y": -60
+   }
+  },
+  {
+   "name": "part-earth_spike3",
+   "title": "the earth spike part",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 9,
+   "frame": {
+    "w": 119,
+    "h": 88
+   },
+   "sheets": [
+    {
+     "file": "part-earth_spike3.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 54,
+    "y": -71
+   }
+  },
+  {
+   "name": "part-earth_spike4",
+   "title": "the earth spike part",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 10,
+   "frame": {
+    "w": 149,
+    "h": 106
+   },
+   "sheets": [
+    {
+     "file": "part-earth_spike4.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 70,
+    "y": -88
+   }
+  }
+ ]
+}
