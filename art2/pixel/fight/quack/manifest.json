@@ -1,0 +1,246 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Dr. Quackenstein - More Lightning",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 22,
+ "loop": false,
+ "canvas": {
+  "w": 297,
+  "h": 325
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 52,
+  "y": 322
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 21,
+   "frame": {
+    "w": 278,
+    "h": 186
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 21,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -36,
+    "y": -204
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 22,
+   "frame": {
+    "w": 291,
+    "h": 204
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -49,
+    "y": -204
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 5,
+   "frame": {
+    "w": 8,
+    "h": 3
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 11,
+    "y": -124
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 21,
+   "frame": {
+    "w": 278,
+    "h": 186
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 21,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -36,
+    "y": -204
+   }
+  },
+  {
+   "name": "part-bolt_strike",
+   "title": "the bolt strike part",
+   "part": "bolt_strike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 7,
+   "frame": {
+    "w": 44,
+    "h": 91
+   },
+   "sheets": [
+    {
+     "file": "part-bolt_strike.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -6,
+    "y": -204
+   }
+  },
+  {
+   "name": "part-lightning_arcs",
+   "title": "the lightning arcs part",
+   "part": "lightning_arcs",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 8,
+   "frame": {
+    "w": 74,
+    "h": 88
+   },
+   "sheets": [
+    {
+     "file": "part-lightning_arcs.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -36,
+    "y": -106
+   }
+  },
+  {
+   "name": "part-blaster_bolt",
+   "title": "the blaster bolt part, in place",
+   "role": "projectile",
+   "part": "blaster_bolt",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 5,
+   "frame": {
+    "w": 44,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-blaster_bolt.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 5,
+    "y": -110
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 24.12,
+     "y": 0
+    },
+    {
+     "x": 67.96,
+     "y": 0
+    },
+    {
+     "x": 111.81,
+     "y": 0
+    },
+    {
+     "x": 150,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "name": "part-zap_hit",
+   "title": "the zap hit part",
+   "part": "zap_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 13,
+   "frames": 8,
+   "frame": {
+    "w": 83,
+    "h": 59
+   },
+   "sheets": [
+    {
+     "file": "part-zap_hit.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 159,
+    "y": -129
+   }
+  }
+ ]
+}

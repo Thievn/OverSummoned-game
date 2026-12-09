@@ -1,0 +1,250 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Selene - Invited Back",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 16,
+ "loop": false,
+ "canvas": {
+  "w": 327,
+  "h": 145
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 94,
+  "y": 139
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 15,
+   "frame": {
+    "w": 321,
+    "h": 131
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -91,
+    "y": -134
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 321,
+    "h": 134
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -91,
+    "y": -134
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 15,
+   "frame": {
+    "w": 321,
+    "h": 131
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -91,
+    "y": -134
+   }
+  },
+  {
+   "name": "part-smoke_poof",
+   "title": "the smoke poof part",
+   "part": "smoke_poof",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 4,
+   "frame": {
+    "w": 171,
+    "h": 131
+   },
+   "sheets": [
+    {
+     "file": "part-smoke_poof.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -91,
+    "y": -134
+   }
+  },
+  {
+   "name": "part-dash_slash",
+   "title": "the dash slash part",
+   "part": "dash_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 4,
+   "frame": {
+    "w": 178,
+    "h": 45
+   },
+   "sheets": [
+    {
+     "file": "part-dash_slash.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 41,
+    "y": -89
+   }
+  },
+  {
+   "name": "part-combo_slash",
+   "title": "the combo slash part",
+   "part": "combo_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 6,
+   "frame": {
+    "w": 103,
+    "h": 62
+   },
+   "sheets": [
+    {
+     "file": "part-combo_slash.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 127,
+    "y": -102
+   }
+  },
+  {
+   "name": "part-claw_marks",
+   "title": "the claw marks part",
+   "part": "claw_marks",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 4,
+   "frame": {
+    "w": 45,
+    "h": 50
+   },
+   "sheets": [
+    {
+     "file": "part-claw_marks.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 153,
+    "y": -91
+   }
+  },
+  {
+   "name": "part-smoke_poof2",
+   "title": "the smoke poof part",
+   "part": "smoke_poof",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 4,
+   "frame": {
+    "w": 110,
+    "h": 92
+   },
+   "sheets": [
+    {
+     "file": "part-smoke_poof2.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -51,
+    "y": -108
+   }
+  },
+  {
+   "name": "part-item_glint",
+   "title": "the item glint part",
+   "part": "item_glint",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 4,
+   "frame": {
+    "w": 13,
+    "h": 24
+   },
+   "sheets": [
+    {
+     "file": "part-item_glint.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 44,
+    "y": -88
+   }
+  }
+ ]
+}

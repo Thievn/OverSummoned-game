@@ -1,0 +1,336 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Captain Blackbear - Lit Fuse",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 24,
+ "loop": false,
+ "canvas": {
+  "w": 314,
+  "h": 180
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 59,
+  "y": 124
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 23,
+   "frame": {
+    "w": 204,
+    "h": 155
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 23,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 48,
+    "y": -102
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 24,
+   "frame": {
+    "w": 308,
+    "h": 174
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 24,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -56,
+    "y": -121
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 19,
+   "frame": {
+    "w": 191,
+    "h": 122
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 61,
+    "y": -69
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 10,
+   "frame": {
+    "w": 128,
+    "h": 69
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 48,
+    "y": -102
+   }
+  },
+  {
+   "name": "part-b1",
+   "title": "the b1 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 4,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-b1.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 48,
+    "y": -87
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 12.28,
+     "y": 0.47
+    },
+    {
+     "x": 24.55,
+     "y": 14.02
+    },
+    {
+     "x": 36.83,
+     "y": 40.64
+    }
+   ]
+  },
+  {
+   "name": "part-b2",
+   "title": "the b2 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 4,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-b2.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 48,
+    "y": -87
+   },
+   "moves": [
+    {
+     "x": 14.15,
+     "y": -7.04
+    },
+    {
+     "x": 34.37,
+     "y": -6.66
+    },
+    {
+     "x": 54.59,
+     "y": 7.61
+    },
+    {
+     "x": 74.8,
+     "y": 34.81
+    }
+   ]
+  },
+  {
+   "name": "part-cartoon_boom",
+   "title": "the cartoon boom part",
+   "role": "impact",
+   "part": "cartoon_boom",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 10,
+   "frame": {
+    "w": 74,
+    "h": 80
+   },
+   "sheets": [
+    {
+     "file": "part-cartoon_boom.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 61,
+    "y": -56
+   }
+  },
+  {
+   "name": "part-b3",
+   "title": "the b3 part, in place",
+   "role": "projectile",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 5,
+   "frame": {
+    "w": 10,
+    "h": 10
+   },
+   "sheets": [
+    {
+     "file": "part-b3.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 48,
+    "y": -87
+   },
+   "moves": [
+    {
+     "x": 10.75,
+     "y": -6.6
+    },
+    {
+     "x": 37.63,
+     "y": -15.08
+    },
+    {
+     "x": 64.51,
+     "y": -9.32
+    },
+    {
+     "x": 91.38,
+     "y": 10.7
+    },
+    {
+     "x": 118.26,
+     "y": 44.05
+    }
+   ]
+  },
+  {
+   "name": "part-cartoon_boom2",
+   "title": "the cartoon boom part",
+   "role": "impact",
+   "part": "cartoon_boom",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 16,
+   "frame": {
+    "w": 98,
+    "h": 92
+   },
+   "sheets": [
+    {
+     "file": "part-cartoon_boom2.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 102,
+    "y": -68
+   }
+  },
+  {
+   "name": "part-fire_blast",
+   "title": "the fire blast part",
+   "role": "impact",
+   "part": "fire_blast",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 10,
+   "frames": 13,
+   "frame": {
+    "w": 124,
+    "h": 122
+   },
+   "sheets": [
+    {
+     "file": "part-fire_blast.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 128,
+    "y": -69
+   }
+  }
+ ]
+}

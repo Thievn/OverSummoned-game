@@ -1,0 +1,331 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Zorp - Definitely a Human",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 40,
+ "loop": false,
+ "canvas": {
+  "w": 330,
+  "h": 265
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 49,
+  "y": 186
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 39,
+   "frame": {
+    "w": 275,
+    "h": 259
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 39,
+     "columns": 7,
+     "rows": 6
+    }
+   ],
+   "offset": {
+    "x": 3,
+    "y": -183
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 40,
+   "frame": {
+    "w": 324,
+    "h": 259
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 40,
+     "columns": 7,
+     "rows": 6
+    }
+   ],
+   "offset": {
+    "x": -46,
+    "y": -183
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 39,
+   "frame": {
+    "w": 275,
+    "h": 259
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 39,
+     "columns": 7,
+     "rows": 6
+    }
+   ],
+   "offset": {
+    "x": 3,
+    "y": -183
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 26,
+   "frame": {
+    "w": 236,
+    "h": 145
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 26,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 19,
+    "y": -92
+   }
+  },
+  {
+   "name": "part-lock_on",
+   "title": "the lock on part",
+   "role": "cast",
+   "part": "lock_on",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 83,
+    "h": 84
+   },
+   "sheets": [
+    {
+     "file": "part-lock_on.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 99,
+    "y": -42
+   }
+  },
+  {
+   "name": "part-sweep",
+   "title": "the sky beam part, in place",
+   "role": "projectile",
+   "part": "sky_beam",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 12,
+   "frame": {
+    "w": 81,
+    "h": 155
+   },
+   "sheets": [
+    {
+     "file": "part-sweep.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -132
+   },
+   "moves": [
+    {
+     "x": 1.91,
+     "y": 0
+    },
+    {
+     "x": 11.48,
+     "y": 0
+    },
+    {
+     "x": 21.05,
+     "y": 0
+    },
+    {
+     "x": 30.62,
+     "y": 0
+    },
+    {
+     "x": 40.19,
+     "y": 0
+    },
+    {
+     "x": 49.75,
+     "y": 0
+    },
+    {
+     "x": 59.32,
+     "y": 0
+    },
+    {
+     "x": 68.89,
+     "y": 0
+    },
+    {
+     "x": 78.46,
+     "y": 0
+    },
+    {
+     "x": 88.02,
+     "y": 0
+    },
+    {
+     "x": 97.59,
+     "y": 0
+    },
+    {
+     "x": 107.16,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "name": "part-ray",
+   "title": "the sky beam part",
+   "role": "impact",
+   "part": "sky_beam",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 20,
+   "frames": 12,
+   "frame": {
+    "w": 111,
+    "h": 214
+   },
+   "sheets": [
+    {
+     "file": "part-ray.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 85,
+    "y": -183
+   }
+  },
+  {
+   "name": "part-zap_hit",
+   "title": "the zap hit part",
+   "role": "impact",
+   "part": "zap_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 22,
+   "frames": 11,
+   "frame": {
+    "w": 140,
+    "h": 99
+   },
+   "sheets": [
+    {
+     "file": "part-zap_hit.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 86,
+    "y": -91
+   }
+  },
+  {
+   "name": "part-boom",
+   "title": "the fire blast part",
+   "role": "impact",
+   "part": "fire_blast",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 25,
+   "frames": 14,
+   "frame": {
+    "w": 193,
+    "h": 194
+   },
+   "sheets": [
+    {
+     "file": "part-boom.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 44,
+    "y": -137
+   }
+  },
+  {
+   "name": "part-shockwave_ring",
+   "title": "the shockwave ring part",
+   "role": "impact",
+   "part": "shockwave_ring",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 25,
+   "frames": 12,
+   "frame": {
+    "w": 275,
+    "h": 152
+   },
+   "sheets": [
+    {
+     "file": "part-shockwave_ring.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 3,
+    "y": -76
+   }
+  }
+ ]
+}
