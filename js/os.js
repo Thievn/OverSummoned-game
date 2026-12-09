@@ -3,7 +3,7 @@ window.OS = (function () {
   const A = '/assets/v2/';
   const OS = { R: null, rig: null, voice: null, items: {}, heroes: {} };
 
-  OS.VER = '?v=1209a';   // bump when art or data changes, so browsers drop their cached copies
+  OS.VER = '?v=1209d';   // bump when art or data changes, so browsers drop their cached copies
   OS.load = async function () {
     const [R, rig, voice] = await Promise.all(['rules', 'rig', 'voice'].map(n => fetch('/data/' + n + '.json' + OS.VER).then(r => r.json())));
     OS.R = R; OS.rig = rig; OS.voice = voice; OS.items = R.items;
@@ -258,7 +258,7 @@ window.OS = (function () {
     // Back: the pixel form breathing; turning the card over plays its move once (a frame strip), then it idles again
     const mvs = spr.move && spr.move.n ? spr.move : null;
     const chibi = spr.chibi
-      ? `<img class="sprite chibi anim" src="${spr.chibi}" alt="" style="${place(spr.chibiBox, 0.76)}">${spr.chibiStill ? `<img class="sprite chibi still" src="${spr.chibiStill}" alt="" style="${place(spr.chibiStillBox || spr.chibiBox, 0.76)}">` : ''}`
+      ? `<img class="sprite chibi anim" src="${spr.chibi}${OS.VER}" alt="" style="${place(spr.chibiBox, 0.76)}">${spr.chibiStill ? `<img class="sprite chibi still" src="${spr.chibiStill}" alt="" style="${place(spr.chibiStillBox || spr.chibiBox, 0.76)}">` : ''}`
         + (mvs ? `<div class="sprite act" aria-hidden="true" style="${placeBox(spr.chibiBox, 0.76)};background-image:url(${mvs.src}${OS.VER});background-size:${mvs.n * 100}% 100%"></div>` : '')
       : (spr.card
         ? `<img class="sprite figure" src="${spr.card}" alt="" style="${place(spr.cardBox, 0.72)}">`
