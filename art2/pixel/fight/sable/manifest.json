@@ -1,0 +1,256 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Sable - Rinsed",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 14,
+ "loop": false,
+ "canvas": {
+  "w": 337,
+  "h": 161
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 72,
+  "y": 158
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 11,
+   "frame": {
+    "w": 244,
+    "h": 144
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 18,
+    "y": -146
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 331,
+    "h": 146
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -69,
+    "y": -146
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 11,
+   "frame": {
+    "w": 244,
+    "h": 144
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 18,
+    "y": -146
+   }
+  },
+  {
+   "name": "part-wave1",
+   "title": "the wave slash part, in place",
+   "role": "projectile",
+   "part": "wave_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 6,
+   "frame": {
+    "w": 150,
+    "h": 72
+   },
+   "sheets": [
+    {
+     "file": "part-wave1.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 2,
+    "y": -146
+   },
+   "moves": [
+    {
+     "x": 31.43,
+     "y": 0
+    },
+    {
+     "x": 47.14,
+     "y": 0
+    },
+    {
+     "x": 62.86,
+     "y": 0
+    },
+    {
+     "x": 78.57,
+     "y": 0
+    },
+    {
+     "x": 94.29,
+     "y": 0
+    },
+    {
+     "x": 110,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "name": "part-wave2",
+   "title": "the wave slash part, in place",
+   "role": "projectile",
+   "part": "wave_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 7,
+   "frame": {
+    "w": 107,
+    "h": 54
+   },
+   "sheets": [
+    {
+     "file": "part-wave2.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -2,
+    "y": -123
+   },
+   "moves": [
+    {
+     "x": 19.35,
+     "y": 0
+    },
+    {
+     "x": 32.8,
+     "y": 0
+    },
+    {
+     "x": 46.24,
+     "y": 0
+    },
+    {
+     "x": 59.68,
+     "y": 0
+    },
+    {
+     "x": 73.12,
+     "y": 0
+    },
+    {
+     "x": 86.56,
+     "y": 0
+    },
+    {
+     "x": 100,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "name": "part-splash",
+   "title": "the blood splat part",
+   "role": "impact",
+   "part": "blood_splat",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 6,
+   "frame": {
+    "w": 109,
+    "h": 134
+   },
+   "sheets": [
+    {
+     "file": "part-splash.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 101,
+    "y": -136
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 11,
+   "frame": {
+    "w": 244,
+    "h": 144
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 18,
+    "y": -146
+   }
+  }
+ ]
+}

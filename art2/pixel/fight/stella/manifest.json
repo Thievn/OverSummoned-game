@@ -1,0 +1,198 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Captain Stella Comet - Next Week's Episode",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 30,
+ "loop": false,
+ "canvas": {
+  "w": 445,
+  "h": 178
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 67,
+  "y": 175
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 29,
+   "frame": {
+    "w": 311,
+    "h": 164
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 29,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 64,
+    "y": -172
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 30,
+   "frame": {
+    "w": 439,
+    "h": 172
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 30,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -64,
+    "y": -172
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 29,
+   "frame": {
+    "w": 302,
+    "h": 164
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 29,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 73,
+    "y": -172
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 21,
+   "frame": {
+    "w": 256,
+    "h": 52
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 21,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 64,
+    "y": -119
+   }
+  },
+  {
+   "name": "part-muzzle_flash",
+   "title": "the muzzle flash part",
+   "role": "cast",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 4,
+   "frame": {
+    "w": 48,
+    "h": 20
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 71,
+    "y": -103
+   }
+  },
+  {
+   "name": "part-rest",
+   "title": "the layers in no part",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 19,
+   "frame": {
+    "w": 256,
+    "h": 52
+   },
+   "sheets": [
+    {
+     "file": "part-rest.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 64,
+    "y": -119
+   }
+  },
+  {
+   "name": "part-fire_blast",
+   "title": "the fire blast part",
+   "role": "impact",
+   "part": "fire_blast",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 11,
+   "frames": 18,
+   "frame": {
+    "w": 164,
+    "h": 164
+   },
+   "sheets": [
+    {
+     "file": "part-fire_blast.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 211,
+    "y": -172
+   }
+  }
+ ]
+}

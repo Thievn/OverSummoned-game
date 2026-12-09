@@ -1,0 +1,535 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Vincenzo - A Friendly Word",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 22,
+ "loop": false,
+ "canvas": {
+  "w": 273,
+  "h": 155
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 57,
+  "y": 127
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 19,
+   "frame": {
+    "w": 267,
+    "h": 137
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -54,
+    "y": -112
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 22,
+   "frame": {
+    "w": 267,
+    "h": 149
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -54,
+    "y": -124
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 19,
+   "frame": {
+    "w": 113,
+    "h": 137
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -54,
+    "y": -112
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 18,
+   "frame": {
+    "w": 252,
+    "h": 91
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -39,
+    "y": -92
+   }
+  },
+  {
+   "name": "part-shadow_aura",
+   "title": "the shadow aura part",
+   "part": "shadow_aura",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 19,
+   "frame": {
+    "w": 109,
+    "h": 137
+   },
+   "sheets": [
+    {
+     "file": "part-shadow_aura.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -54,
+    "y": -112
+   }
+  },
+  {
+   "name": "part-muzzle_flash",
+   "title": "the muzzle flash part",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 1,
+   "frame": {
+    "w": 39,
+    "h": 14
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash.png",
+     "first_frame": 0,
+     "frames": 1,
+     "columns": 1,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 43,
+    "y": -54
+   }
+  },
+  {
+   "name": "part-blaster_bolt",
+   "title": "the blaster bolt part, in place",
+   "role": "projectile",
+   "part": "blaster_bolt",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 3,
+   "frame": {
+    "w": 22,
+    "h": 6
+   },
+   "sheets": [
+    {
+     "file": "part-blaster_bolt.png",
+     "first_frame": 0,
+     "frames": 3,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 35,
+    "y": -50
+   },
+   "moves": [
+    {
+     "x": 17.56,
+     "y": -0.96
+    },
+    {
+     "x": 63.78,
+     "y": -3.48
+    },
+    {
+     "x": 110,
+     "y": -6
+    }
+   ]
+  },
+  {
+   "name": "part-muzzle_flash2",
+   "title": "the muzzle flash part",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 1,
+   "frame": {
+    "w": 43,
+    "h": 14
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash2.png",
+     "first_frame": 0,
+     "frames": 1,
+     "columns": 1,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 43,
+    "y": -54
+   }
+  },
+  {
+   "name": "part-blaster_bolt2",
+   "title": "the blaster bolt part, in place",
+   "role": "projectile",
+   "part": "blaster_bolt",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 3,
+   "frame": {
+    "w": 22,
+    "h": 6
+   },
+   "sheets": [
+    {
+     "file": "part-blaster_bolt2.png",
+     "first_frame": 0,
+     "frames": 3,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 35,
+    "y": -50
+   },
+   "moves": [
+    {
+     "x": 22.63,
+     "y": 1.97
+    },
+    {
+     "x": 68.82,
+     "y": 5.98
+    },
+    {
+     "x": 115,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "name": "part-muzzle_flash3",
+   "title": "the muzzle flash part",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 2,
+   "frame": {
+    "w": 47,
+    "h": 20
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash3.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 40,
+    "y": -57
+   }
+  },
+  {
+   "name": "part-hit_star",
+   "title": "the hit star part",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 2,
+   "frame": {
+    "w": 56,
+    "h": 52
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 138,
+    "y": -80
+   }
+  },
+  {
+   "name": "part-blaster_bolt3",
+   "title": "the blaster bolt part, in place",
+   "role": "projectile",
+   "part": "blaster_bolt",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 2,
+   "frame": {
+    "w": 21,
+    "h": 6
+   },
+   "sheets": [
+    {
+     "file": "part-blaster_bolt3.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 36,
+    "y": -50
+   },
+   "moves": [
+    {
+     "x": 41.25,
+     "y": -7.5
+    },
+    {
+     "x": 110,
+     "y": -20
+    }
+   ]
+  },
+  {
+   "name": "part-muzzle_flash4",
+   "title": "the muzzle flash part",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 10,
+   "frames": 2,
+   "frame": {
+    "w": 48,
+    "h": 21
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash4.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 41,
+    "y": -57
+   }
+  },
+  {
+   "name": "part-hit_star2",
+   "title": "the hit star part",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 10,
+   "frames": 2,
+   "frame": {
+    "w": 41,
+    "h": 61
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star2.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 149,
+    "y": -67
+   }
+  },
+  {
+   "name": "part-blaster_bolt4",
+   "title": "the blaster bolt part, in place",
+   "role": "projectile",
+   "part": "blaster_bolt",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 11,
+   "frames": 2,
+   "frame": {
+    "w": 22,
+    "h": 6
+   },
+   "sheets": [
+    {
+     "file": "part-blaster_bolt4.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 35,
+    "y": -50
+   },
+   "moves": [
+    {
+     "x": 48.99,
+     "y": 0.83
+    },
+    {
+     "x": 118,
+     "y": 2
+    }
+   ]
+  },
+  {
+   "name": "part-hit_star3",
+   "title": "the hit star part",
+   "part": "hit_star",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 11,
+   "frames": 3,
+   "frame": {
+    "w": 53,
+    "h": 49
+   },
+   "sheets": [
+    {
+     "file": "part-hit_star3.png",
+     "first_frame": 0,
+     "frames": 3,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 144,
+    "y": -92
+   }
+  },
+  {
+   "name": "part-muzzle_flash5",
+   "title": "the muzzle flash part",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 1,
+   "frame": {
+    "w": 28,
+    "h": 20
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash5.png",
+     "first_frame": 0,
+     "frames": 1,
+     "columns": 1,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 42,
+    "y": -57
+   }
+  },
+  {
+   "name": "part-sparks_shower",
+   "title": "the sparks shower part",
+   "part": "sparks_shower",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 13,
+   "frames": 6,
+   "frame": {
+    "w": 47,
+    "h": 45
+   },
+   "sheets": [
+    {
+     "file": "part-sparks_shower.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 166,
+    "y": -69
+   }
+  }
+ ]
+}

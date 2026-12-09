@@ -1,0 +1,255 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Morwenna - Wrong Candle",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 16,
+ "loop": false,
+ "canvas": {
+  "w": 308,
+  "h": 140
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 62,
+  "y": 137
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 226,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 17,
+    "y": -134
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 302,
+    "h": 134
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -59,
+    "y": -134
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 6,
+   "frame": {
+    "w": 112,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 131,
+    "y": -134
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 182,
+    "h": 68
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 17,
+    "y": -109
+   }
+  },
+  {
+   "name": "part-charge_up",
+   "title": "the charge up part",
+   "part": "charge_up",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 4,
+   "frame": {
+    "w": 60,
+    "h": 61
+   },
+   "sheets": [
+    {
+     "file": "part-charge_up.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 30,
+    "y": -109
+   }
+  },
+  {
+   "name": "part-hex",
+   "title": "the magic orb part, in place",
+   "role": "projectile",
+   "part": "magic_orb",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 7,
+   "frame": {
+    "w": 63,
+    "h": 27
+   },
+   "sheets": [
+    {
+     "file": "part-hex.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 12,
+    "y": -91
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 20.83,
+     "y": 0
+    },
+    {
+     "x": 41.67,
+     "y": 0
+    },
+    {
+     "x": 62.5,
+     "y": 0
+    },
+    {
+     "x": 83.33,
+     "y": 0
+    },
+    {
+     "x": 104.17,
+     "y": 0
+    },
+    {
+     "x": 125,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "name": "part-moths",
+   "title": "the bat swarm part",
+   "part": "bat_swarm",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 11,
+   "frame": {
+    "w": 119,
+    "h": 60
+   },
+   "sheets": [
+    {
+     "file": "part-moths.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 17,
+    "y": -101
+   }
+  },
+  {
+   "name": "part-boom",
+   "title": "the fire blast part",
+   "role": "impact",
+   "part": "fire_blast",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 6,
+   "frame": {
+    "w": 112,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "part-boom.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 131,
+    "y": -134
+   }
+  }
+ ]
+}

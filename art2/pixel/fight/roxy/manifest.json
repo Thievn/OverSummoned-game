@@ -1,0 +1,227 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Roxy - Soundcheck",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 20,
+ "loop": false,
+ "canvas": {
+  "w": 315,
+  "h": 145
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 42,
+  "y": 142
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 18,
+   "frame": {
+    "w": 198,
+    "h": 128
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 36,
+    "y": -136
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 20,
+   "frame": {
+    "w": 273,
+    "h": 136
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -39,
+    "y": -136
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 18,
+   "frame": {
+    "w": 183,
+    "h": 128
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 36,
+    "y": -136
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 12,
+   "frame": {
+    "w": 137,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 97,
+    "y": -134
+   }
+  },
+  {
+   "name": "part-breath_cone",
+   "title": "the breath cone part",
+   "role": "cast",
+   "part": "breath_cone",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 14,
+   "frame": {
+    "w": 183,
+    "h": 80
+   },
+   "sheets": [
+    {
+     "file": "part-breath_cone.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 36,
+    "y": -118
+   }
+  },
+  {
+   "name": "part-lightning_arcs",
+   "title": "the lightning arcs part",
+   "role": "cast",
+   "part": "lightning_arcs",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 12,
+   "frame": {
+    "w": 90,
+    "h": 112
+   },
+   "sheets": [
+    {
+     "file": "part-lightning_arcs.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 97,
+    "y": -134
+   }
+  },
+  {
+   "name": "part-zap_hit",
+   "title": "the zap hit part",
+   "role": "impact",
+   "part": "zap_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 8,
+   "frame": {
+    "w": 81,
+    "h": 72
+   },
+   "sheets": [
+    {
+     "file": "part-zap_hit.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 153,
+    "y": -110
+   }
+  },
+  {
+   "name": "part-smoke_puff",
+   "title": "the smoke puff part",
+   "role": "linger",
+   "part": "smoke_puff",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 13,
+   "frames": 6,
+   "frame": {
+    "w": 125,
+    "h": 128
+   },
+   "sheets": [
+    {
+     "file": "part-smoke_puff.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 88,
+    "y": -136
+   }
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Inspector Hootsworth - The Stare",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 26,
+ "loop": false,
+ "canvas": {
+  "w": 283,
+  "h": 142
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 57,
+  "y": 125
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 22,
+   "frame": {
+    "w": 240,
+    "h": 133
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -17,
+    "y": -119
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 26,
+   "frame": {
+    "w": 277,
+    "h": 136
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 26,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -54,
+    "y": -122
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 15,
+   "frame": {
+    "w": 78,
+    "h": 83
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 145,
+    "y": -73
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 22,
+   "frame": {
+    "w": 233,
+    "h": 133
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -17,
+    "y": -119
+   }
+  },
+  {
+   "name": "part-rest",
+   "title": "the layers in no part",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 17,
+   "frame": {
+    "w": 228,
+    "h": 16
+   },
+   "sheets": [
+    {
+     "file": "part-rest.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -17,
+    "y": -104
+   }
+  },
+  {
+   "name": "part-flash_burst",
+   "title": "the flash burst part",
+   "role": "impact",
+   "part": "flash_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 3,
+   "frame": {
+    "w": 42,
+    "h": 45
+   },
+   "sheets": [
+    {
+     "file": "part-flash_burst.png",
+     "first_frame": 0,
+     "frames": 3,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 162,
+    "y": -119
+   }
+  },
+  {
+   "name": "part-ice_spikes",
+   "title": "the ice spikes part",
+   "role": "impact",
+   "part": "ice_spikes",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 15,
+   "frame": {
+    "w": 78,
+    "h": 87
+   },
+   "sheets": [
+    {
+     "file": "part-ice_spikes.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 145,
+    "y": -73
+   }
+  }
+ ]
+}

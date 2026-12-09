@@ -1,0 +1,223 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Napoleon - Top Shelf",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 20,
+ "loop": false,
+ "canvas": {
+  "w": 271,
+  "h": 126
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 65,
+  "y": 123
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 17,
+   "frame": {
+    "w": 131,
+    "h": 114
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 72,
+    "y": -122
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 20,
+   "frame": {
+    "w": 265,
+    "h": 122
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -62,
+    "y": -122
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 16,
+   "frame": {
+    "w": 131,
+    "h": 114
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 72,
+    "y": -122
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 11,
+   "frame": {
+    "w": 47,
+    "h": 37
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 119,
+    "y": -46
+   }
+  },
+  {
+   "name": "part-cartoon_boom",
+   "title": "the cartoon boom part",
+   "part": "cartoon_boom",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 2,
+   "frames": 9,
+   "frame": {
+    "w": 65,
+    "h": 70
+   },
+   "sheets": [
+    {
+     "file": "part-cartoon_boom.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 72,
+    "y": -98
+   }
+  },
+  {
+   "name": "part-cartoon_boom2",
+   "title": "the cartoon boom part",
+   "part": "cartoon_boom",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 9,
+   "frame": {
+    "w": 74,
+    "h": 70
+   },
+   "sheets": [
+    {
+     "file": "part-cartoon_boom2.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 129,
+    "y": -122
+   }
+  },
+  {
+   "name": "part-cartoon_boom3",
+   "title": "the cartoon boom part",
+   "part": "cartoon_boom",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 10,
+   "frame": {
+    "w": 76,
+    "h": 84
+   },
+   "sheets": [
+    {
+     "file": "part-cartoon_boom3.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 100,
+    "y": -92
+   }
+  },
+  {
+   "name": "part-debris_burst",
+   "title": "the debris burst part",
+   "part": "debris_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 11,
+   "frame": {
+    "w": 47,
+    "h": 37
+   },
+   "sheets": [
+    {
+     "file": "part-debris_burst.png",
+     "first_frame": 0,
+     "frames": 11,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 119,
+    "y": -46
+   }
+  }
+ ]
+}

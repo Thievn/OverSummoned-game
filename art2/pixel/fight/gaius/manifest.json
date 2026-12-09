@@ -1,0 +1,211 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Gaius - Hold the Line",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 16,
+ "loop": false,
+ "canvas": {
+  "w": 291,
+  "h": 159
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 42,
+  "y": 120
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 180,
+    "h": 150
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 26,
+    "y": -113
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 245,
+    "h": 154
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -39,
+    "y": -117
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 14,
+   "frame": {
+    "w": 180,
+    "h": 150
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 26,
+    "y": -113
+   }
+  },
+  {
+   "name": "part-shield_block",
+   "title": "the shield block part, in place",
+   "role": "projectile",
+   "part": "shield_block",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 9,
+   "frame": {
+    "w": 110,
+    "h": 150
+   },
+   "sheets": [
+    {
+     "file": "part-shield_block.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 17,
+    "y": -113
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 13.89,
+     "y": 0
+    },
+    {
+     "x": 27.78,
+     "y": 0
+    },
+    {
+     "x": 41.67,
+     "y": 0
+    },
+    {
+     "x": 55.56,
+     "y": 0
+    },
+    {
+     "x": 69.44,
+     "y": 0
+    },
+    {
+     "x": 83.33,
+     "y": 0
+    },
+    {
+     "x": 97.22,
+     "y": 0
+    },
+    {
+     "x": 111.11,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "name": "part-crit_hit",
+   "title": "the crit hit part",
+   "part": "crit_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 6,
+   "frame": {
+    "w": 90,
+    "h": 95
+   },
+   "sheets": [
+    {
+     "file": "part-crit_hit.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 95,
+    "y": -93
+   }
+  },
+  {
+   "name": "part-cooling_sparks",
+   "title": "the cooling sparks part",
+   "part": "cooling_sparks",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 6,
+   "frame": {
+    "w": 65,
+    "h": 52
+   },
+   "sheets": [
+    {
+     "file": "part-cooling_sparks.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 105,
+    "y": -77
+   }
+  }
+ ]
+}

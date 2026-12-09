@@ -1,0 +1,170 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Vesper - Not on the List",
+ "fps": 14,
+ "frame_ms": 71,
+ "frames": 16,
+ "loop": false,
+ "canvas": {
+  "w": 350,
+  "h": 133
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 59,
+  "y": 119
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "title": "everything behind the sprite (empty: this effect is all in front)",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 1,
+   "frame": {
+    "w": 260,
+    "h": 127
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 1,
+     "columns": 1,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": 28,
+    "y": -116
+   }
+  },
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 260,
+    "h": 127
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 28,
+    "y": -116
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 344,
+    "h": 127
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -56,
+    "y": -116
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 260,
+    "h": 127
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 28,
+    "y": -116
+   }
+  },
+  {
+   "name": "part-bat_swarm",
+   "title": "the bat swarm part",
+   "part": "bat_swarm",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 257,
+    "h": 127
+   },
+   "sheets": [
+    {
+     "file": "part-bat_swarm.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 31,
+    "y": -116
+   }
+  },
+  {
+   "name": "part-rest",
+   "title": "the layers in no part",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 15,
+   "frame": {
+    "w": 247,
+    "h": 90
+   },
+   "sheets": [
+    {
+     "file": "part-rest.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 28,
+    "y": -114
+   }
+  }
+ ]
+}

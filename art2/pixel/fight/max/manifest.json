@@ -1,0 +1,265 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Sgt. Max Carnage - Out of Retirement",
+ "fps": 12,
+ "frame_ms": 83,
+ "frames": 30,
+ "loop": false,
+ "canvas": {
+  "w": 407,
+  "h": 183
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 114,
+  "y": 180
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 29,
+   "frame": {
+    "w": 401,
+    "h": 149
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 29,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -111,
+    "y": -177
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 30,
+   "frame": {
+    "w": 401,
+    "h": 177
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 30,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -111,
+    "y": -177
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 29,
+   "frame": {
+    "w": 401,
+    "h": 149
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 29,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -111,
+    "y": -177
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 13,
+   "frame": {
+    "w": 232,
+    "h": 89
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 37,
+    "y": -131
+   }
+  },
+  {
+   "name": "part-muzzle_flash",
+   "title": "the muzzle flash part",
+   "role": "cast",
+   "part": "muzzle_flash",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 6,
+   "frame": {
+    "w": 45,
+    "h": 22
+   },
+   "sheets": [
+    {
+     "file": "part-muzzle_flash.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 49,
+    "y": -106
+   }
+  },
+  {
+   "name": "part-rocket_exhaust",
+   "title": "the rocket exhaust part, in place",
+   "role": "projectile",
+   "part": "rocket_exhaust",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 9,
+   "frame": {
+    "w": 172,
+    "h": 40
+   },
+   "sheets": [
+    {
+     "file": "part-rocket_exhaust.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -112,
+    "y": -115
+   },
+   "moves": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 21.25,
+     "y": 1.5
+    },
+    {
+     "x": 42.5,
+     "y": 3
+    },
+    {
+     "x": 63.75,
+     "y": 4.5
+    },
+    {
+     "x": 85,
+     "y": 6
+    },
+    {
+     "x": 106.25,
+     "y": 7.5
+    },
+    {
+     "x": 127.5,
+     "y": 9
+    },
+    {
+     "x": 148.75,
+     "y": 10.5
+    },
+    {
+     "x": 170,
+     "y": 12
+    }
+   ]
+  },
+  {
+   "name": "part-cartoon_boom",
+   "title": "the cartoon boom part",
+   "role": "impact",
+   "part": "cartoon_boom",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 20,
+   "frame": {
+    "w": 137,
+    "h": 149
+   },
+   "sheets": [
+    {
+     "file": "part-cartoon_boom.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 153,
+    "y": -177
+   }
+  },
+  {
+   "name": "part-flash_burst",
+   "title": "the flash burst part",
+   "role": "impact",
+   "part": "flash_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 4,
+   "frame": {
+    "w": 83,
+    "h": 89
+   },
+   "sheets": [
+    {
+     "file": "part-flash_burst.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": 186,
+    "y": -131
+   }
+  }
+ ]
+}

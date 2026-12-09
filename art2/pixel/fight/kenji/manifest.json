@@ -1,0 +1,172 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Kenji - For the Biscuit",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 18,
+ "loop": false,
+ "canvas": {
+  "w": 260,
+  "h": 119
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 65,
+  "y": 116
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 18,
+   "frame": {
+    "w": 183,
+    "h": 75
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 1,
+    "y": -96
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 18,
+   "frame": {
+    "w": 246,
+    "h": 113
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -62,
+    "y": -113
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 18,
+   "frame": {
+    "w": 183,
+    "h": 75
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 18,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 1,
+    "y": -96
+   }
+  },
+  {
+   "name": "part-dash_slash",
+   "title": "the dash slash part",
+   "part": "dash_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 8,
+   "frame": {
+    "w": 172,
+    "h": 34
+   },
+   "sheets": [
+    {
+     "file": "part-dash_slash.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 1,
+    "y": -79
+   }
+  },
+  {
+   "name": "part-crit_hit",
+   "title": "the crit hit part",
+   "part": "crit_hit",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 7,
+   "frame": {
+    "w": 73,
+    "h": 75
+   },
+   "sheets": [
+    {
+     "file": "part-crit_hit.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 111,
+    "y": -96
+   }
+  },
+  {
+   "name": "part-cross_slash",
+   "title": "the cross slash part",
+   "part": "cross_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 10,
+   "frame": {
+    "w": 60,
+    "h": 65
+   },
+   "sheets": [
+    {
+     "file": "part-cross_slash.png",
+     "first_frame": 0,
+     "frames": 10,
+     "columns": 4,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": 122,
+    "y": -89
+   }
+  }
+ ]
+}
