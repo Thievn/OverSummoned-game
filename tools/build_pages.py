@@ -229,7 +229,7 @@ def head(title, desc, path, image, ld, extra_css=""):
 <meta name="theme-color" content="#140d0a">
 <link rel="stylesheet" href="/css/os.css?v=1209c">
 <link rel="stylesheet" href="/css/game2.css?v=1209a">
-<link rel="stylesheet" href="/css/heropx.css?v=1208a">
+<link rel="stylesheet" href="/css/heropx.css?v=1209e">
 {extra_css}</head>
 <body>
 <header class="top"><div class="wrap">
@@ -254,7 +254,7 @@ FOOT = """</main>
 </div></footer>
 <script src="/js/track.js?v=1209a" defer></script>
 <script src="/js/sound.js?v=1209a" defer></script>
-<script src="/js/hpx.js?v=1208a" defer></script>
+<script src="/js/hpx.js?v=1209e" defer></script>
 </body>
 </html>
 """
@@ -277,6 +277,13 @@ def gear_card(it):
 # front-facing idle yet show their front still, so nobody is shown side-on.
 PX_ZOOM = 3
 FX_CENTRED = {'shield_bubble', 'aura', 'glint_scatter', 'explosion'}
+ICON_PERSONALITY = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>'
+                    '<circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/>'
+                    '<path d="M8 14.5c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+ICON_FIGHT = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+              '<path d="M7 17l-3 3M17 17l3 3M6 15l3 3M18 15l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+
+
 def pixel_panel(h):
     hid, name = h['id'], h['name']
     base = "game-assets/characters/%s/" % hid
@@ -309,6 +316,11 @@ def pixel_panel(h):
         data.update({"fx": "/" + base + "vfx/%s_vfx_sheet.png" % hid, "w": j["w"], "h": j["h"], "n": j["frames"],
                      "cols": j.get("sheet_cols", j["frames"]), "fps": j.get("fps", 10),
                      "centre": j.get("effect") in FX_CENTRED})
+    fsj = "assets/v2/pixel/fight/%s/sheet.json" % hid
+    if os.path.exists(fsj):
+        fs = json.load(io.open(fsj, encoding='utf-8'))
+        fs["src"] = "/assets/v2/pixel/fight/%s/sheet.webp" % hid
+        data["fight"] = fs
     mv = h.get('_move') or (R.get('duel', {}).get('moves', {}) or {}).get(hid) or {}
     move = E(mv.get('name', ''))
     tag = (' <i>%s</i>' % E(mv['tag'])) if mv.get('tag') else ''
@@ -318,11 +330,24 @@ def pixel_panel(h):
         '' if front_idle else ' only', still, '' if front_idle else 'Pixel form of ' + E(name), size, size)
     if data.get("act"):
         imgs += '<div class="hpx-hero hpx-act" aria-hidden="true" style="width:%dpx;height:%dpx"></div>' % (size, size)
-    return ('<figure class="hpx" data-px=\'%s\'><div class="hpx-scene" style="background-image:url(%s)">%s<div class="hpx-fx" aria-hidden="true"></div>'
-            '<span class="hpx-say" aria-hidden="true">%s</span></div>'
-            '<figcaption><b>Pixel form</b>%s<button class="hpx-play" type="button">Play the move</button></figcaption></figure>'
-            % (json.dumps(data, separators=(',', ':')), rec.get('bg') or '/assets/v2/bg/city.webp', imgs, move,
-               ('<span class="hpx-move">%s%s</span>' % (move, tag)) if move else ''))
+    if data.get("fight"):
+        imgs += '<div class="hpx-fight" aria-hidden="true"></div>'
+    first = E(name.split(' ')[0])
+    note = ('Personality is how %s passes the time. The fighting move is what %s does in raids and duels. Tap the picture to play it again.'
+            % (first, first)) if data.get("fight") else 'Tap the picture to play it again.'
+    tabs = ''
+    if data.get("act") or data.get("fx"):
+        tabs += ('<button class="hpx-tab on" type="button" data-mode="p" aria-pressed="true">%s<span>Personality</span></button>' % ICON_PERSONALITY)
+    if data.get("fight"):
+        tabs += ('<button class="hpx-tab%s" type="button" data-mode="f" aria-pressed="%s">%s<span>Fighting move</span></button>'
+                 % ('' if tabs else ' on', 'false' if tabs else 'true', ICON_FIGHT))
+    return ('<section class="hsec hmove"><h2>See %s move</h2>'
+            '<figure class="hpx" data-px=\'%s\'><div class="hpx-scene" style="background-image:url(%s)">%s<div class="hpx-fx" aria-hidden="true"></div>'
+            '<span class="hpx-say" aria-hidden="true"></span></div>'
+            '<figcaption><div class="hpx-tabs">%s</div>%s</figcaption></figure>'
+            '<p class="mut small">%s</p></section>'
+            % (E(name), json.dumps(data, separators=(',', ':')), rec.get('bg') or '/assets/v2/bg/city.webp', imgs, tabs,
+               ('<span class="hpx-move">%s%s</span>' % (move, tag)) if move else '', note))
 
 def hero_page(h):
     hid, name = h['id'], h['name']
@@ -379,7 +404,6 @@ def hero_page(h):
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>{E(name)}</span></nav>
   <div class="hstage">
     <img class="hpaint" src="{img}" alt="{E(name)}, {E(h['species'])}, {E(h['title'])}" width="640" height="640">
-    {chibi_html}
   </div>
   <div class="hmeta">
       <span class="rare" style="background:{col};color:{ink}">{E(rare)}</span>
@@ -395,6 +419,8 @@ def hero_page(h):
       {saying}
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
+
+  {chibi_html}
 
   <section class="hsec"><h2>True, and nothing to do with {E(name)}</h2>
     <p class="factbox">{E(h.get('fact',''))}</p></section>
@@ -499,7 +525,6 @@ def smudge_page():
   <nav class="crumb"><a href="/">Home</a> › <a href="/heroes">The arrivals</a> › <span>{E(name)}</span></nav>
   <div class="hstage">
     <img class="hpaint" src="{img}" alt="Smudge the otter stamping the ledger" width="570" height="569">
-    {pixel_panel(h)}
   </div>
   <div class="hmeta">
       <span class="rare" style="background:{col};color:{ink}">The apprentice</span>
@@ -515,6 +540,8 @@ def smudge_page():
       {saying}
       <a class="btn" href="/#wishlist">Save my spot</a>
     </div>
+
+  {pixel_panel(h)}
 
   <section class="hsec"><h2>Not a card, just the clerk</h2>
     <p>Smudge isn't one of the arrivals you collect. He's the one stamping the ledger, saying sorry to whoever falls out of it, and going off to work so there's ink for the next one. You send him fishing, digging or picking locks, and whatever he brings back helps your arrivals.</p>
