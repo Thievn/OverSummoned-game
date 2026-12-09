@@ -1,0 +1,198 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Lola - Encore, Monsieur",
+ "fps": 20,
+ "frame_ms": 50,
+ "frames": 40,
+ "loop": false,
+ "canvas": {
+  "w": 346,
+  "h": 390
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 62,
+  "y": 189
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 36,
+   "frame": {
+    "w": 256,
+    "h": 384
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 36,
+     "columns": 6,
+     "rows": 6
+    }
+   ],
+   "offset": {
+    "x": 25,
+    "y": -186
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 40,
+   "frame": {
+    "w": 340,
+    "h": 384
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 40,
+     "columns": 7,
+     "rows": 6
+    }
+   ],
+   "offset": {
+    "x": -59,
+    "y": -186
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 17,
+   "frame": {
+    "w": 179,
+    "h": 41
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 45,
+    "y": -100
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 36,
+   "frame": {
+    "w": 256,
+    "h": 384
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 36,
+     "columns": 6,
+     "rows": 6
+    }
+   ],
+   "offset": {
+    "x": 25,
+    "y": -186
+   }
+  },
+  {
+   "name": "part-rest",
+   "title": "the layers in no part",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 22,
+   "frame": {
+    "w": 182,
+    "h": 77
+   },
+   "sheets": [
+    {
+     "file": "part-rest.png",
+     "first_frame": 0,
+     "frames": 22,
+     "columns": 5,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": 42,
+    "y": -117
+   }
+  },
+  {
+   "name": "part-cuts",
+   "title": "the cross slash part",
+   "role": "impact",
+   "part": "cross_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 18,
+   "frames": 16,
+   "frame": {
+    "w": 129,
+    "h": 148
+   },
+   "sheets": [
+    {
+     "file": "part-cuts.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 88,
+    "y": -117
+   }
+  },
+  {
+   "name": "part-hitpuff",
+   "title": "the feather burst part",
+   "role": "impact",
+   "part": "feather_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 20,
+   "frames": 19,
+   "frame": {
+    "w": 256,
+    "h": 384
+   },
+   "sheets": [
+    {
+     "file": "part-hitpuff.png",
+     "first_frame": 0,
+     "frames": 19,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": 25,
+    "y": -186
+   }
+  }
+ ]
+}
