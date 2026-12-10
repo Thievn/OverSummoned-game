@@ -718,3 +718,14 @@ the "demo" wording included.
 - Hero pages: a wide "See them move" section under the painting with two icon buttons, Personality (default) and Fighting move (js/hpx.js, css/heropx.css).
 - Backup before this went live: backup-before-hero-move-panel-2026-12-10 in Thievn/oversummoned.
 - Pixel Lab: 262 generations left until 2 Jan.
+
+## 10 Dec 2026: Duels version 2 (plan only, waiting for Dean)
+
+Dean asked for a new plan for the Duels card game: exciting to watch, easy for someone who has never
+played card games, heroes coming out of the cards to fight, clear stats, and maths that holds up across
+rarities, levels, training and gear. He finds the current trail table flat.
+
+The plan is in `docs/PLAN-DUELS-V2.md`. Recommendation: a lane brawler (three lanes, both players
+choose at once, heroes fight whoever is opposite, break the other summoning circle). Nothing is built.
+Open questions for Dean are in section 10 of that file; the first is whether this is the right type
+of game.
