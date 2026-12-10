@@ -729,3 +729,8 @@ The plan is in `docs/PLAN-DUELS-V2.md`. Recommendation: a lane brawler (three la
 choose at once, heroes fight whoever is opposite, break the other summoning circle). Nothing is built.
 Open questions for Dean are in section 10 of that file; the first is whether this is the right type
 of game.
+
+**10 Dec, later:** Dean chose gear option B and the opponent's profile picture by their circle, but isn't sure
+lanes are the most fun. Two rough admin-only tests are live for him to play: `/lab/duel-lanes` (test A, lanes)
+and `/lab/duel-tag` (test B, tag team). Backup before going live: `backup-before-duel-tests-2026-12-10`.
+Waiting for Dean to play both and pick.
