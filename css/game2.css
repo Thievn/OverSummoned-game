@@ -376,4 +376,5 @@ body.auth2::after{content:"";position:fixed;inset:0;z-index:-1;background:radial
    and touch-action here for browsers that ignore it). Scrolling still works. */
 body.game{touch-action:pan-x pan-y}
 /* Dean, 10 Dec: the card in the summon pop-up was small on phones. It now fills the pop-up's width. */
-.reveal .card{width:min(330px,calc(96vw - 70px))}
+.reveal .card{width:min(360px,calc(96vw - 70px))}
+@media(max-width:600px){.modal:has(.reveal){padding:.4rem}.sheet:has(.reveal){border-width:12px;padding:.5rem .35rem;width:100%}.reveal .card{width:calc(100vw - 46px)}.reveal{gap:.7rem}}
