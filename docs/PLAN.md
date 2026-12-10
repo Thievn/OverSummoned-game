@@ -711,3 +711,10 @@ the "demo" wording included.
   - The fighting-move teams win this boss only about 12% of the time even with good play, because the boss is
     tuned for heroes whose raid abilities are finished. The clips don't show the end of the fight.
 - **Still to do:** the last 27 fighting moves (rare Gaius onward), and the hero pages showing both animations.
+
+## 10 Dec 2026: fighting moves for every hero, and the hero page panel (live)
+- All 50 heroes have a fighting move (art2/pixel/fight/<id>_fight.*), served as sheets in assets/v2/pixel/fight/<id>/sheet.webp + sheet.json.
+- Nine were reworked for flaws (Tut, Gladius, Kenji, Napoleon, Mad Jack, Eagleton, Ajolote, Emu, Vesper). Still not perfect: Tut's strike snaps in one frame; Kenji's blade lifts before sheathing; two tiny gold twinkles beside Ajolote for two frames.
+- Hero pages: a wide "See them move" section under the painting with two icon buttons, Personality (default) and Fighting move (js/hpx.js, css/heropx.css).
+- Backup before this went live: backup-before-hero-move-panel-2026-12-10 in Thievn/oversummoned.
+- Pixel Lab: 262 generations left until 2 Jan.
