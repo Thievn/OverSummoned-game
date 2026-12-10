@@ -281,7 +281,7 @@ window.OS = (function () {
     let front = `<div class="face front vault">
       <img class="vframe" src="${frameSrc}" alt="">
       <div class="vwin">${bgi}${figure}</div>
-      <div class="vname"><span class="vnm">${owned ? esc(h.name) : '???'}</span>${lv}</div>
+      <div class="vname"><span class="vnm${owned && h.name.length > 20 ? ' two' : ''}" style="--nl:${Math.max(14, (owned ? h.name : '???').length)}">${owned ? esc(h.name) : '???'}</span>${lv}</div>
       <div class="vbox"><div class="vmeta">${meta}</div><div class="vstats">${nums}</div>${abil}${best}</div></div>`;
     let back = '';
     if (!opt.mini) {
@@ -293,7 +293,7 @@ window.OS = (function () {
         const label = it ? OS.cap(it.slot) : 'Gear';
         return `<div class="gs own${worn ? ' has' : ''}${!worn && have ? ' avail' : ''}" data-slot="own${i}" style="${worn ? '--q:' + col(gid) : ''}"><u>${esc(label)}</u><img class="${worn ? '' : have ? 'ready' : 'sil'}" src="${OS.img('loot', it.icon)}" alt="${esc(worn ? it.name : have ? it.name + ', in your armory' : 'Not found yet')}"></div>`; }).join('');
       const st = R.gear_sets['set_' + h.id], k2 = st ? Object.keys(st.two)[0] : '';
-      const lines = L.lines || (st ? [`${st.name} set · 2 worn: +${st.two[k2]} ${OS.statWord[k2]} · all 3: +${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`, `${h.name.split(' ')[0]}’s kit · 2 worn: +${Math.round(R.kit.two * 100)}% all stats · all 3: +${Math.round(R.kit.three * 100)}%`] : []);
+      const lines = L.lines || (st ? [`${st.name} set · 2 worn: +${st.two[k2]} ${OS.statWord[k2]} · all 3: +${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`, `${h.name.split(' ')[0].replace(/,$/, '')}’s kit · 2 worn: +${Math.round(R.kit.two * 100)}% all stats · all 3: +${Math.round(R.kit.three * 100)}%`] : []);
       // the back: gear slots stand around the hero like a paper doll (found gear on the left, the hero's own three
       // pieces and the charm on the right); the panel underneath shows what matching gear does
       const setRow = (name, two, three) => `<div class="vset"><b>${esc(name)}</b><span><i>2</i>${esc(two)}</span><span><i>3</i>${esc(three)}</span></div>`;
@@ -301,12 +301,12 @@ window.OS = (function () {
       // names in them are from rules.json, so they are shown as they are, not escaped into visible tags.
       const setBox = L.lines ? `<div class="vg-h">Gear sets</div>${L.lines.map(t => `<p class="vline">${t}</p>`).join('')}`
         : st ? `<div class="vg-h">Gear sets</div>` + setRow(st.name + ' set', `+${st.two[k2]} ${OS.statWord[k2]}`, `+${Math.round(st.three.amount * 100)}% ${OS.FX[st.three.kind]}`)
-          + setRow(h.name.split(' ')[0] + '’s kit', `+${Math.round(R.kit.two * 100)}% all stats`, `+${Math.round(R.kit.three * 100)}% all stats`) : '';
+          + setRow(h.name.split(' ')[0].replace(/,$/, '') + '’s kit', `+${Math.round(R.kit.two * 100)}% all stats`, `+${Math.round(R.kit.three * 100)}% all stats`) : '';
       const cp = L.copies ? `Level ${opt.level || 1}. ${L.copies[0]} of ${L.copies[1]} copies toward the next level.` : `Level ${opt.level || 1}.`;
       back = `<div class="face back vault">
         <img class="vframe" src="${frameSrc}" alt="">
         <div class="vwin era">${bgi}${chibi}</div>
-        <div class="vname"><span class="vnm">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
+        <div class="vname"><span class="vnm${h.name.length > 20 ? ' two' : ''}" style="--nl:${Math.max(14, h.name.length)}">${esc(h.name)}</span><button class="ib" type="button" aria-label="About ${esc(h.name)}">i</button></div>
         <div class="doll"><div class="dcol found"><b class="dh">Found</b>${found}</div><div class="dcol own"><b class="dh">Signature</b>${sig}${charm}</div></div>
         <div class="vbox gear sets">${setBox}<p class="vline lvl">${esc(cp)} Power ${power}.</p></div>
         <div class="story">${mv ? `<h4 class="mv">${esc(mv.name)}${mv.tag ? ' · ' + esc(mv.tag) : ''}</h4><p class="mv">${esc(mv.text)}</p>` : ''}<h4>${esc(h.title)} · ${esc(h.era)}</h4><p>${esc(h.bio)}</p>${h.fact ? `<h4>True fact</h4><p>${esc(h.fact)}</p>` : ''}<h4>Smudge says</h4><p>“${esc(h.lines[1])}”</p>${lines.length ? `<h4>Gear</h4><p>${lines.map(t => esc(String(t).replace(/<[^>]+>/g, ''))).join(' ')}</p>` : ''}${window.OSCrit ? `<p>${esc(OSCrit.note)}.</p>` : ''}<p>${esc(cp)} Power ${power}.</p></div></div>`;
@@ -316,7 +316,7 @@ window.OS = (function () {
       c.querySelectorAll('.gs').forEach(el => {
         const k = el.dataset.slot, id = k.indexOf('own') === 0 ? h.gear[+k[3]] : g[k], worn = k.indexOf('own') === 0 ? own[+k[3]] === id : !!id;
         if (id && (worn || (L.has && L.has(id)))) OS.bindTip(el, () => OS.tipHTML(id));
-        else if (k.indexOf('own') === 0) OS.bindTip(el, () => `<div class="tn" style="color:${R.rarity_color[OS.items[id].rarity]}">???</div><div class="sub"><span>${OS.cap(OS.items[id].rarity)}</span></div><div class="src">One of ${h.name.split(' ')[0]}’s own three pieces. Not found yet.</div>`);
+        else if (k.indexOf('own') === 0) OS.bindTip(el, () => `<div class="tn" style="color:${R.rarity_color[OS.items[id].rarity]}">???</div><div class="sub"><span>${OS.cap(OS.items[id].rarity)}</span></div><div class="src">One of ${h.name.split(' ')[0].replace(/,$/, '')}’s own three pieces. Not found yet.</div>`);
         if (opt.onSlot) el.addEventListener('click', e => { e.stopPropagation(); opt.onSlot(k); });
       });
       c.querySelector('.ib').addEventListener('click', e => { e.stopPropagation(); const bk = c.querySelector('.back'); bk.classList.toggle('info'); e.currentTarget.textContent = bk.classList.contains('info') ? '×' : 'i'; });
@@ -339,7 +339,7 @@ window.OS = (function () {
       }).observe(c, { attributes: true, attributeFilter: ['class'] });
       if (!opt.noflip && owned) c.addEventListener('click', e => { if (e.target.closest('.gs,.ib')) return; clearTimeout(c._ft);
         if (c.classList.contains('flip')) { c.classList.remove('flat'); void c.offsetWidth; c.classList.remove('flip'); clearInterval(c._mt); c.classList.remove('acting'); }
-        else { c.classList.add('flip'); c._ft = setTimeout(() => c.classList.add('flat'), 720); } });
+        else { c.classList.add('flip'); c._ft = setTimeout(() => c.classList.add('flat'), 640); } });
       if (opt.back) c.classList.add('flip', 'flat');
     }
     return c;

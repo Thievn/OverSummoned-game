@@ -372,3 +372,8 @@ body.auth2::after{content:"";position:fixed;inset:0;z-index:-1;background:radial
   body.game .gbar .res>span img{width:20px;height:20px}
   body.game .upbar{top:var(--gbarh,96px)}
 }
+/* Dean, 10 Dec: pinching zoomed the whole game. The game page turns page zoom off (viewport tag in play.html,
+   and touch-action here for browsers that ignore it). Scrolling still works. */
+body.game{touch-action:pan-x pan-y}
+/* Dean, 10 Dec: the card in the summon pop-up was small on phones. It now fills the pop-up's width. */
+.reveal .card{width:min(330px,calc(96vw - 70px))}

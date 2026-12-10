@@ -634,7 +634,7 @@
     if (top) { const st = R.gear_sets[top], k2 = Object.keys(st.two)[0], n = sc[top]; lines.push(`<b>${st.name} set ${n} / 3</b>${n >= 2 ? ` · +${st.two[k2]} ${OS.statWord[k2]}` : ''}${n >= 3 ? ` · +${Math.round(st.three.amount * 100)}% ${FXW[st.three.kind]}` : ` <s>${n < 2 ? '2: +' + st.two[k2] + ' ' + OS.statWord[k2] + ' · ' : ''}3: +${Math.round(st.three.amount * 100)}% ${FXW[st.three.kind]}</s>`}`); }
     else lines.push('<s>No set pieces worn. Head, body and feet from one era make a set.</s>');
     const wp = w.weapon && OS.items[w.weapon]; lines.push(wp ? `<b>${wp.name}</b> · ${OS.cap(wp.rarity)}${wp.special ? ` · +${Math.round(wp.special.amount * 100)}% ${FXW[wp.special.kind]}` : ''}` : '<s>No weapon. Any weapon will do; it need not match.</s>');
-    const kc = kitCount(id); lines.push(`<i>${h.name.split(' ')[0]}’s kit ${kc} / 3</i>${kc >= 3 ? ` · +${KIT.three * 100}% all stats · +${KIT.speed * 100}% work speed` : kc === 2 ? ` · +${KIT.two * 100}% all stats <s>3: +${KIT.three * 100}%</s>` : ` <s>2: +${KIT.two * 100}% all stats · 3: +${KIT.three * 100}%</s>`}`);
+    const kc = kitCount(id); lines.push(`<i>${h.name.split(' ')[0].replace(/,$/, '')}’s kit ${kc} / 3</i>${kc >= 3 ? ` · +${KIT.three * 100}% all stats · +${KIT.speed * 100}% work speed` : kc === 2 ? ` · +${KIT.two * 100}% all stats <s>3: +${KIT.three * 100}%</s>` : ` <s>2: +${KIT.two * 100}% all stats · 3: +${KIT.three * 100}%</s>`}`);
     const n = S.roster[id], lv = cardLevel(n);
     return { g, own: eq.map((x, i) => x === h.gear[i] ? x : null), has: owns, avail, lines, charmOpen: charmOpen(id), power: power(id), copies: lv < R.card.max_level ? [n, copiesFor(lv)] : null };
   }
@@ -683,12 +683,12 @@
   }
   function gearPicker(id, k) {
     const h = OS.heroes[id], own = k.indexOf('own') === 0, i = own ? +k[3] : 0, w = wornG(id), eq = S.equip[id], cur = own ? eq[i] : w[k];
-    if (k === 'charm' && !charmOpen(id)) { toast(`The charm slot opens when ${h.name.split(' ')[0]}'s card reaches level ${R.slots.charm_level}.`); return; }
+    if (k === 'charm' && !charmOpen(id)) { toast(`The charm slot opens when ${h.name.split(' ')[0].replace(/,$/, '')}'s card reaches level ${R.slots.charm_level}.`); return; }
     const put = x => { if (cur) give(cur); if (x) S.bag[x]--; if (own) eq[i] = x; else w[k] = x; save(true); render(); heroSheet(id); };
-    const d = el('div', '', `<h3 style="font-size:1.4rem">${own ? h.name.split(' ')[0] + '’s own ' + OS.shortName(OS.items[h.gear[i]].name).toLowerCase() : 'Choose ' + (k === 'feet' ? 'something for the feet' : 'a ' + k)}</h3>`), g = el('div', 'itemrow');
+    const d = el('div', '', `<h3 style="font-size:1.4rem">${own ? h.name.split(' ')[0].replace(/,$/, '') + '’s own ' + OS.shortName(OS.items[h.gear[i]].name).toLowerCase() : 'Choose ' + (k === 'feet' ? 'something for the feet' : 'a ' + k)}</h3>`), g = el('div', 'itemrow');
     const opts = fits(id, k).sort((a, c) => rr(OS.items[c].rarity) - rr(OS.items[a].rarity));
     opts.forEach(x => { const sl = OS.slot(x, { count: S.bag[x] }); sl.onclick = () => put(x); g.appendChild(sl); });
-    if (!opts.length) d.appendChild(el('p', 'mut', own ? (cur ? 'This is the only one of these.' : `Not found yet. It turns up at ${places[OS.items[h.gear[i]].place].name}, and nobody but ${h.name.split(' ')[0]} can wear it.`) : `Nothing for this slot in the armory yet. Every place lists the gear that turns up there.`));
+    if (!opts.length) d.appendChild(el('p', 'mut', own ? (cur ? 'This is the only one of these.' : `Not found yet. It turns up at ${places[OS.items[h.gear[i]].place].name}, and nobody but ${h.name.split(' ')[0].replace(/,$/, '')} can wear it.`) : `Nothing for this slot in the armory yet. Every place lists the gear that turns up there.`));
     d.appendChild(g); const row = el('div', 'row'); row.style.marginTop = '1rem';
     if (cur) row.appendChild(btn('small ghost', 'Take it off', () => put(null)));
     row.appendChild(btn('small ghost', 'Back', () => heroSheet(id))); d.appendChild(row); modal.open(d);

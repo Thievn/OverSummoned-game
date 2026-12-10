@@ -86,10 +86,14 @@ section{padding:clamp(3.2rem,8vw,6.5rem) 0;position:relative}
 
 /* ---------- cards */
 .cards{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center;perspective:1600px}
-.card{--rc:var(--common);width:250px;aspect-ratio:5/7.2;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.4,1);-webkit-tap-highlight-color:transparent;flex:none}
-.card.flip{transform:rotateY(180deg)}
-.card:not(.flip):hover{transform:rotateY(-9deg) rotateX(5deg) translateY(-6px)}
-.card.flip:hover{transform:rotateY(189deg) rotateX(5deg) translateY(-6px)}
+/* The flip (Dean, 10 Dec: not smooth on phones). The perspective lives in the card's own transform so it looks 3D
+   wherever the card sits (pop-ups too), the easing no longer overshoots, and the hover tilt is only for a real
+   mouse: on a phone a tap left the tilt stuck on, and the card jumped when the turn finished. */
+.card{--rc:var(--common);width:250px;aspect-ratio:5/7.2;position:relative;cursor:pointer;transform-style:preserve-3d;transform:perspective(1400px) rotateY(0deg);transition:transform .6s cubic-bezier(.45,.05,.25,1);-webkit-tap-highlight-color:transparent;flex:none}
+.card.flip{transform:perspective(1400px) rotateY(180deg)}
+@media(hover:hover) and (pointer:fine){
+.card:not(.flip):hover{transform:perspective(1400px) rotateY(-9deg) rotateX(5deg) translateY(-6px)}
+.card.flip:not(.flat):hover{transform:perspective(1400px) rotateY(189deg) rotateX(5deg) translateY(-6px)}}
 .card .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:4px solid #0b1020;box-shadow:0 0 0 3px var(--rc),var(--shadow);overflow:hidden}
 .card .front{background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--rc) 55%,#18224a),#0d1430 75%)}
 .card .front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(-120%);transition:transform .8s}
@@ -1005,7 +1009,7 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .card.acting .back .vwin .act{display:block}
 .card .vwin .nosprite{position:relative;z-index:1;align-self:center;font:800 3.2cqw/1.2 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f6edd8;text-align:center;padding:.45em .7em;background:rgba(8,6,10,.78);border-radius:4px}
 .card .vname{position:absolute;left:20%;right:20%;top:59.2%;height:8.6%;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.2cqw;pointer-events:none;text-align:center}
-.card .vnm{font:700 5.6cqw/1.05 "Cinzel",Georgia,serif;color:#fff6ea;text-shadow:0 1px 0 #120804,0 2px 3px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .vnm{font:700 min(5.6cqw,calc(70cqw / var(--nl,14)))/1.05 "Cinzel",Georgia,serif;color:#fff6ea;text-shadow:0 1px 0 #120804,0 2px 3px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.r-legendary .vnm{color:#140c04;text-shadow:0 1px 0 rgba(255,236,190,.35)}
 .card .vlv{flex:none;font:800 2.6cqw/1 Nunito,sans-serif;color:#fff6ea;background:#140c04;border-radius:99px;padding:.28em .55em}
 .card .vname .ib{pointer-events:auto;position:absolute;right:-1.5cqw;top:50%;transform:translateY(-50%);width:6.2cqw;height:6.2cqw;border-radius:50%;border:0;background:#140c04;color:#fff6ea;font:700 3.4cqw/1 "Cinzel",Georgia,serif;cursor:pointer;padding:0}
@@ -1037,7 +1041,10 @@ body.game input,body.game textarea,body.game [contenteditable],body.game select,
 .card .vault .story p{margin:0 0 1.2cqw}
 .card.mini .vmeta,.card.mini .vabil,.card.mini .vlv{display:none}
 .card.mini:not(.showstats) .vbox{display:none}
-.card.mini .vnm{font-size:8cqw}
+.card.mini .vnm{font-size:min(8cqw,calc(96cqw / var(--nl,14)))}
+/* very long names (over 20 letters) go onto two lines instead of shrinking to nothing */
+.card .vnm.two{white-space:normal;font-size:3.7cqw;line-height:.98;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+.card.mini .vnm.two{font-size:5.4cqw}
 .card.locked .vwin .sprite,.card.locked .vwin .bgi{filter:grayscale(1) brightness(.4)}
 .card.locked .vname{opacity:.7}
 .card.framed .face.vault{box-shadow:0 0 0 2px #f2c14e,0 0 16px rgba(242,193,78,.45),0 12px 28px rgba(0,0,0,.55)}
