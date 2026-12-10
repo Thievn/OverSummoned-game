@@ -28,7 +28,7 @@ Super Auto Pets, Hearthstone and Magic are from general knowledge, not checked t
 | Family | Examples | How it plays | Good | Bad for us |
 |---|---|---|---|---|
 | **Score compare** | Marvel Snap, our current Duels | Both players put cards down at the same time. Biggest number wins the spot. | Quick (about 3 minutes), nobody waits, works against a saved deck. | Nothing fights. It's numbers going up. This is why the current table feels flat. |
-| **Rounds of total power** | Gwent (The Witcher) | Best of three rounds. Highest total wins a round. You can lose a round on purpose to save cards. | Clever bluffing. | Also just adding numbers. Slow. Needs a live opponent taking turns. |
+| **Rounds of total power** | Gwent (The Witcher), Shadowshaper Duels (Destiny: Rising) | Best of three rounds. Highest total wins a round. You can lose a round on purpose to save cards. | Clever bluffing. | Also just adding numbers. Slow. Needs a live opponent taking turns. |
 | **Attack and block** | Magic, Hearthstone | Take turns. Play creatures, choose who attacks what. | Deep. Creatures really fight. | Long (10 to 20 minutes), lots of rules, hard for a beginner, and you wait for the other player. |
 | **Active fighter and bench** | Pokémon TCG Pocket | One fighter up front, three on the bench. Knock-outs score points; first to 3 wins. | Simple. The biggest card game right now. | Still turn by turn, with a live opponent. |
 | **Auto-battler** | Super Auto Pets, Hearthstone Battlegrounds | Build a team, then watch it fight on its own. | The fight is the reward. Works without a live opponent. | No choices once the fight starts. |
@@ -49,8 +49,12 @@ What the research says:
 - **Card levels that add power** are the most complained-about thing in mobile card games. Our brackets
   (which cap levels) already deal with this.
 
-I couldn't tell which game "the Destiny mobile game" is. Destiny: Rising is a shooter, not a card game.
-If Dean meant a different one, it can be added to this comparison.
+**Destiny: Rising's card game** (Dean meant this one) is called Shadowshaper Duels. From guides found on
+10 Dec: 15-card decks, four rounds, and each round you place cards to end with a higher total power than
+the other player. Cards weaken each other (for example "-2 power to the enemy cards next to it"). That
+puts it in the "rounds of total power" family with Gwent. Heroes don't fight in it, so it has the same
+weak spot as our current Duels. The full guide pages were blocked from here, so the board layout and turn
+order are not confirmed.
 
 ## 3. Recommendation: a lane brawler with Snap's quick turns
 
@@ -307,7 +311,20 @@ Checks at every step: test in a real browser at 390 by 844 and 1280 by 900, no p
 on-model and facing the right way, a brawl step under 9 seconds, text in Smudge's voice in the game and
 plain English in the help.
 
-## 10. Questions for Dean
+## 10. Dean's answers so far (10 Dec)
+
+- **Gear:** option B. Gear counts in the stats it gives, up to a ceiling per bracket.
+- **The other side of the table:** the other player's profile picture by their circle.
+- **Game type: not decided.** Dean isn't sure lanes are the most fun. Proposed way to settle it: build two
+  rough playable tests with art we already have (no credits) and let him play both.
+  - **Test A, lanes:** the game in sections 3 and 4.
+  - **Test B, tag team:** no lanes. One hero fights up front and two wait behind, like Pokémon TCG Pocket.
+    Both players pick their move at the same time (attack, swap, or play a card), the two front heroes
+    fight with full animations, and sending back three heroes wins. Simpler and more like a fighting
+    game, but with less to think about than lanes.
+  Waiting for Dean's OK to build the tests.
+
+## 10b. Questions still open
 
 1. **Is the lane brawler the right type of game?** Everything else depends on this.
 2. **Who stands on the other side?** Your side has Smudge by your circle. The other side could show the
