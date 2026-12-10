@@ -361,3 +361,14 @@ body.auth2::after{content:"";position:fixed;inset:0;z-index:-1;background:radial
 .boot2 .dots i{font-style:normal;animation:bootdot 1.2s infinite both}.boot2 .dots i:nth-child(2){animation-delay:.2s}.boot2 .dots i:nth-child(3){animation-delay:.4s}
 @keyframes bootdot{0%,20%{opacity:0}50%,100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.bootstage .bootpx,.bootstage .bootcirc,.boot2 .dots i{animation:none}}
+/* phones (Dean, 10 Dec): the counts were squeezed between the logo and the buttons. They get their own row under
+   the logo, full numbers, evenly spaced. The logo, feedback pill, bell and account stay on the first row. */
+@media(max-width:600px){
+  body.game .gbar .wrap{height:auto;flex-wrap:wrap;row-gap:.3rem;padding-top:.4rem;padding-bottom:.35rem}
+  body.game .gbar .brand{width:128px;height:30px}
+  body.game .gbar .res{display:contents}
+  body.game .gbar .fbbtn{margin-left:auto}
+  body.game .gbar .res>span{order:3;flex:1 1 28%;justify-content:center;gap:.35rem;font-size:.95rem;padding:.22rem .4rem;border-radius:999px;background:rgba(255,236,200,.06);border:1px solid #3a2616}
+  body.game .gbar .res>span img{width:20px;height:20px}
+  body.game .upbar{top:var(--gbarh,96px)}
+}

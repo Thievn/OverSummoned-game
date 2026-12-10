@@ -313,7 +313,8 @@
       e.target.disabled = true; let r; try { const q = await Cloud.sb.rpc('os2_feedback_send', { p_kind: kind, p_body: body }); r = q.error ? { ok: false, why: 'Smudge cannot reach the city right now.' } : q.data; } catch (x) { r = { ok: false, why: 'Smudge cannot reach the city right now.' }; }
       if (r && r.ok) { modal.close(); toast('Sent. Thank you. Smudge has filed it under Important.'); } else { er.textContent = (r && r.why) || 'That did not send.'; e.target.disabled = false; } }));
     row.appendChild(btn('ghost', 'Never mind', () => modal.close())); d.appendChild(row); modal.open(d); };
-  function renderTop() { $('r-ink').textContent = OS.num(S.ink); $('r-gold').textContent = OS.num(S.gold); $('r-energy').textContent = S.energy; }
+  function renderTop() { $('r-ink').textContent = OS.num(S.ink); $('r-gold').textContent = OS.num(S.gold); $('r-energy').textContent = S.energy;
+    const gb = document.querySelector('.gbar'); if (gb) document.documentElement.style.setProperty('--gbarh', gb.offsetHeight + 'px'); }
 
   // ------------------------------------------------------------------ home (the dashboard)
   const GUIDE = [['Summon somebody', 'Smudge has enough ink for one stranger. Go to the Archive and press Summon.', 'summon', () => S.summons > 0],
