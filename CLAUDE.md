@@ -35,6 +35,8 @@ desktop pet syncing with the web game is the whole point.** Nothing is sold that
 - **New hero checklist:** its `rules.json` entry with its three own gear pieces plus a full era set
   in the loot pool, card art at `assets/v2/heroes/<id>.webp` with a fully transparent background,
   then run the build script. Its page must be interesting on its own. Update SEO and the sitemap.
+- **Build number:** when going live, run `python3 tools/bump.py <build> [version]` and add the matching entry to
+  `data/notes.json`. Never edit the build number by hand in one place only.
 - **Tuning numbers:** `rules/build.py` and the other scripts in `rules/`.
 - **Desktop pet:** `desktop/` (live version), `desktop-pet2/` (new front-facing pet),
   `desktop-fable/` (kept as a backup, leave it alone). Godot 4.

@@ -1382,8 +1382,12 @@
     bar.appendChild(btn('small', 'Update now', applyUpdate));
     let left = 300; const tk = () => { if (left <= 0) { clearInterval(upT); return applyUpdate(); } const e = $('up-left'); if (e) e.textContent = `Smudge updates it for you in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}.`; left--; }; tk(); upT = setInterval(tk, 1000);
   }
-  async function checkUpdate() { if (pending || document.hidden) return; try { const j = await (await fetch('/version.json?t=' + now(), { cache: 'no-store' })).json(); if (j && j.build && j.build !== BUILD) { pending = j; showUpdate(); } } catch (e) { } }
-  setTimeout(checkUpdate, 20000); setInterval(checkUpdate, 180000); addEventListener('visibilitychange', () => { if (!document.hidden) { checkUpdate(); checkAlerts(true).catch(() => { }); } });
+  // The bar only shows when version.json changes while this page is open. Comparing it with the build number
+  // written in the code kept going wrong (the two were bumped by hand and drifted), which nagged everyone on a loop.
+  let LIVE0 = '';
+  async function checkUpdate() { if (pending || document.hidden) return; try { const j = await (await fetch('/version.json?t=' + now(), { cache: 'no-store' })).json(); if (!j || !j.build) return;
+    if (!LIVE0) { LIVE0 = j.build; return; } if (j.build !== LIVE0) { pending = j; showUpdate(); } } catch (e) { } }
+  checkUpdate(); setTimeout(checkUpdate, 20000); setInterval(checkUpdate, 180000); addEventListener('visibilitychange', () => { if (!document.hidden) { checkUpdate(); checkAlerts(true).catch(() => { }); } });
   // the first time a ledger opens on a new build, show what changed (new players get the welcome instead)
   notesReady.then(() => { if (S.build === BUILD) return; const had = S.build; S.build = BUILD; save(true); if (!had || !S.welcomed || !NOTES[0] || NOTES[0].build !== BUILD) return;
     const go = () => $('modal').classList.contains('on') ? setTimeout(go, 1500) : notesSheet(NOTES.slice(0, 1), 'You are up to date'); setTimeout(go, 1800); });
