@@ -540,6 +540,7 @@
     const cost = summonCost(), l = level('Summoning'), f = Math.min(1, S.ink / cost);
     $('s-bar').style.width = f * 100 + '%'; $('s-ink').textContent = `${OS.num(S.ink)} / ${OS.num(cost)} ink`; $('s-met').textContent = `${Object.keys(S.roster).length} met so far`; $('s-lvl').textContent = '· level ' + l;
     $('s-go').disabled = S.ink < cost || summoning; sfx.layout(); if (pxs && !summoning) pxs.setFill(f);
+    [5, 10].forEach(n => { const b = $('s-go' + n); if (b) { b.disabled = summoning || S.ink < cost * n; b.title = S.ink < cost * n ? `Needs about ${OS.num(cost * n)} ink` : ''; } });
     if (oddsAt !== luckSteps()) { oddsAt = luckSteps(); const w = summonWeights(), tot = Object.values(w).reduce((a, b) => a + b, 0), mx = Math.max(...Object.values(w));
       $('s-odds').innerHTML = RAR.map(r => `<span class="r-${r}" style="color:var(--rc)">${OS.cap(r)}</span><i class="r-${r}"><b style="width:${Math.sqrt(w[r] / mx) * 100}%"></b></i><span>${(w[r] / tot * 100).toFixed(w[r] < 1 ? 2 : 1)}%</span>`).join('') + (oddsBump() ? `<p class="odds-note">Summoning level ${l}: rare or better is ${Math.round(oddsBump() * 100)}% more likely than the base odds.</p>` : `<p class="odds-note">Every 10 Summoning levels makes rare or better ${Math.round((R.summon.luck_per_10 || 0) * 100)}% more likely.</p>`); }
   }
@@ -589,8 +590,42 @@
       d.appendChild(btn('', had ? 'Welcome back' : 'Find them somewhere to stand', modal.close)); modal.open(d); render();
     }, 2300 + (rr(rar) >= 4 ? 900 : 0));
   }
+  // several at once: one burst, then every card face down in a grid; tap one to see it big, then back to the rest
+  async function summonMany(n) {
+    if (S.ink < summonCost() * n || summoning) return; summoning = true; renderSummon();
+    const res = await drawSummons(n); if (!res.length) { summoning = false; renderSummon(); return; }
+    save(true); SND('summon'); renderTop(); if (pxs) { pxs.setFill(1); pxs.summon(); }
+    const top = Math.max(...res.map(r => rr(r.rar))), wait = 1500 + (top >= 4 ? 900 : 0);
+    setTimeout(() => { summoning = false; if (pxs) pxs.setFill(Math.min(1, S.ink / summonCost())); multiReveal(res); render(); }, wait);
+  }
+  function multiReveal(res) {
+    const items = res.map(r => { const had = r.had, lv = cardLevel(had + 1);
+      return { ...r, lv, isNew: !had, up: had && lv > r.before }; });
+    const best = items.reduce((m, x) => rr(x.rar) > rr(m.rar) ? x : m, items[0]), fresh = items.filter(x => x.isNew).length;
+    const d = el('div', 'reveal multi');
+    const grid = () => {
+      d.innerHTML = `<div class="tag" style="font-size:1rem;color:${R.rarity_color[best.rar]}">${items.length} arrivals${fresh ? ` · ${fresh} new` : ''}</div>`;
+      const g = el('div', 'mgrid');
+      items.forEach((x, i) => { const cell = el('button', 'mcell r-' + x.rar); cell.style.setProperty('--d', i * 0.09 + 's');
+        cell.appendChild(OS.card(x.h, { mini: true, level: x.lv }));
+        if (x.isNew) cell.appendChild(el('b', 'mtag new', 'New')); else if (x.up) cell.appendChild(el('b', 'mtag up', 'Lv ' + x.lv));
+        cell.setAttribute('aria-label', x.h.name + (x.isNew ? ', new' : '')); cell.onclick = () => one(i); g.appendChild(cell); });
+      d.appendChild(g);
+      d.appendChild(el('p', 'mut', 'Tap a card to see it up close.'));
+      d.appendChild(btn('', 'Done', modal.close));
+    };
+    const one = i => { const x = items[i]; SND('pop');
+      d.innerHTML = `<div class="tag" style="font-size:1rem;color:${R.rarity_color[x.rar]}">${x.isNew ? 'A new arrival · ' + OS.cap(x.rar) : x.up ? 'Another copy. Card level ' + x.lv + '!' : 'Another copy of an old friend'}</div>`;
+      d.appendChild(OS.card(x.h, { level: x.lv, stats: heroStats(x.h.id) })); d.appendChild(el('p', '', `<b>Smudge:</b> “${x.h.lines[MODES.indexOf(S.mode)]}”`));
+      const row = el('div', 'row'); row.style.cssText = 'justify-content:center;flex-wrap:wrap';
+      if (i > 0) row.appendChild(btn('small ghost', '‹ Back one', () => one(i - 1)));
+      row.appendChild(btn('small', `All ${items.length}`, grid));
+      if (i < items.length - 1) row.appendChild(btn('small ghost', 'Next ›', () => one(i + 1)));
+      d.appendChild(row); };
+    grid(); modal.open(d);
+  }
   function stamp() { const t = performance.now(); if (summoning || t - lastStamp < 1000 / R.max_keys_per_second) return; lastStamp = t; SND('stamp'); S.ink += R.web.stamp_ink * inkBonus(); bump('stamps'); bump('ink', R.web.stamp_ink * inkBonus()); sfx.stamp(); renderTop(); renderSummon(); }
-  $('s-go').onclick = summon; $('s-stamp').onclick = stamp; $('s-trade').onclick = inkTrade; sstage.addEventListener('pointerdown', stamp);
+  $('s-go').onclick = summon; $('s-go5').onclick = () => summonMany(5); $('s-go10').onclick = () => summonMany(10); $('s-stamp').onclick = stamp; $('s-trade').onclick = inkTrade; sstage.addEventListener('pointerdown', stamp);
 
   // ------------------------------------------------------------------ arrivals
   // ---- finding things: one search box, one sort, a row of filter chips, on the arrivals and in the bag

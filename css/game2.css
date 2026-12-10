@@ -378,3 +378,23 @@ body.game{touch-action:pan-x pan-y}
 /* Dean, 10 Dec: the card in the summon pop-up was small on phones. It now fills the pop-up's width. */
 .reveal .card{width:min(360px,calc(96vw - 70px))}
 @media(max-width:600px){.modal:has(.reveal){padding:.4rem}.sheet:has(.reveal){border-width:12px;padding:.5rem .35rem;width:100%}.reveal .card{width:calc(100vw - 46px)}.reveal{gap:.7rem}}
+/* several summons at once: a grid of small cards that flip up one after another; tap one to see it big */
+.reveal.multi{gap:.6rem}
+.reveal.multi .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;width:min(640px,86vw)}
+.reveal.multi .mcell{position:relative;padding:0;border:0;background:none;cursor:pointer;animation:mflip .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d,0s);border-radius:10px}
+.reveal.multi .mcell .card{width:100%;animation:none}
+.reveal.multi .mcell:hover .card,.reveal.multi .mcell:focus-visible .card{transform:translateY(-4px);filter:brightness(1.12)}
+.reveal.multi .mcell.r-epic,.reveal.multi .mcell.r-legendary,.reveal.multi .mcell.r-absurd,.reveal.multi .mcell.r-unhinged{box-shadow:0 0 18px -2px var(--rc)}
+.reveal.multi .mtag{position:absolute;top:-6px;right:-4px;z-index:3;font-size:.68rem;letter-spacing:.04em;padding:.12rem .42rem;border-radius:999px;background:#e9b949;color:#2a1708;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.reveal.multi .mtag.up{background:#6fd2a0}
+.reveal.multi>p{margin:0;font-size:.85rem}
+@keyframes mflip{from{opacity:0;transform:perspective(600px) rotateY(90deg) translateY(14px) scale(.85)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal.multi .mcell{animation:none}}
+@media(max-width:600px){.reveal.multi .mgrid{grid-template-columns:repeat(4,1fr);width:calc(100vw - 46px);gap:.45rem}.sheet:has(.reveal.multi){max-height:92vh;overflow:auto}}
+.reveal.multi>.tag{padding:0 2.8rem;line-height:1.25}
+.reveal.multi>.card{width:min(330px,70vw)}
+.reveal.multi .mgrid{margin-top:.5rem}
+@media(max-width:600px){.reveal.multi>.card{width:min(330px,74vw)}.reveal.multi>p{font-size:.9rem}}
+.sumbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.55rem}
+.sumbtns .btn{padding-left:.3rem;padding-right:.3rem;white-space:nowrap;min-width:0;justify-content:center;text-align:center}
+@media(max-width:600px){.sumbtns .btn{font-size:.84rem}}

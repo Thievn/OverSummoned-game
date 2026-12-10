@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#140d0a">
 <link rel="stylesheet" href="/css/os.css?v=1210a">
 <link rel="stylesheet" href="/css/duel.css?v=1209a">
-<link rel="stylesheet" href="/css/game2.css?v=1210c"><link rel="stylesheet" href="/css/cardfront.css?v=1209c">
+<link rel="stylesheet" href="/css/game2.css?v=1210e"><link rel="stylesheet" href="/css/cardfront.css?v=1209c">
 <link rel="stylesheet" href="/css/pxstage.css?v=1209a">
 </head>
 <body class="game">
@@ -84,7 +84,7 @@
         <p class="mut">Only Smudge can do this part. Every stamp is a drop of ink. Fill the circle and Smudge pulls one more stranger through. The more of them you have met, the more ink the next one costs.</p>
         <div class="bar"><i id="s-bar"></i></div>
         <div class="spread" style="margin:.4rem 0 .9rem"><b id="s-ink"></b><span class="mut" id="s-met"></span></div>
-        <div class="row"><button class="btn" id="s-go">Summon</button><button class="btn ghost small" id="s-stamp">Stamp the ledger (or type)</button><button class="btn ghost small" id="s-trade">Buy ink</button></div>
+        <div class="sumbtns"><button class="btn" id="s-go">Summon</button><button class="btn" id="s-go5">Summon 5</button><button class="btn" id="s-go10">Summon 10</button></div><div class="row"><button class="btn ghost small" id="s-stamp">Stamp the ledger (or type)</button><button class="btn ghost small" id="s-trade">Buy ink</button></div>
         <h3 style="margin-top:1.2rem;font-size:1.05rem">The odds, in plain sight</h3>
         <div class="odds" id="s-odds"></div>
         <p class="mut" style="font-size:.8rem;margin-top:.6rem">These never change. No streaks, no pity, no tricks. Within a rarity every stranger is equally likely.</p>
@@ -227,7 +227,7 @@
 <script src="/js/vendor/dragonBones.core.min.js"></script>
 <script src="/js/dbcanvas.js?v=1209a"></script>
 <script src="/js/duel.js?v=1209b"></script>
-<script src="/js/game.js?v=1210a"></script>
+<script src="/js/game.js?v=1210b"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));</script>
 </body>
 </html>

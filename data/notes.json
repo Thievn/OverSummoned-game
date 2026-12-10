@@ -1,5 +1,23 @@
 [
  {
+  "v": "0.7.0",
+  "build": "1210b",
+  "date": "2026-12-10",
+  "title": "Ten at a time",
+  "added": [
+   "Summon 5 or 10 at once when you have the ink. They all land face up in a little grid, and you can tap each one to see it up close.",
+   "Marco and Maya finally stand still long enough to say hello. Both have a new pixel pose, breathing and personality move.",
+   "Every hero page shows their personality and their fighting move, with a button for each."
+  ],
+  "fixed": [
+   "The update bar kept saying a new version was ready when it wasn't. It only shows up now when there really is one.",
+   "Long names fit on the cards, and the cards flip more smoothly on phones.",
+   "The summon card is bigger on phones, and the currencies at the top have their own row.",
+   "Pinching no longer zooms the whole game."
+  ],
+  "known": []
+ },
+ {
   "v": "0.6.0",
   "build": "1208b",
   "date": "2026-12-06",
