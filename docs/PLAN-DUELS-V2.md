@@ -341,6 +341,9 @@ plain English in the help.
   [Mobilegamer.biz on onboarding and card design](https://mobilegamer.biz/second-dinner-reveals-the-secrets-of-marvel-snaps-onboarding-and-card-design/),
   [PC Gamer, "shouldn't its battles feel a little more super?"](https://www.pcgamer.com/marvel-snap-is-the-new-card-game-from-hearthstones-ben-brode-so-shouldnt-its-battles-feel-a-little-more-super)
 - Gwent rules: [Gwent wiki](https://gwent.fandom.com/wiki/Rules)
+- Shadowshaper Duels (Destiny: Rising): [Game8 guide](https://game8.co/games/Destiny-Rising/archives/546603),
+  [Game8 decks](https://game8.co/games/Destiny-Rising/archives/547117),
+  [Shacknews](https://www.shacknews.com/article/146121/otk-triumph-destiny-rising)
 - Pokémon TCG Pocket rules: [GameWith](https://gamewith.net/pokemon-tcg-pocket/48498),
   [Game8](https://game8.co/games/Pokemon-TCG-Pocket/archives/474638),
   [Shonen TCG](https://www.shonentcg.com/blog/pokemon-tcg-pocket-how-to-play-beginner-guide)
