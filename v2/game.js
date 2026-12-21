@@ -137,7 +137,7 @@ function heroes(){
  return title('Two editions  /  '+S.owned.length+' of 37','Hero binder')+strip()+
  '<div class="masteryHint"><strong>Solo mastery</strong> · Earn cosmetic trims at 3, 10 and 25 wins per hero.<small>'+hint+'</small></div>'+
  '<div class="row">'+filters.map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div>'+
- '<div class="binder">'+list.map(i=>button(collectionCard(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>'+masteryMeter(i),'inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':empty)
+ '<div class="binder">'+list.map(i=>button(collectionCard(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':heroWins(i)?'Borrowed':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>'+masteryMeter(i),'inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':empty)
 }
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
