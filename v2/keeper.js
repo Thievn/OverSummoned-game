@@ -102,7 +102,7 @@ document.addEventListener('click',async e=>{
  save();render()
  }catch(err){toast(err.message||'Could not complete that action')}
 });
-function valid(x){return x&&['owned','team','skins','fav'].every(k=>Array.isArray(x[k])&&x[k].every(i=>Number.isInteger(i)&&playable.includes(i)))&&['ink','gold','stamp','wins','played','pulls','chapter','skin'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.team.length<=3&&(!x.job||Number.isInteger(x.job.i)&&jobs[x.job.i]&&Number.isFinite(x.job.end))&&x.xp&&typeof x.xp==='object'&&['drawer','looks'].every(k=>!x[k]||Array.isArray(x[k]))}
+function valid(x){return x&&['owned','team','skins','fav'].every(k=>Array.isArray(x[k])&&x[k].every(i=>Number.isInteger(i)&&playable.includes(i)))&&['ink','gold','stamp','wins','played','pulls','chapter','skin'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.team.length<=3&&(!x.job||Number.isInteger(x.job.i)&&jobs[x.job.i]&&Number.isFinite(x.job.end))&&(x.xp==null||typeof x.xp==='object')&&['drawer','looks'].every(k=>!x[k]||Array.isArray(x[k]))}
 async function boot(){
  document.body.classList.toggle('still',!!read('still'));
  if(incoming&&/^[0-9a-f-]{36}$/.test(incoming))write('duelInvite',incoming);
@@ -124,7 +124,9 @@ async function boot(){
  cloud=true;write(localKey+'-rev',rev);if(!paused&&(!r.state||pending===rev))save();else write(localKey,S)
  }}
  }catch(e){issue=e.message;toast('Using local progress. '+issue)}
- if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');toast('Offline · Using your device copy')}}ready=true;
+ if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');toast('Offline · Using your device copy')}}
+ // Older saves without hero counters still have valid party and Rift progress.
+ S.xp??={};ready=true;
  nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');
  if(incoming&&session&&S.team.length===3)toast('Tap Join friend to enter the duel');
  setTimeout(()=>document.querySelector('#intro')?.remove(),850)

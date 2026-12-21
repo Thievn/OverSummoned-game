@@ -251,3 +251,28 @@ body[data-skin="4"] .face{box-shadow:0 0 0 1.2cqw #9afee9,0 0 9cqw #50d4a972}
 .weekly b{color:var(--gold)}
 .weekly button{padding:10px 12px}
 @media(max-width:680px){.weekly{grid-template-columns:1fr;gap:8px;text-align:center;padding:16px}.weekly .crew img{width:21%}}
+
+/* Hero mastery. Keep rarity text and the portrait independent of trim. */
+[data-trim="1"]{--metal:#cceaff;--edge:#6681ae;--gem:#8acfff}
+[data-trim="2"]{--metal:#edbfff;--edge:#7035b8;--gem:#ff88e3}
+[data-trim="3"]{--metal:#ffda7c;--edge:#bd4015;--gem:#ff7925}
+.gilded .face{background:linear-gradient(132deg,white,var(--metal) 10%,var(--edge) 26%,var(--gem) 38%,white 47%,var(--edge) 65%,var(--metal) 80%,var(--gem) 94%,white);box-shadow:0 0 0 .55cqw var(--metal),0 0 7cqw color-mix(in srgb,var(--gem) 34%,transparent)}
+.gilded .face:before{box-shadow:inset 0 0 0 .6cqw var(--edge),inset 0 0 0 1.4cqw var(--metal)}
+.gilded .rail:before,.gilded .rail:after{background:linear-gradient(138deg,white,var(--edge) 10%,var(--metal) 15%,white 22%,var(--gem) 31%,var(--edge) 50%,var(--metal))}
+.gilded .frame:after{content:'✦';font:700 7cqw/1 Georgia;display:grid;place-items:center;position:absolute;top:0;left:44%;width:12%;aspect-ratio:1;color:white;text-shadow:0 1px 3px var(--edge);background:linear-gradient(145deg,white,var(--gem) 45%,var(--edge));clip-path:polygon(50% 0,100% 45%,50% 100%,0 45%);z-index:2}
+.masteryHint{font-size:14px;color:var(--paper);margin:auto;max-width:480px}
+.masteryHint strong,.trimPrize .eyebrow{color:var(--gold)}
+.mastery{display:block;max-width:285px;margin:0 auto;color:var(--soft);font:500 12px/1.35 system-ui}
+.rankLine{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.rankLine b,.trimPrize b{color:var(--metal,var(--a))}
+.winTrack,.winTrack i{display:block;height:5px;border-radius:9px}
+.winTrack{background:#ffffff20;margin:5px 0}
+.winTrack i{background:linear-gradient(95deg,var(--gem,#389ba6),var(--metal,var(--a)))}
+dialog .mastery{font-size:14px;margin-top:12px}
+dialog .trimGuide{margin:8px auto 14px;font-size:12px}
+.trimGuide span{white-space:nowrap}
+.trimPrize{margin:16px auto;max-width:420px}
+.trimPrize button{display:flex;gap:9px;align-items:center;width:100%;padding:6px 10px;margin:6px 0;text-align:left;font-size:13px}
+.trimPrize .portrait{width:36px;height:36px;object-fit:cover;border:0}
+.trimPrize b{margin-left:auto;white-space:nowrap}
+@media(max-width:370px){.rankLine{font-size:11px}.trimPrize button{font-size:12px}}

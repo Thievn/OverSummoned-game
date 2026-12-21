@@ -260,7 +260,7 @@ function finishGate(end){
 }
 function runResult(){
  let r=getRun();
- return '<div class="desk">'+title('Rift Run · Gate '+fight.gate+' / 5',fight.clear?'Riftbreaker!':fight.end===1?'Gate cleared':r?'Second chance':'Run over')+crewPic(fight.sides[0].team.map(x=>x.i))+'<p>'+fight.pay+'</p>'+
+ return '<div class="desk">'+title('Rift Run · Gate '+fight.gate+' / 5',fight.clear?'Riftbreaker!':fight.end===1?'Gate cleared':r?'Second chance':'Run over')+crewPic(fight.sides[0].team.map(x=>x.i))+'<p>'+fight.pay+'</p>'+soloPrize()+
  (fight.record?'<h3>'+esc(fight.record)+'</h3>'+(fight.week===weekNumber()?button('Challenge a friend','shareWeekly'):''):'')+(fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary')+go('Home','home')+'</div>'
 }
 const rifts=['Orbit breakers','Lost kingdoms','Beyond the glass','Wild cards'];
@@ -311,14 +311,21 @@ function fightNotes(f){
  pop('<h2>Solo traits</h2>'+[s,foe].map((team,j)=>'<h3>'+(j?'Opponent':'Your team')+'</h3>'+team.team.map(x=>'<p>'+H[x.i].name+' · '+traitText(x.i)+'</p>').join('')).join('')+perksOf(s).map(k=>relicCard(k,false)).join('')+button('Back to battle','close'))
 }
 function arena(){return fight.end&&mode==='gauntlet'?runResult():fight.end?results(fight.end,fight.pay):battlefield(fight)+'<button class="traitLine" data-op="traits">'+traitText(current(fight.sides[0]).i)+' <u>Team info</u></button>'}
-function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
+function soloPrize(){
+ return screen==='fight'&&fight?.end===1&&typeof victoryTrims==='function'?victoryTrims(fight.sides[0].team):''
+}
+function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;let ink=0,gold=0;
  sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){S.wins++;ink=55;gold=25;
  if(mode==='daily'&&S.daily!==day()){ink+=100;S.daily=day()}
  if(+mode===25+S.chapter){S.chapter++;gold+=50;ink+=100}
- fight.sides[0].team.forEach(x=>S.xp[x.i]=(S.xp[x.i]||0)+1);sound?.play('win')}
+ S.xp??={};
+ fight.sides[0].team.forEach(({i})=>{
+  const wins=S.xp[i];
+  S.xp[i]=Number.isSafeInteger(wins)&&wins>0?Math.min(Number.MAX_SAFE_INTEGER,wins+1):1
+ });sound?.play('win')}
  fight.pay=end===1?'+'+ink+' ink · +'+gold+' gold':'No recovery timer. Try a different lead.';
  S.ink+=ink;S.gold+=gold;if(mode==='gauntlet')finishGate(end);save();render();window.scrollTo(0,0)
 }

@@ -62,7 +62,7 @@ function home(){
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?'37 heroes to collect':n+' / 37 heroes')+'</b><span>'+(first?'Two sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
- '<div class="squad">'+team.map(i=>'<article>'+button(card(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>'+
+ '<div class="squad">'+team.map(i=>'<article>'+button(collectionCard(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>'+
  '<section class="playbook"><div><div class="eyebrow">How to play</div><h2>Two stars. One special.</h2><p>Attack, guard or tag in a teammate to gain a star. Spend two on a special. Each side picks a move, then both land together.</p>'+button('Battle rules','help')+'</div>'+
  '<div><div class="eyebrow">Featured battle</div>'+stage([side([36]),side([31])],false)+button('Play Veyra vs. Null Regent','start','showcase','link')+'</div></section>'+
  '<div class="row spread"><h2>Campaign bosses</h2>'+go('Campaign →','adventure','link')+'</div><div class="wanted">'+[25,26,27].map((i,j)=>button('<img loading="lazy" alt="" src="'+img(i)+'"><span><small>Chapter 0'+(j+1)+' · Preview</small><b>'+H[i].name+'</b>▶ '+H[i].move+'</span>','showcase',i)).join('')+'</div>'+
@@ -78,7 +78,7 @@ function summon(){
  box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
 function reveal(ids,heading){
- sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div><div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(card(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?go('Take them to battle','adventure','primary'):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes'))
+ sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div><div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(collectionCard(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?go('Take them to battle','adventure','primary'):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes'))
 }
 function draw(n,over=false){
  let ids=[],starter=[0,2,3].filter(i=>!S.owned.includes(i));
@@ -95,13 +95,53 @@ function draw(n,over=false){
  S.owned.push(...ids);track('summon',{count:ids.length,edition:over?'overflow':'regular'});S.pulls+=ids.length;for(let i of ids)if(S.team.length<3)S.team.push(i);
  save();render();reveal(ids,over?'Overflow • A tear in time':starter.length?'Founding party':'New arrival')
 }
+// All rewards are derived from solo wins. No separate unlock flags or combat modifiers.
+const trims=[{at:3,label:'Silver'},{at:10,label:'Amethyst'},{at:25,label:'Sunfire'}];
+function heroWins(i){
+ const n=S.xp?.[i];
+ return Number.isSafeInteger(n)&&n>0?n:0
+}
+function mastery(i){
+ const wins=heroWins(i),rank=trims.filter(t=>wins>=t.at).length,next=trims[rank];
+ return {wins,rank,next,current:trims[rank-1],left:next?next.at-wins:Infinity}
+}
+function collectionCard(i,mini=false){
+ const {rank}=mastery(i),art=card(i,mini);
+ return rank?'<div class="gilded" data-trim="'+rank+'">'+art+'</div>':art
+}
+function masteryMeter(i,detail=false){
+ const {wins,rank,next,current,left}=mastery(i);
+ const goal=next?left+' more to '+next.label:'Max trim';
+ const value=wins+(wins===1?' win':' wins');
+ return '<span class="mastery" data-trim="'+rank+'">'+
+ '<span class="rankLine"><b>'+(current?'✦ '+current.label:'Solo')+'</b><span>'+value+'</span></span>'+
+ '<span class="winTrack" aria-hidden="true"><i style="width:'+(next?100*wins/next.at:100)+'%"></i></span>'+
+ '<span>'+goal+'</span></span>'+
+ (detail?'<small class="trimGuide">Cosmetic trim · '+trims.map(t=>'<span>'+t.label+' '+t.at+'</span>').join(' · ')+'</small>':'')
+}
+function victoryTrims(team){
+ const unlocks=team.map(x=>x.i).filter(i=>mastery(i).current?.at===heroWins(i));
+ if(!unlocks.length)return '';
+ return '<section class="trimPrize" aria-live="polite"><div class="eyebrow">New card trim</div>'+
+ unlocks.map(i=>{const {rank,current}=mastery(i);
+ return button(pic(i)+'<span>'+esc(H[i].name)+'</span><b data-trim="'+rank+'">✦ '+current.label+' ›</b>','inspect',i)
+ }).join('')+'</section>'
+}
 function heroes(){
- let list=playable.filter(i=>view==='Rift'?i>=28:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
- return title('Two editions  /  '+S.owned.length+' of 37','Hero binder')+strip()+'<p>Tap a card to read its story or swap it into your party. The first hero leads.</p><div class="row">'+['All','Rift','Owned','Missing','Favorites'].map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div><div class="binder">'+list.map(i=>button(card(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>','inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':'<p>No cards here yet. Open any card to mark it as a favorite.</p>')
+ const trained=playable.filter(i=>heroWins(i)>0);
+ const list=view==='Mastery'?trained.sort((a,b)=>mastery(a).left-mastery(b).left||heroWins(b)-heroWins(a)):
+ playable.filter(i=>view==='Rift'?i>=28:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
+ const filters=['All','Rift','Owned','Missing','Favorites','Mastery'];
+ const hint=view==='Mastery'?'Closest to a new trim first. Borrowed heroes earn wins too.':'Tap a card to see its story or change your party.';
+ const empty=view==='Mastery'?'<p>Win a solo fight to start your collection of trims.</p>'+go('Borrow a team','adventure','primary'):'<p>No cards here yet. Open any card to mark it as a favorite.</p>';
+ return title('Two editions  /  '+S.owned.length+' of 37','Hero binder')+strip()+
+ '<div class="masteryHint"><strong>Solo mastery</strong> · Earn cosmetic trims at 3, 10 and 25 wins per hero.<small>'+hint+'</small></div>'+
+ '<div class="row">'+filters.map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div>'+
+ '<div class="binder">'+list.map(i=>button(collectionCard(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>'+masteryMeter(i),'inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':empty)
 }
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
- pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Solo · '+traitText(i)+'</p><p>Wins with your party · '+(S.xp[i]||0)+'</p>'+button('Turn over','inspect',i)):button(card(i),'flip',i,'plain fullcard'))+
+ pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Solo · '+traitText(i)+'</p>'+button('Turn over','inspect',i)):button(collectionCard(i),'flip',i,'plain fullcard'))+masteryMeter(i,true)+
  button('▶ Watch '+h.move,'preview',i,'special')+'<div class="row center">'+button(back?'Art':'Story',''+(back?'inspect':'flip'),i)+button(S.fav.includes(i)?'★ Saved':'☆ Favorite','fav',i)+button('Share','share',i)+'</div>'+
  (S.owned.includes(i)?on?(S.team[0]===i?'<small>Party leader</small>':button('Make leader','lead',i,'primary')):'<p>Replace a party member</p>'+S.team.map((j,k)=>button(name(j),'swap',i+','+k)).join(''):go('Visit summoning desk','summon','primary')))
 }
