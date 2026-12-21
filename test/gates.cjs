@@ -5,6 +5,32 @@ let ctx=vm.createContext({assert,console,window:{scrollTo(){},addEventListener()
 const run=s=>vm.runInContext(s,ctx);
 for(const f of ['cards','game','battle','keeper'])run(fs.readFileSync('v2/'+f+'.js','utf8'));
 async function click(op,arg=''){await events.click({target:{closest:()=>({dataset:{op,arg:String(arg)}})}});if(elements['#toast']?.textContent?.includes('not '))console.log('toast',elements['#toast'].textContent)}
+run(`const w=2972;
+for(let k=0;k<60;k++){
+ let {seed,ids}=challengeFor(w+k);
+ let paths=0,wins=0;
+ function visit(step,perks,chain){
+  let s=side(ids),foe=side(routeFor(seed)[step]);s.perks=perks;if(perks.includes('spark'))s.energy=1;
+  let result=0;
+  for(let t=1;t<=18&&!result;t++)result=soloResolve([s,foe],[s.energy===2?'special':'hit',foe.energy===2?'special':t%4===0?'guard':'hit'],t).end;
+  if(step===4){paths++;if(chain&&result===1)wins++;return}
+  let choices=optionsFor({week:w+k,step,seed,perks});assert.equal(new Set(choices).size,3);
+  for(let p of choices)visit(step+1,[...perks,p],chain&&result===1)
+ }
+ visit(0,[],true);assert.equal(paths,81);assert(wins>=12)
+}
+`);
+run(`
+assert.equal(weekNumber(Date.parse('2026-12-21T00:00:00Z')),weekNumber(Date.parse('2026-12-20T23:59:59Z'))+1);
+{
+ const week=weekNumber(),r={week,turns:38};
+ fight={};weeklyResult(r);assert.equal(S.ink,550);
+ weeklyResult({...r,turns:41});assert.equal(S.ink,550);assert.equal(S.weekRecord.turns,38);
+ weeklyResult({...r,turns:36});assert.equal(S.weekRecord.turns,36);
+ weeklyResult({...r,week:week-1,turns:30});assert.equal(S.weekRecord.turns,36);assert.equal(S.ink,550);
+ fight=null;S=fresh()
+}
+`);
 run(`
 assert.equal(traitKeys.length,H.length);
 for(const i of range(40))assert(traitText(i).length>8);

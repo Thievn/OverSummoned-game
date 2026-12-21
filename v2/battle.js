@@ -135,6 +135,7 @@ function safeCheckpoint(r){
 function getRun(){
  let r=S.expedition;
  if(!r||!Number.isInteger(r.step)||r.step<0||r.step>4||!Number.isInteger(r.seed)||r.seed<0||!Array.isArray(r.ids)||r.ids.length!==3||new Set(r.ids).size!==3||!r.ids.every(i=>playable.includes(i))||!Array.isArray(r.perks)||!r.perks.every(p=>Object.hasOwn(relics,p))||!['ready','fight','choose'].includes(r.phase))return null;
+ if(r.week!==undefined&&(!Number.isSafeInteger(r.week)||r.week<1||!Number.isInteger(r.turns)||r.turns<0||r.turns>108))return null;
  if(r.perks.length!==r.step||new Set(r.perks).size!==r.step||r.phase==='choose'&&r.step===4)return null;
  if(r.phase==='fight'&&!safeCheckpoint(r)){r.phase='ready';delete r.match}
  return r
@@ -152,6 +153,14 @@ function relicCard(k,active){
 function optionsFor(r){
  const keys=Object.keys(relics).filter(k=>!r.perks.includes(k));
  const roll=seeded(r.seed+991*(r.step+1));
+ if(r.week){
+  const pool=Object.keys(relics);
+  const fixed=seeded(r.seed+39);
+  const ordered=range(pool.length).map(()=>pool.splice(Math.floor(fixed()*pool.length),1)[0]);
+  // Offer a shared lineup, replacing picked relics with the next unused option.
+  const offset=r.step*2;
+  return ordered.slice(offset).concat(ordered.slice(0,offset)).filter(k=>!r.perks.includes(k)).slice(0,3)
+ }
  return range(3).map(()=>keys.splice(Math.floor(roll()*keys.length),1)[0])
 }
 function seeded(seed){
@@ -160,15 +169,48 @@ function seeded(seed){
 function routeMap(r){
  return '<ol class="route">'+routeFor(r.seed).map((ids,j)=>'<li class="'+(j===r.step?'here':j<r.step?'passed':'')+'"><img src="'+img(ids[0])+'" alt="'+H[ids[0]].name+'"><small>'+(j<r.step?'✓':'0'+(j+1))+'</small></li>').join('')+'</ol>'
 }
+// Week boundaries use Monday 00:00 UTC. Challenge links contain no player identifiers.
+const weekNumber=(ms=now())=>Math.floor((ms-345600000)/604800000);
+// Each of these 60 weekly routes has at least 12 viable relic paths with basic play.
+const weeklyRoutes=[537640, 545561, 553477, 561399, 569315, 577234, 585153, 593135, 600991, 608911, 616830, 624752, 632667, 640588, 648506, 656424, 664343, 672264, 680182, 688106, 696021, 703939, 711857, 719776, 727696, 735614, 743533, 751453, 759372, 767293, 775212, 783135, 791047, 798970, 806888, 814807, 822725, 830644, 838561, 846480, 854399, 862318, 870237, 878167, 886076, 893994, 901917, 909837, 917751, 925697, 933589, 941508, 949427, 957346, 965271, 973191, 981103, 989024, 996942, 4865];
+function challengeFor(w){
+ const teams=[[36,0,39],[28,31,39],[22,2,39],[8,13,0],[0,29,38],[36,39,28]];
+ return {seed:weeklyRoutes[((w-2972)%60+60)%60],ids:teams[w%teams.length].slice()}
+}
+function weeklyPanel(){
+ const w=weekNumber(),{ids}=challengeFor(w),best=S.weekRecord?.week===w?S.weekRecord:null;
+ return '<section class="weekly"><div><div class="eyebrow">Weekly challenge · '+w+'</div><h2>Race the Archive</h2><p>Everyone gets the same team and route. Relics you already chose drop out of the pool. Clear all five gates in the fewest turns. Retries count.</p>'+
+ (best?'<b>Personal best · '+Number(best.turns)+' turns</b>':'<b>First clear this week · 150 bonus ink</b>')+
+ '<small>New challenge every Monday at 00:00 UTC.</small></div><div>'+crewPic(ids)+'<small>'+ids.map(name).join(' · ')+'</small>'+button('Play weekly','crew',-2,'special')+button('Share challenge','shareWeekly')+'</div></section>'
+}
+function weeklyResult(r){
+ const turns=r.turns,w=r.week;
+ let msg='Weekly '+w+' · '+turns+' turns';
+ if(weekNumber()===w){
+  const previous=S.weekRecord;
+  if(previous?.week!==w){
+   S.ink+=150;msg+=' · First clear +150 ink'
+  }else if(turns<previous.turns)msg+=' · New personal best!';
+  if(previous?.week!==w||turns<previous.turns)S.weekRecord={week:w,turns}
+ }
+ fight.week=w;fight.record=msg;track('weekly_clear',{week:w,turns})
+}
+async function shareWeekly(){
+ const w=weekNumber(),url=location.origin+'/play?run=weekly';
+ const best=S.weekRecord?.week===w?S.weekRecord:null;
+ const text=best?'I cleared five gates in '+Number(best.turns)+' turns in OverSummoned. Can you beat my run?':'Same team. Same five gates. How few turns do you need?';
+ if(!navigator.share)return share(url);
+ try{await navigator.share({title:'OverSummoned · Weekly '+w,text,url})}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}
+}
 function expedition(){
  let r=getRun(),stats='<p>Best · '+(Number(S.runBest)||0)+' / 5 &nbsp; · &nbsp; Clears · '+(Number(S.runWins)||0)+'</p>';
- if(!r)return title('Solo challenge','Rift Run')+'<p>Win five fights with one party. Health resets after each fight. Pick a relic between gates and keep it for the rest of the run. One retry. Start with Mirror Court if you’re new.</p>'+stats+
+ if(!r)return title('Solo challenge','Rift Run')+(new URL(location.href).searchParams.get('run')==='weekly'?weeklyPanel():'')+'<p>Win five fights with one party. Health resets after each fight. Pick a relic between gates and keep it for the rest of the run. One retry. Start with Mirror Court if you’re new.</p>'+stats+
  '<div class="crewGrid">'+(S.team.length===3?[S.team,...runCrews]:runCrews).map((ids,j)=>{
  let k=j-(S.team.length===3?1:0);
- return button(crewPic(ids)+'<b>'+['Your party','Coffee crew','Mirror court ★','Void patrol','Moonlit blades'][k+1]+'</b><small>'+ids.map(name).join(' · ')+'</small>','crew',k)
- }).join('')+'</div><p>Clear all five for 250 bonus ink, 100 bonus gold and the Riftbreaker theme.</p>'+go('Battle hall','adventure');
+ return button(crewPic(ids)+'<b>'+['Your party','Coffee crew','Mirror Court ★','Void patrol','Moonlit blades'][k+1]+'</b><small>'+ids.map(name).join(' · ')+'</small>','crew',k)
+ }).join('')+'</div><p>Clear all five for 250 bonus ink, 100 bonus gold and the Riftbreaker theme.</p>'+(new URL(location.href).searchParams.get('run')==='weekly'?'':weeklyPanel())+go('Battle hall','adventure');
  const route=routeFor(r.seed),pick=r.phase==='choose',enemies=route[r.step];
- return title('Rift Run · Gate '+(r.step+1)+' / 5',pick?'Choose a relic':routes[r.step])+routeMap(r)+
+ return title((r.week?'Weekly '+Number(r.week)+' · '+((Number(r.turns)||0)+(r.phase==='fight'?r.match.turn-1:0))+' turns · ':'Rift Run · ')+'Gate '+(r.step+1)+' / 5',pick?'Choose a relic':routes[r.step])+routeMap(r)+
  (pick?'<p>Gate cleared. Pick one upgrade for all remaining fights.</p><div class="relicGrid">'+optionsFor(r).map(k=>relicCard(k,true)).join('')+'</div>':
  '<div class="versus"><div>'+crewPic(r.ids)+'<small>'+r.ids.map(name).join(' · ')+'</small></div><b>VS</b><div>'+crewPic(enemies)+'<small>'+enemies.map(name).join(' · ')+'</small></div></div>'+
  '<p>'+(r.retry?'One retry left':'Last chance')+' · '+(r.phase==='fight'?'Round '+r.match.turn:'Full health')+'</p>'+
@@ -179,9 +221,9 @@ function expedition(){
 }
 function createRun(k){
  if(getRun())return;
- let ids=k===-1?S.team:runCrews[k];
+ const w=weekNumber(),challenge=k===-2?challengeFor(w):null;let ids=challenge?.ids||(k===-1?S.team:runCrews[k]);
  if(ids?.length!==3)return;
- S.expedition={seed:Math.floor(Math.random()*1000000),ids:[...ids],phase:'ready',step:0,perks:[],retry:true};
+ S.expedition={...(challenge?{week:w,turns:0}:{}),seed:challenge?.seed??Math.floor(Math.random()*1000000),ids:[...ids],phase:'ready',step:0,perks:[],retry:true};
  track('run_start',{crew:k});sound?.play('summon');save();nav('expedition')
 }
 function enterGate(){
@@ -205,11 +247,11 @@ function takeRelic(k){
 }
 function finishGate(end){
  const r=getRun();if(!r)return;
- delete r.match;fight.gate=r.step+1;
+ if(r.week)r.turns=(Number(r.turns)||0)+fight.turn-1;delete r.match;fight.gate=r.step+1;
  if(end===1){
   S.runBest=Math.max(+S.runBest||0,r.step+1);
   if(r.step===4){
-   S.runWins=(+S.runWins||0)+1;S.ink+=250;S.gold+=100;fight.clear=true;
+   if(r.week)weeklyResult(r);S.runWins=(+S.runWins||0)+1;S.ink+=250;S.gold+=100;fight.clear=true;
    if(!S.skins.includes(4))S.skins.push(4);
    fight.pay+=' · Clear bonus +250 ink and +100 gold';track('run_clear',{clears:S.runWins});delete S.expedition
   }else r.phase='choose'
@@ -219,7 +261,7 @@ function finishGate(end){
 function runResult(){
  let r=getRun();
  return '<div class="desk">'+title('Rift Run · Gate '+fight.gate+' / 5',fight.clear?'Riftbreaker!':fight.end===1?'Gate cleared':r?'Second chance':'Run over')+crewPic(fight.sides[0].team.map(x=>x.i))+'<p>'+fight.pay+'</p>'+
- (fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary')+go('Home','home')+'</div>'
+ (fight.record?'<h3>'+esc(fight.record)+'</h3>'+(fight.week===weekNumber()?button('Challenge a friend','shareWeekly'):''):'')+(fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary')+go('Home','home')+'</div>'
 }
 const rifts=['Orbit breakers','Lost kingdoms','Beyond the glass','Wild cards'];
 function riftTeam(k){return range(3).map(j=>28+(+k.slice(-1)+4*j)%12)}

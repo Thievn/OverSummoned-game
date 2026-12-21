@@ -22,7 +22,7 @@ function admin(){
  box('<h2>Live card catalog</h2><p>Attack / Health · ability</p>'+H.map((h,i)=>button(h.name+' · '+h.stats.slice(0,2).join('/')+' · '+h.move,'detail',i,'entry')).join(''))
 }
 async function loadAdmin(){try{[roster,report]=await Promise.all([rpc('players',{offset,q:query}),rpc('report',{},'archive_support')]);if(screen==='admin')render()}catch(e){if(screen==='admin')main.textContent=e.message}}
-function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Best Rift gate':s.runBest||0,'Rift clears':s.runWins||0,'Active Rift':s.expedition?'Gate '+(Number(s.expedition.step)+1)+' · '+s.expedition.phase:'None','Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
+function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Best Rift gate':s.runBest||0,'Rift clears':s.runWins||0,'Weekly best':s.weekRecord?.turns?s.weekRecord.turns+' turns · Week '+s.weekRecord.week:'None','Active Rift':s.expedition?'Gate '+(Number(s.expedition.step)+1)+' · '+s.expedition.phase:'None','Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
 async function share(url){try{if(navigator.share)return await navigator.share({title:'OverSummoned',url});await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});
 document.addEventListener('submit',async e=>{
@@ -63,6 +63,7 @@ document.addEventListener('click',async e=>{
  case 'motion':write('still',document.body.classList.toggle('still'));return render();
  case 'help':return info();
  case 'concede':finish(2);return nav(a);
+ case 'shareWeekly':return shareWeekly();
  case 'crew':return createRun(i);
  case 'gate':return enterGate();
  case 'captain':{let r=getRun();if(r?.phase!=='ready'||![0,1,2].includes(i))return;r.ids.unshift(...r.ids.splice(i,1));break}
