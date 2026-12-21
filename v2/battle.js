@@ -10,7 +10,7 @@ function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energ
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
  let seed=Math.floor(now()/86400000),ids=range(6).map(i=>playable[(seed+7*i)%playable.length]),shuffle=playable.slice(),trial=String(k).startsWith('rift');if(k==='practice')for(let j=shuffle.length-1;j;j--){let i=Math.floor(Math.random()*(j+1));[shuffle[j],shuffle[i]]=[shuffle[i],shuffle[j]]}
- track('battle_start',{mode:k});mode=k;fight={sides:[side(trial?riftTeam(k):k==='daily'?ids.slice(0,3):S.team),side(trial?riftTeam('rift'+((+k.slice(-1)+1)%4)):k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Strike or tag to charge your special.',end:0};plan();nav('fight')
+ track('battle_start',{mode:k});mode=k;fight={sides:[side(k==='showcase'?[36,39,28]:trial?riftTeam(k):k==='daily'?ids.slice(0,3):S.team),side(k==='showcase'?[31,37,38]:trial?riftTeam('rift'+((+k.slice(-1)+1)%4)):k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Strike or tag to charge your special.',end:0};if(k==='showcase'){fight.sides[0].energy=2;fight.report='Free opening special · Try Mirror Massacre!'}plan();nav('fight')
 }
 function plan(){
  let f=fight.sides[1];fight.ai=f.energy===2?'special':fight.turn%4===0?'guard':'hit'
@@ -66,7 +66,7 @@ function arena(){return fight.end?results(fight.end,fight.pay):battlefield(fight
 function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;let ink=0,gold=0;
- if(end===1){S.wins++;ink=55;gold=25;
+ sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){S.wins++;ink=55;gold=25;
  if(mode==='daily'&&S.daily!==day()){ink+=100;S.daily=day()}
  if(+mode===25+S.chapter){S.chapter++;gold+=50;ink+=100}
  fight.sides[0].team.forEach(x=>S.xp[x.i]=(S.xp[x.i]||0)+1);sound?.play('win')}
@@ -186,10 +186,10 @@ async function choreograph(stageEl,before,after,acts,demo=false){
 async function animateRound(...args){
  try{await choreograph(...args)}catch(e){console.warn('Arena effects interrupted',e)}
 }
-async function previewMove(i){
- const pair=[side([i]),side([25])],after=structuredClone(pair);
- after[1].team[0].hp-=H[i].stats[2];
- pop('<h2>'+H[i].move+'</h2>'+stage(pair,true)+'<p>'+effect(i)+'</p>'+button('Replay','preview',i,'special')+button('Back to card','inspect',i));
+async function previewMove(i,spot=false){
+ const pair=[side([i]),side([spot?(i===36?31:36):25])],after=structuredClone(pair);
+ after[1].team[0].hp=Math.max(0,after[1].team[0].hp-H[i].stats[2]);
+ pop('<h2>'+H[i].move+'</h2>'+stage(pair,true)+'<p>'+effect(i)+'</p>'+button('Replay',spot?'showcase':'preview',i,'special')+(spot?(i===36?button('Fight now','start','showcase','primary'):go('Battle hall','adventure')):button('Back to card','inspect',i)));
  const el=modal.querySelector('.theatre');
  await waitBeat(850);
  if(!el.isConnected||!modal.open)return;
@@ -208,7 +208,7 @@ async function move(a){
  }).join('  /  ');
  await animateRound(main.querySelector('.theatre'),before,f.sides,acts);
  if(f!==fight||screen!=='fight'||fight.end)return;
- if(end)finish(end);else{plan();render()}
+ if(end)finish(end);else{if(f.sides[0].energy===2&&before[0].energy!==2)sound?.play('ready');plan();render()}
  }finally{lock=false}
 }
 let querying=false;
@@ -229,7 +229,7 @@ async function duel(op,p={}){
  d.shown=online?.code===d.code&&online.shown;
  if(d.report){const parts=d.report.replace(/tag[0-2]/g,'tag').split(' · ');d.report='You · '+parts[d.pos-1]+' / Rival · '+parts[2-d.pos]}
  if(op==='read'&&online.turn===d.turn&&online.sides.length===d.sides.length&&!d.finished&&d.locked===online.locked){online.left=d.left;let e=main.querySelector(':scope > small');if(e)e.textContent=d.left+'s left';return}
- online=d;write(localKey+'-match',d.finished?null:d.code);if(screen!=='live')nav('live');else render()
+ if(d.finished&&!online?.finished){sound?.music('home');sound?.play(d.finished===d.pos?'win':d.finished===3?'guard':'defeat')}online=d;write(localKey+'-match',d.finished?null:d.code);if(screen!=='live')nav('live');else render()
  }finally{querying=false}
 }
 function liveRoom(){

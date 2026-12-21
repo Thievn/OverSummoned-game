@@ -38,24 +38,34 @@ window.addEventListener('online',sync);
 function nav(to){
  if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
  close();screen=to;bar();window.scrollTo(0,0);
- sound?.music(['fight','live'].includes(to)?'raid':'home');render()
+ sound?.music(to==='fight'&&[25,26,27].includes(+mode)?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work'].includes(to)?'vault':'home');render()
 }
 function render(){
  bar();main.className=screen;document.body.classList.toggle('combat',screen==='fight'||screen==='live');
  main.innerHTML=({home,summon,heroes,adventure,work,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
  tick()
 }
+function radio(){
+ let on=sound.config().music,nowPlaying=sound.current?.();
+ return '<div class="player"><div><div class="eyebrow">Rift Radio</div><b>'+(!on?'Music off':sound.names?.[nowPlaying]||'Pick a theme')+'</b></div><div class="tracks">'+Object.entries(sound.names||{}).map(([id,label])=>button((nowPlaying===id&&on?'Ⅱ ':'▶ ')+label,'radio',id,nowPlaying===id&&on?'current':'')).join('')+'</div>'
+}
 function home(){
- let n=S.owned.length,first=n===0;
- return '<div class="banner"><div class="sparks"></div><div class="copy">'+title('The Archive &nbsp; / &nbsp; Chapter '+(Math.min(3,S.chapter+1)),first?'History went<br><i>terribly wrong.</i>':'Welcome back,<br><i>Keeper.</i>')+
- '<p>'+(first?'One otter. One forbidden stamp. Summon 37 unlikely heroes and take three into battle.':'“I was only supposed to stamp one page. The rest happened very quickly.” — Smudge')+'</p>'+
- (first?button('✦ &nbsp; Summon your first hero','pull','','primary'):n<3?button('✦ &nbsp; Complete your team','starter','','primary'):go('⚔ &nbsp; To battle','adventure','primary'))+
- '<small>'+(first?'Free to play  ·  No account needed':n+' / 37 heroes  ·  '+S.wins+' wins')+'</small></div></div>'+
- (first?'<div class="row center">'+go('Try the Rift · Borrow a team','adventure')+'</div>':'')+
+ const n=S.owned.length,first=n===0;
+ const team=n>=3?S.team:[36,39,28];
+ const starter=first?button('Summon your first hero','pull'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
+ return '<section class="cover"><div class="duelArt"><img src="/v2/rift.webp" fetchpriority="high" alt="Veyra Voss and Null Regent clash over Pip Quasar"><i></i>'+button('▶ Watch special','showcase',36,'trailer')+'</div>'+
+ '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set II</div><h1>Break the <i>Rift.</i></h1>'+
+ '<p>Send a mirror queen, an axolotl wizard and a star pilot up against a living black hole.</p>'+
+ '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
- '<div class="row spread"><h2>'+(n?'Your party':'Meet the troublemakers')+'</h2>'+go('See collection →','heroes','link')+'</div>'+
- '<div class="featured">'+(n?S.team:[0,1,2]).map(i=>button(card(i,true),'inspect',i,'plain')).join('')+'</div>'+
- '<div class="tiles">'+box('<div class="eyebrow">Daily delivery</div><h2>Lost property</h2><p>Smudge found ink in a coat from 1422.</p>'+(S.bonus===day()?'<small>Claimed · More tomorrow</small>':button('Claim 100 ink','gift')))+box('<div class="eyebrow">While you’re away</div><h2>Field work</h2><p data-job>Send your party out for gold and ink.</p>'+go('Open jobs','work'))+box('<div class="eyebrow">Earned cosmetics</div><h2>Ink & gilding</h2><p>Change the atmosphere of your Archive.</p>'+go('Midnight Masquerade','shop'))+'</div>'
+ '<section class="dispatch"><div><b>'+(first?'37 heroes to collect':n+' / 37 heroes')+'</b><span>'+(first?'Two sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
+ '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
+ '<div class="squad">'+team.map(i=>'<article>'+button(card(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>'+
+ '<section class="playbook"><div><div class="eyebrow">How to play</div><h2>Two stars. One special.</h2><p>Attack, guard or tag in a teammate to gain a star. Spend two on a special. Each side picks a move, then both land together.</p>'+button('Battle rules','help')+'</div>'+
+ '<div><div class="eyebrow">Featured battle</div>'+stage([side([36]),side([31])],false)+button('Play Veyra vs. Null Regent','start','showcase','link')+'</div></section>'+
+ '<div class="row spread"><h2>Campaign bosses</h2>'+go('Campaign →','adventure','link')+'</div><div class="wanted">'+[25,26,27].map((i,j)=>button('<img loading="lazy" alt="" src="'+img(i)+'"><span><small>Chapter 0'+(j+1)+' · Preview</small><b>'+H[i].name+'</b>▶ '+H[i].move+'</span>','showcase',i)).join('')+'</div>'+
+ radio()+
+ '<div class="tiles">'+box('<div class="eyebrow">While you’re away</div><h2>Field work</h2><p data-job>Send your party out for gold and ink.</p>'+go('Open jobs','work'))+box('<div class="eyebrow">Earned cosmetics</div><h2>Ink & gilding</h2><p>Give your heroes a new look.</p>'+go('Midnight Masquerade','shop'))+box('<div class="eyebrow">Play anywhere</div><h2>Keep the Archive</h2><p>Install the game on your home screen.</p>'+button('Install app','install'))+'</div>'
 }
 function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null?button(pic(S.team[j])+'<small>'+name(S.team[j])+'</small>','inspect',S.team[j],'plain'):go('＋','summon')).join('')+'</div>'}
 function summon(){
