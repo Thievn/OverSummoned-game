@@ -48,9 +48,9 @@ function render(){
 function home(){
  let n=S.owned.length,first=n===0;
  return '<div class="banner"><div class="sparks"></div><div class="copy">'+title('The Archive &nbsp; / &nbsp; Chapter '+(Math.min(3,S.chapter+1)),first?'History went<br><i>terribly wrong.</i>':'Welcome back,<br><i>Keeper.</i>')+
- '<p>'+(first?'One otter. One forbidden stamp. Summon 25 unlikely heroes and take three into battle.':'“I was only supposed to stamp one page. The rest happened very quickly.” — Smudge')+'</p>'+
+ '<p>'+(first?'One otter. One forbidden stamp. Summon 37 unlikely heroes and take three into battle.':'“I was only supposed to stamp one page. The rest happened very quickly.” — Smudge')+'</p>'+
  (first?button('✦ &nbsp; Summon your first hero','pull','','primary'):n<3?button('✦ &nbsp; Complete your team','starter','','primary'):go('⚔ &nbsp; To battle','adventure','primary'))+
- '<small>'+(first?'Free to play  ·  No account needed':n+' / 25 heroes  ·  '+S.wins+' wins')+'</small></div></div>'+
+ '<small>'+(first?'Free to play  ·  No account needed':n+' / 37 heroes  ·  '+S.wins+' wins')+'</small></div></div>'+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<div class="row spread"><h2>'+(n?'Your party':'Meet the troublemakers')+'</h2>'+go('See collection →','heroes','link')+'</div>'+
  '<div class="featured">'+(n?S.team:[0,1,2]).map(i=>button(card(i,true),'inspect',i,'plain')).join('')+'</div>'+
@@ -59,8 +59,8 @@ function home(){
 function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null?button(pic(S.team[j])+'<small>'+name(S.team[j])+'</small>','inspect',S.team[j],'plain'):go('＋','summon')).join('')+'</div>'}
 function summon(){
  const ready=S.stamp>=5;
- return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / 25 collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
- (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===25?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,25-S.owned.length)+' · '+100*Math.min(3,5-S.stamp,25-S.owned.length)+' ink','pack'))+
+ return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / 37 collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
+ (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===37?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,37-S.owned.length)+' · '+100*Math.min(3,5-S.stamp,37-S.owned.length)+' ink','pack'))+
  '<div class="meter"><i style="width:'+S.stamp*20+'%"></i></div><small>'+S.stamp+' / 5 stamps to Oversummon</small></div>'+
  box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
@@ -72,7 +72,7 @@ function draw(n,over=false){
  if(starter.length)ids=starter.slice(0,n);
  else{
  if(!over&&S.stamp>=5)return nav('summon');
- let pool=range(25).filter(i=>!S.owned.includes(i));
+ let pool=playable.filter(i=>!S.owned.includes(i));
  n=Math.min(n,pool.length,over?n:5-S.stamp);
  if(!n)return nav('heroes');
  if(!over&&S.ink<n*100)return toast('Need '+n*100+' ink. Try a job or a battle.');
@@ -83,13 +83,13 @@ function draw(n,over=false){
  save();render();reveal(ids,over?'Overflow • A tear in time':starter.length?'Founding party':'New arrival')
 }
 function heroes(){
- let list=range(25).filter(i=>view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
- return title('First edition  /  '+S.owned.length+' of 25','Hero binder')+strip()+'<p>Tap a card to read its story or swap it into your party. The first hero leads.</p><div class="row">'+['All','Owned','Missing','Favorites'].map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div><div class="binder">'+list.map(i=>button(card(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>','inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':'<p>No cards here yet. Open any card to mark it as a favorite.</p>')
+ let list=playable.filter(i=>view==='Rift'?i>=28:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
+ return title('Two editions  /  '+S.owned.length+' of 37','Hero binder')+strip()+'<p>Tap a card to read its story or swap it into your party. The first hero leads.</p><div class="row">'+['All','Rift','Owned','Missing','Favorites'].map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div><div class="binder">'+list.map(i=>button(card(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>','inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':'<p>No cards here yet. Open any card to mark it as a favorite.</p>')
 }
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
  pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Wins with your party · '+(S.xp[i]||0)+'</p>'+button('Turn over','inspect',i)):button(card(i),'flip',i,'plain fullcard'))+
- '<div class="row center">'+button(back?'Art':'Story',''+(back?'inspect':'flip'),i)+button(S.fav.includes(i)?'★ Saved':'☆ Favorite','fav',i)+button('Share','share',i)+'</div>'+
+ button('▶ Watch '+h.move,'preview',i,'special')+'<div class="row center">'+button(back?'Art':'Story',''+(back?'inspect':'flip'),i)+button(S.fav.includes(i)?'★ Saved':'☆ Favorite','fav',i)+button('Share','share',i)+'</div>'+
  (S.owned.includes(i)?on?(S.team[0]===i?'<small>Party leader</small>':button('Make leader','lead',i,'primary')):'<p>Replace a party member</p>'+S.team.map((j,k)=>button(name(j),'swap',i+','+k)).join(''):go('Visit summoning desk','summon','primary')))
 }
 const jobs=[['Roman Dock',1,45,15],['The Speakeasy',30,135,45],['The Outback',240,350,100]];

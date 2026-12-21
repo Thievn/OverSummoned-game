@@ -81,3 +81,45 @@ main{padding-top:22px}.home{padding-top:12px}.banner{min-height:0;padding-top:60
 @media(max-width:480px){.combat .field{gap:2%}.combat .fighter{width:40%}.combat .bench{font-size:11px}.combat .report{font-size:12px}.combat .fighter small{font-size:13px}.combat .field>i{width:26px;font-size:16px;line-height:26px}.combat .commands{margin-top:12px}.combat .commands button{min-height:66px}}
 @media(max-height:685px){.combat .fighter{max-width:22vh}.commands>span,.commands>button{padding-block:6px}.combat header{display:none}.report{margin:2px}.field{padding:0}}
 select,textarea{display:block;background:var(--ink);border-radius:10px;border:1px solid var(--line);color:white;padding:12px;width:100%;margin:12px 0;font:inherit}textarea{min-height:120px}.admin article{border-bottom:1px solid var(--line);padding:14px 0}.entry strong{display:block;overflow-wrap:anywhere}
+
+/* Rift theatre */
+.trials{margin:18px auto;background:linear-gradient(120deg,#25153ae8,#08182cee),url(/v2/arena.webp) center/cover}
+.trials h2{margin:5px auto 14px}
+.trialList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(139px,47%),1fr));gap:6px}
+.trialList button{padding:10px 2px;background:#111125aa;border-color:#b48df383;font-size:13px}
+.trialList button:hover{border-color:#ffd88f}
+.trialList span{display:flex;justify-content:center;margin-bottom:7px}
+.trialList img.portrait{width:min(33%,53px);height:auto;aspect-ratio:1;margin:0 -3px;border:1px solid #deb884;border-radius:50%}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:7px 3px;background:linear-gradient(90deg,#18162b85,#111026dd,#18162b85);border-radius:12px}
+.gauges small{color:#ffda86;font-size:12px}
+.gauges b{display:block;font:bold clamp(13px,3.5vw,18px) Georgia;height:2.15em;align-content:center;text-wrap:balance}
+.gauges .meter{height:7px;margin:4px auto}
+.gauges>div+div i{background:linear-gradient(90deg,#9b3a89,#ff8462)}
+.theatre{position:relative;isolation:isolate;width:100%;aspect-ratio:1.72;overflow:hidden;container-type:inline-size;margin:6px auto;border-radius:16px;background:linear-gradient(180deg,#120c2780,transparent 46%,#130c26a8 100%),url(/v2/arena.webp) center/cover;box-shadow:inset 0 -16px 36px #100917a8,inset 0 0 0 1px #ffd39542}
+.duelist{position:absolute;width:46%;bottom:9%;left:1%;aspect-ratio:1}
+.duelist.d1{left:53%}
+.bodyPose,.inkHero{position:absolute;inset:0;pointer-events:none}
+.inkHero{background:var(--sheet) var(--tile) 0%/400% 200% no-repeat;filter:drop-shadow(0 2px 3px #000b);transform-origin:50% 94%;animation:poise var(--pace) ease-in-out infinite alternate;--dir:1}
+.d1 .inkHero{--dir:-1;transform:scaleX(-1)}
+@keyframes poise{from{transform:scale(var(--dir),1)}to{transform:scale(var(--dir),.972) translateY(1%)}}
+.theatre button.portal{position:absolute;left:2%;bottom:-7%;width:23%;height:31%;min-height:0;margin:0;transform:rotate(-11deg);background:#1c1329;border:1px solid #ffce75;border-radius:9%;box-shadow:0 0 9px var(--aura);padding:2%;overflow:hidden}
+.portal img{width:100%;height:100%;object-fit:cover;border-radius:5%;display:block}
+.theatre .d1 button.portal{left:75%;transform:rotate(11deg)}
+.seal{position:absolute;bottom:-1%;left:15%;width:70%;height:14%;border:1px solid var(--aura);box-shadow:0 0 12px var(--aura),inset 0 0 10px var(--aura);border-radius:50%;pointer-events:none;background:#130f26ab}
+.arrive .portal{animation:openPortal .68s ease-out}
+.arrive .bodyPose{animation:stepOut .7s cubic-bezier(.22,.8,.36,1);--from:-34%}
+.arrive.d1 .bodyPose{--from:34%}
+@keyframes openPortal{0%,26%{scale:2.55;translate:0 -100%;filter:brightness(1.3)}45%{filter:brightness(3)}}
+@keyframes stepOut{0%,24%{opacity:0;transform:translate(var(--from),25%) scale(.12)}38%{opacity:1;filter:brightness(3)}70%{transform:translateY(-6%) scale(1.06)}92%{transform:scale(1.03,.96)}}
+.spark{position:absolute;z-index:3;translate:-50% -50%;pointer-events:none;font:bold 7cqw Georgia;text-shadow:0 2px 4px #10091c,0 0 10px currentColor;line-height:1;white-space:nowrap}
+.spark.shard{width:3%;height:1%;box-shadow:0 0 8px currentColor;background:currentColor;border-radius:50%}
+.spark.finisher{width:100%;font:bold italic 5cqw Georgia;z-index:4;padding:2% 0;background:linear-gradient(90deg,transparent,#10081eed 20% 80%,transparent);text-shadow:0 0 12px #ff9638,0 1px 3px #000}
+.spark.bubble,.spark.void,.spark.pulse{border:2px solid;border-radius:50%;box-shadow:0 0 10px currentColor,inset 0 0 20px currentColor}
+.spark.bubble{width:42%;height:76%;background:#54f5ff29}
+.spark.void{background:#080415;padding:2%;font-size:5cqw}
+.spark.ray,.spark.cut{width:20%;height:2%;font-size:0;background:white;box-shadow:0 0 8px currentColor,0 0 12px currentColor;border-radius:100%}
+.spark.wave{font-size:15cqw}
+.spark.scorePop{font:900 7cqw system-ui;-webkit-text-stroke:1px #180c24}
+.combat .commands .special{border-color:#ffc674;box-shadow:inset 0 0 16px #ffa63f40,0 0 14px #ffac4d4a}
+@media(max-height:740px){.combat .theatre{max-width:53dvh}.gauges{padding:2px}.gauges b{height:auto}.combat .commands{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.theatre *{animation:none!important}}

@@ -45,7 +45,7 @@ document.addEventListener('click',async e=>{
  case 'go':return nav(a);
  case 'gift':if(S.bonus===day())return;S.bonus=day();S.ink+=100;sound.play('coin');toast('+100 ink');break;
  case 'pull':case 'starter':case 'pack':sound.play('stamp');return draw(op==='pull'?1:3);
- case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<25){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
+ case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<37){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
  case 'filter':view=a;return render();
  case 'inspect':case 'flip':sound.play('flip');return inspect(i,op==='flip');
  case 'detail':return pop('<div class="fullcard">'+card(i)+'</div><p>'+effect(i)+'</p>');
@@ -63,6 +63,8 @@ document.addEventListener('click',async e=>{
  case 'help':return info();
  case 'concede':finish(2);return nav(a);
  case 'start':return start(a);
+ case 'preview':return await previewMove(i);
+ case 'speed':write('fastDuel',!read('fastDuel'));b.textContent=read('fastDuel')?'2×':'1×';return;
  case 'move':return await move(a);
  case 'install':return installHelp();
  case 'account':return nav('account');
@@ -85,7 +87,7 @@ document.addEventListener('click',async e=>{
  save();render()
  }catch(err){toast(err.message||'Could not complete that action')}
 });
-function valid(x){return x&&['owned','team','skins','fav'].every(k=>Array.isArray(x[k])&&x[k].every(i=>Number.isInteger(i)&&i>=0&&i<25))&&['ink','gold','stamp','wins','played','pulls','chapter','skin'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.team.length<=3&&(!x.job||Number.isInteger(x.job.i)&&jobs[x.job.i]&&Number.isFinite(x.job.end))&&x.xp&&typeof x.xp==='object'&&['drawer','looks'].every(k=>!x[k]||Array.isArray(x[k]))}
+function valid(x){return x&&['owned','team','skins','fav'].every(k=>Array.isArray(x[k])&&x[k].every(i=>Number.isInteger(i)&&playable.includes(i)))&&['ink','gold','stamp','wins','played','pulls','chapter','skin'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.team.length<=3&&(!x.job||Number.isInteger(x.job.i)&&jobs[x.job.i]&&Number.isFinite(x.job.end))&&x.xp&&typeof x.xp==='object'&&['drawer','looks'].every(k=>!x[k]||Array.isArray(x[k]))}
 async function boot(){
  document.body.classList.toggle('still',!!read('still'));
  if(incoming&&/^[0-9a-f-]{36}$/.test(incoming))write('duelInvite',incoming);
