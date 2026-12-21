@@ -1,4 +1,5 @@
 'use strict';
+const track=(event,fields={})=>{if(typeof window.gtag==='function')window.gtag('event',event,fields)};
 const $=s=>document.querySelector(s), main=$('main'),modal=$('dialog'), sound=window.OSSound,
 esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 pick=a=>a[Math.floor(Math.random()*a.length)],day=()=>new Date().toISOString().slice(0,10),
@@ -12,7 +13,7 @@ name=i=>H[i].name.split(/[, ]/)[0], now=()=>Date.now(),
 fresh=()=>({owned:[],team:[],ink:400,gold:0,wins:0,played:0,chapter:0,stamp:0,skin:0,skins:[0],job:null,bonus:'',daily:'',pulls:0,fav:[],xp:{}}),
 key='os_archive_v2',read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
 write=(k,val)=>{try{localStorage.setItem(k,JSON.stringify(val))}catch{toast('Device storage unavailable. Play will not persist.')}};
-let S=read(key)||fresh(),screen='home',fight=null,mode='',timer,lock=false,view='All',online=null,install,session,owner=false,rev=0,cloud=false,paused=false,ready=false,dirty=false,saving=false,localKey=key,notice='',news=true;
+let offlineRev=null;let S=read(key)||fresh(),screen='home',fight=null,mode='',timer,lock=false,view='All',online=null,install,session,owner=false,rev=0,cloud=false,paused=false,ready=false,dirty=false,saving=false,localKey=key,notice='',news=true;
 const client=window.supabase?.createClient(endpoint,publicKey);
 function toast(s){const el=$('#toast');(modal.open?modal:document.body).append(el);el.textContent=s;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3600)}
 function pop(html){document.body.append($('#toast'));modal.innerHTML=button('×','close','','close')+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
@@ -23,7 +24,7 @@ function bar(){
  document.body.dataset.skin=S.skin;
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.arg===screen))
 }
-function save(){write(localKey,S);if(cloud){dirty=true;write(localKey+'-pending',rev);sync()}bar()}
+function save(){write(localKey,S);if(!cloud&&localKey!==key&&offlineRev!==null)write(localKey+'-pending',offlineRev);if(cloud){dirty=true;write(localKey+'-pending',rev);sync()}bar()}
 async function rpc(op,p={},fn='archive_api'){
  if(!client)throw Error('Online features unavailable. Check your connection.');
  const {data,error}=await client.rpc(fn,{op,p});if(error)throw Error(error.message);return data
@@ -31,16 +32,16 @@ async function rpc(op,p={},fn='archive_api'){
 async function sync(){
  if(saving||!dirty||!cloud||paused)return;
  saving=true;bar();
- try{while(dirty){dirty=false;let reply=await rpc('save',{rev,state:structuredClone(S)});rev=reply.revision;if(!dirty)localStorage.removeItem(localKey+'-pending')}}catch(e){dirty=true;toast('Saved locally. '+e.message)}finally{saving=false;bar()}
+ try{while(dirty){dirty=false;let reply=await rpc('save',{rev,state:structuredClone(S)});rev=reply.revision;write(localKey+'-rev',rev);if(!dirty)localStorage.removeItem(localKey+'-pending')}}catch(e){dirty=true;toast('Saved locally. '+e.message)}finally{saving=false;bar()}
 }
 window.addEventListener('online',sync);
 function nav(to){
- if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
+ if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
  close();screen=to;bar();window.scrollTo(0,0);
  sound?.music(['fight','live'].includes(to)?'raid':'home');render()
 }
 function render(){
- bar();main.className=screen;
+ bar();main.className=screen;document.body.classList.toggle('combat',screen==='fight'||screen==='live');
  main.innerHTML=({home,summon,heroes,adventure,work,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
  tick()
 }
@@ -59,7 +60,7 @@ function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null
 function summon(){
  const ready=S.stamp>=5;
  return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / 25 collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
- (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===25?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open pack · up to 3','pack'))+
+ (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===25?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,25-S.owned.length)+' · '+100*Math.min(3,5-S.stamp,25-S.owned.length)+' ink','pack'))+
  '<div class="meter"><i style="width:'+S.stamp*20+'%"></i></div><small>'+S.stamp+' / 5 stamps to Oversummon</small></div>'+
  box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
@@ -78,8 +79,8 @@ function draw(n,over=false){
  while(ids.length<n)ids.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
  if(!over){S.ink-=100*n;S.stamp+=n}
  }
- S.owned.push(...ids);S.pulls+=ids.length;for(let i of ids)if(S.team.length<3)S.team.push(i);
- save();render();reveal(ids,over?'Overflow • Double trouble':starter.length?'Founding party':'New arrival')
+ S.owned.push(...ids);track('summon',{count:ids.length,edition:over?'overflow':'regular'});S.pulls+=ids.length;for(let i of ids)if(S.team.length<3)S.team.push(i);
+ save();render();reveal(ids,over?'Overflow • A tear in time':starter.length?'Founding party':'New arrival')
 }
 function heroes(){
  let list=range(25).filter(i=>view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));

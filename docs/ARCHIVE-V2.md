@@ -1,0 +1,5 @@
+# Archive edition 2.0
+The root and play, login and admin pages load v2/ scripts in order. The production project is thievns-den. The 2026-12-21 archive/pre-v2-20261221 branch preserves the beta. No build step. Change the service worker cache version when updating assets.
+Run node test/archive.cjs from repository root to simulate collecting, jobs and 500 randomized solo duels. Also playtest in the browser. supabase/archive-v2.sql is a record of already applied migrations. Do not rerun. Solo saves are untrusted JSON. Private duels use independent server stats in archive_duel and allow all 25 hero IDs. Keep both stat tables synchronized. Do not use client save values to authorize purchases, prizes or ranked rewards. 
+New art is in v2/h0.webp through h31.webp. Midnight Masquerade is 28–31. ElevenLabs sound effects are in v2 and older music remains in assets/v2/sfx. No new paid features. 
+The admin dashboard uses the existing os2_is_admin email checks. Review privacy language and confirm Supabase email and OAuth settings before broad promotion. No new game data is written to the beta economy by the new game.

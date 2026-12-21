@@ -1,9 +1,9 @@
 let roster,offset=0,query='',onlineRecord='',issue='';
-const incoming=new URL(location.href).searchParams.get('duel')||read('duelInvite');
+let incoming=new URL(location.href).searchParams.get('duel')||read('duelInvite');if(!/^[0-9a-f-]{36}$/.test(incoming||''))incoming=null;
 function account(){let cfg=sound.config();return title('Keeper profile','Your ledger')+
  (incoming?box('<h2>Friend invitation</h2>'+(session&&S.team.length===3?button('Join friend','join'):session?go('Get starter party','summon'):'Sign in on this device first.')):'')+
  '<div class="tiles">'+box('<h2>'+S.wins+' victories</h2><p>'+S.played+' solo matches · '+S.pulls+' heroes summoned</p><small>'+esc(onlineRecord)+'</small>'+go('Archive styles','shop'))+
- box('<h2>'+(session?'Account':'Cloud save')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue|| (paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+(owner?go('Owner dashboard','admin'):''):'<p>Guest progress stays in this browser. Sign in by email to keep a copy. Open the link in this browser. An existing cloud game will load separately.</p><form id="login"><input required type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><label><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button class="primary">Email sign-in link</button></form>'+button('Continue with Google','google')+'<p><a href="/classic-login">Existing beta password</a></p>'))+
+ box('<h2>'+(session?'Account':'Cloud save')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue|| (paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+button('Send feedback','feedback')+(owner?go('Owner dashboard','admin'):''):'<p>Guest progress stays in this browser. Sign in by email to keep a copy. Open the link in this browser. An existing cloud game will load separately.</p><form id="login"><input required type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><label><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button class="primary">Email sign-in link</button></form>'+button('Continue with Google','google')+'<p><a href="/classic-login">Existing beta password</a></p>'))+
  box('<h2>Sound & display</h2>'+button('Effects · '+(cfg.sfx?'on':'off'),'audio','sfx')+button('Music · '+(cfg.music?'on':'off'),'audio','music')+button('Motion · '+(document.body.classList.contains('still')?'reduced':'normal'),'motion')+button('Install app','install'))+'</div>'}
 function installHelp(){if(install){install.prompt();install=null;return}
  pop('<h2>Play from your home screen</h2><p>In Android Chrome, open the ⋮ menu and choose Add to Home screen, then Install if offered. In Safari on iPhone, use Share → Add to Home Screen.</p><p>Sign in first to carry your collection between browsers. Open once online to load the offline artwork.</p>')}
@@ -18,15 +18,19 @@ function admin(){
  let r=roster;return title('Owner only','Archive operations')+'<div class="tiles stats">'+[['Accounts',r.users],['Cloud saves',r.saves],['Updated · 24h',r.active],['Duels finished',r.duels]].map(([k,v])=>box('<small>'+k+'</small><h2>'+v+'</h2>')).join('')+'</div>'+
  box('<h2>Operations</h2><input id="announcement" maxlength="180" value="'+esc(notice)+'" placeholder="Announcement for all players"><label><input type="checkbox" id="enable" '+(news?'checked':'')+'> Allow new friend duels</label>'+button('Publish changes','publish')+button('Refresh','refresh')+'<a href="/classic-admin">Original beta controls ↗</a>')+
  box('<h2>Player directory</h2><form id="find"><input placeholder="Email, username or ID" value="'+esc(query)+'"><button>Find accounts</button></form><p>Showing '+r.accounts.length+' from position '+(offset+1)+'. Solo stats are device-reported. Duel results are server-recorded.</p>'+r.accounts.map((x,i)=>button('<strong>'+esc(x.username||x.email||x.id)+'</strong><small>'+(x.paused?'Paused · ':'')+(x.state?.owned?.length||0)+' heroes · '+(x.won||0)+' duel wins · '+esc((x.updated||x.last_sign_in_at||x.created_at).slice(0,10))+'</small>','user',i,'entry')).join('')+(offset?button('Previous','page',-100):'')+(r.accounts.length===100?button('Next','page',100):''))+
- box('<h2>Recent owner actions</h2>'+(r.recent||[]).map(x=>'<p>'+esc(x.at)+' · '+esc(x.action)+' '+esc(x.subject)+'</p>').join(''))+
+ reports()+box('<h2>Recent owner actions</h2>'+(r.recent||[]).map(x=>'<p>'+esc(x.at)+' · '+esc(x.action)+' '+esc(x.subject)+'</p>').join(''))+
  box('<h2>Live card catalog</h2><p>Attack / Health · ability</p>'+H.map((h,i)=>button(h.name+' · '+h.stats.slice(0,2).join('/')+' · '+h.move,'detail',i,'entry')).join(''))
 }
-async function loadAdmin(){try{roster=await rpc('players',{offset,q:query});if(screen==='admin')render()}catch(e){if(screen==='admin')main.textContent=e.message}}
+async function loadAdmin(){try{[roster,report]=await Promise.all([rpc('players',{offset,q:query}),rpc('report',{},'archive_support')]);if(screen==='admin')render()}catch(e){if(screen==='admin')main.textContent=e.message}}
 function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
 async function share(url){try{if(navigator.share)return await navigator.share({title:'OverSummoned',url});await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});
 document.addEventListener('submit',async e=>{
- e.preventDefault();let input=e.target.querySelector('input').value.trim();
+ e.preventDefault();
+ if(e.target.id==='support'){
+ try{await rpc('submit',{category:e.target.querySelector('select').value,note:e.target.querySelector('textarea').value},'archive_support');close();toast('Your note reached the Archive.')}catch(err){toast(err.message)}
+ return}
+ let input=e.target.querySelector('input').value.trim();
  if(e.target.id==='find'){query=input;offset=0;return loadAdmin()}
  if(!client)return toast('Connect to the internet to sign in');
  e.target.querySelector('button').disabled=true;
@@ -63,11 +67,14 @@ document.addEventListener('click',async e=>{
  case 'install':return installHelp();
  case 'account':return nav('account');
  case 'google':if(!client)throw Error('Offline');if(!e.target.closest('section').querySelector('[type=checkbox]').checked)throw Error('Please confirm the terms first');{let {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/login'}});if(error)throw error}return;
- case 'logout':if(saving||dirty)return toast('Sync your save first');await client.auth.signOut({scope:'local'});location.replace('/');return;
+ case 'logout':if(saving||dirty)return toast('Sync your save first');await client.auth.signOut({scope:'local'});localStorage.removeItem('os-last-user');location.replace('/');return;
  case 'retry':return await sync();
- case 'create':case 'resume':case 'join':if(querying)return;await duel(op==='create'?'create':'join',{code:op==='resume'?read(localKey+'-match'):incoming});localStorage.removeItem('duelInvite');return;
+ case 'create':case 'resume':case 'join':if(querying)return;await duel(op==='create'?'create':'join',{code:op==='resume'?read(localKey+'-match'):incoming});if(op==='join'){incoming=null;localStorage.removeItem('duelInvite');history.replaceState(null,'','/play')}return;
  case 'invite':return share(inviteUrl());
  case 'leave':if(confirm('Leave and close this table?')){await duel('leave');nav('adventure')}return;
+ case 'feedback':return supportForm();
+ case 'lookup':query=a;offset=0;await loadAdmin();if(roster.accounts.length===1)userInfo(0);return;
+ case 'resolve':report=await rpc('resolve',{id:i},'archive_support');return render();
  case 'user':return userInfo(i);
  case 'pause':{let u=roster.accounts[i];if(confirm('Change online access for '+(u.email||u.id)+'?')){await rpc(u.paused?'resume':'pause',{id:u.id});close();await loadAdmin()}return}
  case 'page':offset+=i;return await loadAdmin();
@@ -87,9 +94,9 @@ async function boot(){
  try{
  if(client){
  let info=await client.auth.getSession();session=info.data.session;
- rpc('news').then(n=>{notice=n.announcement;news=n.enabled;if(ready&&screen==='home')render()}).catch(()=>{});
+ rpc('news').then(n=>{notice=n.announcement;news=n.enabled;if(ready&&screen==='home'&&notice)render()}).catch(()=>{});
  if(session){
- localKey=key+session.user.id;
+ localKey=key+session.user.id;write('os-last-user',localKey);offlineRev=read(localKey+'-rev');
  const cache=read(localKey),pending=read(localKey+'-pending');
  if(valid(cache))S=cache;
  let r=await rpc('load');rev=r.revision;owner=r.admin;paused=r.paused;
@@ -97,12 +104,17 @@ async function boot(){
  if(r.state&&!valid(r.state))throw Error('Cloud save needs review');
  S=pending===rev&&valid(cache)?cache:r.state||S;
  if(pending!=null&&pending!==rev&&cache){write(localKey+'-conflict',cache);toast('Loaded newer cloud game. A local recovery copy was kept.')}
- cloud=true;if(!paused&&(!r.state||pending===rev))save();else write(localKey,S)
+ cloud=true;write(localKey+'-rev',rev);if(!paused&&(!r.state||pending===rev))save();else write(localKey,S)
  }}
  }catch(e){issue=e.message;toast('Using local progress. '+issue)}
- ready=true;
+ if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');toast('Offline · Using your device copy')}}ready=true;
  nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':'home');
  if(incoming&&session&&S.team.length===3)toast('Tap Join friend to enter the duel');
  setTimeout(()=>document.querySelector('#intro')?.remove(),850)
 }
-boot()
+let report=null;boot();
+function supportForm(){pop('<h2>Write to the Archive</h2><p>Tell us what happened. Leave out passwords and private details.</p><form id="support"><select aria-label="Topic"><option>Bug</option><option>Idea</option><option>Balance</option><option>Help</option></select><textarea aria-label="Your note" required minlength="5" maxlength="600" placeholder="Your note"></textarea><button class="primary">Send feedback</button></form>')}
+function reports(){if(!report)return '';let r=report;
+return box('<div class="row spread"><h2>Campaign progress</h2><span>'+r.active7+' active saves this week · '+r.dueling+' live duels</span></div><div class="tiles stats">'+r.chapters.map(x=>'<div><h2>'+x.players+'</h2><small>'+x.n+' chapters cleared</small></div>').join('')+'</div><h3>Duel leaders</h3>'+(r.leaders||[]).map(x=>button(esc(x.uid)+' · '+x.won+' / '+x.played+' wins','lookup',x.uid,'entry')).join('')+
+ '<p>Counts reflect cloud saves. Guests remain on their device.</p>')+
+ box('<h2>Support inbox</h2>'+(r.tickets.length?r.tickets.map(t=>'<article class="left"><strong>#'+t.id+' · '+esc(t.category)+' · '+esc(t.created.slice(0,10))+'</strong><p>'+esc(t.note)+'</p>'+button('View player','lookup',t.uid)+button(t.closed?'Reopen':'Resolve','resolve',t.id)+'</article>').join(''):'<p>No reports yet.</p>'))}

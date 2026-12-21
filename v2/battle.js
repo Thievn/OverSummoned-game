@@ -10,7 +10,7 @@ function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energ
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
  let seed=Math.floor(now()/86400000),ids=range(6).map(i=>(seed+7*i)%25),shuffle=range(25);if(k==='practice')for(let j=24;j;j--){let i=Math.floor(Math.random()*(j+1));[shuffle[j],shuffle[i]]=[shuffle[i],shuffle[j]]}
- mode=k;fight={sides:[side(k==='daily'?ids.slice(0,3):S.team),side(k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Charge two stars to use your special.',end:0};plan();nav('fight')
+ track('battle_start',{mode:k});mode=k;fight={sides:[side(k==='daily'?ids.slice(0,3):S.team),side(k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Strike or tag to charge your special.',end:0};plan();nav('fight')
 }
 function plan(){
  let f=fight.sides[1];fight.ai=f.energy===2?'special':fight.turn%4===0?'guard':'hit'
@@ -37,7 +37,7 @@ function battlefield(f,net=false){
 function arena(){return fight.end?results(fight.end,fight.pay):battlefield(fight)}
 function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
 function finish(end){
- fight.end=end;S.played++;let ink=0,gold=0;
+ track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;let ink=0,gold=0;
  if(end===1){S.wins++;ink=55;gold=25;
  if(mode==='daily'&&S.daily!==day()){ink+=100;S.daily=day()}
  if(+mode===25+S.chapter){S.chapter++;gold+=50;ink+=100}
@@ -56,7 +56,7 @@ async function move(a){
  if(screen!=='fight'||fight.end)return;
  let f=fight;flash(a);let acts=[a,f.ai];
  f.report=acts.map((a,i)=>name(current(f.sides[i]).i)+' · '+(a==='special'?H[current(f.sides[i]).i].move:tag(a)?'tag':a)).join('  /  ');
- let end=resolve(f.sides,acts,f.turn++);
+ let was=f.sides.map(s=>current(s).hp),old=f.sides.map(s=>current(s));let end=resolve(f.sides,acts,f.turn++);let diff=old.map((x,i)=>x.hp-was[i]);f.report+=' · '+diff.map(x=>x>0?'+'+x:x).join(' / ')+' HP';document.querySelectorAll('.fighter').forEach((el,i)=>{let n=document.createElement('b');n.className='float';n.textContent=diff[i]===0?'Blocked':(diff[i]>0?'+':'')+diff[i];el.append(n)});
  await new Promise(r=>setTimeout(r,a==='special'?780:430));
  if(f!==fight||screen!=='fight'||fight.end)return;
  if(end)finish(end);else{plan();render()}
@@ -71,8 +71,8 @@ async function duel(op,p={}){
  let d=await rpc(op,{team:S.team,code:online?.code,...p},'archive_duel');
  if(op==='read'&&(screen!=='live'||d.turn<online.turn||d.code!==online.code))return;
  if(d.pos===2)d.sides.reverse();
- if(d.report){const parts=d.report.split(' · ');d.report='You · '+parts[d.pos-1]+' / Rival · '+parts[2-d.pos]}
- if(op==='read'&&online.turn===d.turn&&online.sides.length===d.sides.length&&!d.finished){online.left=d.left;let e=main.querySelector(':scope > small');if(e)e.textContent=d.left+'s left';return}
+ if(d.report){const parts=d.report.replace(/tag[0-2]/g,'tag').split(' · ');d.report='You · '+parts[d.pos-1]+' / Rival · '+parts[2-d.pos]}
+ if(op==='read'&&online.turn===d.turn&&online.sides.length===d.sides.length&&!d.finished&&d.locked===online.locked){online.left=d.left;let e=main.querySelector(':scope > small');if(e)e.textContent=d.left+'s left';return}
  online=d;write(localKey+'-match',d.finished?null:d.code);if(screen!=='live')nav('live');else render()
  }finally{querying=false}
 }

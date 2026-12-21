@@ -3,5 +3,5 @@ const costumes=[22,8,11,19];const img=i=>'/v2/h'+(costumes.includes(i)&&S.looks?
 const tones={common:'#ccdbed',uncommon:'#72f2bf',rare:'#56d8fe',epic:'#da9bff',legendary:'#ffcf62',absurd:'#ff995c',unhinged:'#ff6f95',boss:'#ff6974'};
 function card(i,mini=false){
 const {name,move,stats:[a,h],rarity}=H[i];
-return `<div class="frame ${mini?'mini':''}" style="--trim:${tones[rarity]}"><div class="face"><img alt="${name}" src="${img(i)}"><div class="rar">${rarity}</div><div class="info"><b style="font-size:${name.length>19?6:8}cqw">${name}</b><div class="powers"><em>⚔ ${a}</em><span>✦</span><em>♥ ${h}</em></div>${mini?'':'<strong>'+move+'</strong><small>'+effect(i)+'</small><label>OS  •  I &nbsp; / &nbsp; '+String(i+1).padStart(2,'0')+'</label>'}</div></div></div>`
+return `<div class="frame ${mini?'mini':''}" style="--trim:${tones[rarity]}"><div class="face"><img alt="${name}" src="${img(i)}"><i class="rail"></i><i class="rail low"></i><div class="rar">${rarity}</div><div class="info"><b style="font-size:${name.length>19?6:8}cqw">${name}</b><div class="powers"><em>⚔ ${a}</em><span>✦</span><em>♥ ${h}</em></div>${mini?'':'<strong>'+move+'</strong><small>'+effect(i)+'</small><label>OS  •  I &nbsp; / &nbsp; '+String(i+1).padStart(2,'0')+'</label>'}</div></div></div>`
 }

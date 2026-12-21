@@ -68,3 +68,16 @@ main{padding-top:22px}.home{padding-top:12px}.banner{min-height:0;padding-top:60
 @media(max-width:370px){.brand img{display:none}.featured{gap:5px}#balance{font-size:11px}.copy h1{font-size:32px}}
 .doc article{text-align:left;max-width:760px;margin:auto}.doc article p{margin:15px 0}.doc .boss{aspect-ratio:1}.feature{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;text-align:left}.feature img,.wide{width:100%;border-radius:22px}.feature a{margin:8px}.doc .binder a{text-decoration:none;color:var(--paper)}.doc .binder img{display:block}
 @media(max-width:650px){.feature{grid-template-columns:1fr;text-align:center}.feature img{max-width:320px;margin:auto}}
+.combat nav,.combat footer{display:none}
+.combat header{padding-block:7px}.combat .brand img{width:30px}
+.combat{background:linear-gradient(180deg,#090a1ac9,#11102a63 35%,#0b0b1afc 84%),url(/v2/arena.webp) center center/cover fixed,#12132a}
+.combat .fighter small,.combat .bench,.combat .fighter strong,.combat .field>i{text-shadow:0 1px 5px #000,0 0 7px #000}
+.fighter{position:relative}.float{position:absolute;top:30%;left:15%;right:15%;font:bold 34px Georgia;color:white;text-shadow:0 3px 6px #2c0010,0 0 8px #ff371c;animation:rise .6s both}
+@keyframes rise{0%{transform:scale(.4);opacity:0}32%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-45px)}}
+.field>i{border-radius:50%;background:#1b1427;box-shadow:0 0 0 1px #f7c279,0 0 24px #ffbd4b80;width:34px;line-height:34px}
+.home .banner{background-color:var(--h)}#toast{margin:auto;text-align:center}
+.combat .fighter .plain{margin:0}.combat .report{min-height:22px}
+.combat .field{background:none}
+@media(max-width:480px){.combat .field{gap:2%}.combat .fighter{width:40%}.combat .bench{font-size:11px}.combat .report{font-size:12px}.combat .fighter small{font-size:13px}.combat .field>i{width:26px;font-size:16px;line-height:26px}.combat .commands{margin-top:12px}.combat .commands button{min-height:66px}}
+@media(max-height:685px){.combat .fighter{max-width:22vh}.commands>span,.commands>button{padding-block:6px}.combat header{display:none}.report{margin:2px}.field{padding:0}}
+select,textarea{display:block;background:var(--ink);border-radius:10px;border:1px solid var(--line);color:white;padding:12px;width:100%;margin:12px 0;font:inherit}textarea{min-height:120px}.admin article{border-bottom:1px solid var(--line);padding:14px 0}.entry strong{display:block;overflow-wrap:anywhere}

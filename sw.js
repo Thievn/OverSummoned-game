@@ -1,5 +1,5 @@
-const VERSION='os-archive-2-01';
-const shell=['/','/play','/site.webmanifest','/v2/archive.webp','/v2/site.css','/v2/cards.css','/v2/otter192.png','/v2/otter512.png',...['public','sound','cards','game','battle','keeper'].map(x=>'/v2/'+x+'.js')];
+const VERSION='os-archive-2-02';
+const shell=['/','/play','/site.webmanifest','/v2/archive.webp','/v2/arena.webp','/v2/site.css','/v2/cards.css','/v2/otter192.png','/v2/otter512.png',...['public','sound','cards','game','battle','keeper'].map(x=>'/v2/'+x+'.js')];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  let c=await caches.open(VERSION);await c.addAll(shell);
  await Promise.allSettled([...Array.from({length:32},(_,i)=>'/v2/h'+i+'.webp'),...['stamp','guard','rare','win','summon','hit'].map(x=>'/v2/'+x+'.mp3')].map(x=>c.add(x)));await self.skipWaiting()
