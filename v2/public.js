@@ -1,0 +1,1 @@
+window.endpoint='https://eresamyqxarlrdgudgrw.supabase.co';window.publicKey='sb_publishable_VZn5RjVsoRhLhYW87TJY3Q_CrgicMQF';

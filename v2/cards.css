@@ -1,0 +1,19 @@
+.frame{width:100%;container-type:inline-size;position:relative;isolation:isolate;display:block;text-align:center;font-family:Georgia,serif;line-height:1.08;color:#fff3d9}
+.face{position:relative;overflow:hidden;aspect-ratio:5/7;box-sizing:border-box;background:linear-gradient(130deg,#fff8df,var(--trim) 16%,#5a3925 36%,var(--trim) 54%,#fff2b7 70%,#825431 85%,var(--trim));border-radius:6cqw;box-shadow:0 1cqw 6cqw #02020cb0,0 0 8cqw color-mix(in srgb,var(--trim) 24%,transparent)}
+.face:before{content:"";position:absolute;inset:1.8cqw;background:#100f20;border-radius:4.7cqw}
+.face img{position:absolute;inset:2.6cqw;width:94.8cqw;height:96cqw;object-fit:cover;border-radius:4cqw}
+.face:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 39%,#aefaff22 46%,#ffeba858 50%,#e5acff22 54%,transparent 61%) 100% center/380% 100%;animation:foil 6s infinite;pointer-events:none}
+@keyframes foil{0%,65%{background-position:100% center}95%,100%{background-position:0 center}}
+.rar{position:absolute;top:5cqw;left:5cqw;color:var(--trim);border: .45cqw solid;border-radius:8cqw;background:#0c0d1cec;letter-spacing:.46cqw;text-transform:uppercase;padding:1.6cqw 3cqw;font:bold 3.75cqw Arial}
+.info{position:absolute;inset:auto 2.55cqw 2.55cqw;height:62cqw;border-radius:0 0 4cqw 4cqw;background:linear-gradient(transparent,#0e0e20eb 21%,#121225 42%,color-mix(in srgb,var(--trim) 18%,#0b0b21));padding:10cqw 2cqw 0;box-sizing:border-box}
+.info b{display:block;text-shadow:0 1px 5px #000;white-space:nowrap}
+.powers{display:flex;align-items:center;justify-content:space-between;margin:2.2cqw 0;color:var(--trim);font-size:5cqw}
+.powers:before,.powers:after{content:"";height:.4cqw;background:var(--trim);flex:1;margin:0 2cqw}
+.powers em{order:-1;color:#a4eaff;font:700 7.6cqw Georgia;min-width:23cqw;background:#0b1227;border-radius:5cqw;border:.45cqw solid;padding:.4cqw}
+.powers em:last-child{order:2;color:#ff98a1}
+.info strong,.info small,.info label{display:block}
+.info strong{color:var(--trim);font-size:6cqw}
+.info small{font:4.6cqw/1.22 Arial;margin:1.6cqw 0}
+.info label{position:absolute;bottom:2.2cqw;width:100%;font:700 3.1cqw Arial;letter-spacing:.7cqw;color:var(--trim)}
+.mini .face{aspect-ratio:5/6}.mini .info{height:37cqw}.mini .powers em{font-size:9cqw}.mini .rar{font-size:5cqw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
