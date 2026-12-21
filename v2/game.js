@@ -51,6 +51,7 @@ function home(){
  '<p>'+(first?'One otter. One forbidden stamp. Summon 37 unlikely heroes and take three into battle.':'“I was only supposed to stamp one page. The rest happened very quickly.” — Smudge')+'</p>'+
  (first?button('✦ &nbsp; Summon your first hero','pull','','primary'):n<3?button('✦ &nbsp; Complete your team','starter','','primary'):go('⚔ &nbsp; To battle','adventure','primary'))+
  '<small>'+(first?'Free to play  ·  No account needed':n+' / 37 heroes  ·  '+S.wins+' wins')+'</small></div></div>'+
+ (first?'<div class="row center">'+go('Try the Rift · Borrow a team','adventure')+'</div>':'')+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<div class="row spread"><h2>'+(n?'Your party':'Meet the troublemakers')+'</h2>'+go('See collection →','heroes','link')+'</div>'+
  '<div class="featured">'+(n?S.team:[0,1,2]).map(i=>button(card(i,true),'inspect',i,'plain')).join('')+'</div>'+

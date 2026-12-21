@@ -1,5 +1,5 @@
 function adventure(){
- if(S.team.length<3)return title('Your first battle','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
+ if(S.team.length<3)return trials()+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
  return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+trials()+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
  box('<h2>Daily draft</h2><p>Borrow three heroes in a daily matchup. First win pays a bonus 100 ink.</p>'+button(S.daily===day()?'Play again':'Play today','start','daily'))+
  box('<h2>Practice table</h2><p>Fight a random rival party. Test your favorite combinations.</p>'+button('Practice','start','practice'))+
@@ -27,7 +27,7 @@ function resolve(sides,acts,turn){
 const rifts=['Orbit breakers','Lost kingdoms','Beyond the glass','Wild cards'];
 function riftTeam(k){return range(3).map(j=>28+(+k.slice(-1)+4*j)%12)}
 function trials(){
- return '<section class="panel trials"><div class="eyebrow">New · Rift trials</div><h2>Borrow a team</h2><div class="trialList">'+rifts.map((t,i)=>button('<span>'+riftTeam('rift'+i).map(pic).join('')+'</span>'+t,'start','rift'+i)).join('')+'</div></section>'
+ return '<section class="panel trials"><div class="eyebrow">New · Rift trials</div><h2>Borrow a team</h2><p>Try 12 new heroes for free. Pick a trio to fight. Two moves charge your special.</p><div class="trialList">'+rifts.map((t,i)=>button('<span>'+riftTeam('rift'+i).map(pic).join('')+'</span>'+t,'start','rift'+i)).join('')+'</div></section>'
 }
 // Projectile color, insignia, path, sound, and jump height by fighter.
 const signatures=[
@@ -57,6 +57,7 @@ function stage(sides,enter){
 function battlefield(f,net=false){
  let s=f.sides[0],foe=f.sides[1],i=current(s).i;
  let enter=!f.shown;f.shown=true;
+ if(enter&&typeof Image!=='undefined')for(let unit of f.sides.flatMap(s=>s.team))new Image().src='/v2/actors'+Math.floor(portraitId(unit.i)/4)+'.webp';
  return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>Round '+Math.min(18,f.turn)+' / 18</strong>'+button(net?'Forfeit':'Leave',net?'leave':'go','adventure')+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
  (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+({hit:'Attack for '+H[current(foe).i].stats[0],guard:'Guard',special:H[current(foe).i].move+' — '+effect(current(foe).i)})[f.ai]+'</small>')+
  (f.locked?'<h2>Waiting for your rival…</h2>':'<div class="commands">'+button('⚔ Attack<br><small>Hit for '+H[i].stats[0]+'</small>','move','hit','primary')+button('◈ Guard<br><small>Block 4</small>','move','guard')+(s.energy===2?button('✦ '+H[i].move+'<small>'+effect(i)+'</small>','move','special','special'):'<span>✦ '+H[i].move+'<small>'+effect(i)+'</small></span>')+'</div><div class="row center">'+s.team.map((x,j)=>x.hp&&j!==s.front?button('Tag '+name(x.i),'move','tag'+j):'').join('')+'</div>')
@@ -77,13 +78,17 @@ async function choreograph(stageEl,before,after,acts,demo=false){
  if(!stageEl?.animate)return;
  const reduced=document.body.classList.contains('still')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduced){sound?.play(acts.includes('special')?'rare':'hit');return}
- const rate=read('fastDuel')?.5:1,wait=n=>waitBeat(n*rate);
+ const rate=read('fastDuel') ? .5 : 1,wait=n=>waitBeat(n*rate);
  const play=(el,frames,duration,delay=0)=>el.animate(frames,{duration:duration*rate,delay:delay*rate,easing:'ease-out',fill:'both'});
  const fx=(cls,x,y,color,txt='')=>{let e=document.createElement('span');e.className='spark '+cls;e.textContent=txt;e.style.cssText='left:'+x+'%;top:'+y+'%;color:#'+color;stageEl.append(e);return e};
  const body=j=>stageEl.querySelector('.d'+j+' .bodyPose'),pos=j=>j?76:24;
  const slots=acts.map((a,j)=>tag(a)?+a[3]:before[j].front);
  const ids=before.map((s,j)=>s.team[slots[j]].i);
  const replace=(i,j)=>{stageEl.querySelector('.d'+j).outerHTML=actor(i,j,true)};
+ if(stageEl.querySelector('.arrive')){
+ const entrance=stageEl.querySelector('.arrive .bodyPose')?.getAnimations().find(a=>a.animationName==='stepOut');
+ if(entrance)await Promise.race([entrance.finished.catch(()=>{}),waitBeat(710)])
+ }
  if(acts.some(tag)){
  sound?.play('flip');acts.forEach((a,j)=>{if(tag(a))replace(ids[j],j)});await waitBeat(690)
  }
@@ -111,6 +116,20 @@ async function choreograph(stageEl,before,after,acts,demo=false){
  play(el,[{transform:'none'},{offset:.28,transform:pose(-9,3,-9)},{offset:.63,transform:pose(dist*.5,-jump,-3)},{offset:.94,transform:pose(dist,-3,4)},{transform:pose(dist,0,4)}],impact);
  if(ult){
  sound?.play(cue);
+ if(i===25){
+ const tide=fx('flood',50,100,color);
+ play(tide,[{transform:'translateY(60%)'},{transform:'translateY(-28%)'},{opacity:0,transform:'translateY(35%)'}],900)
+ }
+ if(i===36||i===37){
+ for(let z of [-1,1]){
+ const echo=el.cloneNode(true);el.parentElement.append(echo);
+ echo.querySelector('.inkHero').style.backgroundPositionY='100%';
+ play(echo,[{opacity:0},{opacity:.75,transform:pose(42,z*26,12*z)},{opacity:0,transform:pose(100,0,0)}],560)
+ }}
+ if(i===31||i===28){
+ const vortex=fx('vortex',pos(1-j),55,color);
+ play(vortex,[{transform:'scale(.15)'},{transform:'scale(1) rotate(190deg)'},{transform:'scale(.01) rotate(340deg)'}],740)
+ }
  const n=({rain:8,cut:4,arc:3,spin:6,wave:5,ray:5,pulse:3,dive:3,void:2})[path];
  for(let k=0;k<n;k++){
  let dest=pos(1-j),x=pos(j),y=54,mid=50,angle=0,scale=1,dy=0;

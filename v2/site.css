@@ -123,3 +123,7 @@ select,textarea{display:block;background:var(--ink);border-radius:10px;border:1p
 .combat .commands .special{border-color:#ffc674;box-shadow:inset 0 0 16px #ffa63f40,0 0 14px #ffac4d4a}
 @media(max-height:740px){.combat .theatre{max-width:53dvh}.gauges{padding:2px}.gauges b{height:auto}.combat .commands{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.theatre *{animation:none!important}}
+.combat{background:radial-gradient(ellipse at 50% 37%,#33234777,#090a19da 78%),linear-gradient(#090a19cb,#171325a8),url(/v2/arena.webp) center/cover fixed}
+.spark.flood{inset:auto;width:145%;height:97%;border-radius:42% 60% 0 0;border-top:4px solid #dbffff;box-shadow:0 -6px 24px currentColor;background:repeating-radial-gradient(ellipse at 30% 0%,transparent 0 5%,#6fe7ff55 6% 7%),linear-gradient(#78edffc9,#145ddbbc,#0a316c)}
+.spark.vortex{width:45%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0e0317 29%,#fff 30%,transparent 40%),repeating-conic-gradient(transparent 0deg 10deg,currentColor 15deg 18deg,transparent 25deg 45deg);box-shadow:0 0 22px currentColor,inset 0 0 20px currentColor}
+@media(max-width:480px){.trialList{grid-template-columns:1fr 1fr}.combat .row button{padding-inline:7px}.combat .commands button{min-height:55px}}
