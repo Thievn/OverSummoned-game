@@ -12,7 +12,7 @@
  function load(file){
   return cache[file]??=fetch('/v2/'+file+'.mp3').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).catch(()=>{delete cache[file];return null})
  }
- function unlock(){
+ function unlock(event){
   if(!ctx){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
    ctx=new AC();
@@ -22,7 +22,8 @@
   }
   if(ctx.state!=='running'&&!document.hidden)ctx.resume().catch(()=>{});
   if(options.sfx)load('foley');
-  if(!playing&&want&&options.music)music(want);
+  // A radio tap explicitly chooses its own track in the click handler.
+  if(!playing&&want&&options.music&&!event?.target?.closest?.('[data-op="radio"]'))music(want);
  }
  function notes(seq,rate,gain,slow){
   seq.forEach((pitch,i)=>{
@@ -67,10 +68,10 @@
   const token=playing={track};
   load(track).then(buf=>{
    if(playing!==token)return;
-   if(!buf){playing=null;return}
+   if(!buf){playing=null;window.dispatchEvent(new Event('os-track'));return}
    const src=token.src=ctx.createBufferSource(),g=token.g=ctx.createGain();
    src.buffer=buf;src.loop=true;g.gain.value=0;g.gain.linearRampToValueAtTime(1,ctx.currentTime+.42);
-   src.connect(g);g.connect(mix);src.start()
+   src.connect(g);g.connect(mix);src.start();window.dispatchEvent(new Event('os-track'))
   })
  }
  function config(patch){
@@ -92,6 +93,6 @@
   let op=b.dataset.op;if(['gift','pull','starter','pack','inspect','flip','collect','move','audio','radio'].includes(op))return;
   play(b.dataset.snd||({go:'tab',close:'back',start:'raid_rise',filter:'tab',swap:'confirm',lead:'confirm',wear:'levelup'}[op]||'click'))
  },true);
- const api={play,music,config,unlock,names,current:()=>want};
+ const api={play,music,config,unlock,names,current:()=>playing?.track||null};
  window.OSSound=api;(typeof OS!=='undefined'?OS:(window.OS=window.OS||{})).Sound=api;
 })();

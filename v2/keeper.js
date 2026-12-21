@@ -24,6 +24,17 @@ function admin(){
 async function loadAdmin(){try{[roster,report]=await Promise.all([rpc('players',{offset,q:query}),rpc('report',{},'archive_support')]);if(screen==='admin')render()}catch(e){if(screen==='admin')main.textContent=e.message}}
 function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Best Rift gate':s.runBest||0,'Rift clears':s.runWins||0,'Weekly best':s.weekRecord?.turns?s.weekRecord.turns+' turns · Week '+s.weekRecord.week:'None','Active Rift':s.expedition?'Gate '+(Number(s.expedition.step)+1)+' · '+s.expedition.phase:'None','Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
 async function share(url){try{if(navigator.share)return await navigator.share({title:'OverSummoned',url});await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}}
+window.addEventListener('os-track',()=>{
+ const player=document.querySelector('.player');
+ if(!player)return;
+ const track=sound.current();
+ player.querySelector('b').textContent=sound.config().music?sound.names[track]||'Pick a theme':'Music off';
+ for(const b of player.querySelectorAll('[data-op="radio"]')){
+  const active=track===b.dataset.arg;
+  b.classList.toggle('current',active);
+  b.textContent=(active?'Ⅱ ':'▶ ')+sound.names[b.dataset.arg]
+ }
+});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});
 document.addEventListener('submit',async e=>{
  e.preventDefault();
@@ -49,7 +60,12 @@ document.addEventListener('click',async e=>{
  case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<37){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
  case 'filter':view=a;return render();
  case 'inspect':case 'flip':sound.play('flip');return inspect(i,op==='flip');
- case 'detail':return pop('<div class="fullcard">'+card(i)+'</div><p>'+effect(i)+'</p>'+(screen==='live'?'':'<p>Solo · '+traitText(i)+'</p>'));
+ case 'detail':{
+  // Resolve the tapped side, even when both teams field the same hero.
+  const side=screen==='fight'&&!fight.end&&!b.closest('dialog')?fight.sides[b.closest('.d1')?1:0]:null;
+  const special=side&&current(side).i===i?soloEffect(side):effect(i);
+  return pop('<div class="fullcard">'+card(i,false,special)+'</div><p>'+(special===effect(i)?special:'This fight · '+special+'<small>Base · '+effect(i)+'</small>')+'</p>'+(screen==='live'?'':'<p>Solo · '+traitText(i)+'</p>'))
+ }
  case 'fav':S.fav=S.fav.includes(i)?S.fav.filter(x=>x!==i):S.fav.concat(i);save();render();return inspect(i);
  case 'share':return share(location.origin+'/heroes/'+H[i].id);
  case 'lead':S.team=[i,...S.team.filter(x=>x!==i)];close();break;

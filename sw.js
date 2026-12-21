@@ -1,4 +1,4 @@
-const VERSION='os-archive-2-07';
+const VERSION='os-archive-2-08';
 const shell=['/','/play','/site.webmanifest','/v2/gates.webp','/v2/rift.webp','/v2/archive.webp','/v2/arena.webp','/v2/site.css','/v2/cards.css','/v2/otter192.png','/v2/otter512.png',...['public','sound','cards','game','battle','keeper'].map(x=>'/v2/'+x+'.js')];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  let c=await caches.open(VERSION);await c.addAll(shell);
@@ -8,7 +8,17 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await 
 self.addEventListener('fetch',e=>{
  let r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.origin!==location.origin||(!shell.includes(u.pathname)&&!u.pathname.startsWith('/v2/')))return;
- e.respondWith((async()=>{let c=await caches.open(VERSION),cached=await c.match(u.pathname);
- if(cached&&/\.(webp|png|mp3)$/.test(u.pathname))return cached;
- try{let fresh=await fetch(r);if(fresh.ok&&!u.search)await c.put(r,fresh.clone());return fresh}catch{return cached||Response.error()}})())
+ e.respondWith((async()=>{
+  let c,cached;
+  try{c=await caches.open(VERSION);cached=await c.match(u.pathname)}catch{}
+  if(cached&&/\.(webp|png|mp3)$/.test(u.pathname))return cached;
+  let fresh;
+  try{fresh=await fetch(r)}catch{return cached||Response.error()}
+  if(cached&&fresh.status>=500)return cached;
+  // Quota or storage restrictions must never discard a successful network load.
+  if(c&&fresh.status===200&&!u.search){
+   try{await c.put(r,fresh.clone())}catch{}
+  }
+  return fresh
+ })())
 })
