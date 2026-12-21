@@ -193,3 +193,53 @@ input[data-level]{display:block;width:100%;accent-color:var(--gold);padding-inli
 .player{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.duelArt i{animation:none}}
+
+/* The five gates */
+[data-skin="4"]{--a:#7effde;--h:#244256;--gold:#ffda79}
+body[data-skin="4"]:not(.combat){background:linear-gradient(#10122ad9,#090f1df5),url(gates.webp) 65% center/cover fixed}
+body[data-skin="4"] .frame{filter:drop-shadow(0 0 6px #3eecbc55)}
+body[data-skin="4"] .face{box-shadow:0 0 0 1.2cqw #9afee9,0 0 9cqw #50d4a972}
+.runTease,.expedition{box-sizing:border-box;border:1px solid #e5c08255;border-radius:22px}
+.runTease{background:linear-gradient(90deg,#090d1ef5,#0c143599 55%,#09132522),url(gates.webp) 77% 55%/cover;min-height:210px;padding:3% 4%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:16px;margin:22px auto 32px}
+.runTease h2{margin:9px 0;color:#fff3c9;text-shadow:0 1px 6px #090917}
+.runTease p{max-width:420px;margin:0;color:#eee8ff}
+.runTease button{flex:none}
+.expedition{background:linear-gradient(0deg,#0c1022 36%,#0c1022e0 65%,#0910256b),url(gates.webp) 68% top/100% auto no-repeat,#0c1022;margin:20px auto 0;padding:clamp(18px,4vw,52px);text-shadow:0 2px 6px #07071c}
+.expedition>p{max-width:580px;margin:14px auto;color:#eee9fc}
+.crewGrid,.relicGrid{margin:22px auto;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:770px}
+.crewGrid button,.relic{padding:20px 10px;border:1px solid #9372ac66;background:linear-gradient(120deg,#24223ede,#171329f5);border-radius:18px;min-width:0;margin:0}
+.crewGrid button:hover,button.relic:hover{background:#2c2c49;border-color:#f6ca75}
+.crewGrid b,.relic b,.versus b{display:block;color:var(--gold);font:700 22px Georgia;margin:6px 0}
+.crew{display:flex;align-items:center;justify-content:center;padding:6px 0}
+.crew .portrait,.route img{width:min(32%,78px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #f4cb88;box-shadow:0 5px 12px #090a1b}
+.crew .portrait{margin:0 -3%}
+.crew .portrait:first-child{z-index:1}
+.crew .portrait:nth-child(2){z-index:2}
+.route{display:flex;position:relative;list-style:none;padding:0;max-width:690px;margin:24px auto;isolation:isolate}
+.route:before{content:"";position:absolute;top:35%;left:10%;right:10%;height:2px;background:#f4c982a3;z-index:-1}
+.route li{flex:1;min-width:0}
+.route img{width:min(74%,80px);filter:grayscale(.85) brightness(.75)}
+.route .here img{filter:none;box-shadow:0 0 24px #ffbd5599}
+.route .passed img{border-color:var(--a);filter:none}
+.route small{display:block;color:var(--gold);font-weight:800}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:640px;margin:22px auto;gap:6px}
+.relicGrid{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.relic{padding:18px;margin:0;text-align:left}
+.relic b{font-size:19px}.relic small{display:block;color:#e1daf4;line-height:1.4}
+.traitLine{background:#121126bb;border-color:#afa1bd45;padding:8px 12px;font-size:12px;line-height:1.4;color:#e1dfef;margin:5px 0;max-width:100%}
+.traitLine b{color:#ffdc85}.traitLine u{color:var(--a)}
+@media(max-width:720px){
+.runTease{display:block;padding:22px 18px 14px;background:linear-gradient(0deg,#090d1ffc,#101128b0 76%,#10112830),url(gates.webp) 76% 10%/cover}
+.runTease p{font-size:14px;margin-bottom:12px}
+.runTease h2{font-size:26px;max-width:80%}
+.expedition{background-size:auto,auto 300px,auto;padding:18px 12px}
+.crewGrid,.relicGrid{gap:8px}
+.crewGrid button,.relic{padding:12px 6px}
+.crewGrid b{font-size:17px}.crewGrid small,.versus small{font-size:11px}
+.crewGrid button:last-child:nth-child(odd){grid-column:1/-1}
+.relic{padding-inline:16px}.relic b{font-size:18px}
+.combat .traitLine{margin:2px auto}
+}
+.venue0{--room:url(field0.webp)}.venue1{--room:url(field1.webp)}.venue2{--room:url(field2.webp)}.venue3{--room:url(field3.webp)}
+.theatre[class*=venue]{background-image:linear-gradient(180deg,#1009203b,#0a032040 60%,#0b041d99),var(--room,url(arena.webp))}
+@media(max-width:440px){.combat .row.spread strong{font-size:12px}.combat .row.spread button{font-size:12px;padding:7px;min-height:37px}}

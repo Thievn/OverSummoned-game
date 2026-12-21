@@ -1,11 +1,11 @@
 function adventure(){
- if(S.team.length<3)return trials()+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
- return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+trials()+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
+ if(S.team.length<3)return runLink()+trials()+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
+ return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+runLink()+trials()+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
  box('<h2>Daily draft</h2><p>Borrow three heroes in a daily matchup. First win pays a bonus 100 ink.</p>'+button(S.daily===day()?'Play again':'Play today','start','daily'))+
  box('<h2>Practice table</h2><p>Fight a random rival party. Test your favorite combinations.</p>'+button('Practice','start','practice'))+
  box('<h2>Friend duel</h2><p>Invite a friend to a private live match. Both players need accounts.</p>'+(session&&cloud&&news?button('Create invite','create')+(read(localKey+'-match')?button('Reopen table','resume'):''):session?'<small>Duels unavailable</small>':go('Sign in','account')))+'</div>'
 }
-function info(){pop('<h2>Last party standing</h2><p>Moves resolve together. Attack deals the crossed swords value. Guard blocks 4. Tag switches heroes before damage, blocks 1 and strikes for 2.</p><p>Each normal action charges one star. At two, unleash the active card’s ability. Healing happens before damage.</p><p>Zero health brings the next hero in. After 18 rounds, highest total health wins. Online turns last 120 seconds.</p>'+button('Got it','close','','primary'))}
+function info(){pop('<h2>Last party standing</h2><p>Moves resolve together. Attack deals the crossed swords value. Guard blocks 4. Tag switches heroes before damage, blocks 1 and strikes for 2.</p><p>Each normal action charges one star. At two, unleash the active card’s ability. Healing happens before damage.</p><p>Solo traits are active in solo play only. Tap a fighter’s card to see their trait. Friend duels use base stats and standard moves.</p><p>Zero health brings the next hero in. After 18 rounds, highest total health wins. Online turns last 120 seconds.</p>'+button('Got it','close','','primary'))}
 function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energy:0}}
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
@@ -15,14 +15,211 @@ function start(k){
 function plan(){
  let f=fight.sides[1];fight.ai=f.energy===2?'special':fight.turn%4===0?'guard':'hit'
 }
-function resolve(sides,acts,turn){
- let damages=acts.map((a,i)=>{
- let s=sides[i],x=current(s),[atk,h,d,r]=H[x.i].stats;
- if(a==='special'){s.energy=0;x.hp=Math.min(h,x.hp+r);return d}
- s.energy=Math.min(2,s.energy+1);
- if(tag(a)){s.front=+a[3];return 2}return a==='hit'?atk:0});
- sides.forEach((s,i)=>{let x=current(s);x.hp=Math.max(0,x.hp-Math.max(0,damages[1-i]-(acts[i]==='guard'?4:tag(acts[i])?1:0)));if(!x.hp&&sum(s))s.front=s.team.findIndex(o=>o.hp)});
- let [a,b]=sides.map(sum);return a*b===0||turn>=18?a===b?3:a>b?1:2:0
+// Solo traits. Keep friend matches on the authoritative archive_duel ruleset.
+const traits={
+ brew:['Double shot','Coffee Break adds 2 to Kevin’s attacks and future specials. Stacks twice.'],
+ steal:['Gravity tax','Your special steals one star after moves resolve, if available.'],
+ quick:['Quick draw','Tagging this hero in deals 4 instead of 2.'],
+ medic:['Triage','Your special also restores 2 HP to each living teammate.'],
+ blast:['Crossfire','Your special hits the first living reserve for 2.'],
+ dive:['Dive bomb','Deal 2 extra attack damage on your first attack.'],
+ surge:['Overcharge','Your first guard fully charges your special.'],
+ reckless:['All in','At half health or lower, your attacks deal 2 extra damage.'],
+ cut:['Pierce','Ignore 2 points of guard when you attack or use a special.'],
+ mirror:['Mirror guard','Guard reflects up to 2 blocked damage.'],
+ freeze:['Frost lock','Your special cancels the opponent’s next normal star gain.'],
+ encore:['Encore','Once per fight, finish your special with one star.'],
+ shell:['Bulwark','Guard blocks 6 instead of 4.'],
+ revive:['Second wind','Survive one lethal blow with 1 HP per fight.'],
+ leech:['Night bite','After dealing attack damage, recover 1 HP if still standing.'],
+ tide:['High tide','After Rome Below, the next two rounds also deal 1 damage through guard.'],
+ review:['Red tape','Every fourth round, your attack deals 2 extra damage.'],
+ portal:['Pocket portal','Once per fight, Pip rescues a teammate from a lethal hit at 1 HP if he is alive on the bench.'],
+ echo:['Mirror Massacre','Your special also reflects up to 2 damage back at the attacker.']
+};
+const traitKeys='brew steal quick medic blast dive surge reckless cut mirror blast freeze steal revive shell encore shell surge revive dive leech cut leech mirror medic tide dive review freeze cut quick steal shell medic shell dive echo quick encore portal'.split(' ');
+function traitText(i){
+ const [label,tip]=traits[traitKeys[i]];
+ return '<b>'+label+'</b> · '+tip
+}
+const perksOf=s=>s.perks||[],hasPerk=(s,k)=>perksOf(s).includes(k);
+function strikeValue(s,t){
+ let x=current(s),key=traitKeys[x.i],h=H[x.i].stats;
+ return h[0]+(x.brew||0)+(key==='dive'&&!x.dived||key==='review'&&t%4===0||key==='reckless'&&x.hp*2<=h[1]?2:0)+(hasPerk(s,'blade')?1:0)
+}
+function blockValue(s){return (traitKeys[current(s).i]==='shell'?6:4)+(hasPerk(s,'bastion')?2:0)}
+function soloResolve(sides,acts,turn){
+ const log=[],events=[{heal:0},{heal:0}],enemy=j=>sides[1-j];
+ const add=(j,text)=>log.push((j?'Foe ':'')+text);
+ const heal=(x,n)=>{const old=x.hp;if(old)x.hp=Math.min(H[x.i].stats[1],x.hp+n);return x.hp-old};
+ const charge=(s,n)=>s.energy=Math.min(2,s.energy+n);
+ const tide=sides.map(s=>s.tide>0);
+ sides.forEach((s,j)=>{if(tag(acts[j]))s.front=+acts[j][3];if(s.tide)s.tide--});
+ const units=sides.map(current),keys=units.map(x=>traitKeys[x.i]);
+ const raw=sides.map((s,j)=>{
+  const a=acts[j],x=units[j],k=keys[j],stats=H[x.i].stats;
+  if(a==='special'){
+   s.energy=0;
+   const brew=x.brew||0;events[j].heal=heal(x,stats[3]+(hasPerk(s,'spring')?2:0));
+   if(k==='brew'&&(x.brew||0)<4){x.brew=(x.brew||0)+2;add(j,'Coffee +2 ATK')}
+   if(k==='tide'){s.tide=2;add(j,'High tide')}
+   if(k==='medic'){let n=0;for(const y of s.team)if(y!==x)n+=heal(y,2);if(n)add(j,'Triage +'+n)}
+   if(k==='encore'&&!x.encore){charge(s,1);x.encore=true;add(j,'Encore +1★')}
+   return stats[2]+brew+(hasPerk(s,'flare')?2:0)
+  }
+  if(s.frozen){s.frozen=false;add(j,'Frost lock')}
+  else if(k==='surge'&&a==='guard'&&!x.charged){s.energy=2;x.charged=true;add(j,'Overcharge')}
+  else charge(s,1);
+  if(tag(a))return (k==='quick'?4:2)+(hasPerk(s,'relay')?2:0);
+  if(a==='hit'){let n=strikeValue(s,turn);if(k==='dive'&&!x.dived){x.dived=true;add(j,'Dive +2')}return n}
+  return 0
+ });
+ const reflected=[0,0],dealt=[0,0];
+ const incoming=sides.map((s,j)=>{
+  const a=acts[j],opp=raw[1-j],k=keys[j];
+  const pierce=keys[1-j]==='cut'&&!tag(acts[1-j])?2:0;
+  let block=a==='guard'?blockValue(s)-pierce:tag(a)?1:0;
+  if(k==='mirror'&&a==='guard'||k==='echo'&&a==='special'){
+   const n=Math.min(2,opp);reflected[1-j]=n;if(k==='echo')block+=n;if(n)add(j,'Reflect '+n)
+  }
+  if(hasPerk(s,'veil')&&turn===1)block+=3;
+  if(hasPerk(s,'thorn')&&a==='guard'&&opp)reflected[1-j]+=2;
+  if(a==='special'){
+   if(k==='steal'&&enemy(j).energy){enemy(j).energy--;charge(s,1);add(j,'Stole 1★')}
+   if(k==='freeze'){enemy(j).frozen=true;add(j,'Frost lock')}
+   if(k==='blast'){
+    const y=enemy(j).team.find(y=>y!==units[1-j]&&y.hp);
+    if(y){y.hp=Math.max(0,y.hp-2);add(j,'Crossfire on '+name(y.i))}
+   }
+  }
+  dealt[1-j]=Math.max(0,opp-block);
+  return dealt[1-j]+(tide[1-j]?1:0)
+ });
+ sides.forEach((s,j)=>{
+  const x=units[j],k=keys[j],pip=s.team.find(y=>y.i===39&&y!==x&&y.hp&&!y.used);
+  x.hp=Math.max(0,x.hp-incoming[j]-reflected[j]);
+  if(!x.hp){
+   if(k==='revive'&&!x.revived){x.revived=true;x.hp=1;add(j,'Second wind')}
+   else if(pip){pip.used=true;x.hp=1;add(j,'Pip rescue')}
+   else if(hasPerk(s,'ember')&&!s.saved){s.saved=true;x.hp=1;add(j,'Ember rescue')}
+  }
+  if(k==='leech'&&acts[j]==='hit'&&dealt[j])events[j].heal+=heal(x,1);
+  if(!x.hp&&sum(s))s.front=s.team.findIndex(o=>o.hp)
+ });
+ const [a,b]=sides.map(sum);
+ return {end:a*b===0||turn>=18?a===b?3:a>b?1:2:0,events,log}
+}
+// Five fights per run. One saved expedition at a time, including mid-fight.
+const relics={
+ blade:['Sunsteel','Attacks deal 1 more damage.','⚔'],
+ bastion:['Ivory wall','Guard blocks 2 more damage.','⬟'],
+ relay:['Comet boots','Tags hit for 2 extra damage.','➤'],
+ spring:['Moonwell','Specials restore 2 extra HP.','✚'],
+ flare:['Starfire','Specials deal 2 extra damage.','✦'],
+ veil:['Mist cloak','Block 3 extra damage on round one.','◈'],
+ thorn:['Briar crown','Guard reflects 2 extra damage against a strike.','♛'],
+ ember:['Last ember','Survive a lethal hit with 1 HP once per encounter.','♨'],
+ spark:['Lodestar','Start every encounter with a star.','★']
+};
+const routes=['Gatecrash','Flooded forum','Night train','Iron legion','Final review'];
+const runCrews = [[0,2,3],[36,39,28],[31,37,38],[22,8,11]];
+function routeFor(seed){
+ const group=(off,n)=>range(n).map(j=>playable[(seed+off+j*11)%playable.length]);
+ return [group(0,2),[25,...group(3,1)],group(4,3),[26,...group(9,1)],[27,...group(6,1)]]
+}
+function safeCheckpoint(r){
+ const f=r.match,teams=[r.ids,routeFor(r.seed)[r.step]];
+ if(!f||f.end!==0||!Number.isInteger(f.turn)||f.turn<1||f.turn>18||!['hit','special','guard'].includes(f.ai)||!Array.isArray(f.sides)||f.sides.length!==2)return false;
+ return f.sides.every((s,j)=>Array.isArray(s?.team)&&s.team.length===teams[j].length&&s.team.every((x,i)=>x?.i===teams[j][i]&&Number.isInteger(x.hp)&&x.hp>=0&&x.hp<=H[x.i].stats[1]&&[0,2,4].includes(x.brew??0))&&Number.isInteger(s.front)&&current(s)?.hp>0&&[0,1,2].includes(s.energy)&&JSON.stringify(s.perks||[])===JSON.stringify(j?[]:r.perks))
+}
+function getRun(){
+ let r=S.expedition;
+ if(!r||!Number.isInteger(r.step)||r.step<0||r.step>4||!Number.isInteger(r.seed)||r.seed<0||!Array.isArray(r.ids)||r.ids.length!==3||new Set(r.ids).size!==3||!r.ids.every(i=>playable.includes(i))||!Array.isArray(r.perks)||!r.perks.every(p=>Object.hasOwn(relics,p))||!['ready','fight','choose'].includes(r.phase))return null;
+ if(r.perks.length!==r.step||new Set(r.perks).size!==r.step||r.phase==='choose'&&r.step===4)return null;
+ if(r.phase==='fight'&&!safeCheckpoint(r)){r.phase='ready';delete r.match}
+ return r
+}
+function runLink(){
+ const r=getRun();
+ return '<section class="runTease"><div><div class="eyebrow">Solo · Rift Run</div><h2>'+(r?'Gate '+(r.step+1)+' · '+routes[r.step]:'Five fights. One life to spare.')+'</h2><p>'+(r?(r.phase==='choose'?'Choose your next relic.':'Your party is waiting. Progress saved.'):'Borrow a team, pick relics after wins and face Brenda’s final review.')+'</p></div>'+go(r?'Resume run':'Start a run','expedition','primary')+'</section>'
+}
+function crewPic(ids){return '<div class="crew">'+ids.map(pic).join('')+'</div>'}
+function relicCard(k,active){
+ const [label,tip,icon]=relics[k];
+ const body='<b>'+icon+' &nbsp; '+label+'</b><small>'+tip+'</small>';
+ return active?button(body,'relic',k,'relic'):'<div class="relic">'+body+'</div>'
+}
+function optionsFor(r){
+ const keys=Object.keys(relics).filter(k=>!r.perks.includes(k));
+ const roll=seeded(r.seed+991*(r.step+1));
+ return range(3).map(()=>keys.splice(Math.floor(roll()*keys.length),1)[0])
+}
+function seeded(seed){
+ return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+}
+function routeMap(r){
+ return '<ol class="route">'+routeFor(r.seed).map((ids,j)=>'<li class="'+(j===r.step?'here':j<r.step?'passed':'')+'"><img src="'+img(ids[0])+'" alt="'+H[ids[0]].name+'"><small>'+(j<r.step?'✓':'0'+(j+1))+'</small></li>').join('')+'</ol>'
+}
+function expedition(){
+ let r=getRun(),stats='<p>Best · '+(Number(S.runBest)||0)+' / 5 &nbsp; · &nbsp; Clears · '+(Number(S.runWins)||0)+'</p>';
+ if(!r)return title('Solo challenge','Rift Run')+'<p>Win five fights with one party. Health resets after each fight. Pick a relic between gates and keep it for the rest of the run. One retry. Start with Mirror Court if you’re new.</p>'+stats+
+ '<div class="crewGrid">'+(S.team.length===3?[S.team,...runCrews]:runCrews).map((ids,j)=>{
+ let k=j-(S.team.length===3?1:0);
+ return button(crewPic(ids)+'<b>'+['Your party','Coffee crew','Mirror court ★','Void patrol','Moonlit blades'][k+1]+'</b><small>'+ids.map(name).join(' · ')+'</small>','crew',k)
+ }).join('')+'</div><p>Clear all five for 250 bonus ink, 100 bonus gold and the Riftbreaker theme.</p>'+go('Battle hall','adventure');
+ const route=routeFor(r.seed),pick=r.phase==='choose',enemies=route[r.step];
+ return title('Rift Run · Gate '+(r.step+1)+' / 5',pick?'Choose a relic':routes[r.step])+routeMap(r)+
+ (pick?'<p>Gate cleared. Pick one upgrade for all remaining fights.</p><div class="relicGrid">'+optionsFor(r).map(k=>relicCard(k,true)).join('')+'</div>':
+ '<div class="versus"><div>'+crewPic(r.ids)+'<small>'+r.ids.map(name).join(' · ')+'</small></div><b>VS</b><div>'+crewPic(enemies)+'<small>'+enemies.map(name).join(' · ')+'</small></div></div>'+
+ '<p>'+(r.retry?'One retry left':'Last chance')+' · '+(r.phase==='fight'?'Round '+r.match.turn:'Full health')+'</p>'+
+ button(r.phase==='fight'?'Resume fight':'Enter gate','gate','','primary')+
+ (r.phase==='ready'?'<p>Choose your lead</p><div class="row center">'+r.ids.map((i,j)=>button(name(i),'captain',j,j?'':'current')).join('')+'</div>':'')
+ )+(r.perks.length?'<h2>Equipped relics</h2><div class="relicGrid">'+r.perks.map(k=>relicCard(k,false)).join('')+'</div>':'')+
+ stats+go('Save & leave','home')+button('End run','abandon')
+}
+function createRun(k){
+ if(getRun())return;
+ let ids=k===-1?S.team:runCrews[k];
+ if(ids?.length!==3)return;
+ S.expedition={seed:Math.floor(Math.random()*1000000),ids:[...ids],phase:'ready',step:0,perks:[],retry:true};
+ track('run_start',{crew:k});sound?.play('summon');save();nav('expedition')
+}
+function enterGate(){
+ const r=getRun();if(!r||r.phase==='choose')return;
+ mode='gauntlet';
+ if(r.phase==='fight')fight=structuredClone(r.match);
+ else{
+ const party=side(r.ids);party.perks=[...r.perks];party.energy=hasPerk(party,'spark')?1:0;
+ fight={sides:[party,side(routeFor(r.seed)[r.step])],turn:1,report:'Gate '+(r.step+1)+' · '+routes[r.step],end:0};
+ plan();track('battle_start',{mode,gate:r.step+1});
+ }
+ fight.shown=false;checkpoint();nav('fight')
+}
+function checkpoint(){
+ const r=getRun();if(mode!=='gauntlet'||!r||fight.end)return;
+ r.phase='fight';r.match=structuredClone(fight);save()
+}
+function takeRelic(k){
+ const r=getRun();if(r?.phase!=='choose'||!optionsFor(r).includes(k))return;
+ r.perks.push(k);r.step++;r.phase='ready';sound?.play('levelup');track('relic_pick',{gate:r.step,relic:k});save();nav('expedition')
+}
+function finishGate(end){
+ const r=getRun();if(!r)return;
+ delete r.match;fight.gate=r.step+1;
+ if(end===1){
+  S.runBest=Math.max(+S.runBest||0,r.step+1);
+  if(r.step===4){
+   S.runWins=(+S.runWins||0)+1;S.ink+=250;S.gold+=100;fight.clear=true;
+   if(!S.skins.includes(4))S.skins.push(4);
+   fight.pay+=' · Clear bonus +250 ink and +100 gold';track('run_clear',{clears:S.runWins});delete S.expedition
+  }else r.phase='choose'
+ }else if(r.retry){r.retry=false;r.phase='ready';fight.pay='One retry. Your relics stay with you.'}
+ else{fight.pay='Run ended at gate '+fight.gate+'. You keep all earned ink and gold.';delete S.expedition}
+}
+function runResult(){
+ let r=getRun();
+ return '<div class="desk">'+title('Rift Run · Gate '+fight.gate+' / 5',fight.clear?'Riftbreaker!':fight.end===1?'Gate cleared':r?'Second chance':'Run over')+crewPic(fight.sides[0].team.map(x=>x.i))+'<p>'+fight.pay+'</p>'+
+ (fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary')+go('Home','home')+'</div>'
 }
 const rifts=['Orbit breakers','Lost kingdoms','Beyond the glass','Wild cards'];
 function riftTeam(k){return range(3).map(j=>28+(+k.slice(-1)+4*j)%12)}
@@ -51,30 +248,40 @@ function actor(i,j,enter){
  return '<div class="duelist d'+j+(enter?' arrive':'')+'" style="--aura:#'+signatures[i][0]+';--tile:'+((id%4)*100/3)+'%;--sheet:url(/v2/actors'+Math.floor(id/4)+'.webp);--pace:'+(2+i%7/5)+'s">'+
  button('<img alt="'+H[i].name+'" src="'+img(i)+'">','detail',i,'portal')+'<div class="seal"></div><div class="bodyPose"><div class="inkHero"></div></div></div>'
 }
-function stage(sides,enter){
- return '<div class="theatre">'+sides.map((s,j)=>actor(current(s).i,j,enter)).join('')+'</div>'
+function stage(sides,enter,venue=-1){
+ return '<div class="theatre venue'+venue+'">'+sides.map((s,j)=>actor(current(s).i,j,enter)).join('')+'</div>'
 }
 function battlefield(f,net=false){
  let s=f.sides[0],foe=f.sides[1],i=current(s).i;
+ let running=!net&&mode==='gauntlet',ability=net?effect(i):soloEffect(s),opponent=current(foe).i;
  let enter=!f.shown;f.shown=true;
  if(enter&&typeof Image!=='undefined')for(let unit of f.sides.flatMap(s=>s.team))new Image().src='/v2/actors'+Math.floor(portraitId(unit.i)/4)+'.webp';
- return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>Round '+Math.min(18,f.turn)+' / 18</strong>'+button(net?'Forfeit':'Leave',net?'leave':'go','adventure')+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
- (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+({hit:'Attack for '+H[current(foe).i].stats[0],guard:'Guard',special:H[current(foe).i].move+' — '+effect(current(foe).i)})[f.ai]+'</small>')+
- (f.locked?'<h2>Waiting for your rival…</h2>':'<div class="commands">'+button('⚔ Attack<br><small>Hit for '+H[i].stats[0]+'</small>','move','hit','primary')+button('◈ Guard<br><small>Block 4</small>','move','guard')+(s.energy===2?button('✦ '+H[i].move+'<small>'+effect(i)+'</small>','move','special','special'):'<span>✦ '+H[i].move+'<small>'+effect(i)+'</small></span>')+'</div><div class="row center">'+s.team.map((x,j)=>x.hp&&j!==s.front?button('Tag '+name(x.i),'move','tag'+j):'').join('')+'</div>')
+ return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2})[mode]??0)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
+ (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+({hit:'Attack for '+strikeValue(foe,f.turn),guard:'Guard '+blockValue(foe),special:H[opponent].move+' — '+soloEffect(foe)})[f.ai]+(foe.tide?' · Tide +1':'')+'</small>')+
+ (f.locked?'<h2>Waiting for your rival…</h2>':'<div class="commands">'+button('⚔ Attack<br><small>Hit for '+(net?H[i].stats[0]:strikeValue(s,f.turn))+'</small>','move','hit','primary')+button('◈ Guard<br><small>Block '+(net?4:blockValue(s))+'</small>','move','guard')+(s.energy===2?button('✦ '+H[i].move+'<small>'+ability+'</small>','move','special','special'):'<span>✦ '+H[i].move+'<small>'+ability+'</small></span>')+'</div><div class="row center">'+s.team.map((x,j)=>x.hp&&j!==s.front?button('Tag '+name(x.i)+(net?'':' · '+((traitKeys[x.i]==='quick'?4:2)+(hasPerk(s,'relay')?2:0))),'move','tag'+j):'').join('')+'</div>')
 }
-function arena(){return fight.end?results(fight.end,fight.pay):battlefield(fight)}
+function soloEffect(s){
+ let x=current(s),stats=H[x.i].stats,d=stats[2]+(x.brew||0)+(hasPerk(s,'flare')?2:0),h=stats[3]+(hasPerk(s,'spring')?2:0);
+ return 'Deal '+d+' damage'+(h?' and heal '+h:'')+'.'
+}
+function fightNotes(f){
+ const [s,foe]=f.sides;
+ pop('<h2>Solo traits</h2>'+[s,foe].map((team,j)=>'<h3>'+(j?'Opponent':'Your team')+'</h3>'+team.team.map(x=>'<p>'+H[x.i].name+' · '+traitText(x.i)+'</p>').join('')).join('')+perksOf(s).map(k=>relicCard(k,false)).join('')+button('Back to battle','close'))
+}
+function arena(){return fight.end&&mode==='gauntlet'?runResult():fight.end?results(fight.end,fight.pay):battlefield(fight)+'<button class="traitLine" data-op="traits">'+traitText(current(fight.sides[0]).i)+' <u>Team info</u></button>'}
 function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
 function finish(end){
+ if(fight.end)return;
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;let ink=0,gold=0;
  sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){S.wins++;ink=55;gold=25;
  if(mode==='daily'&&S.daily!==day()){ink+=100;S.daily=day()}
  if(+mode===25+S.chapter){S.chapter++;gold+=50;ink+=100}
  fight.sides[0].team.forEach(x=>S.xp[x.i]=(S.xp[x.i]||0)+1);sound?.play('win')}
  fight.pay=end===1?'+'+ink+' ink · +'+gold+' gold':'No recovery timer. Try a different lead.';
- S.ink+=ink;S.gold+=gold;save();render()
+ S.ink+=ink;S.gold+=gold;if(mode==='gauntlet')finishGate(end);save();render();window.scrollTo(0,0)
 }
 const waitBeat=ms=>new Promise(r=>setTimeout(r,ms));
-async function choreograph(stageEl,before,after,acts,demo=false){
+async function choreograph(stageEl,before,after,acts,demo=false,events=null){
  if(!stageEl?.animate)return;
  const reduced=document.body.classList.contains('still')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduced){sound?.play(acts.includes('special')?'rare':'hit');return}
@@ -157,7 +364,7 @@ async function choreograph(stageEl,before,after,acts,demo=false){
  }
  let ko=false;
  acts.forEach((a,j)=>{
- let s=before[j],x=s.team[slots[j]],next=after[j].team[slots[j]],el=body(j),heal=a==='special'?Math.min(H[x.i].stats[3],H[x.i].stats[1]-x.hp):0;
+ let s=before[j],x=s.team[slots[j]],next=after[j].team[slots[j]],el=body(j),heal=events?events[j].heal:a==='special'?Math.min(H[x.i].stats[3],H[x.i].stats[1]-x.hp):0;
  let damage=x.hp+heal-next.hp;
  const num=(n,y,color)=>play(fx('scorePop',pos(j),y,color,n),[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'translateY(-20%) scale(1.3)'},{opacity:1,transform:'translateY(-65%)'},{opacity:0,transform:'translateY(-100%)'}],640);
  if(heal)num('+'+heal,33,'79ff9b');
@@ -189,7 +396,7 @@ async function animateRound(...args){
 async function previewMove(i,spot=false){
  const pair=[side([i]),side([spot?(i===36?31:36):25])],after=structuredClone(pair);
  after[1].team[0].hp=Math.max(0,after[1].team[0].hp-H[i].stats[2]);
- pop('<h2>'+H[i].move+'</h2>'+stage(pair,true)+'<p>'+effect(i)+'</p>'+button('Replay',spot?'showcase':'preview',i,'special')+(spot?(i===36?button('Fight now','start','showcase','primary'):go('Battle hall','adventure')):button('Back to card','inspect',i)));
+ pop('<h2>'+H[i].move+'</h2>'+stage(pair,true,({25:1,26:-1,27:3})[i]??0)+'<p>'+effect(i)+'</p>'+button('Replay',spot?'showcase':'preview',i,'special')+(spot?(i===36?button('Fight now','start','showcase','primary'):go('Battle hall','adventure')):button('Back to card','inspect',i)));
  const el=modal.querySelector('.theatre');
  await waitBeat(850);
  if(!el.isConnected||!modal.open)return;
@@ -200,15 +407,18 @@ async function move(a){
  try{
  if(screen==='live'){await duel('move',{action:a,turn:online.turn});return}
  if(screen!=='fight'||fight.end)return;
+ const mine=fight.sides[0];
+ if(!['hit','guard','special','tag0','tag1','tag2'].includes(a)||a==='special'&&mine.energy!==2||tag(a)&&(!mine.team[+a[3]]?.hp||mine.front===+a[3]))return;
  let f=fight,acts=[a,f.ai],before=structuredClone(f.sides);
- let end=resolve(f.sides,acts,f.turn++);
+ let {end,events,log}=soloResolve(f.sides,acts,f.turn++);
  f.report=acts.map((a,i)=>{
  let j=tag(a)?+a[3]:before[i].front,x=before[i].team[j],loss=x.hp-f.sides[i].team[j].hp;
  return name(x.i)+' · '+(a==='special'?H[x.i].move:tag(a)?'tag':a)+(loss?' '+(loss>0?'−':'+')+Math.abs(loss)+' HP':'')
  }).join('  /  ');
- await animateRound(main.querySelector('.theatre'),before,f.sides,acts);
+ if(log.length)f.report+=' · '+log.join(' · ');
+ await animateRound(main.querySelector('.theatre'),before,f.sides,acts,false,events);
  if(f!==fight||screen!=='fight'||fight.end)return;
- if(end)finish(end);else{if(f.sides[0].energy===2&&before[0].energy!==2)sound?.play('ready');plan();render()}
+ if(end)finish(end);else{if(f.sides[0].energy===2&&before[0].energy!==2)sound?.play('ready');plan();checkpoint();render()}
  }finally{lock=false}
 }
 let querying=false;

@@ -36,13 +36,14 @@ async function sync(){
 }
 window.addEventListener('online',sync);
 function nav(to){
+ if(screen==='fight'&&fight&&!fight.end&&mode==='gauntlet'&&to!=='fight'){checkpoint();fight=null;mode=''}
  if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
  close();screen=to;bar();window.scrollTo(0,0);
- sound?.music(to==='fight'&&[25,26,27].includes(+mode)?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work'].includes(to)?'vault':'home');render()
+ sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work'].includes(to)?'vault':'home');render()
 }
 function render(){
  bar();main.className=screen;document.body.classList.toggle('combat',screen==='fight'||screen==='live');
- main.innerHTML=({home,summon,heroes,adventure,work,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
+ main.innerHTML=({home,summon,heroes,adventure,expedition,work,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
  tick()
 }
 function radio(){
@@ -57,6 +58,7 @@ function home(){
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set II</div><h1>Break the <i>Rift.</i></h1>'+
  '<p>Send a mirror queen, an axolotl wizard and a star pilot up against a living black hole.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
+ runLink()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?'37 heroes to collect':n+' / 37 heroes')+'</b><span>'+(first?'Two sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
@@ -99,7 +101,7 @@ function heroes(){
 }
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
- pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Wins with your party · '+(S.xp[i]||0)+'</p>'+button('Turn over','inspect',i)):button(card(i),'flip',i,'plain fullcard'))+
+ pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Solo · '+traitText(i)+'</p><p>Wins with your party · '+(S.xp[i]||0)+'</p>'+button('Turn over','inspect',i)):button(card(i),'flip',i,'plain fullcard'))+
  button('▶ Watch '+h.move,'preview',i,'special')+'<div class="row center">'+button(back?'Art':'Story',''+(back?'inspect':'flip'),i)+button(S.fav.includes(i)?'★ Saved':'☆ Favorite','fav',i)+button('Share','share',i)+'</div>'+
  (S.owned.includes(i)?on?(S.team[0]===i?'<small>Party leader</small>':button('Make leader','lead',i,'primary')):'<p>Replace a party member</p>'+S.team.map((j,k)=>button(name(j),'swap',i+','+k)).join(''):go('Visit summoning desk','summon','primary')))
 }
@@ -112,4 +114,4 @@ function tick(){
  if(S.job){let t=Math.max(0,Math.ceil((S.job.end-now())/1000));document.querySelectorAll('[data-job]').forEach(el=>el.textContent=t?jobs[S.job.i][0]+' · '+Math.floor(t/60)+'m '+t%60+'s left':'Your haul is ready!')}
 }
 setInterval(tick,1000);
-function shop(){return title('Cosmetics only','Archive editions')+looks()+'<p>Earn gold through jobs and victories. All styles are permanent.</p><div class="tiles">'+['Midnight','Rose quartz','Jade tide','Royal violet'].map((n,i)=>box('<div class="swatch" data-skin="'+i+'"></div><h2>'+n+'</h2>'+button(S.skin===i?'Equipped':S.skins.includes(i)?'Equip':'Unlock · '+i*75+' gold','skin',i))).join('')+'</div>'}
+function shop(){return title('Cosmetics only','Archive editions')+looks()+'<p>Earn gold through jobs and victories. All styles are permanent.</p><div class="tiles">'+['Midnight','Rose quartz','Jade tide','Royal violet',...(S.skins.includes(4)?['Riftbreaker']:[])].map((n,i)=>box('<div class="swatch" data-skin="'+i+'"></div><h2>'+n+'</h2>'+button(S.skin===i?'Equipped':S.skins.includes(i)?'Equip':'Unlock · '+i*75+' gold','skin',i))).join('')+'</div>'}

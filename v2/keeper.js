@@ -22,7 +22,7 @@ function admin(){
  box('<h2>Live card catalog</h2><p>Attack / Health · ability</p>'+H.map((h,i)=>button(h.name+' · '+h.stats.slice(0,2).join('/')+' · '+h.move,'detail',i,'entry')).join(''))
 }
 async function loadAdmin(){try{[roster,report]=await Promise.all([rpc('players',{offset,q:query}),rpc('report',{},'archive_support')]);if(screen==='admin')render()}catch(e){if(screen==='admin')main.textContent=e.message}}
-function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
+function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Best Rift gate':s.runBest||0,'Rift clears':s.runWins||0,'Active Rift':s.expedition?'Gate '+(Number(s.expedition.step)+1)+' · '+s.expedition.phase:'None','Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
 async function share(url){try{if(navigator.share)return await navigator.share({title:'OverSummoned',url});await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});
 document.addEventListener('submit',async e=>{
@@ -49,20 +49,28 @@ document.addEventListener('click',async e=>{
  case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<37){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
  case 'filter':view=a;return render();
  case 'inspect':case 'flip':sound.play('flip');return inspect(i,op==='flip');
- case 'detail':return pop('<div class="fullcard">'+card(i)+'</div><p>'+effect(i)+'</p>');
+ case 'detail':return pop('<div class="fullcard">'+card(i)+'</div><p>'+effect(i)+'</p>'+(screen==='live'?'':'<p>Solo · '+traitText(i)+'</p>'));
  case 'fav':S.fav=S.fav.includes(i)?S.fav.filter(x=>x!==i):S.fav.concat(i);save();render();return inspect(i);
  case 'share':return share(location.origin+'/heroes/'+H[i].id);
  case 'lead':S.team=[i,...S.team.filter(x=>x!==i)];close();break;
  case 'swap':{let [x,k]=a.split(',').map(Number);S.team[k]=x;close();break}
  case 'job':if(S.job)return;S.job={i,end:now()+jobs[i][1]*60000};break;
  case 'collect':if(!S.job||now()<S.job.end)return toast('Still out on the job');S.ink+=jobs[S.job.i][2];S.gold+=jobs[S.job.i][3];S.job=null;sound.play('crate');toast('Haul collected');break;
- case 'skin':if(!S.skins.includes(i)){if(S.gold<i*75)return toast('Earn gold in battles or jobs');S.gold-=i*75;S.skins.push(i)}S.skin=i;break;
+ case 'skin':if(i===4&&!S.skins.includes(4))return;if(!S.skins.includes(i)){if(S.gold<i*75)return toast('Earn gold in battles or jobs');S.gold-=i*75;S.skins.push(i)}S.skin=i;break;
  case 'try':return tryOn(i);
  case 'wear':S.drawer??=[];S.looks??=[];if(!S.drawer.includes(i)){if(S.gold<100)return toast('Earn 100 gold first');S.gold-=100;S.drawer.push(i)}S.looks=S.looks.includes(i)?S.looks.filter(x=>x!==i):S.looks.concat(i);close();break;
  case 'audio':sound.config({[a]:!sound.config()[a]});return render();
  case 'motion':write('still',document.body.classList.toggle('still'));return render();
  case 'help':return info();
  case 'concede':finish(2);return nav(a);
+ case 'crew':return createRun(i);
+ case 'gate':return enterGate();
+ case 'captain':{let r=getRun();if(r?.phase!=='ready'||![0,1,2].includes(i))return;r.ids.unshift(...r.ids.splice(i,1));break}
+ case 'pauseRun':return nav('expedition');
+ case 'traits':return fightNotes(fight);
+ case 'relic':return takeRelic(a);
+ case 'abandon':return pop('<h2>End this run?</h2><p>You keep the ink and gold. Your relics and gate progress will reset.</p>'+button('Keep playing','close','', 'primary')+button('End run','dropRun'));
+ case 'dropRun':delete S.expedition;save();return nav('expedition');
  case 'start':return start(a);
  case 'radio':{
   const playing=sound.current()===a&&sound.config().music;
@@ -116,7 +124,7 @@ async function boot(){
  }}
  }catch(e){issue=e.message;toast('Using local progress. '+issue)}
  if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');toast('Offline · Using your device copy')}}ready=true;
- nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('rift')?'adventure':'home');
+ nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');
  if(incoming&&session&&S.team.length===3)toast('Tap Join friend to enter the duel');
  setTimeout(()=>document.querySelector('#intro')?.remove(),850)
 }
