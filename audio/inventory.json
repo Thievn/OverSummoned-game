@@ -1,0 +1,3462 @@
+{
+ "flow": "F3zYq3AZI2S752CvUjw9",
+ "cues": {
+  "smudge.01.legendary": {
+   "status": "audition only",
+   "generation_ids": [
+    "XbsexGZyewwoirisZzhk"
+   ],
+   "selected": null
+  },
+  "smudge.02.absurd": {
+   "status": "audition only",
+   "generation_ids": [
+    "qdmW6Wfn2dlymqIM4smM"
+   ],
+   "selected": null
+  },
+  "smudge.03.loss": {
+   "status": "audition only",
+   "generation_ids": [
+    "fjJdbtBUBa5IRv0oP6iB"
+   ],
+   "selected": null
+  },
+  "smudge.04.win": {
+   "status": "audition only",
+   "generation_ids": [
+    "Ib0ULhKe97dio80dB7bN"
+   ],
+   "selected": null
+  },
+  "smudge.05.boss": {
+   "status": "audition only",
+   "generation_ids": [
+    "X2YZ1peA0XCw2W5lW1Qs"
+   ],
+   "selected": null
+  },
+  "smudge.06.replay": {
+   "status": "audition only",
+   "generation_ids": [
+    "7HBts0gKPkfgc3LiYSZG"
+   ],
+   "selected": null
+  },
+  "smudge.07.return": {
+   "status": "audition only",
+   "generation_ids": [
+    "1J7QToMy4Ey63GKetoRj"
+   ],
+   "selected": null
+  },
+  "smudge.08.starter": {
+   "status": "audition only",
+   "generation_ids": [
+    "yg7YzPDp164BPnt6VYan"
+   ],
+   "selected": null
+  },
+  "smudge.09.starter": {
+   "status": "game bank",
+   "generation_ids": [
+    "OpXpnz7H7K4Vlqm2yNQ8",
+    "4gojGsLVG9QF1xNAXYiy"
+   ],
+   "selected": "OpXpnz7H7K4Vlqm2yNQ8"
+  },
+  "smudge.10.starter": {
+   "status": "audition only",
+   "generation_ids": [
+    "vpZ5kjGB9cFyedQvro4Y",
+    "UJ2pzvUnYKBII8NYbt9X"
+   ],
+   "selected": null
+  },
+  "smudge.11.firstSummon": {
+   "status": "audition only",
+   "generation_ids": [
+    "WSRl3RYHsEqhZpXpFHHZ"
+   ],
+   "selected": null
+  },
+  "smudge.12.firstSummon": {
+   "status": "audition only",
+   "generation_ids": [
+    "Aq5VZn6bY1HAh3PpvGM3"
+   ],
+   "selected": null
+  },
+  "smudge.13.overflow": {
+   "status": "game bank",
+   "generation_ids": [
+    "hXEP83wTYWaK1Q47ieOH",
+    "geEEcSXsz3Kc9FdFs3hi"
+   ],
+   "selected": "hXEP83wTYWaK1Q47ieOH"
+  },
+  "smudge.14.overflow": {
+   "status": "audition only",
+   "generation_ids": [
+    "vNCMWnlweUYfnj7EfDGZ",
+    "D06aOrpAKqY1IJ3tMnlP"
+   ],
+   "selected": null
+  },
+  "smudge.15.overflow": {
+   "status": "audition only",
+   "generation_ids": [
+    "CsK7RTLs17LhjDbgDKUX",
+    "OSDToDomBdVxy9YehaqF"
+   ],
+   "selected": null
+  },
+  "smudge.16.legendary": {
+   "status": "audition only",
+   "generation_ids": [
+    "JBNpXJHnaRrQTAzRs24x",
+    "LZoONg4qCsgBZ5WcTWd5"
+   ],
+   "selected": null
+  },
+  "smudge.17.legendary": {
+   "status": "game bank",
+   "generation_ids": [
+    "0kK4K6jOQBABSI41117g",
+    "ASzBSGjTSnl16wyFtGqS"
+   ],
+   "selected": "0kK4K6jOQBABSI41117g"
+  },
+  "smudge.18.absurd": {
+   "status": "audition only",
+   "generation_ids": [
+    "161M4CYGoivGp5PRwbwI",
+    "1Ea1eH6uzHdbHjD5yXjs"
+   ],
+   "selected": null
+  },
+  "smudge.19.absurd": {
+   "status": "audition only",
+   "generation_ids": [
+    "TX14fMvvc69Qt6QwwWBz",
+    "DVf0hisyytxMO1WQAKsb"
+   ],
+   "selected": null
+  },
+  "smudge.20.unhinged": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.21.unhinged": {
+   "status": "game bank",
+   "generation_ids": [
+    "MUKOviu2qwbrqvFLLml0",
+    "2lXMw2CrG8cdiMU7ZbMV"
+   ],
+   "selected": "2lXMw2CrG8cdiMU7ZbMV"
+  },
+  "smudge.22.epic": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.23.rare": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.24.collection": {
+   "status": "game bank",
+   "generation_ids": [
+    "PY3h6uFOd2vNLCm38Kmm",
+    "iX3lQBX03StmSnQ8CJvQ"
+   ],
+   "selected": "iX3lQBX03StmSnQ8CJvQ"
+  },
+  "smudge.25.mastery": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.26.mastery": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.27.runStart": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.28.relic": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.29.relic": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.30.lastHeart": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.31.boss": {
+   "status": "game bank",
+   "generation_ids": [
+    "EiDW1i8IpvnyJwPexqje",
+    "c4cta175bLjQxM5430Qq"
+   ],
+   "selected": "EiDW1i8IpvnyJwPexqje"
+  },
+  "smudge.32.brenda": {
+   "status": "game bank",
+   "generation_ids": [
+    "R43xKhAPNGqCNU5BQB4b",
+    "DjHLEkd12gJsn0YA1K0t"
+   ],
+   "selected": "R43xKhAPNGqCNU5BQB4b"
+  },
+  "smudge.33.win": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.34.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "MlQBxiXW3hUsCzLkh4sW",
+    "6nwt5lM42fhbeRGVvfYx"
+   ],
+   "selected": "6nwt5lM42fhbeRGVvfYx"
+  },
+  "smudge.35.runClear": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.36.chapter": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.37.story": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.38.daily": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.39.return": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "smudge.40.return": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "kevin.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "Ni6n8JUBBHk9tuZQDRxA",
+    "RMCUgWIzeJM03AfgZnmO"
+   ],
+   "selected": "RMCUgWIzeJM03AfgZnmO"
+  },
+  "kevin.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "E262UJpYOb2HsbI8qnoE",
+    "PpPow5lUlqm7uBzCwxHq"
+   ],
+   "selected": "PpPow5lUlqm7uBzCwxHq"
+  },
+  "kevin.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "V9Q5VdqLS2gkx0VOVSCi",
+    "0msc80grqGVzXiNuxwzf"
+   ],
+   "selected": "V9Q5VdqLS2gkx0VOVSCi"
+  },
+  "kevin.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "rS7gB8VW7xrWseaZKRTi",
+    "7ZymEcfmhXeiwXebBgyh"
+   ],
+   "selected": "7ZymEcfmhXeiwXebBgyh"
+  },
+  "kevin.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "lhQhZZcW8dKdJJzMyKSp",
+    "W1hEMc7MiSQ7kjfU37ws"
+   ],
+   "selected": "W1hEMc7MiSQ7kjfU37ws"
+  },
+  "kevin.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "wMlvYiCgDRiMyZkQEwfd",
+    "jne5GBQz9TkKrfptbqoD",
+    "mneXs0pPeL7q8F5t9BqP",
+    "f6R5UVLOs8KIgLJ19DQR"
+   ],
+   "selected": "jne5GBQz9TkKrfptbqoD"
+  },
+  "cleocatra.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "oa2gLqrv94KMRyGhaAC4",
+    "0sV9U2Ie6VEn9m2E6uVe"
+   ],
+   "selected": "oa2gLqrv94KMRyGhaAC4"
+  },
+  "cleocatra.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "weEuytB14ur0AM09I3Zx",
+    "W7aLbrYQklpner62EWvf"
+   ],
+   "selected": "W7aLbrYQklpner62EWvf"
+  },
+  "cleocatra.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "sMRZLuVmBOSsIOlYJg7i",
+    "TRxZvTWdq0fRlAwL6Db4"
+   ],
+   "selected": "sMRZLuVmBOSsIOlYJg7i"
+  },
+  "cleocatra.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "YHjlb7aqBmWpGSKJ70BT",
+    "8QLKgMx9DBNDsxhbhK47"
+   ],
+   "selected": "YHjlb7aqBmWpGSKJ70BT"
+  },
+  "cleocatra.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "Hhar57mJjS3iH5hEYkXE",
+    "8t4i4eSIapPlO3rIYQWT"
+   ],
+   "selected": "8t4i4eSIapPlO3rIYQWT"
+  },
+  "cleocatra.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "bfOewbUeIkRFnsEC0oMv",
+    "iubREH6FLimz2mWTWXgi",
+    "FLrHiSFZ4Pv7puYK3nHf",
+    "xd1iVcBoA037xg2qfLiw"
+   ],
+   "selected": "xd1iVcBoA037xg2qfLiw"
+  },
+  "marco.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "6rMIwSHZgnQ3LbnirdTC",
+    "hZAaFOC7MBhzlGBJZn93"
+   ],
+   "selected": "hZAaFOC7MBhzlGBJZn93"
+  },
+  "marco.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "dmECsuA2KOhYAtqycRVn",
+    "0buKZdz8LXr6CsgrIYuA"
+   ],
+   "selected": "0buKZdz8LXr6CsgrIYuA"
+  },
+  "marco.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "RSVFdSC40ycbSXf8cC08",
+    "KoZffubyUwmTKmXaZVNx"
+   ],
+   "selected": "KoZffubyUwmTKmXaZVNx"
+  },
+  "marco.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "YrncZ0jPNIujciSInAwD",
+    "uvCVgr7ym2bj44tooATO"
+   ],
+   "selected": "YrncZ0jPNIujciSInAwD"
+  },
+  "marco.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "E589X74tvvCfVYCgv64B",
+    "stcwHWRzfH3KRBpxUHI1"
+   ],
+   "selected": "stcwHWRzfH3KRBpxUHI1"
+  },
+  "marco.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "mi3H8x6emVmzL8POjJIY",
+    "gKdWYQP65xEuRPNHze52",
+    "nCE4SX2I3bZXOPaoUFV1",
+    "lWVdj65Vr26Cfdf1kcaJ"
+   ],
+   "selected": "gKdWYQP65xEuRPNHze52"
+  },
+  "maya.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "crEm7MelVWaZypXBjmWr",
+    "GnMe8XaZCPC8iMrwjo2r"
+   ],
+   "selected": "GnMe8XaZCPC8iMrwjo2r"
+  },
+  "maya.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "FnkAHkMe5PTb41zCnQHJ",
+    "TPddkxNX9BUSZsHzPf3u"
+   ],
+   "selected": "FnkAHkMe5PTb41zCnQHJ"
+  },
+  "maya.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "qOHu1rqjXJr0xTuTwLbF",
+    "Zbit64yW49iPA1Om5CjI"
+   ],
+   "selected": "Zbit64yW49iPA1Om5CjI"
+  },
+  "maya.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "kW1ZgnOWGcFaCOnsskAE",
+    "mR8Bur6svheGYTmFFtDl"
+   ],
+   "selected": "kW1ZgnOWGcFaCOnsskAE"
+  },
+  "maya.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "dS3IGSblCPp7tA6WHhqR",
+    "g0ph4fB99xt2ptBoBlIf"
+   ],
+   "selected": "dS3IGSblCPp7tA6WHhqR"
+  },
+  "maya.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "HBKURnZN7LOcaBMDWBqd",
+    "obR82ZubX1KGRiKrkXjk",
+    "OMC82N9CaEI97X8GOAda",
+    "WtmqzYTJgKpQUAlx3Llr"
+   ],
+   "selected": "OMC82N9CaEI97X8GOAda"
+  },
+  "napoleon.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "WrtwLEDV8pmwTpnu4nL6",
+    "9hmeqit9mamSf2J0ujL5"
+   ],
+   "selected": "WrtwLEDV8pmwTpnu4nL6"
+  },
+  "napoleon.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "YcsgcaLK2P4fOwyA7yL3",
+    "54oCoittBwQsBVgzYL6w"
+   ],
+   "selected": "YcsgcaLK2P4fOwyA7yL3"
+  },
+  "napoleon.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "OxqAtjD1CJGTqeidxUTq",
+    "Qnsxfq5hJCVl3GQFgrgY"
+   ],
+   "selected": "Qnsxfq5hJCVl3GQFgrgY"
+  },
+  "napoleon.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "ZAAv4T1XxqzyTVM2Dh1T",
+    "DRq8c0EXF51VYNeg3Vyd"
+   ],
+   "selected": "ZAAv4T1XxqzyTVM2Dh1T"
+  },
+  "napoleon.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "hHNT7EXSmJ8DNzOHZkaY",
+    "xUXK3EbklwP5T2SNHchB"
+   ],
+   "selected": "xUXK3EbklwP5T2SNHchB"
+  },
+  "napoleon.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "CXo1T4WwYYBq5jk9wNFG",
+    "m5L8LU7dFgWBLNJ8JCoE",
+    "xMjB71LfLgpObbIBbW6v",
+    "vA62DCios8wSjo9OcR82"
+   ],
+   "selected": "xMjB71LfLgpObbIBbW6v"
+  },
+  "emu.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "4CYWfCvBPZsnc2GmcFja",
+    "A40ne7iBrI5UlfFKo4m3"
+   ],
+   "selected": "A40ne7iBrI5UlfFKo4m3"
+  },
+  "emu.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "P74v8XVYaVHPJFkGMT3u",
+    "r331mvi6TUnn8If2S1Fa"
+   ],
+   "selected": "r331mvi6TUnn8If2S1Fa"
+  },
+  "emu.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "55wXHDVttb2xW8IwA4h8",
+    "tkF8Ll98LFxYI5EZ9VCG"
+   ],
+   "selected": "55wXHDVttb2xW8IwA4h8"
+  },
+  "emu.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "yscYnjSiHQf8rkVCkofq",
+    "XR7N567P6wUmm42gXCcO"
+   ],
+   "selected": "XR7N567P6wUmm42gXCcO"
+  },
+  "emu.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "vP51bDTCTG1VvIJJspGM",
+    "a4xr68iwTAWLQ44zizKO"
+   ],
+   "selected": "a4xr68iwTAWLQ44zizKO"
+  },
+  "emu.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "EJRImiKIhfTHMaGdwYEx",
+    "FCpGAq3qpiDdxg90K7zq",
+    "JmYjoLuSiqeFfDO34DCB",
+    "crwYA7iCx8RqXCxurBvu"
+   ],
+   "selected": "crwYA7iCx8RqXCxurBvu"
+  },
+  "quack.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "DFp0JeSUGPd1v1DxgNEr",
+    "cK532qCyAL7HyYJQgAu9"
+   ],
+   "selected": "DFp0JeSUGPd1v1DxgNEr"
+  },
+  "quack.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "VX9xbg2cvkfv7BRML72K",
+    "8t9gpFv65RVCWBybkeNL"
+   ],
+   "selected": "VX9xbg2cvkfv7BRML72K"
+  },
+  "quack.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "b75wdbmqHpwkBNTmWoFm",
+    "SCORGtiJDKKLK12HQgI8"
+   ],
+   "selected": "SCORGtiJDKKLK12HQgI8"
+  },
+  "quack.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "Nm2DICTLq7tVNIDcv4Fj",
+    "V76Dd7svkvP5MJ9xka2R"
+   ],
+   "selected": "V76Dd7svkvP5MJ9xka2R"
+  },
+  "quack.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "wWnvWcLhnXpNVrBhn3or",
+    "UtPXQeHHtvHxzeJayrjs"
+   ],
+   "selected": "wWnvWcLhnXpNVrBhn3or"
+  },
+  "quack.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "n7z173isn4KlNueks0Up",
+    "HBHAdDXW5MYUW9DzJmZN",
+    "DLOlqITkpt24yGP65Zig",
+    "swQUZ23PaKcEJ6vidEBP"
+   ],
+   "selected": "DLOlqITkpt24yGP65Zig"
+  },
+  "florida.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "wtorT94Fq5GDBSpOQdNS",
+    "dfcOfMbeGZPjXk1iGtCg"
+   ],
+   "selected": "dfcOfMbeGZPjXk1iGtCg"
+  },
+  "florida.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "5YIjjEvj4dmLEKTr0qfr",
+    "vakjqXgFuIJDSCweDnXh"
+   ],
+   "selected": "5YIjjEvj4dmLEKTr0qfr"
+  },
+  "florida.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "qZqP1ffa5BdjufCqDbvL",
+    "47oCsTJJd9KUgNmm9C9V"
+   ],
+   "selected": "qZqP1ffa5BdjufCqDbvL"
+  },
+  "florida.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "j23ClnFEO8DntuZLFnlc",
+    "Lq0LoATQ9B5pYUbzjd5d"
+   ],
+   "selected": "Lq0LoATQ9B5pYUbzjd5d"
+  },
+  "florida.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "R7rLZISVOYnPmczLG9q0",
+    "p9vA8lAu5DP2sZ89HGIX"
+   ],
+   "selected": "p9vA8lAu5DP2sZ89HGIX"
+  },
+  "florida.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "jYam3KQD1mswVVWPwCAk",
+    "ajaDwNSOkvUPktQ8BqYb",
+    "FZvd2HJCYa9LrpiWbUca",
+    "9YhIh6gf37UYaJ4d2fxI"
+   ],
+   "selected": "ajaDwNSOkvUPktQ8BqYb"
+  },
+  "kenji.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "FxdNyG8EWaqnxjt4jnGu",
+    "xMwVAqUrcgl8ueEnJa4K"
+   ],
+   "selected": "FxdNyG8EWaqnxjt4jnGu"
+  },
+  "kenji.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "cpStS2ZLP4ohlfv1zS9M",
+    "OvZt7pgdIfrHZcPpXLNF"
+   ],
+   "selected": "OvZt7pgdIfrHZcPpXLNF"
+  },
+  "kenji.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "H3rKCFRP4qHbeGMjEU03",
+    "UKVngBVK6iVvsVH8wSjo"
+   ],
+   "selected": "H3rKCFRP4qHbeGMjEU03"
+  },
+  "kenji.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "vP8ATVnXcLYDZNCD8eaO",
+    "Y5MZwCAH4vZCMN2tlcev"
+   ],
+   "selected": "vP8ATVnXcLYDZNCD8eaO"
+  },
+  "kenji.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "kwWeG4JuXm9N6qlVLxsj",
+    "YOfoevUYOzD3HZdviHVY"
+   ],
+   "selected": "kwWeG4JuXm9N6qlVLxsj"
+  },
+  "kenji.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "8dTdSNp50vbAtxmn5Q3X",
+    "86uUBP5mJCx69u8O5aGg",
+    "FP0wcIhyRkDuBG1lu3Iq",
+    "RLvPaKMBYKIsG0iHqGPM"
+   ],
+   "selected": "8dTdSNp50vbAtxmn5Q3X"
+  },
+  "mona.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "LKD2iE1K14HdhzRkJohh",
+    "xg3YVHdhhEcmB9opS8hO"
+   ],
+   "selected": "LKD2iE1K14HdhzRkJohh"
+  },
+  "mona.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "2CcLPawdGKuqTgv0jtb6",
+    "y0pFyNcwc6Vbi7F6FX4f"
+   ],
+   "selected": "2CcLPawdGKuqTgv0jtb6"
+  },
+  "mona.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "gRc5pirUwnD1kilaSNzf",
+    "044MD8aKQTQn1Yz39ZiQ"
+   ],
+   "selected": "044MD8aKQTQn1Yz39ZiQ"
+  },
+  "mona.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "hi2M7TMPydPQYC1i2EEn",
+    "y5SNyLOAOiuRMPRByvKU"
+   ],
+   "selected": "hi2M7TMPydPQYC1i2EEn"
+  },
+  "mona.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "IMfQieFVRFq5GTWyvsby",
+    "NUJgfOaSrx8xK5XoqZOF"
+   ],
+   "selected": "IMfQieFVRFq5GTWyvsby"
+  },
+  "mona.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "gOuUTgX6zZVki3ZWuRCu",
+    "TvVTFbRSCZwov9QuIbb3",
+    "NTyFRvBhDGXPqJYbMXMD",
+    "HXOyIqXkXENwzD77REw4"
+   ],
+   "selected": "TvVTFbRSCZwov9QuIbb3"
+  },
+  "blackbear.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "lqRDo4VctCKDKS3oHMRv",
+    "pmXLYlH4L4mGntzLR9Hq"
+   ],
+   "selected": "pmXLYlH4L4mGntzLR9Hq"
+  },
+  "blackbear.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "7Njd4x6vCcy4kNKOf6OQ",
+    "UhoUSbXh7fyeegxybVKk"
+   ],
+   "selected": "UhoUSbXh7fyeegxybVKk"
+  },
+  "blackbear.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "MiHSMN90r3YgtjtRem9m",
+    "yBxApMvmQMF2lqvFtHVe"
+   ],
+   "selected": "yBxApMvmQMF2lqvFtHVe"
+  },
+  "blackbear.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "Gldio6zMllBxLFkCI27R",
+    "KSxk6atpR0Gdqineot4U"
+   ],
+   "selected": "KSxk6atpR0Gdqineot4U"
+  },
+  "blackbear.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "uLqmHGYq0zGIO2CyFbQm",
+    "CxI6h75wqeKz6ZmMnm0g"
+   ],
+   "selected": "CxI6h75wqeKz6ZmMnm0g"
+  },
+  "blackbear.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "hrJmYQsVgfSfl2C43zcP",
+    "4P5Wp8Km4jF0LMlTts8K",
+    "NiadkAtTNGtShuB44s6l",
+    "SlW8WES8hSTmqsz5CUCv"
+   ],
+   "selected": "NiadkAtTNGtShuB44s6l"
+  },
+  "edith.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "q0rNW8UCUPi0FJj6Wm5i",
+    "1FG5KFKyOo1FYMiNsPag"
+   ],
+   "selected": "q0rNW8UCUPi0FJj6Wm5i"
+  },
+  "edith.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "Cx4uTmeRxQcwFgJfaeQk",
+    "1MfV2GMZxSuGqM3z1Tw2"
+   ],
+   "selected": "1MfV2GMZxSuGqM3z1Tw2"
+  },
+  "edith.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "WE2sYRfmwuIzcjDRD500",
+    "ZzvLlorvKjOrU5pfVDxJ"
+   ],
+   "selected": "ZzvLlorvKjOrU5pfVDxJ"
+  },
+  "edith.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "kVzrEFNcmufcNJf2O25K",
+    "oSgVOEiHIF9hIfrWm3hn"
+   ],
+   "selected": "kVzrEFNcmufcNJf2O25K"
+  },
+  "edith.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "hfyhF3nMFTzF7j7uX4NA",
+    "vlazGLsAoP9BZT0rTgr9"
+   ],
+   "selected": "vlazGLsAoP9BZT0rTgr9"
+  },
+  "edith.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "aVfjWTPPtsmwQfsgTHWp",
+    "P2J5CO4TGX0HDuvxdrrL",
+    "HBlTHB0hblKsblCFTFgh",
+    "9jRrqnov5ngQhbxe6ttG"
+   ],
+   "selected": "9jRrqnov5ngQhbxe6ttG"
+  },
+  "zorp.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "mxxI95xbjEELyZfu3uM7",
+    "UzsXpOkRzmgxYGXa38gX"
+   ],
+   "selected": "UzsXpOkRzmgxYGXa38gX"
+  },
+  "zorp.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "FzABQOKWximwj8XP1ge7",
+    "L7LQ5WvUiJ8D3MC2akyR"
+   ],
+   "selected": "FzABQOKWximwj8XP1ge7"
+  },
+  "zorp.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "NzJRLm4ueyvG2IFcQEYn",
+    "1iTXRGRJ7qZkx63PLkMR"
+   ],
+   "selected": "NzJRLm4ueyvG2IFcQEYn"
+  },
+  "zorp.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "NNmUHqLVROSPChyl8uQS",
+    "2jUFqQa1gLMnPwKUNGim"
+   ],
+   "selected": "2jUFqQa1gLMnPwKUNGim"
+  },
+  "zorp.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "3cl4Yxtqzl0f55smC7Fy",
+    "wF4jfvXaZ9wvm9VEeRxu"
+   ],
+   "selected": "3cl4Yxtqzl0f55smC7Fy"
+  },
+  "zorp.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "6qrfgfNIB6tQeLhRwFW5",
+    "2e7WrT2ws3MeAu8IhO9T",
+    "jCH3VpCPQl4iGlRPTeES",
+    "OBYrORlNtIdX5r5wecVd"
+   ],
+   "selected": "6qrfgfNIB6tQeLhRwFW5"
+  },
+  "pam.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "f4T0hbkkpwy28IEACuoP",
+    "l7PYlFRFCLY0hqiAexal"
+   ],
+   "selected": "l7PYlFRFCLY0hqiAexal"
+  },
+  "pam.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "ip0aXnBU0g4vyHZ0EvgK",
+    "976wbMCrtFYbgklA0zyt"
+   ],
+   "selected": "976wbMCrtFYbgklA0zyt"
+  },
+  "pam.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "Wxl8oKgtyB5q3kqhrJ67",
+    "gR2C1T9OxNKaS7UBppUP"
+   ],
+   "selected": "gR2C1T9OxNKaS7UBppUP"
+  },
+  "pam.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "uL3XXEAIVRJ1bagwbxek",
+    "M8BqsXSb64PJjI3GdvVw"
+   ],
+   "selected": "uL3XXEAIVRJ1bagwbxek"
+  },
+  "pam.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "V5jqcZbpyZ5MBESiodnd",
+    "CxIbjbLYdN4085yIBwwR"
+   ],
+   "selected": "CxIbjbLYdN4085yIBwwR"
+  },
+  "pam.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "KEEPmOSXvfwjWUkH5BPF",
+    "ZteZYuike3LEs0desr67",
+    "UaVE6d3MB2IfUuRbxVTp",
+    "Br1ZVJCRT1mMIJ5UfkrE"
+   ],
+   "selected": "UaVE6d3MB2IfUuRbxVTp"
+  },
+  "gaius.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "GrINlupaXjpEKOVWNzxu",
+    "hvnXSGduhUQmSQKmGftE"
+   ],
+   "selected": "GrINlupaXjpEKOVWNzxu"
+  },
+  "gaius.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "7LZbLalQFs8kc6jaYldQ",
+    "D2JSKJRVaethsPJcJO9z"
+   ],
+   "selected": "D2JSKJRVaethsPJcJO9z"
+  },
+  "gaius.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "4HTJrZBbYqaCR26MP8le",
+    "DwFGlPhkUbq68M8ovLgm"
+   ],
+   "selected": "4HTJrZBbYqaCR26MP8le"
+  },
+  "gaius.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "rGAZrRn5caQ6FOxaFgIU",
+    "hryzfyvpNIxYMjcEEOC4"
+   ],
+   "selected": "rGAZrRn5caQ6FOxaFgIU"
+  },
+  "gaius.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "pcXnHfvYSoLmMN0L8RHr",
+    "jcroRm3Ps5NX7xII9AOh"
+   ],
+   "selected": "pcXnHfvYSoLmMN0L8RHr"
+  },
+  "gaius.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "v9Xo7OM7HXWJUeTxajGq",
+    "iY518KAJfdSfdoUZK0He",
+    "vqSnw8iCEvmDFhiOBfnY",
+    "t982f4UNtRgvtvFiZUXD"
+   ],
+   "selected": "t982f4UNtRgvtvFiZUXD"
+  },
+  "dolly.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "qNLrM3ItLKWyoNCjRRGR",
+    "WkYNLxfywMgJOxYumz0z"
+   ],
+   "selected": "qNLrM3ItLKWyoNCjRRGR"
+  },
+  "dolly.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "r6WoCrqfVXVgDL0NanXh",
+    "qJlg7WmAVXKHZNc35vyY"
+   ],
+   "selected": "r6WoCrqfVXVgDL0NanXh"
+  },
+  "dolly.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "7ytyLvyKyulF8ZkaC8mm",
+    "mECmy9H1NO0hZxRTQTyf"
+   ],
+   "selected": "mECmy9H1NO0hZxRTQTyf"
+  },
+  "dolly.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "ITBEGO0YoRJrY3uwp7Uy",
+    "kVdrn9xIvONJQIn40jGb"
+   ],
+   "selected": "ITBEGO0YoRJrY3uwp7Uy"
+  },
+  "dolly.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "BsFi54YFLbX7NkqgMpu2",
+    "0rgNIMQUrsUh9AiABPaV"
+   ],
+   "selected": "BsFi54YFLbX7NkqgMpu2"
+  },
+  "dolly.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "k34X85B45dIMPqh0hFmw",
+    "h6Jio1y59L0k1EAQC4Mt",
+    "Mh7jRpDgnGgn48fqoNGR",
+    "JDoOwz7g9q39xcrGz2mL"
+   ],
+   "selected": "Mh7jRpDgnGgn48fqoNGR"
+  },
+  "tut.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "r2Qb8Pbb1w2bvHzGWkpK",
+    "4h9lsCprogPWnc6Pwoha"
+   ],
+   "selected": "r2Qb8Pbb1w2bvHzGWkpK"
+  },
+  "tut.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "wXfwQqI3Zn7Okg6QZARD",
+    "TWbF5CE0EUfP3WoQX1WF"
+   ],
+   "selected": "TWbF5CE0EUfP3WoQX1WF"
+  },
+  "tut.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "yzq3naPLosvmACPVbC6X",
+    "ygUEpqPNiQET1WFGXdkm"
+   ],
+   "selected": "ygUEpqPNiQET1WFGXdkm"
+  },
+  "tut.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "iVbvBLnXZq2P5MVKgv4L",
+    "6BRsE9wYllL5zqxgiY9G"
+   ],
+   "selected": "iVbvBLnXZq2P5MVKgv4L"
+  },
+  "tut.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "oZY547tAz8sjNVIkoU0W",
+    "jTztu6ZSgOIF372Zh1Wp"
+   ],
+   "selected": "jTztu6ZSgOIF372Zh1Wp"
+  },
+  "tut.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "108b2VdTOj70pQjtPqOx",
+    "ZQieJ50C43bsgGlgmCJw",
+    "zNh2WXQHpWprarhlKRhr",
+    "bLvAbSmJlHlpaqRjG4Wl"
+   ],
+   "selected": "bLvAbSmJlHlpaqRjG4Wl"
+  },
+  "hootsworth.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "fGQGebJsrQJeUw1XKjm2",
+    "OCfzukxJBGKdB1PlLp9M"
+   ],
+   "selected": "OCfzukxJBGKdB1PlLp9M"
+  },
+  "hootsworth.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "I6sGayUYJUqsaIBhgdPF",
+    "2mnvpT5VE2E9f3UwPhAv"
+   ],
+   "selected": "I6sGayUYJUqsaIBhgdPF"
+  },
+  "hootsworth.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "M9hgy6Cklj3pDimGkgPQ",
+    "sl0FibmWSfCnwvbKPGWG"
+   ],
+   "selected": "M9hgy6Cklj3pDimGkgPQ"
+  },
+  "hootsworth.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "hpe3lfiZaOJDnaT4ruFH",
+    "hmonaIIrzLd2MEhLD4K9"
+   ],
+   "selected": "hpe3lfiZaOJDnaT4ruFH"
+  },
+  "hootsworth.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "bfihLb5D9RT99UJuB87P",
+    "00op9fYwvldZSZjNjl8z"
+   ],
+   "selected": "bfihLb5D9RT99UJuB87P"
+  },
+  "hootsworth.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "17cCuOhtUoxT6ebgvIZH",
+    "QAQhtWwCgmG0oYUpPir3",
+    "X1l6qQ2yyHufLi4kvy99",
+    "cF6Km2LxYvRpvIbkMEBm"
+   ],
+   "selected": "QAQhtWwCgmG0oYUpPir3"
+  },
+  "bjorn.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "NiLOaGhOV2DdmAaBgqNK",
+    "0fxBB5LMiUyj7ar5lnq4"
+   ],
+   "selected": "NiLOaGhOV2DdmAaBgqNK"
+  },
+  "bjorn.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "9Uab8wWKAtF9oFZ05rw9",
+    "wHZPBQeQMw7eJRfMxsjm"
+   ],
+   "selected": "9Uab8wWKAtF9oFZ05rw9"
+  },
+  "bjorn.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "mR6WWbFqCPW5W4VGDkDA"
+   ],
+   "selected": "mR6WWbFqCPW5W4VGDkDA"
+  },
+  "bjorn.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "s303hSAq5Kq1WPOmAwqs",
+    "fMJ0AUBHtJCjymjmGjzR"
+   ],
+   "selected": "fMJ0AUBHtJCjymjmGjzR"
+  },
+  "bjorn.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "Nm9PlBEPojcYL9zkgL41",
+    "ruEvraz58kmCpOy3DZrm"
+   ],
+   "selected": "ruEvraz58kmCpOy3DZrm"
+  },
+  "bjorn.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "NDChQgNepMR6xSYnmVLg",
+    "BbOzF2q15SmDRzbsJ0PY",
+    "beG8UREfBSSphdjnPLcm",
+    "uf7yRu4pYlEsqwNX0mP5"
+   ],
+   "selected": "NDChQgNepMR6xSYnmVLg"
+  },
+  "stella.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "aQOEeV2py4XhNgLoi2cw"
+   ],
+   "selected": "aQOEeV2py4XhNgLoi2cw"
+  },
+  "stella.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "3Nx7E67sdXzoOv5fqPJf"
+   ],
+   "selected": "3Nx7E67sdXzoOv5fqPJf"
+  },
+  "stella.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "UWpGng8ZVKmskBVXcNpI",
+    "ftneU1GuwBJDCiNGYEyv"
+   ],
+   "selected": "UWpGng8ZVKmskBVXcNpI"
+  },
+  "stella.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "JBHb8TX9pMhpL5m7JNZu",
+    "uMqPf9TLuJ4geF831KwR"
+   ],
+   "selected": "JBHb8TX9pMhpL5m7JNZu"
+  },
+  "stella.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "9sCjUw6g6jaO2doRDeNj",
+    "5JKZL3texYN0YFJ7MmUg"
+   ],
+   "selected": "5JKZL3texYN0YFJ7MmUg"
+  },
+  "stella.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "deNtBleYtMd2qmHw5wCP",
+    "PLPc6RfJuItuX4ehGtHa",
+    "moZPaII3DoXY2kxyBtnA",
+    "ugRQTB10hz92WzeQzmDx"
+   ],
+   "selected": "moZPaII3DoXY2kxyBtnA"
+  },
+  "raspawtin.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "z3SIhFSMjUfZWdHSCj6d",
+    "ftoUNDrv89m4KmKqAiaL"
+   ],
+   "selected": "ftoUNDrv89m4KmKqAiaL"
+  },
+  "raspawtin.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "01AZ4oxe5YWVskzAEz0S",
+    "DAdCJqforG7ZPQoYRPcF"
+   ],
+   "selected": "01AZ4oxe5YWVskzAEz0S"
+  },
+  "raspawtin.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "KMivLZXEulW4DFBcsxLl",
+    "nAVfHa0EBtaDHY504ohA"
+   ],
+   "selected": "KMivLZXEulW4DFBcsxLl"
+  },
+  "raspawtin.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "djpb8IWy8RqxbeHxnhFQ",
+    "Ln0A0UAzQeY16Sc0Z3qC"
+   ],
+   "selected": "djpb8IWy8RqxbeHxnhFQ"
+  },
+  "raspawtin.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "hDJViOiNPXJ0rZ8lPD9N",
+    "wtFWHT8jfiE5HkfWKEfF"
+   ],
+   "selected": "hDJViOiNPXJ0rZ8lPD9N"
+  },
+  "raspawtin.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "HR4OaRVKczIzYwQTz4hL",
+    "Wtqzi0fZt2wNG8c0URi6",
+    "Va1R9sbFmKYBZGPXuUHx",
+    "Ey7n7W7PYYrUxTug6vMC"
+   ],
+   "selected": "Wtqzi0fZt2wNG8c0URi6"
+  },
+  "gladius.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "Pelkj9jk5CZdoOZlxrZt",
+    "YFES3SAhAB3X5gLvI4ZK"
+   ],
+   "selected": "YFES3SAhAB3X5gLvI4ZK"
+  },
+  "gladius.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "5GEQYj6JQPIdsOdV2bhH",
+    "pnWpbHzalzcCQQidVeGV"
+   ],
+   "selected": "pnWpbHzalzcCQQidVeGV"
+  },
+  "gladius.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "fAiY5F0lo9XTACSvF7Mj",
+    "3dPkyRmtOOmYejnzTHEF"
+   ],
+   "selected": "fAiY5F0lo9XTACSvF7Mj"
+  },
+  "gladius.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "Np0XWGGoGxMaEdmrFO9N",
+    "NNv1mhWIYnaiO7EuUC8W"
+   ],
+   "selected": "Np0XWGGoGxMaEdmrFO9N"
+  },
+  "gladius.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "K36jzQNGQCNwXCBeRF0d",
+    "9XyCF4ySC4u9xpJHOmON"
+   ],
+   "selected": "K36jzQNGQCNwXCBeRF0d"
+  },
+  "gladius.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "7iQHz2ec8jxC2DpVajqK",
+    "lrjLKiJa11mq4bO4w4NK",
+    "CfSnqSJuWLQbhO1QThh2",
+    "yXlR6hpoY73U2Klci1Wc"
+   ],
+   "selected": "lrjLKiJa11mq4bO4w4NK"
+  },
+  "selene.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "tzjFFpdtgyMPc9Q06jRM",
+    "rLwj1IizjdU36U22K2pP"
+   ],
+   "selected": "tzjFFpdtgyMPc9Q06jRM"
+  },
+  "selene.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "ExIJSaMqrlhx1Qsm6W1e",
+    "MlDDKdF5WAAdN2S23PW3"
+   ],
+   "selected": "MlDDKdF5WAAdN2S23PW3"
+  },
+  "selene.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "O0RbbyAOCsD4rVbyJVWD",
+    "nWsRnbSN4cYgetzXIw4J"
+   ],
+   "selected": "O0RbbyAOCsD4rVbyJVWD"
+  },
+  "selene.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "cmKBkh8h9zqDpB3f8rZM",
+    "48qts2eGiHMDZu5ezczI"
+   ],
+   "selected": "48qts2eGiHMDZu5ezczI"
+  },
+  "selene.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "N0Pipn2Euwy2gNEXNtIL",
+    "SLcxvVbkX9RCiFFFk6xR"
+   ],
+   "selected": "SLcxvVbkX9RCiFFFk6xR"
+  },
+  "selene.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "Um8DTMnc81lo5TPs8kLi",
+    "fhkpUwYIcqtDGkPlYZ1P",
+    "BRYuS8H9j8EXB2vO5eah",
+    "mx29VKuyoFln0dhng5bv"
+   ],
+   "selected": "fhkpUwYIcqtDGkPlYZ1P"
+  },
+  "doug.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "YMJiNrMTff2WFi5KN962",
+    "N5tUpK6LRWZ43fdO64Ja"
+   ],
+   "selected": "YMJiNrMTff2WFi5KN962"
+  },
+  "doug.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "fY7pSMsEVoMITWINaTzf",
+    "4TvAMe3yihZ8qiRQCJha"
+   ],
+   "selected": "fY7pSMsEVoMITWINaTzf"
+  },
+  "doug.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "nT75BdwnKP6M6wot9cj5",
+    "ZRy9WSyI3ClcYH1vol1Y"
+   ],
+   "selected": "nT75BdwnKP6M6wot9cj5"
+  },
+  "doug.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "9bKQpAv9OVBzee8S8SkE",
+    "UYshnM3fHkbwYS6uiWoP"
+   ],
+   "selected": "9bKQpAv9OVBzee8S8SkE"
+  },
+  "doug.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "TcR8DfSafvXryyJ0pSdI",
+    "mp9UbzOjb7WXh2M23zfA"
+   ],
+   "selected": "mp9UbzOjb7WXh2M23zfA"
+  },
+  "doug.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "nTj6vVea61RB29aAcrYD",
+    "HouI0Rh6ZAeu4tFkGxDo",
+    "6BHUl57tUc5OaikZXLCe",
+    "qp1WlU8wQlRgzC9vmdAH"
+   ],
+   "selected": "6BHUl57tUc5OaikZXLCe"
+  },
+  "beep.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "bCL54PdrjbTDbXG2HnQc",
+    "6LyllikxxeTyT7DHZqkm"
+   ],
+   "selected": "6LyllikxxeTyT7DHZqkm"
+  },
+  "beep.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "PWwX3xS5n9odzduTdg9J",
+    "4M58MKxnr8MXWPnZLyeG"
+   ],
+   "selected": "PWwX3xS5n9odzduTdg9J"
+  },
+  "beep.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "mEAe1xAzLGmT7LxZl1j9",
+    "ZRjckc0Y3uKqXSTgS6MJ"
+   ],
+   "selected": "ZRjckc0Y3uKqXSTgS6MJ"
+  },
+  "beep.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "bWGDfKlB2y84OPqwFUdG",
+    "cjU8DfEE6CwcoDocMPnq"
+   ],
+   "selected": "cjU8DfEE6CwcoDocMPnq"
+  },
+  "beep.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "w6ZzqS0phGKVZtFIO4I3",
+    "StK7nBjkJZI5cvICt4mh"
+   ],
+   "selected": "w6ZzqS0phGKVZtFIO4I3"
+  },
+  "beep.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "NYZNx9PU10JK6w1MBhS3",
+    "wOkqWkFu0Qb6oGXwU0sZ",
+    "emt4RTqSe96o7C8IiqoA",
+    "IwgIPCplIUE19mInFkQp"
+   ],
+   "selected": "IwgIPCplIUE19mInFkQp"
+  },
+  "rift0.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "kDfWl4hU9SbFNibHyIj6",
+    "oYCARzG7SiTAkCTkWeoE"
+   ],
+   "selected": "kDfWl4hU9SbFNibHyIj6"
+  },
+  "rift0.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "9XGmZz79tLDgbuT3BFZ2",
+    "aLRFfh6ZJUOPIUvbq5I9"
+   ],
+   "selected": "aLRFfh6ZJUOPIUvbq5I9"
+  },
+  "rift0.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "6pMWk7SkMj6MtSNcp9iw",
+    "DKG2UXAOBn177s1jJwq8"
+   ],
+   "selected": "DKG2UXAOBn177s1jJwq8"
+  },
+  "rift0.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "5wExaMgn9ujkdYikSryZ",
+    "Vuf1xJX7dOE0tO927ooi"
+   ],
+   "selected": "5wExaMgn9ujkdYikSryZ"
+  },
+  "rift0.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "sBNU0e6xy1yNkgZOOBlB",
+    "1sFBgJ5swqskgo8NwAMg"
+   ],
+   "selected": "sBNU0e6xy1yNkgZOOBlB"
+  },
+  "rift0.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "pU1OfJhoOKVDmdWAz6GE",
+    "A1PEDjn6p6W9waXSwr2q",
+    "6GeYWYqanMVL6Of2Kayg",
+    "IduDMgsgztTdAO4Qpq0J"
+   ],
+   "selected": "pU1OfJhoOKVDmdWAz6GE"
+  },
+  "rift1.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "cgp0OcqDDGOlJTzcLTwg",
+    "B6upPOXp2oXOT47G4Zkn"
+   ],
+   "selected": "cgp0OcqDDGOlJTzcLTwg"
+  },
+  "rift1.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "H9mVbsBabCUvlSy82Uqp",
+    "HeUbrACwuzS5lFWK8FTw"
+   ],
+   "selected": "HeUbrACwuzS5lFWK8FTw"
+  },
+  "rift1.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "hKemG5v308zYYAESuMVX",
+    "qnhKlQSXYNz3LzHGA4mW"
+   ],
+   "selected": "hKemG5v308zYYAESuMVX"
+  },
+  "rift1.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "eg8hYhvYpBudqJe3LdiQ",
+    "XX07vEqJ3bLL9k0O3zYm"
+   ],
+   "selected": "eg8hYhvYpBudqJe3LdiQ"
+  },
+  "rift1.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "p3CT9YsbtppcCP3Slczo",
+    "sdPCi1XadgfDpnPZTCS8"
+   ],
+   "selected": "p3CT9YsbtppcCP3Slczo"
+  },
+  "rift1.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "i2tNVi724XeyKbzgyRcp",
+    "gceuxkb3UngZYC2folyL",
+    "9H1rdhEhQ3GVNsi21fTK",
+    "37L0lFqZwqmpCW98j9kh"
+   ],
+   "selected": "37L0lFqZwqmpCW98j9kh"
+  },
+  "rift2.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "frROibytAI6tPgE46A97",
+    "btlolS5Yqeyar0Vsmwki"
+   ],
+   "selected": "frROibytAI6tPgE46A97"
+  },
+  "rift2.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "IBAf8n5DX4MrkDN1FKHP",
+    "fP8Luycr6zA3NvL9Y5ta"
+   ],
+   "selected": "IBAf8n5DX4MrkDN1FKHP"
+  },
+  "rift2.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "Ac231rpOFlUV81odANNO",
+    "nLmMwbGkaLeoqkOQUrCw"
+   ],
+   "selected": "nLmMwbGkaLeoqkOQUrCw"
+  },
+  "rift2.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "HN7ogJtYrowPW3mLgXAH",
+    "7GxBVgxQchlYxafT4sts"
+   ],
+   "selected": "7GxBVgxQchlYxafT4sts"
+  },
+  "rift2.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "E2UxndBKUwwiFhAoIvpH",
+    "5qIu57IgF3A3haSvHV1o"
+   ],
+   "selected": "5qIu57IgF3A3haSvHV1o"
+  },
+  "rift2.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "hqRBV2sVc4riYEVXD1et",
+    "6ezeibv928dZWJpRg5o5",
+    "hIOs9SPr9aJYpuXnoYTi",
+    "uU9AsPhC9H7yxwFdqEAY"
+   ],
+   "selected": "hqRBV2sVc4riYEVXD1et"
+  },
+  "rift3.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "zDO3e3lUnXD061FMvkRT",
+    "nTxp6xry3i859LOBurNV"
+   ],
+   "selected": "zDO3e3lUnXD061FMvkRT"
+  },
+  "rift3.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "MLt6gH3eMFYDr4nOhlDZ",
+    "ZPxsD6DlP1fmYV9touuu"
+   ],
+   "selected": "MLt6gH3eMFYDr4nOhlDZ"
+  },
+  "rift3.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "MtgID88DQvnQ7LDj9Ick",
+    "MxZc7XQ7rworiaM7znaL"
+   ],
+   "selected": "MtgID88DQvnQ7LDj9Ick"
+  },
+  "rift3.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "e1AFytQIbTDuM13dGPvK",
+    "oppXe2cK8zAtsnOd0YcZ"
+   ],
+   "selected": "e1AFytQIbTDuM13dGPvK"
+  },
+  "rift3.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "bmPeNmasMBbVsWm1LIWr",
+    "XJ48azaLGVSFyAhuqBAB"
+   ],
+   "selected": "XJ48azaLGVSFyAhuqBAB"
+  },
+  "rift3.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "xxEtEXQX6lA74bOe0lRc",
+    "7qwupgwNguzMvDABokFW",
+    "WZiujpostftBSeICT5qr",
+    "8icdLf1gjYQuaPc0C7Ku"
+   ],
+   "selected": "WZiujpostftBSeICT5qr"
+  },
+  "rift4.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "4k2TJzff7HgKgUVzzEZD",
+    "IbICUiLX0uKYVcjj9MEW"
+   ],
+   "selected": "4k2TJzff7HgKgUVzzEZD"
+  },
+  "rift4.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "LZOrJKCMpYRJLnuk3rW7",
+    "zAV1M4VbzAlFVhBLQyib"
+   ],
+   "selected": "zAV1M4VbzAlFVhBLQyib"
+  },
+  "rift4.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "74Otb2cTs95bYuQ4q4zP",
+    "45bmIggh5H6dGnoVVpKQ"
+   ],
+   "selected": "45bmIggh5H6dGnoVVpKQ"
+  },
+  "rift4.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "BTUR8pmh5HIavGFMF0xu",
+    "MfFviVz7knGLvJr8TKVp"
+   ],
+   "selected": "MfFviVz7knGLvJr8TKVp"
+  },
+  "rift4.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "qh7doscqQTb16t26lD2W",
+    "gsL18GfkXd1J3aBdn4sg"
+   ],
+   "selected": "qh7doscqQTb16t26lD2W"
+  },
+  "rift4.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "knKUgamyfu6va21bfikE",
+    "UnA6XJ54lTpkOrrFTNR8",
+    "QIAzbY8SeDgTAjR5Lt2D",
+    "Xfo0NqrAM9w9T8lODx4R"
+   ],
+   "selected": "QIAzbY8SeDgTAjR5Lt2D"
+  },
+  "rift5.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "CojdYMA5ScQCnZxsviqq",
+    "QxxoKlDPOse8ZJKy2oJ0"
+   ],
+   "selected": "CojdYMA5ScQCnZxsviqq"
+  },
+  "rift5.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "RpdYWTg6t4dtblyncSCN",
+    "OAZeANEzva87WchdVozC"
+   ],
+   "selected": "RpdYWTg6t4dtblyncSCN"
+  },
+  "rift5.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "Qtf77XzJISeE62PgXLNN",
+    "tBQpOm7hPvBdomnJPB85"
+   ],
+   "selected": "tBQpOm7hPvBdomnJPB85"
+  },
+  "rift5.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "QFC7qaPNHvg5Tgq764SX",
+    "urBeuMrFivmi0vsE3368"
+   ],
+   "selected": "QFC7qaPNHvg5Tgq764SX"
+  },
+  "rift5.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "vLFFaDAAXaDriDzeyqzv",
+    "HDfOzNIiWJxeigb5b2oc"
+   ],
+   "selected": "HDfOzNIiWJxeigb5b2oc"
+  },
+  "rift5.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "0GF9espramrBw7y3UjMQ",
+    "31BdRzz8ynrmHJ2byfDc",
+    "JjASiTnApIHIxRyWO2rx",
+    "OVr5VCBZYBZBtKuuUqF8"
+   ],
+   "selected": "31BdRzz8ynrmHJ2byfDc"
+  },
+  "rift6.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "aHDDrjtZZDEMti3TcOt8",
+    "tRM0tvAeFXCEN3m4vAxG"
+   ],
+   "selected": "tRM0tvAeFXCEN3m4vAxG"
+  },
+  "rift6.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "2UG2OGYGP99p28SuVSDA",
+    "yg5SwBQ1qo7sVF3FQojJ"
+   ],
+   "selected": "2UG2OGYGP99p28SuVSDA"
+  },
+  "rift6.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "wkoYJGtHPTRcVC6DyUQQ",
+    "9oPwQwnaiowpXrwOC9Cc"
+   ],
+   "selected": "wkoYJGtHPTRcVC6DyUQQ"
+  },
+  "rift6.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "xH7Z9Rgh22DCdZOzBKzT",
+    "JG1GyAF2koXTo5cOrvH1"
+   ],
+   "selected": "xH7Z9Rgh22DCdZOzBKzT"
+  },
+  "rift6.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "z4vKuNqjUFOsLXRM35QE",
+    "42s7Qx36y6WeepDpYmas"
+   ],
+   "selected": "z4vKuNqjUFOsLXRM35QE"
+  },
+  "rift6.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "Op3XitRD54a7JmFWhJIa",
+    "NdVi2ozskrs6hIM2MRPS",
+    "CsjZQkqRb6yVMdH0OEih",
+    "WS1i21727MJV2C5LgEeY"
+   ],
+   "selected": "Op3XitRD54a7JmFWhJIa"
+  },
+  "rift7.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "Kn4ZvF42c8RTlNnJCIEX",
+    "MG2llMSTFoAhVDo18wm7"
+   ],
+   "selected": "Kn4ZvF42c8RTlNnJCIEX"
+  },
+  "rift7.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "LBaZiC2HY2BdMjCMzMfL",
+    "nNjZ130hOWMIFirVGm3o"
+   ],
+   "selected": "LBaZiC2HY2BdMjCMzMfL"
+  },
+  "rift7.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "o1BB6uuHQGBGkDEWfWUK",
+    "4ZD05iCvkcoy1OMRlC85"
+   ],
+   "selected": "4ZD05iCvkcoy1OMRlC85"
+  },
+  "rift7.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "OUzG20ErLw3cjDAPNOqw",
+    "g0m3mq3jJ6M0ci77oVkI"
+   ],
+   "selected": "OUzG20ErLw3cjDAPNOqw"
+  },
+  "rift7.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "TJTa9wWIBVDcOiJYyQO0",
+    "Ai3WbtsTqkXBV1DFndKz"
+   ],
+   "selected": "Ai3WbtsTqkXBV1DFndKz"
+  },
+  "rift7.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "OkFMYMNbV1XftCgIWRHU",
+    "EQ2XpbJPfNqNyEHxtRXf",
+    "jZNv4qS1YRyjg9GPAFVK",
+    "AgzT76LN8Owe5j98g9Vt"
+   ],
+   "selected": "jZNv4qS1YRyjg9GPAFVK"
+  },
+  "rift8.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "mutpGWBIVs0Z6FSDANTT",
+    "n6sU9p35bEppBmGhPQAV"
+   ],
+   "selected": "n6sU9p35bEppBmGhPQAV"
+  },
+  "rift8.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "u0P4kzjSaK8pEQmAdUlU",
+    "olAS2XkeSeButooiJdPX"
+   ],
+   "selected": "u0P4kzjSaK8pEQmAdUlU"
+  },
+  "rift8.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "W8g08g7cI4d79e4EnjdX",
+    "aBeiaO3zDRCTwZtmn6Ms"
+   ],
+   "selected": "aBeiaO3zDRCTwZtmn6Ms"
+  },
+  "rift8.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "0rlIeFfAyziVv5v3bNR2",
+    "OGoGbjSWST3kkI87OXlq"
+   ],
+   "selected": "0rlIeFfAyziVv5v3bNR2"
+  },
+  "rift8.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "oNzx7DmAZFPSmD9kzIWh",
+    "0KQLtqcNnssNWQhPo6ys"
+   ],
+   "selected": "oNzx7DmAZFPSmD9kzIWh"
+  },
+  "rift8.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "MywvS7vQDEZ2jxmVdN3Q",
+    "3h0WRdCzdzygezDP3RlY",
+    "6Jc840qavNTe4Xborw7Z",
+    "cQ5ygIgTMKQF1ydTyiMk"
+   ],
+   "selected": "MywvS7vQDEZ2jxmVdN3Q"
+  },
+  "rift9.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "EPwnukcWrfETqpVugWFB",
+    "m0WockQIfMmeax0zSfLk"
+   ],
+   "selected": "m0WockQIfMmeax0zSfLk"
+  },
+  "rift9.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "MBmhctZYTMKdxHaE0U48",
+    "ftyHwThVZrnt8kwArQoY"
+   ],
+   "selected": "MBmhctZYTMKdxHaE0U48"
+  },
+  "rift9.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "iGWqyUb3SNSD7JMPs2VC",
+    "3uWgPv8ibzDcJOb7TBUy"
+   ],
+   "selected": "3uWgPv8ibzDcJOb7TBUy"
+  },
+  "rift9.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "LyEbf8EVaPAQQsz2lmeC",
+    "aTQ6zSYKnM9Rv0GfDn6X"
+   ],
+   "selected": "aTQ6zSYKnM9Rv0GfDn6X"
+  },
+  "rift9.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "2XMcYOmIHpuRSYVHuJYl",
+    "zTH7ZwgqsQGpTRijgA8S"
+   ],
+   "selected": "2XMcYOmIHpuRSYVHuJYl"
+  },
+  "rift9.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "Xe7BvnDXle0igLJLSG1R",
+    "KRJNzii16Xs5e50wykV5",
+    "r7gqzaIGv5cwNwokzwDM",
+    "5EkDTp1t2Y1xhqcGEWm9"
+   ],
+   "selected": "r7gqzaIGv5cwNwokzwDM"
+  },
+  "rift10.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "owF3vUtk2fGl3TAZ9KZW",
+    "8h5KjxHcn2FeMEyxAGbk"
+   ],
+   "selected": "owF3vUtk2fGl3TAZ9KZW"
+  },
+  "rift10.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "ldFx9enN2csqEa6yYNHI",
+    "TJ3Pos4peRb8OqUEXjC8"
+   ],
+   "selected": "ldFx9enN2csqEa6yYNHI"
+  },
+  "rift10.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "6im0kqV0zpwFj1WCwM01",
+    "mk3hYDuxJaofiY0rttfR"
+   ],
+   "selected": "mk3hYDuxJaofiY0rttfR"
+  },
+  "rift10.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "rGYYV2nTAjCkGI6Vl2EM",
+    "Oi4iFY2tffUjhfRHICbX"
+   ],
+   "selected": "rGYYV2nTAjCkGI6Vl2EM"
+  },
+  "rift10.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "HkqnX9leQ4Ec7oe6FMSD",
+    "x1AnlrCFE9Ff7bxzNnqj"
+   ],
+   "selected": "HkqnX9leQ4Ec7oe6FMSD"
+  },
+  "rift10.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "QjnDJbM5DK7rg0vlu6WI",
+    "zsNhbEPotMn5iIcZOYn5",
+    "etpC5QyhREozSYUmYfmK",
+    "6g0rX27zUHHabY8c7PHG"
+   ],
+   "selected": "zsNhbEPotMn5iIcZOYn5"
+  },
+  "rift11.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "4EVnXr79Am1xD6b3j2lS",
+    "Cn5r04Xwt8Qw0lj40Zf6"
+   ],
+   "selected": "4EVnXr79Am1xD6b3j2lS"
+  },
+  "rift11.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "YN0zzD2o6fKCSRfTRwXK",
+    "U6rD7dgk1rFPx0XVRQBq"
+   ],
+   "selected": "U6rD7dgk1rFPx0XVRQBq"
+  },
+  "rift11.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "NROWNKAotAwRhVEoV8CN",
+    "Ba0Iikgb6MRjn7eZkis7"
+   ],
+   "selected": "NROWNKAotAwRhVEoV8CN"
+  },
+  "rift11.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "lEUbi02CFOuTaycHQn0Y",
+    "E57X6gMNtF0cVYvylkGg"
+   ],
+   "selected": "E57X6gMNtF0cVYvylkGg"
+  },
+  "rift11.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "GUa0GiHno9SAgIREEtBv",
+    "Av8utb17BF83Rpaf5z6Q"
+   ],
+   "selected": "Av8utb17BF83Rpaf5z6Q"
+  },
+  "rift11.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "JFiLLhUid6IFv0WrJ8HF",
+    "lqjUsctA9tAnsdUX6Ilp",
+    "6qXgplziXd9wbKCZZsOe",
+    "6t5ND6sNYnfr9eRLKi4Q"
+   ],
+   "selected": "lqjUsctA9tAnsdUX6Ilp"
+  },
+  "nyx-belladonna.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "cH46WqUJKr3swfwx11BK",
+    "DUyHD6LDH8Pw0Zoz4goT"
+   ],
+   "selected": "DUyHD6LDH8Pw0Zoz4goT"
+  },
+  "nyx-belladonna.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "bRtp4zGmKKrD4eND6G8V",
+    "vHS8f3Tcq3kRmYabyNh6"
+   ],
+   "selected": "vHS8f3Tcq3kRmYabyNh6"
+  },
+  "nyx-belladonna.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "NLo2DAvNlOUs96ZREwIS",
+    "GwJCDnuUuk1ZjzRFB7oK"
+   ],
+   "selected": "GwJCDnuUuk1ZjzRFB7oK"
+  },
+  "nyx-belladonna.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "VM5fxne8L6JYvLr4PWJO",
+    "jN8uR4ImTX5WJ7Vsg5Sb"
+   ],
+   "selected": "jN8uR4ImTX5WJ7Vsg5Sb"
+  },
+  "nyx-belladonna.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "M1ro8IHM1FGeG2hO50wb",
+    "PD1lHP1dFAhzqeSZ1Mmr"
+   ],
+   "selected": "M1ro8IHM1FGeG2hO50wb"
+  },
+  "nyx-belladonna.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "JiJ8M0UTmQaP3XMNPOsI",
+    "lwA9Fi0uVVXtDA3I0UUB",
+    "CJ5d6iZSEiK8hOQo7XNZ",
+    "dq0E0iFBnnDoKkcnSXnZ"
+   ],
+   "selected": "lwA9Fi0uVVXtDA3I0UUB"
+  },
+  "marshal-stardust.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "BZrwDYdowE1YQYyFOqXk",
+    "HKDKLqC8IJi5zNQQ2QRm"
+   ],
+   "selected": "HKDKLqC8IJi5zNQQ2QRm"
+  },
+  "marshal-stardust.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "UXWqbS3MQH7lM2QO0COB",
+    "p8t5q2So7NcPpPnsStcB"
+   ],
+   "selected": "p8t5q2So7NcPpPnsStcB"
+  },
+  "marshal-stardust.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "QggnOat8gH6I1PXBY7dB",
+    "82wsXD6uzVVYHJdKPQer"
+   ],
+   "selected": "QggnOat8gH6I1PXBY7dB"
+  },
+  "marshal-stardust.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "8DwaY9cK0xveYOkqRGI0",
+    "3zFeqUS4rWNusFZ3rQLS"
+   ],
+   "selected": "3zFeqUS4rWNusFZ3rQLS"
+  },
+  "marshal-stardust.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "qq7clvykggqKhVSUas7J",
+    "R09AweQRxZstLtbbROnL"
+   ],
+   "selected": "R09AweQRxZstLtbbROnL"
+  },
+  "marshal-stardust.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "9B5OSVYkOojpSTGZr7j1",
+    "znmBhwdSeWp07ru4TUyE",
+    "M6WaBFtN3JMxHWrSI2i6",
+    "8ydS61InQ65rF5PStmz8"
+   ],
+   "selected": "znmBhwdSeWp07ru4TUyE"
+  },
+  "sir-crabbington.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "Jo15lRx8O7LTGoE4IJm5",
+    "RmzbOVbXbCuqVwoifdsH"
+   ],
+   "selected": "Jo15lRx8O7LTGoE4IJm5"
+  },
+  "sir-crabbington.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "ogIMk2WOJ3frKb9sFaNO",
+    "CkVSXrbEJmlhcbfZH8iM"
+   ],
+   "selected": "ogIMk2WOJ3frKb9sFaNO"
+  },
+  "sir-crabbington.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "qGnPz6cKXsBcjUgOuLzq",
+    "CAli2KzJDBqRURIcdfdf"
+   ],
+   "selected": "CAli2KzJDBqRURIcdfdf"
+  },
+  "sir-crabbington.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "1TY7Ux4CRemA8XbqeJxq",
+    "jEK3p6JlVwMsUCId5gTL"
+   ],
+   "selected": "jEK3p6JlVwMsUCId5gTL"
+  },
+  "sir-crabbington.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "70LI6QDk7WhPuemw7sgy",
+    "TjFGLsAm5lYTftdtUc7x"
+   ],
+   "selected": "70LI6QDk7WhPuemw7sgy"
+  },
+  "sir-crabbington.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "W57vNCOzaRFn7D0nniLW",
+    "e2tx4fgiTIwbAUjT8r4s",
+    "8yZu9oBzJKZzam9vwIeB",
+    "b5PbVs4uSgOt4fYaYW37"
+   ],
+   "selected": "e2tx4fgiTIwbAUjT8r4s"
+  },
+  "ninth-mouth.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "yFmrn9GpA03KIpqStDR3",
+    "ipDUqoTAwcYm8ob05Wpz"
+   ],
+   "selected": "ipDUqoTAwcYm8ob05Wpz"
+  },
+  "ninth-mouth.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "lZ6GNdly35CsiChbghRH",
+    "FLjYbqVtnvKFWTaXhT5L"
+   ],
+   "selected": "FLjYbqVtnvKFWTaXhT5L"
+  },
+  "ninth-mouth.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "uqC2VxkS5mCJn4X6RUCy",
+    "do0W1C9Kgvl9km8MwArY"
+   ],
+   "selected": "uqC2VxkS5mCJn4X6RUCy"
+  },
+  "ninth-mouth.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "LAy13Q8U47GtLJM5Ut8z",
+    "czZD3wLtvLhpTCNzZ1eN"
+   ],
+   "selected": "czZD3wLtvLhpTCNzZ1eN"
+  },
+  "ninth-mouth.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "LcqVLC9kXrTQ07IemIwy",
+    "uQHjYJ0kAbIHVx5pTg1r"
+   ],
+   "selected": "LcqVLC9kXrTQ07IemIwy"
+  },
+  "ninth-mouth.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "BgMizpNMSEQyH4TgukUq",
+    "rqR96ArDs16nMb0bVO5E",
+    "7JZT9AZNDpA3RxNytIyo",
+    "KGDuISq3YwjDk19uZgjl"
+   ],
+   "selected": "KGDuISq3YwjDk19uZgjl"
+  },
+  "duchess-hexa.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "9OrUt57AAQqqiuaw0gO3",
+    "ZkzV9QExLcw2DrtL8IKG"
+   ],
+   "selected": "9OrUt57AAQqqiuaw0gO3"
+  },
+  "duchess-hexa.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "wl1Q3VeA0GIDZT6UeRQ5",
+    "3guQEaIpX7Mw2t7mGeQU"
+   ],
+   "selected": "3guQEaIpX7Mw2t7mGeQU"
+  },
+  "duchess-hexa.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "0puOPsIH9PJIvjXbYvLK",
+    "vAxJJDzV69UWsikCy2Af"
+   ],
+   "selected": "0puOPsIH9PJIvjXbYvLK"
+  },
+  "duchess-hexa.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "zTl6ty2RWciLrpPbAipb",
+    "ogN3vvtpRUNy5RaZycPS"
+   ],
+   "selected": "zTl6ty2RWciLrpPbAipb"
+  },
+  "duchess-hexa.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "IfJQ6tHxRanaOfLbzdXA",
+    "I6QnOK0THGaPgBTgUTB6"
+   ],
+   "selected": "I6QnOK0THGaPgBTgUTB6"
+  },
+  "duchess-hexa.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "qSw7HwFYI2JtFALk9fxd",
+    "jQd0NuPy6Ik3UeCNAEZT",
+    "WQPTDj4YTJCqDVond2Dp",
+    "TZtu6F4kxhBB3kXolLKn"
+   ],
+   "selected": "jQd0NuPy6Ik3UeCNAEZT"
+  },
+  "bao-unbothered.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "I1Yl99jqCzkTCf80rUqy",
+    "iy0u4yaWzXNLmZ4MA0BC"
+   ],
+   "selected": "I1Yl99jqCzkTCf80rUqy"
+  },
+  "bao-unbothered.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "AtqYTrEIRhRMQNPsyzNz",
+    "s3CDVrkIACIwsE11xI1g"
+   ],
+   "selected": "s3CDVrkIACIwsE11xI1g"
+  },
+  "bao-unbothered.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "9DuEWREaVNooSPulNZCN",
+    "5cC5rREsoQFv6jKCDbYJ"
+   ],
+   "selected": "9DuEWREaVNooSPulNZCN"
+  },
+  "bao-unbothered.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "vcsllHt5Y66PE2wo5a7m",
+    "THMKKv4rRakY7dsfhc8O"
+   ],
+   "selected": "vcsllHt5Y66PE2wo5a7m"
+  },
+  "bao-unbothered.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "cpgLc3viZT5fW6rKI7Nb",
+    "v0AqpTek18wLhyP1BaMf"
+   ],
+   "selected": "cpgLc3viZT5fW6rKI7Nb"
+  },
+  "bao-unbothered.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "luanddXwu2sdHl901KG0",
+    "mOpGEx2E8pHyoyyEWFnf",
+    "AGZzFMHeQkJyPZkmvOvU",
+    "errr8ID8Iq8cbldd1iVU"
+   ],
+   "selected": "luanddXwu2sdHl901KG0"
+  },
+  "asha-vane.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "NnattaGNs6W8pS3p4y6g",
+    "3X6tC51VoN61eDTFGtiq"
+   ],
+   "selected": "3X6tC51VoN61eDTFGtiq"
+  },
+  "asha-vane.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "P0VBs5N3Fz1tI098TYx3",
+    "XjJmjiqmHRDCqJS3683k"
+   ],
+   "selected": "XjJmjiqmHRDCqJS3683k"
+  },
+  "asha-vane.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "QkX35p3bXBoGRGLmE9yw",
+    "ZG13CDG55mdM5Qq09xgj"
+   ],
+   "selected": "ZG13CDG55mdM5Qq09xgj"
+  },
+  "asha-vane.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "waM5YO2fkyTUtlOYNaSh",
+    "Xn7d6s3RDlejLNTILMaD"
+   ],
+   "selected": "waM5YO2fkyTUtlOYNaSh"
+  },
+  "asha-vane.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "UdmRQvmvyiQ23xY2oCsj",
+    "YuGkuRvxiTMsFNYMhAlm"
+   ],
+   "selected": "UdmRQvmvyiQ23xY2oCsj"
+  },
+  "asha-vane.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "KuoItPE8JHL2lHMwFhTW",
+    "gcuJj86kqFUwFlh4TjRe",
+    "h3YXg8PIDowM6aMSQAYn",
+    "aScGI1IaBy5zyQwHuGev"
+   ],
+   "selected": "gcuJj86kqFUwFlh4TjRe"
+  },
+  "404-saint.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "6BiywjO6mQrjanGioEPD",
+    "I4XQsOOQbhe4ZcQOvTU2"
+   ],
+   "selected": "6BiywjO6mQrjanGioEPD"
+  },
+  "404-saint.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "d5ZOJ5NaYNnaL8Havcdd",
+    "tQryjZEGXjp0VWAYpzWq"
+   ],
+   "selected": "d5ZOJ5NaYNnaL8Havcdd"
+  },
+  "404-saint.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "tzxk9MN07OrnJ8HH4xWU",
+    "jxbYrYSTBh3aHSDlCdd4"
+   ],
+   "selected": "tzxk9MN07OrnJ8HH4xWU"
+  },
+  "404-saint.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "bsqlw3KlSDwQUTEq3AfN",
+    "Bhj9K8YvFjfmvvc7gfpZ"
+   ],
+   "selected": "bsqlw3KlSDwQUTEq3AfN"
+  },
+  "404-saint.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "mW9mouTMexsy2RUqfDpR",
+    "HOu0yzTnJOqlzjcBQmv1"
+   ],
+   "selected": "HOu0yzTnJOqlzjcBQmv1"
+  },
+  "404-saint.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "KKUnCsxi4eOQ2jZequi4",
+    "EliHGOpSBCjzrjV2mIUL",
+    "1C2WgCtVpnkOY7aTGSFC",
+    "iWCxcYUE8HTqjHI4KH3g"
+   ],
+   "selected": "iWCxcYUE8HTqjHI4KH3g"
+  },
+  "archangel-malakai.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "iNgx8eEn7lgd642gj7M8",
+    "sxwX8iHCbBlY0rvHEPnZ"
+   ],
+   "selected": "sxwX8iHCbBlY0rvHEPnZ"
+  },
+  "archangel-malakai.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "BHERwCYr9Bncn67m2Lip",
+    "604JP3zWX7e0jVFKpOBk"
+   ],
+   "selected": "BHERwCYr9Bncn67m2Lip"
+  },
+  "archangel-malakai.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "ECjUrsg2O0kIXl32ejCV",
+    "E4MIZ93v50SlrjH3WC7N"
+   ],
+   "selected": "ECjUrsg2O0kIXl32ejCV"
+  },
+  "archangel-malakai.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "7nSZYStiojd99I047eQC",
+    "Cxas1fPARyuCNvPvAvjn"
+   ],
+   "selected": "7nSZYStiojd99I047eQC"
+  },
+  "archangel-malakai.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "XGhGhqrL9AqohYCETIIb",
+    "hse4oZrSInBaNsqbQjNy"
+   ],
+   "selected": "hse4oZrSInBaNsqbQjNy"
+  },
+  "archangel-malakai.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "uMv22BB4nOpi1we83RZD",
+    "2ZAAOq4TBESCuIcSddly",
+    "qfpdCL726Use2MJBatqA",
+    "xl2JwZ5VPppiDFz13Lr7"
+   ],
+   "selected": "2ZAAOq4TBESCuIcSddly"
+  },
+  "mothmother.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "NajcLedhjinKRhlFGRxA",
+    "lanD260YF2U8xOfpsOCm"
+   ],
+   "selected": "NajcLedhjinKRhlFGRxA"
+  },
+  "mothmother.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "zYDHpyntzINUDVxiRrmH",
+    "s1TIcqPvvdyXpqbNkPDW"
+   ],
+   "selected": "zYDHpyntzINUDVxiRrmH"
+  },
+  "mothmother.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "K6tWfNUxEdnqQuAJdUV9",
+    "zfnO5aROzclDcRfxhv49"
+   ],
+   "selected": "K6tWfNUxEdnqQuAJdUV9"
+  },
+  "mothmother.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "g7bD6CvWM6r1JiwPnWch",
+    "eGKWcOjWtHz89kujs6z5"
+   ],
+   "selected": "g7bD6CvWM6r1JiwPnWch"
+  },
+  "mothmother.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "ji2ZE95hOB7TKh71cwdE",
+    "p4w3JKCapoTffIEsM3Ng"
+   ],
+   "selected": "p4w3JKCapoTffIEsM3Ng"
+  },
+  "mothmother.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "01URMamXecDONmXpra2e",
+    "wc2LuKoe5cwSDusaqISC",
+    "RMsYPRZlnWLteuu2xdEE",
+    "SeYUZLniKrOiiP7MSR0k"
+   ],
+   "selected": "SeYUZLniKrOiiP7MSR0k"
+  },
+  "ollie-oozeborn.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "KB6ABRCan3Kk5Qs9PPeU",
+    "nStxQ80LAppmDx3jHTEE"
+   ],
+   "selected": "nStxQ80LAppmDx3jHTEE"
+  },
+  "ollie-oozeborn.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "LyRdJD9LfkMum2NZXRYY",
+    "skRmmX0bvHvXqm0nxGdG"
+   ],
+   "selected": "LyRdJD9LfkMum2NZXRYY"
+  },
+  "ollie-oozeborn.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "h0LbeOLoH0FYvnpVZJ9w",
+    "dXuam424nqONnnlTp4oi"
+   ],
+   "selected": "h0LbeOLoH0FYvnpVZJ9w"
+  },
+  "ollie-oozeborn.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "6IyasWAWdPUFR829GMkz",
+    "qgYiDB2V5oDP4XENlUMM"
+   ],
+   "selected": "6IyasWAWdPUFR829GMkz"
+  },
+  "ollie-oozeborn.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "H3x4a0v1fivI6DnyHSM4",
+    "9zQMEWtlUUtwipDRktlN"
+   ],
+   "selected": "H3x4a0v1fivI6DnyHSM4"
+  },
+  "ollie-oozeborn.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "86Zf8LRQuAbFPcs1v087",
+    "F1PlVSF7ueO2ti6akm0i",
+    "I2wscp3EHY32eb3OEDVV",
+    "9LaeaiRV78rii1sMmZXp"
+   ],
+   "selected": "86Zf8LRQuAbFPcs1v087"
+  },
+  "yuki-zero.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "tU1iTEwc83oObf83q2QF",
+    "QERpmS4V85xZsGUBwqER"
+   ],
+   "selected": "QERpmS4V85xZsGUBwqER"
+  },
+  "yuki-zero.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "uNtNTXnukFqvao6xEb7G",
+    "AxXCapmon8db8FQlCXhV"
+   ],
+   "selected": "uNtNTXnukFqvao6xEb7G"
+  },
+  "yuki-zero.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "rGkKNxI77DHwv0ZYCNyQ",
+    "5v4nVOgan944P28IHIHv"
+   ],
+   "selected": "rGkKNxI77DHwv0ZYCNyQ"
+  },
+  "yuki-zero.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "PU9YEyPYhPYZnzCnzpHl",
+    "0ZKxVHl7pRWjZqE8MHxD"
+   ],
+   "selected": "PU9YEyPYhPYZnzCnzpHl"
+  },
+  "yuki-zero.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "v6Z7O5HYCbojqLAcSBTC",
+    "683RCbdZU4pefQrdrHuO"
+   ],
+   "selected": "v6Z7O5HYCbojqLAcSBTC"
+  },
+  "yuki-zero.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "icvW3o9EEKzngOnuuaQs",
+    "4unbP4GjmdS1NG19RPz9",
+    "ReumlSb97gliyVimhq4Y",
+    "c8bWXVZPoYHNkuIwluo6"
+   ],
+   "selected": "4unbP4GjmdS1NG19RPz9"
+  },
+  "professor-timewell.intro": {
+   "status": "game bank",
+   "generation_ids": [
+    "L1577W4yV7op0sLHPb94",
+    "nSfjblHi7DbzSRoeCxbl"
+   ],
+   "selected": "L1577W4yV7op0sLHPb94"
+  },
+  "professor-timewell.specialA": {
+   "status": "game bank",
+   "generation_ids": [
+    "VHDZu17d2M2eX8pOs6rL",
+    "CQa6ELAq0hZpYy3dDPQH"
+   ],
+   "selected": "CQa6ELAq0hZpYy3dDPQH"
+  },
+  "professor-timewell.specialB": {
+   "status": "game bank",
+   "generation_ids": [
+    "koTTtKALCXqmk7k5Mjmy",
+    "o7pSpWgWKhNO9MpMr0D6"
+   ],
+   "selected": "koTTtKALCXqmk7k5Mjmy"
+  },
+  "professor-timewell.win": {
+   "status": "game bank",
+   "generation_ids": [
+    "qhYWm5DPybocZty6cnY6",
+    "X26DiC2ZacSFIenqWwx5"
+   ],
+   "selected": "X26DiC2ZacSFIenqWwx5"
+  },
+  "professor-timewell.loss": {
+   "status": "game bank",
+   "generation_ids": [
+    "fJ6eNKUOGnBWmoGzY2Yt",
+    "VLufBgKNThVgAeK81EQn"
+   ],
+   "selected": "fJ6eNKUOGnBWmoGzY2Yt"
+  },
+  "professor-timewell.move": {
+   "status": "game bank",
+   "generation_ids": [
+    "lh30pyK8hvL4I1v9BAkY",
+    "xizYnRm8Jn320taOrzI3",
+    "VkrdSmZkmdadxqBcF2JF",
+    "F6wMEhIcCFOCuSbvzeR8"
+   ],
+   "selected": "lh30pyK8hvL4I1v9BAkY"
+  },
+  "summon.01": {
+   "status": "game bank",
+   "generation_ids": [
+    "qqjCQ4cHKKtmGDmsmTIC",
+    "tmLDAPVhyo8lbLoU0mxm",
+    "GimEc0egkZJ9AyJbC1vP",
+    "0qA1FJ6kGDePkddXUD8G"
+   ],
+   "selected": "0qA1FJ6kGDePkddXUD8G"
+  },
+  "summon.02": {
+   "status": "game bank",
+   "generation_ids": [
+    "Mtmfk23D2h6zREYntCA2",
+    "F6juGRt1IrfifOSBPjue",
+    "bXt5XfSP5Xrg3lh4f5L4",
+    "zTHQFUtJWsUFJGsgKuoj"
+   ],
+   "selected": "F6juGRt1IrfifOSBPjue"
+  },
+  "summon.03": {
+   "status": "game bank",
+   "generation_ids": [
+    "8YITGKvGL0qo4uIXu4Rh",
+    "QrmPCWfwin2xhmvuwqal",
+    "GQI5e1MzhTvADeKZwb41",
+    "L8UYbR2YGscmRNvFVyaF"
+   ],
+   "selected": "L8UYbR2YGscmRNvFVyaF"
+  },
+  "summon.04": {
+   "status": "game bank",
+   "generation_ids": [
+    "xJwWvBfSUCIunWc6Oslt",
+    "9tGBvJD7G9Bnn31FvCTA",
+    "WAMc2N69XrQie9uHosdQ",
+    "cBuvixCvH7YXtZYC40PN"
+   ],
+   "selected": "xJwWvBfSUCIunWc6Oslt"
+  },
+  "summon.05": {
+   "status": "game bank",
+   "generation_ids": [
+    "U8tMo6a5rBcbWp6fLg4f",
+    "g3BeJreMOVrRP3ufqTrh",
+    "Ljf2FOZhy49IHxuE7nJR",
+    "Jfeo6GQkAfpGmCqP5eI8"
+   ],
+   "selected": "U8tMo6a5rBcbWp6fLg4f"
+  },
+  "summon.06": {
+   "status": "game bank",
+   "generation_ids": [
+    "i0VrFzQUORUD4a4hCQfa",
+    "FSNR7t3Wm1hXNruPaOAl",
+    "yCwGLI3yYmWeI71smRvG",
+    "HZY7ZWbhhdqDHKjVtYF2"
+   ],
+   "selected": "yCwGLI3yYmWeI71smRvG"
+  },
+  "summon.07": {
+   "status": "game bank",
+   "generation_ids": [
+    "V55iIwBLAFiUh44hT1zq",
+    "HmmteJPBy4lHzUrzPzZS",
+    "kxnrvz5aIVjuud0T2Bv7",
+    "oVWQ3TcZMKCav5muebkG"
+   ],
+   "selected": "oVWQ3TcZMKCav5muebkG"
+  },
+  "summon.08": {
+   "status": "game bank",
+   "generation_ids": [
+    "eeq77xvZU2cISTusFax0",
+    "vKPc2xcEMdbDK1zSL6zn",
+    "ruJNKflhNAXVsxIDZ2yL",
+    "t3ZeUy31095Rqlj9Vxpg"
+   ],
+   "selected": "t3ZeUy31095Rqlj9Vxpg"
+  },
+  "summon.09": {
+   "status": "game bank",
+   "generation_ids": [
+    "Ewhz2rAPFUnz30mStKja",
+    "9mnqvI31I2G7epetlKvX",
+    "YuYBGCjoVKrAw9FXZ8Iw",
+    "VH6Am4pGPL4Gxji9phMu"
+   ],
+   "selected": "9mnqvI31I2G7epetlKvX"
+  },
+  "summon.10": {
+   "status": "game bank",
+   "generation_ids": [
+    "q55jJPltwT2TKl4juma7",
+    "81J0AGEU8ARitYipx9Qj",
+    "fZRmtNjbRVqUCLkpZxrF",
+    "HL1rcBOhtJspbs9FjSNO"
+   ],
+   "selected": "q55jJPltwT2TKl4juma7"
+  },
+  "summon.11": {
+   "status": "game bank",
+   "generation_ids": [
+    "dk19kFStURLzcjF5AF5S",
+    "TMU2SJGN2yDOSR6JKG9N",
+    "FVH0tOznPZHHmIyjC3MX",
+    "PjZUN9qZ9kuqQvJGZkjq"
+   ],
+   "selected": "TMU2SJGN2yDOSR6JKG9N"
+  },
+  "summon.12": {
+   "status": "game bank",
+   "generation_ids": [
+    "JU3Tq8CLYzjftFFTpsAm",
+    "3fHE1nLTBMQ55PVIS3Jx",
+    "bVm7jN1kV7YG4deu4CRs",
+    "wxtWHeaQdC9R5AY9ZLl3"
+   ],
+   "selected": "JU3Tq8CLYzjftFFTpsAm"
+  },
+  "summon.13": {
+   "status": "game bank",
+   "generation_ids": [
+    "ZHxXSTWcBwxevWEu588V",
+    "hVRzU5cD2F0fkz8WH9CF",
+    "WBMbhBimyBWP1mCdToYv",
+    "4BONO85TcRI6KsJhljs5"
+   ],
+   "selected": "hVRzU5cD2F0fkz8WH9CF"
+  },
+  "summon.14": {
+   "status": "game bank",
+   "generation_ids": [
+    "GaBs0KtdnEFvFVXPVYMp",
+    "gYjvRah5iwjmMAbVaXeY",
+    "VqoDmQ4QpWHotZweMgQV",
+    "z297yXeKIgKjMnt0ZFV9"
+   ],
+   "selected": "VqoDmQ4QpWHotZweMgQV"
+  },
+  "summon.15": {
+   "status": "game bank",
+   "generation_ids": [
+    "1JjO5sZNwLKk2iM9bxm3",
+    "tuNg9X93TD4En9QM7nbE",
+    "3DwOrwBPR9DiX95YkYM6",
+    "fUcx0HyHcb5bAM8HdpR5"
+   ],
+   "selected": "tuNg9X93TD4En9QM7nbE"
+  },
+  "summon.16": {
+   "status": "game bank",
+   "generation_ids": [
+    "eGT7ZU78eSL5D2k2VoMS",
+    "c0ZHJbIrp3R9rDkMdBe2",
+    "hY3uVZHgy7tlDTuutZ3K",
+    "0vHYt4GV34FduYiyFytp"
+   ],
+   "selected": "c0ZHJbIrp3R9rDkMdBe2"
+  },
+  "summon.17": {
+   "status": "game bank",
+   "generation_ids": [
+    "kcoVEGKsbOwRvuln2Owj",
+    "jpp3RW6EJ3RvI1EgUyl1",
+    "IcwipQhdMqY7BqLhhgv6",
+    "iBoKPwroItQIQcLCgQe4"
+   ],
+   "selected": "jpp3RW6EJ3RvI1EgUyl1"
+  },
+  "summon.18": {
+   "status": "game bank",
+   "generation_ids": [
+    "V8wOR39h8lR5s7HQko2p",
+    "rdym9Os11SHdmQ5YkDJV",
+    "VBBXcTlQNGMyJ5r8h44c",
+    "hBTqNm6rnCQT66uOnhkn"
+   ],
+   "selected": "V8wOR39h8lR5s7HQko2p"
+  },
+  "summon.19": {
+   "status": "game bank",
+   "generation_ids": [
+    "fwSRdXgSKBsUkerfkSLE",
+    "NROT5cMJ305wsX1m0RTy",
+    "Mhub14UAitPy28OQ8KKy",
+    "xJUloiBnxCAW0smJDomM"
+   ],
+   "selected": "Mhub14UAitPy28OQ8KKy"
+  },
+  "summon.20": {
+   "status": "game bank",
+   "generation_ids": [
+    "LIVgeppSWk83yh6BGFFD",
+    "DTsuo69C1eRo0EXvm897",
+    "RD40oqrFcNPUTsJHEORf",
+    "VDSQSlB5Uxu0NrDMDGkn"
+   ],
+   "selected": "VDSQSlB5Uxu0NrDMDGkn"
+  },
+  "summon.21": {
+   "status": "game bank",
+   "generation_ids": [
+    "dGHd9hipFyesr5HBU1jj",
+    "W6nWZLlixrhuclzAertM",
+    "vjelleLFQobllCRFJUtq",
+    "BddQ118X7hpi4aO0U476"
+   ],
+   "selected": "BddQ118X7hpi4aO0U476"
+  },
+  "summon.22": {
+   "status": "game bank",
+   "generation_ids": [
+    "Z8SwBmmOm4dEtFxZRgx1",
+    "75mEsmulrbvV2Q7kIJUA",
+    "Y2y8gHGhOU7NVfA7KLEz",
+    "FnzV80sXzy9XiRIYb3Cy"
+   ],
+   "selected": "FnzV80sXzy9XiRIYb3Cy"
+  },
+  "summon.23": {
+   "status": "game bank",
+   "generation_ids": [
+    "MSLEWzUatdT1LOxif7sd",
+    "R3OUxZRjszWp0YMTPhzh",
+    "O9DKHN2Aa5D3qrKAMXZV",
+    "r7ZSzZbp8TaLoSPxR5PV"
+   ],
+   "selected": "R3OUxZRjszWp0YMTPhzh"
+  },
+  "summon.24": {
+   "status": "game bank",
+   "generation_ids": [
+    "6czpxjynGJCBMqWkdHCV",
+    "lRfuWOeHywFJFs0FikCo",
+    "GJlUeh4xh5qwBmbqwQFF",
+    "EvdLmC6Rv8L4GwUH1fAa"
+   ],
+   "selected": "EvdLmC6Rv8L4GwUH1fAa"
+  },
+  "summon.25": {
+   "status": "game bank",
+   "generation_ids": [
+    "8Io0XFTM9ax3cTcuwGdw",
+    "40PSeyxwPmDx4hYFfpnn",
+    "rUUBSLJcf6eTNPXMou6y",
+    "0EIx3r5WA9rt0KZD5BfJ"
+   ],
+   "selected": "rUUBSLJcf6eTNPXMou6y"
+  },
+  "battle.01": {
+   "status": "game bank",
+   "generation_ids": [
+    "28TF5XTiwlFAHpTyKMsZ",
+    "UwKhwzlhvXeKdQtOw1GN"
+   ],
+   "selected": "28TF5XTiwlFAHpTyKMsZ"
+  },
+  "battle.02": {
+   "status": "game bank",
+   "generation_ids": [
+    "Lc7mqCgnEaTZIBdpipTP",
+    "vD5z22UMaQpqqTnjUfXz"
+   ],
+   "selected": "Lc7mqCgnEaTZIBdpipTP"
+  },
+  "battle.03": {
+   "status": "game bank",
+   "generation_ids": [
+    "2MNJVD3MJFnUECBUu7BV",
+    "JzdxhhYRHjg97RwAcXcM"
+   ],
+   "selected": "JzdxhhYRHjg97RwAcXcM"
+  },
+  "battle.04": {
+   "status": "game bank",
+   "generation_ids": [
+    "fxrdfp8WMwaI2k6h5EJw",
+    "OpcefGw5wy8fcNtp6MMD"
+   ],
+   "selected": "fxrdfp8WMwaI2k6h5EJw"
+  },
+  "battle.05": {
+   "status": "game bank",
+   "generation_ids": [
+    "RPn2f7imKG6IaQqQjWxm",
+    "Srrzv1HYgKHOYKBd0jdJ"
+   ],
+   "selected": "Srrzv1HYgKHOYKBd0jdJ"
+  },
+  "battle.06": {
+   "status": "game bank",
+   "generation_ids": [
+    "9Qn1OLMh0zceDMd95up0",
+    "R3bH174gNZar5KmNT44F",
+    "KIbapQvJl6ZxEYswE1FE",
+    "QNg739oviNnYAh7ZCYkB"
+   ],
+   "selected": "QNg739oviNnYAh7ZCYkB"
+  },
+  "battle.07": {
+   "status": "game bank",
+   "generation_ids": [
+    "qnHuATDSCE7p7HRbYaRl",
+    "ShhoHUoQALdvONmuoct7",
+    "5sK6JJnDTwGuLUuxt3d2",
+    "7gJLHfXOgJ4xf0bA9Wtr"
+   ],
+   "selected": "ShhoHUoQALdvONmuoct7"
+  },
+  "battle.08": {
+   "status": "game bank",
+   "generation_ids": [
+    "ockgZS7i0vfsl0NZQFNt",
+    "KeV4SlBK7dyYB9tgm2kH",
+    "PNFLzcnzkt4Mh5kvFLCT",
+    "mujC6w6raZT86Ofssk18"
+   ],
+   "selected": "ockgZS7i0vfsl0NZQFNt"
+  },
+  "battle.09": {
+   "status": "game bank",
+   "generation_ids": [
+    "IHlmPBXSDKROd7ZUvy2f",
+    "lBBeKiZT7Ulb1PKL3kCP",
+    "5d2WFAKq1mv7frCJGsQ7",
+    "LEfmnEhgRqFUCHopiNqb"
+   ],
+   "selected": "LEfmnEhgRqFUCHopiNqb"
+  },
+  "battle.10": {
+   "status": "game bank",
+   "generation_ids": [
+    "3unL2TBseMzVjJ4dOoHF",
+    "IVrSVMwiAbTv3ujsCDKj",
+    "L1QxqqXIldM6z0uSMAn1",
+    "L7vHw6U5vJ9EiqQtBMRb"
+   ],
+   "selected": "L7vHw6U5vJ9EiqQtBMRb"
+  },
+  "battle.11": {
+   "status": "game bank",
+   "generation_ids": [
+    "zJGTe9ph3xstP39ilAIo",
+    "XBrsfng24Uda06c9Qe0g",
+    "mStQiDNMaerszxWTJfoK",
+    "zh7Zv6fe206vlCMvYeHb"
+   ],
+   "selected": "XBrsfng24Uda06c9Qe0g"
+  },
+  "battle.12": {
+   "status": "game bank",
+   "generation_ids": [
+    "BUh2FAbnjVdYn1cZ9tSB",
+    "wMFBFz5z24ng8Bsmu70I",
+    "olmtMVXkD1oaZNIewvSZ",
+    "mpWyIyzu65Dzkbt2uzSS"
+   ],
+   "selected": "mpWyIyzu65Dzkbt2uzSS"
+  },
+  "battle.13": {
+   "status": "game bank",
+   "generation_ids": [
+    "cIeTHUgXAayWY5WNjw9R",
+    "VKx9OM5o7jhe6PSlKbcp",
+    "gbOwXwTvFbbLLonzuR3Q",
+    "QOcgcxONcyk5RM8grNaJ"
+   ],
+   "selected": "cIeTHUgXAayWY5WNjw9R"
+  },
+  "battle.14": {
+   "status": "game bank",
+   "generation_ids": [
+    "qDMs7MSYL90XBJmtx1Xv",
+    "o5yAaMJaTft0FzmhO0Pe",
+    "TZwdclEkCBF2EgAPztZK",
+    "FUerPHePgeuzvtAPejML"
+   ],
+   "selected": "qDMs7MSYL90XBJmtx1Xv"
+  },
+  "battle.15": {
+   "status": "game bank",
+   "generation_ids": [
+    "9fqgv2K8Ey56d3vmslSS",
+    "1B9cG7yNN0ZH3JTGKK5M",
+    "i4B26ryNzDtR74ZpqtOK",
+    "BGTCYN9mpiIHTmiLQyxr"
+   ],
+   "selected": "BGTCYN9mpiIHTmiLQyxr"
+  },
+  "battle.16": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "battle.17": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "battle.18": {
+   "status": "game bank",
+   "generation_ids": [
+    "3vUSCRjJEpFF3UsiDSlB"
+   ],
+   "selected": "3vUSCRjJEpFF3UsiDSlB"
+  },
+  "battle.19": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "battle.20": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.01": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.02": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.03": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.04": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.05": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.06": {
+   "status": "game bank",
+   "generation_ids": [
+    "guwujfE4iaOgZK38D6UH",
+    "J02KJ6qsnx3rS6I4XA8S",
+    "AnENQpjWEuIvt7PHfpRb",
+    "SAj5WaIBahrhz8c2glO4"
+   ],
+   "selected": "J02KJ6qsnx3rS6I4XA8S"
+  },
+  "ui.07": {
+   "status": "game bank",
+   "generation_ids": [
+    "qPDBhEu7ANRco5mThuWi",
+    "h7H3etvbHcWAwFC6Gatn",
+    "QvyDnEWlmFbRb611o870",
+    "nBP8UfyzJGr91jZ3PdUl"
+   ],
+   "selected": "qPDBhEu7ANRco5mThuWi"
+  },
+  "ui.08": {
+   "status": "game bank",
+   "generation_ids": [
+    "cte27jDBloEU5zuutVIg",
+    "kfkWAYGrAvWGzokBETWl",
+    "6FW25wPupC0tJzR5tSXK",
+    "KqG0EEQjd80q1jgDzIYj"
+   ],
+   "selected": "cte27jDBloEU5zuutVIg"
+  },
+  "ui.09": {
+   "status": "game bank",
+   "generation_ids": [
+    "0G1lR30BjdgCiQHSPWxi",
+    "w0uJl5YACpimzvicA7NX",
+    "dHCOVUdqnUh4d49lsXYp",
+    "J93ELkwZLMQGclukiBAB"
+   ],
+   "selected": "0G1lR30BjdgCiQHSPWxi"
+  },
+  "ui.10": {
+   "status": "game bank",
+   "generation_ids": [
+    "ykGr6FNr5SOxQ4R4lkVP",
+    "ZgtpFhoPzHPQdJsIZhPv",
+    "fXSrqE9EILy8ir46RTHW",
+    "g87nCtT1nh0TFNETf6tV"
+   ],
+   "selected": "g87nCtT1nh0TFNETf6tV"
+  },
+  "ui.11": {
+   "status": "game bank",
+   "generation_ids": [
+    "grXklnWA5YPdNS4MUpJk",
+    "GmhB6CWOsEcqmNoJx24X",
+    "qjwkbwu4cah7JAAXth11",
+    "C25VpTZdEkCmaZQO3Ugc"
+   ],
+   "selected": "grXklnWA5YPdNS4MUpJk"
+  },
+  "ui.12": {
+   "status": "game bank",
+   "generation_ids": [
+    "70L0WXvTMzmKTIZOZX6A",
+    "w0GWnI0YzSXje4mc72Tk",
+    "57Z0HQPIf2NRDVJO5UEb",
+    "1tNZWDDLbdEXcgNION36"
+   ],
+   "selected": "w0GWnI0YzSXje4mc72Tk"
+  },
+  "ui.13": {
+   "status": "game bank",
+   "generation_ids": [
+    "k2S1yXBV6adLMV1aymHt",
+    "GnOcB5tGw85m0miEdmUB",
+    "ORfag6dcLZGmtWASbxg4",
+    "c6DWXu3PqmzjfsMxpqFG"
+   ],
+   "selected": "ORfag6dcLZGmtWASbxg4"
+  },
+  "ui.14": {
+   "status": "game bank",
+   "generation_ids": [
+    "kpO6RJgxCvDrm9tBCVt3",
+    "ixBpGSJG5RYycUPnRydB",
+    "45qxByQsmPjU7hiolI6J",
+    "7lj5tCsChyvQ17w8GZTi"
+   ],
+   "selected": "kpO6RJgxCvDrm9tBCVt3"
+  },
+  "ui.15": {
+   "status": "game bank",
+   "generation_ids": [
+    "QZM6bt0i6EDAF1vJQJs6",
+    "1nVbU9pxtAhzl0y6PlnV",
+    "1LmdyNYkklA5yT37PbrE",
+    "9MEOYp9YknlEvU6mjAS9"
+   ],
+   "selected": "QZM6bt0i6EDAF1vJQJs6"
+  },
+  "ui.16": {
+   "status": "game bank",
+   "generation_ids": [
+    "3g3yQBy55TDv6RsgnXk7",
+    "KiumZ7gqcsObryHcBG0h",
+    "CLjYMnMSnzQz48Ua70uG",
+    "SvlCoPpuhdMb4JAml2yy"
+   ],
+   "selected": "KiumZ7gqcsObryHcBG0h"
+  },
+  "ui.17": {
+   "status": "game bank",
+   "generation_ids": [
+    "7cMziuDletzgCSO8W74D",
+    "ih4lkW4WzwYElXnBzf9H",
+    "3hOm6jXGXLMQAKDDCu6M",
+    "FD9wMuY6weSpPqW0sDKh"
+   ],
+   "selected": "ih4lkW4WzwYElXnBzf9H"
+  },
+  "ui.18": {
+   "status": "game bank",
+   "generation_ids": [
+    "d1I6KnGBryf3qeNJELGO",
+    "JlGomuZxznazhcTjGYT3",
+    "ed2ZwrfbMWR1rXZtvyIB",
+    "UZSbf5hN8utUdgoUYkJK"
+   ],
+   "selected": "JlGomuZxznazhcTjGYT3"
+  },
+  "ui.19": {
+   "status": "game bank",
+   "generation_ids": [
+    "fg1z064hENM1cCSP4ucc",
+    "CxS8gx8mYAWQEYGeN9ZV",
+    "xErxkTaEj33wMS315BBv",
+    "RdK9w72oghKUZawzpXyO"
+   ],
+   "selected": "CxS8gx8mYAWQEYGeN9ZV"
+  },
+  "ui.20": {
+   "status": "game bank",
+   "generation_ids": [
+    "fAf3oFK7FwvgNMXHCnRM",
+    "arInmlfFWFKXZZR40kUB",
+    "94nNdtZlRmzXMAAuAdyv",
+    "TzABcIjuyytuzRavQErD"
+   ],
+   "selected": "94nNdtZlRmzXMAAuAdyv"
+  },
+  "ui.21": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.22": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.23": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.24": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.25": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.26": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.27": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.28": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.29": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "ui.30": {
+   "status": "daily limit",
+   "generation_ids": [],
+   "selected": null
+  },
+  "home.The Night Shift": {
+   "status": "game bank",
+   "generation_ids": [
+    "ElUMWQRciNq2icAvTgDC"
+   ],
+   "selected": "ElUMWQRciNq2icAvTgDC"
+  },
+  "home.Feathers in the Inkwell": {
+   "status": "game bank",
+   "generation_ids": [
+    "EKlFJOjGjRSvV7ACnTzO"
+   ],
+   "selected": "EKlFJOjGjRSvV7ACnTzO"
+  },
+  "vault.Gold Leaf": {
+   "status": "game bank",
+   "generation_ids": [
+    "corXDtaUD8OXEap9jw7V"
+   ],
+   "selected": "corXDtaUD8OXEap9jw7V"
+  },
+  "vault.Under the Glass": {
+   "status": "game bank",
+   "generation_ids": [
+    "lWuNjR4geFwnebpJH22r"
+   ],
+   "selected": "lWuNjR4geFwnebpJH22r"
+  },
+  "rift.Borrowed Time": {
+   "status": "game bank",
+   "generation_ids": [
+    "mbZEHLyP51kcnt0HyNWY"
+   ],
+   "selected": "mbZEHLyP51kcnt0HyNWY"
+  },
+  "rift.Redline Orbit": {
+   "status": "game bank",
+   "generation_ids": [
+    "gcq9myRkOhVtxf9AZPe4"
+   ],
+   "selected": "gcq9myRkOhVtxf9AZPe4"
+  },
+  "boss.The River Remembers": {
+   "status": "game bank",
+   "generation_ids": [
+    "if7wsyzZG9HatSKKsqKV"
+   ],
+   "selected": "if7wsyzZG9HatSKKsqKV"
+  },
+  "boss.Final Review": {
+   "status": "game bank",
+   "generation_ids": [
+    "Ou6HtRAY0M9MFnCs96Vt"
+   ],
+   "selected": "Ou6HtRAY0M9MFnCs96Vt"
+  }
+ }
+}
