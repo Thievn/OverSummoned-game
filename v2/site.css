@@ -429,3 +429,40 @@ main.admin .cmdMetric{padding:17px;border-bottom:1px solid #c1abed31}
 .reveal.multi>button:nth-child(2){animation-delay:.14s}.reveal.multi>button:nth-child(3){animation-delay:.28s}
 @keyframes dawnDeal{from{opacity:0;transform:translateY(26px) rotate(-5deg);filter:brightness(1.7)}to{opacity:1;transform:none}}
 }
+
+/* Smudge's ledger. The settled state is the default even without animations. */
+dialog:has(.ritual){width:min(610px,95vw);isolation:isolate;background:radial-gradient(ellipse at 50% 32%,#352447,#0d0c1f 78%);padding:52px clamp(12px,3vw,26px) 20px}
+.ritual{--finish:1.22s}.ritual:has(.many){--finish:1.62s}
+.ritual .eyebrow{color:var(--foil)}.sealCards{display:flex;justify-content:center;align-items:center;gap:clamp(4px,1vw,12px);perspective:1000px;margin:16px auto}
+.summonedCard{width:min(255px,62vw,38vh);position:relative;min-width:0;isolation:isolate;border-radius:8%;box-shadow:0 0 18px -8px var(--shine)}
+.many .summonedCard{flex:1;max-width:200px}
+.summonedCard button.plain{width:100%;margin:0;display:block;padding:0}
+.summonedCard>i{position:absolute;pointer-events:none;inset:0;opacity:0;border-radius:inherit;background:linear-gradient(112deg,transparent 31%,var(--shine) 45%,#fff 49%,transparent 61%) 100% 0/340% 100%;mix-blend-mode:screen}
+.sealScene,.instant .skipSeal{display:none}.ritual .skipSeal{position:absolute;left:12px;top:6px;font-size:13px;min-height:40px;padding:6px 14px}
+@media(prefers-reduced-motion:no-preference){
+.opening .sealScene{display:grid;position:absolute;inset:0;place-items:center;overflow:hidden;pointer-events:none;z-index:3;animation:sealVanish 1.2s both;color:var(--foil)}
+.sealOrbit,.sealMark,.sealScene i{position:absolute}
+.sealOrbit{width:60%;aspect-ratio:1;border:4px double;border-radius:50%;background:repeating-conic-gradient(currentColor 0deg 1deg,transparent 1deg 15deg);mask-image:radial-gradient(circle,transparent 56%,#000 57%);animation:sealWheel 1.15s both}
+.sealMark{font:80px/1 Georgia;border:6px double;border-radius:50%;padding:12px;background:#261635;box-shadow:0 0 44px currentColor,inset 0 0 26px #000;animation:sealImpact .9s both}
+.sealScene i{height:3px;width:32px;background:linear-gradient(90deg,transparent,currentColor);animation:sealRay .55s .45s both}
+.opening .summonedCard{animation:sealTurn .52s var(--beat) backwards cubic-bezier(.15,.7,.2,1.25)}
+.opening .summonedCard>i{animation:sealSweep .55s calc(var(--beat) + .25s) both}
+.opening.gilded .summonedCard>i,.opening.twin .summonedCard>i{animation-iteration-count:2}
+.opening .sealResult{animation:sealFinish .22s var(--finish) backwards}
+@keyframes sealVanish{0%,44%{opacity:1}100%{opacity:0}}
+@keyframes sealWheel{from{transform:scale(.45) rotate(-60deg)}to{transform:scale(1.4) rotate(100deg)}}
+@keyframes sealImpact{0%{opacity:0;transform:scale(2) rotate(-30deg)}48%{opacity:1;transform:scale(.86) rotate(-12deg)}63%{transform:scale(1.05)}100%{transform:scale(.55);opacity:0}}
+@keyframes sealRay{from{transform:rotate(var(--ray)) translateX(36px)}to{transform:rotate(var(--ray)) translateX(190px);opacity:0}}
+@keyframes sealTurn{from{visibility:hidden;opacity:0;transform:translateY(15px) rotateY(-90deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes sealSweep{0%{opacity:0;background-position:100% 0}38%{opacity:.85}100%{opacity:0;background-position:0 0}}
+@keyframes sealFinish{from{visibility:hidden;opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
+.medalGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px}
+.medalGrid>div{padding:14px;background:#121126;border:1px solid #ffffff20;border-radius:12px;display:grid;gap:6px;text-align:left}
+.medalGrid .earned{border-color:#eabc63;color:#ffda89;background:linear-gradient(130deg,#43322c,#171627)}
+.medalGrid progress{width:100%;height:7px;accent-color:#66dfca}
+.spark.portraitFlash{height:55%;background-size:cover;background-position:50% 28%;border-block:2px solid currentColor;box-shadow:0 0 18px currentColor;z-index:3}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) .arrive .seal:after{content:"";position:absolute;inset:-2px;border:2px solid var(--aura);border-radius:50%;box-shadow:0 0 10px var(--aura);animation:sealRise .68s ease-out both}
+@keyframes sealRise{from{opacity:.95;transform:scale(.3)}to{opacity:0;transform:scale(1.45) translateY(-240%)}}
+}
