@@ -417,6 +417,15 @@ async function choreograph(stageEl,before,after,acts,demo=false,events=null){
  const special=acts.includes('special');
  if(special){
  sound?.play('rare');
+ // Share the impact window with the existing choreography, including 2x speed.
+ acts.forEach((a,j)=>{
+  if(a!=='special')return;
+  const id=ids[j],both=acts[1-j]==='special',dir=j?-1:1;
+  const strip=fx('portraitFlash',both?25+50*j:50,45,signatures[id][0]);
+  strip.style.backgroundImage='linear-gradient(90deg,#08091a8c,transparent 50%,#08091a8c),url('+img(id)+')';
+  strip.style.width=both?'53%':'105%';strip.setAttribute('aria-hidden','true');
+  play(strip,[{transform:'translateX('+(-dir*90)+'%) skewX(-12deg)',opacity:0},{offset:.2,opacity:1,transform:'translateX('+(-dir*5)+'%) skewX(-12deg)'},{offset:.7,opacity:1,transform:'translateX('+(dir*3)+'%) skewX(-12deg)'},{opacity:0,transform:'translateX('+(dir*50)+'%) skewX(-12deg)'}],510)
+ });
  let title=fx('finisher',50,14,'ffe6a1',acts.map((a,j)=>a==='special'?H[ids[j]].move:'').filter(Boolean).join('  ×  '));
  play(title,[{opacity:0,transform:'translateX(-40%)'},{offset:.16,opacity:1,transform:'translateX(0)'},{offset:.82,opacity:1},{opacity:0}],1090);
  play(stageEl,[{filter:'brightness(1)'},{filter:'brightness(.83) saturate(1.55)'},{filter:'brightness(1)'}],1100);
