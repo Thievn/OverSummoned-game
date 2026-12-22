@@ -137,12 +137,12 @@ let raidState=null,raidChoices=[],raidBusy=false,raidError='';
 function raidReady(){return !!session&&cloud&&!paused}
 function communityTease(){return '<section class="featureTease communityTease"><div><div class="eyebrow">Cooperative · Three decisions</div><h2>Community Rift Breach</h2><p>Answer the boss’s telegraphed moves and help everyone seal the weekly breach.</p></div>'+go('Join the breach','community','primary')+'</section>'}
 async function refreshCommunity(submit=false){
- if(!raidReady()||raidBusy)return;
+ if(!raidReady()||raidBusy||submit&&(!raidState||raidState.done||raidChoices.length!==3))return;
  raidBusy=true;raidError='';if(screen==='community')render();
  try{
   const data=await rpc(submit?'solve':'status',submit?{day:raidState?.day,choices:raidChoices.slice()}: {},'archive_community');
   if(!data||!Array.isArray(data.pattern)||data.pattern.length!==3||data.pattern.some(n=>![0,1,2].includes(n)))throw Error('Breach unavailable.');
-  if(raidState?.day!==data.day)raidChoices=[];
+  if(raidState?.day!==data.day||data.done)raidChoices=[];
   raidState=data;if(submit){raidChoices=[];if(data.accepted){sound?.play('win');track('community_breach_complete')}else if(!data.done)toast('The breach resisted. Read the attack cues and try again.')}
  }catch(e){raidError=e.message||'Connection unavailable.'}
  finally{raidBusy=false;if(screen==='community')render()}
@@ -151,13 +151,38 @@ function chooseRaid(move){
  if(!raidReady()||raidBusy||!raidState||raidState.done||!breachMoves.some(x=>x[0]===move)||raidChoices.length>=3)return;
  raidChoices.push(move);render()
 }
+// Practice is transient. Only the server can award a seal.
+let drill=[0,1,2],progressInDrill=0,drillFeedback='';
+function bossStage(step,feedback=''){
+ return '<div class="breachStage phase'+step+'"><img alt="Brenda Blackwell" src="'+baseHeroArt(27)+'"><div><small>Brenda Blackwell</small><h2>'+['Hammerfall','Static pursuit','Exposed core','Breach closed'][step]+'</h2><strong role="status">'+feedback+'</strong></div></div>'
+}
+function practiceCounter(move){
+ if(raidReady()||screen!=='community')return;
+ if(move==='again'){
+  progressInDrill=0;drillFeedback='';drill=drill.slice(1).concat(drill[0]);render();return
+ }
+ const step=drill[progressInDrill];
+ if(step===undefined||!breachMoves.some(m=>m[0]===move))return;
+ if(breachTelegraphs[step][0]===move){
+  progressInDrill++;drillFeedback=['Blocked!','Evaded!','Direct hit!'][step]
+ }else drillFeedback=['Try Guard against the hammer','Tag in another hero','Strike the open core'][step];
+ render()
+}
+function practiceBreach(){
+ const n=progressInDrill,step=drill[n];
+ return bossStage(step??3,drillFeedback)+box('<div class="eyebrow">Practice · '+n+' / 3 counters</div>'+
+ (n===3?'<h2>Brenda stamps your file “Surprisingly competent.”</h2>'+button('Practice again','practiceCounter','again'):
+ '<p>'+esc(breachTelegraphs[step][1])+'</p><div class="raidButtons">'+breachMoves.map(([k,label])=>button(label,'practiceCounter',k)).join('')+'</div>')+
+ '<p>Practice is free. Sign in and save your Archive to add one seal per day to the weekly goal.</p>'+go(session?'Open account':'Sign in to contribute','account','primary'))+go('Back to Archive','home','link')
+}
 function communityScene(){
  const titleHtml=title('A shared weekly objective','Community Rift Breach');
- if(!raidReady())return titleHtml+'<section class="seasonHero communityHero" style="--season-art:url('+baseHeroArt(27)+')"><h2>Brenda’s final audit</h2><p>Three incoming moves. Respond with the correct counter and contribute one seal to the community. No paid boosts and no idle timers.</p>'+go('Sign in to contribute','account','primary')+'</section>';
+ if(!raidReady())return titleHtml+practiceBreach();
  if(!raidState)return titleHtml+box('<h2>Checking the breach</h2><p>'+esc(raidError||'Load the real community score from the server.')+'</p>'+button(raidBusy?'Connecting…':'Load breach','raidLoad','','primary'));
  const r=raidState,total=Number(r.total)||0,goal=Number(r.goal)||14,current=raidChoices.length,step=r.pattern[Math.min(current,2)];
  return titleHtml+'<section class="seasonHero communityHero" style="--season-art:url('+baseHeroArt(27)+')"><div class="eyebrow">Week of '+esc(r.week)+' · UTC</div><h2>Brenda’s final audit</h2><p>Community seals · '+Math.min(total,goal)+' / '+goal+'</p><div class="meter"><i style="width:'+Math.min(100,100*total/goal)+'%"></i></div><small>'+Number(r.players||0)+' contributing accounts · '+Number(r.mine||0)+' of your seals this week</small><p>'+ (r.badge?'✦ Community Seal earned · Permanent cosmetic badge':total>=goal?'Breach sealed! Contributors earn the Community Seal.':'Seal the breach together. One successful sequence per account per day.')+'</p></section>'+
  (raidError?box('<p>'+esc(raidError)+'</p>'+button('Retry','raidLoad')):'')+
+ (!r.done&&current<3?bossStage(step):'')+
  (r.done?box('<h2>Today’s seal recorded</h2><p>Come back after 00:00 UTC for a new pattern. Your contribution is recorded on the server.</p>'+button('Refresh score','raidLoad')):box('<h2>Counter the boss · '+Math.min(current+1,3)+' / 3</h2><div class="raidSteps">'+[0,1,2].map(i=>'<span class="'+(i<current?'selected':'')+'">'+(raidChoices[i]?esc(breachMoves.find(x=>x[0]===raidChoices[i])[1]):'✦')+'</span>').join('')+'</div>'+(current<3?'<p>'+esc(breachTelegraphs[step][1])+'</p><div class="raidButtons">'+breachMoves.map(([k,n])=>button(n,'raidChoose',k)).join('')+'</div>':'<p>Ready to submit all three counters for server verification.</p>'+button(raidBusy?'Checking…':'Seal the breach','raidSubmit','','primary'))+(current?button('Reset choices','raidReset'):'')+button('Refresh','raidLoad','', 'link')))+go('Back to Archive','home','link')
 }
 
