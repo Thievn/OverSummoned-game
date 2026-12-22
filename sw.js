@@ -1,4 +1,4 @@
-const VERSION='os-archive-2-13';
+const VERSION='os-archive-2-14';
 const shell=['/','/play','/login','/site.webmanifest','/v2/gates.webp','/v2/rift.webp','/v2/archive.webp','/v2/arena.webp','/v2/site.css','/v2/cards.css','/v2/otter192.png','/v2/otter512.png',...['public','sound','cards','game','battle','keeper'].map(x=>'/v2/'+x+'.js')];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  let c=await caches.open(VERSION);await c.addAll(shell);
