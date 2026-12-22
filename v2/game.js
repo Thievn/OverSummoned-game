@@ -51,13 +51,14 @@ window.addEventListener('online',sync);
 function nav(to){
  if(screen==='fight'&&fight&&!fight.end&&mode==='gauntlet'&&to!=='fight'){checkpoint();fight=null;mode=''}
  if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
- close();screen=to;bar();window.scrollTo(0,0);
+ close();screen=to;bar();window.scrollTo(0,0);if(!['admin','account'].includes(to))track('archive_screen',{screen:to});
  sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work','draft','records'].includes(to)?'vault':'home');render()
 }
 function render(){
- bar();main.className=screen;document.body.classList.toggle('combat',screen==='fight'||screen==='live');
- main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
- tick()
+ if(typeof stopCommandMap==='function')stopCommandMap();
+ bar();main.className=screen;document.body.classList.toggle('commandMode',screen==='admin'&&!!owner&&!!session);document.body.classList.toggle('combat',screen==='fight'||screen==='live');
+ main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop,stories:typeof storyJourney==='function'?storyJourney:home}[screen]||home)();
+ tick();if(typeof mountCommandMap==='function')mountCommandMap()
 }
 function radio(){
  let on=sound.config().music,nowPlaying=sound.current?.();
@@ -143,7 +144,7 @@ function home(){
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
  '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- betaPass()+adventureGuide()+runLink()+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
+ betaPass()+adventureGuide()+runLink()+(typeof storyTease==='function'?storyTease():'')+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(!fullAccess()?go('Unlock daily ink','account','link'):S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
