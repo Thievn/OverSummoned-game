@@ -1,0 +1,3758 @@
+[
+  {
+    "key": "smudge.01.legendary",
+    "kind": "tts",
+    "prompt": "Oh, wonderful. Another one with a prophecy.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.02.absurd",
+    "kind": "tts",
+    "prompt": "That wasn't even in the book.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.03.loss",
+    "kind": "tts",
+    "prompt": "I'll leave that part out of the official record.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.04.win",
+    "kind": "tts",
+    "prompt": "I'm almost comfortable taking credit for that.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.05.boss",
+    "kind": "tts",
+    "prompt": "I distinctly remember locking that door.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.06.replay",
+    "kind": "tts",
+    "prompt": "You two have met.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.07.return",
+    "kind": "tts",
+    "prompt": "Good. You're back. Something's leaking.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.08.starter",
+    "kind": "tts",
+    "prompt": "Three signatures, please. Paw prints are fine.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.09.starter",
+    "kind": "tts",
+    "prompt": "Keep the medic. Trust me.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.10.starter",
+    "kind": "tts",
+    "prompt": "Is the coffee part of his uniform?",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.11.firstSummon",
+    "kind": "tts",
+    "prompt": "Press firmly. The last one came through sideways.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.12.firstSummon",
+    "kind": "tts",
+    "prompt": "I'll hold the book. You do the dangerous bit.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.13.overflow",
+    "kind": "tts",
+    "prompt": "Two names. One chair.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.14.overflow",
+    "kind": "tts",
+    "prompt": "And there goes the binding.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.15.overflow",
+    "kind": "tts",
+    "prompt": "I warned you about the fifth stamp.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.16.legendary",
+    "kind": "tts",
+    "prompt": "I'll get the good ink.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.17.legendary",
+    "kind": "tts",
+    "prompt": "That seal hasn't moved in centuries.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.18.absurd",
+    "kind": "tts",
+    "prompt": "I need a wider form.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.19.absurd",
+    "kind": "tts",
+    "prompt": "Does that count as one person?",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.20.unhinged",
+    "kind": "tts",
+    "prompt": "Close the book. Slowly.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.21.unhinged",
+    "kind": "tts",
+    "prompt": "The index just resigned.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.22.epic",
+    "kind": "tts",
+    "prompt": "Somebody clear the landing area.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.23.rare",
+    "kind": "tts",
+    "prompt": "I've only seen that seal in the margins.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.24.collection",
+    "kind": "tts",
+    "prompt": "Fifty names. I can finally alphabetize them.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.25.mastery",
+    "kind": "tts",
+    "prompt": "You earned the gold trim. I did the stitching.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.26.mastery",
+    "kind": "tts",
+    "prompt": "That one's getting a proper frame.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.27.runStart",
+    "kind": "tts",
+    "prompt": "Borrow anyone you like. Bring them back.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.28.relic",
+    "kind": "tts",
+    "prompt": "It came with instructions. Past tense.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.29.relic",
+    "kind": "tts",
+    "prompt": "Keep that away from the ink.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.30.lastHeart",
+    "kind": "tts",
+    "prompt": "One heart left. I'll stop talking.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.31.boss",
+    "kind": "tts",
+    "prompt": "The furniture's bolted down for a reason.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.32.brenda",
+    "kind": "tts",
+    "prompt": "Straighten your collar. It's Brenda.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.33.win",
+    "kind": "tts",
+    "prompt": "I had the apology written and everything.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.34.loss",
+    "kind": "tts",
+    "prompt": "We'll file that under research.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.35.runClear",
+    "kind": "tts",
+    "prompt": "Five fights. Only minor structural damage.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.36.chapter",
+    "kind": "tts",
+    "prompt": "Rome used to be much drier.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.37.story",
+    "kind": "tts",
+    "prompt": "I know how this ends. I won't spoil it.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.38.daily",
+    "kind": "tts",
+    "prompt": "Someone's left a job on your desk.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.39.return",
+    "kind": "tts",
+    "prompt": "The Archive was suspiciously quiet.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "smudge.40.return",
+    "kind": "tts",
+    "prompt": "You haven't seen a loose crown, have you?",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "Dry exhausted archivist, underplay the punchline"
+  },
+  {
+    "key": "kevin.intro",
+    "kind": "tts",
+    "prompt": "Can I finish my coffee first?",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "tired office worker"
+  },
+  {
+    "key": "kevin.specialA",
+    "kind": "tts",
+    "prompt": "Taking my fifteen.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "tired office worker"
+  },
+  {
+    "key": "kevin.specialB",
+    "kind": "tts",
+    "prompt": "Careful. That's hot.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "tired office worker"
+  },
+  {
+    "key": "kevin.win",
+    "kind": "tts",
+    "prompt": "I'll log the overtime.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "tired office worker"
+  },
+  {
+    "key": "kevin.loss",
+    "kind": "tts",
+    "prompt": "There goes my mug.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "tired office worker"
+  },
+  {
+    "key": "kevin.move",
+    "kind": "sfx",
+    "prompt": "ceramic mug clunk and teaspoon rattle",
+    "duration_seconds": 1.2,
+    "move": "Coffee Break"
+  },
+  {
+    "key": "cleocatra.intro",
+    "kind": "tts",
+    "prompt": "You may carry me now.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "imperious feline queen"
+  },
+  {
+    "key": "cleocatra.specialA",
+    "kind": "tts",
+    "prompt": "On your knees.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "imperious feline queen"
+  },
+  {
+    "key": "cleocatra.specialB",
+    "kind": "tts",
+    "prompt": "Fetch my throne.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "imperious feline queen"
+  },
+  {
+    "key": "cleocatra.win",
+    "kind": "tts",
+    "prompt": "As decreed.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "imperious feline queen"
+  },
+  {
+    "key": "cleocatra.loss",
+    "kind": "tts",
+    "prompt": "I meant to do that.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "imperious feline queen"
+  },
+  {
+    "key": "cleocatra.move",
+    "kind": "sfx",
+    "prompt": "regal cat trill and gold bracelets",
+    "duration_seconds": 1.2,
+    "move": "Royal Decree"
+  },
+  {
+    "key": "marco.intro",
+    "kind": "tts",
+    "prompt": "Who ordered the noodles?",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "breathless courier"
+  },
+  {
+    "key": "marco.specialA",
+    "kind": "tts",
+    "prompt": "Coming through!",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "breathless courier"
+  },
+  {
+    "key": "marco.specialB",
+    "kind": "tts",
+    "prompt": "Sign right here!",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "breathless courier"
+  },
+  {
+    "key": "marco.win",
+    "kind": "tts",
+    "prompt": "Still hot.",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "breathless courier"
+  },
+  {
+    "key": "marco.loss",
+    "kind": "tts",
+    "prompt": "One star. Fair.",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "breathless courier"
+  },
+  {
+    "key": "marco.move",
+    "kind": "sfx",
+    "prompt": "bicycle bell and skidding tyre",
+    "duration_seconds": 1.2,
+    "move": "Special Delivery"
+  },
+  {
+    "key": "maya.intro",
+    "kind": "tts",
+    "prompt": "Eyes on me. Where does it hurt?",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "steady field medic"
+  },
+  {
+    "key": "maya.specialA",
+    "kind": "tts",
+    "prompt": "Clear!",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "steady field medic"
+  },
+  {
+    "key": "maya.specialB",
+    "kind": "tts",
+    "prompt": "Stay with me!",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "steady field medic"
+  },
+  {
+    "key": "maya.win",
+    "kind": "tts",
+    "prompt": "Everyone breathing?",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "steady field medic"
+  },
+  {
+    "key": "maya.loss",
+    "kind": "tts",
+    "prompt": "I need a hand here.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "steady field medic"
+  },
+  {
+    "key": "maya.move",
+    "kind": "sfx",
+    "prompt": "medical monitor chirp and electric snap",
+    "duration_seconds": 1.2,
+    "move": "Code Red"
+  },
+  {
+    "key": "napoleon.intro",
+    "kind": "tts",
+    "prompt": "Who moved my artillery?",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "indignant commander"
+  },
+  {
+    "key": "napoleon.specialA",
+    "kind": "tts",
+    "prompt": "Light the fuse!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "indignant commander"
+  },
+  {
+    "key": "napoleon.specialB",
+    "kind": "tts",
+    "prompt": "Fire by ranks!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "indignant commander"
+  },
+  {
+    "key": "napoleon.win",
+    "kind": "tts",
+    "prompt": "Measure the territory.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "indignant commander"
+  },
+  {
+    "key": "napoleon.loss",
+    "kind": "tts",
+    "prompt": "A strategic withdrawal.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "indignant commander"
+  },
+  {
+    "key": "napoleon.move",
+    "kind": "sfx",
+    "prompt": "cannon fuse hiss into muffled boom",
+    "duration_seconds": 1.2,
+    "move": "Cannonade"
+  },
+  {
+    "key": "emu.intro",
+    "kind": "tts",
+    "prompt": "You brought an army? Again?",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "grizzled bird general"
+  },
+  {
+    "key": "emu.specialA",
+    "kind": "tts",
+    "prompt": "Break formation!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "grizzled bird general"
+  },
+  {
+    "key": "emu.specialB",
+    "kind": "tts",
+    "prompt": "Flank them!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "grizzled bird general"
+  },
+  {
+    "key": "emu.win",
+    "kind": "tts",
+    "prompt": "Still undefeated.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "grizzled bird general"
+  },
+  {
+    "key": "emu.loss",
+    "kind": "tts",
+    "prompt": "Nobody tell Australia.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "grizzled bird general"
+  },
+  {
+    "key": "emu.move",
+    "kind": "sfx",
+    "prompt": "rapid heavy bird footsteps and grunt",
+    "duration_seconds": 1.2,
+    "move": "Emu Ambush"
+  },
+  {
+    "key": "quack.intro",
+    "kind": "tts",
+    "prompt": "Hold this wire. The dry end.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "gleeful scientist"
+  },
+  {
+    "key": "quack.specialA",
+    "kind": "tts",
+    "prompt": "More voltage!",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "gleeful scientist"
+  },
+  {
+    "key": "quack.specialB",
+    "kind": "tts",
+    "prompt": "It's twitching!",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "gleeful scientist"
+  },
+  {
+    "key": "quack.win",
+    "kind": "tts",
+    "prompt": "Promising. Very promising.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "gleeful scientist"
+  },
+  {
+    "key": "quack.loss",
+    "kind": "tts",
+    "prompt": "Try the other wire.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "gleeful scientist"
+  },
+  {
+    "key": "quack.move",
+    "kind": "sfx",
+    "prompt": "coil buzz and duck squawk",
+    "duration_seconds": 1.2,
+    "move": "Live Wire"
+  },
+  {
+    "key": "florida.intro",
+    "kind": "tts",
+    "prompt": "Anybody seen a loose gator?",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "reckless and cheerful"
+  },
+  {
+    "key": "florida.specialA",
+    "kind": "tts",
+    "prompt": "Hold this!",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "reckless and cheerful"
+  },
+  {
+    "key": "florida.specialB",
+    "kind": "tts",
+    "prompt": "Watch the tail!",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "reckless and cheerful"
+  },
+  {
+    "key": "florida.win",
+    "kind": "tts",
+    "prompt": "Got that on camera?",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "reckless and cheerful"
+  },
+  {
+    "key": "florida.loss",
+    "kind": "tts",
+    "prompt": "Don't run the footage.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "reckless and cheerful"
+  },
+  {
+    "key": "florida.move",
+    "kind": "sfx",
+    "prompt": "reptile jaw snap in swamp water",
+    "duration_seconds": 1.2,
+    "move": "Hold My Gator"
+  },
+  {
+    "key": "kenji.intro",
+    "kind": "tts",
+    "prompt": "The wind has changed.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "restrained swordsman"
+  },
+  {
+    "key": "kenji.specialA",
+    "kind": "tts",
+    "prompt": "One petal.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "restrained swordsman"
+  },
+  {
+    "key": "kenji.specialB",
+    "kind": "tts",
+    "prompt": "Draw.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "restrained swordsman"
+  },
+  {
+    "key": "kenji.win",
+    "kind": "tts",
+    "prompt": "My blade rests.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "restrained swordsman"
+  },
+  {
+    "key": "kenji.loss",
+    "kind": "tts",
+    "prompt": "An honorable cut.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "restrained swordsman"
+  },
+  {
+    "key": "kenji.move",
+    "kind": "sfx",
+    "prompt": "blade leaving scabbard in rustling leaves",
+    "duration_seconds": 1.2,
+    "move": "Petal Storm"
+  },
+  {
+    "key": "mona.intro",
+    "kind": "tts",
+    "prompt": "Sit still. Leave the jewels on.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "charming painter"
+  },
+  {
+    "key": "mona.specialA",
+    "kind": "tts",
+    "prompt": "Look at me.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "charming painter"
+  },
+  {
+    "key": "mona.specialB",
+    "kind": "tts",
+    "prompt": "A touch of gold.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "charming painter"
+  },
+  {
+    "key": "mona.win",
+    "kind": "tts",
+    "prompt": "A perfect likeness.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "charming painter"
+  },
+  {
+    "key": "mona.loss",
+    "kind": "tts",
+    "prompt": "Paint over that.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "charming painter"
+  },
+  {
+    "key": "mona.move",
+    "kind": "sfx",
+    "prompt": "paintbrush swipe and coins jingling",
+    "duration_seconds": 1.2,
+    "move": "Gilded Gaze"
+  },
+  {
+    "key": "blackbear.intro",
+    "kind": "tts",
+    "prompt": "Tell me those aren't gulls.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "blustering sea captain"
+  },
+  {
+    "key": "blackbear.specialA",
+    "kind": "tts",
+    "prompt": "Broadside!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "blustering sea captain"
+  },
+  {
+    "key": "blackbear.specialB",
+    "kind": "tts",
+    "prompt": "All guns!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "blustering sea captain"
+  },
+  {
+    "key": "blackbear.win",
+    "kind": "tts",
+    "prompt": "Divide the spoils!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "blustering sea captain"
+  },
+  {
+    "key": "blackbear.loss",
+    "kind": "tts",
+    "prompt": "Scuttle the ship.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "blustering sea captain"
+  },
+  {
+    "key": "blackbear.move",
+    "kind": "sfx",
+    "prompt": "ship cannon volley and timber recoil",
+    "duration_seconds": 1.2,
+    "move": "Broadside"
+  },
+  {
+    "key": "edith.intro",
+    "kind": "tts",
+    "prompt": "I built the bridge you crossed.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "brisk engineer"
+  },
+  {
+    "key": "edith.specialA",
+    "kind": "tts",
+    "prompt": "Load test!",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "brisk engineer"
+  },
+  {
+    "key": "edith.specialB",
+    "kind": "tts",
+    "prompt": "Mind the span.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "brisk engineer"
+  },
+  {
+    "key": "edith.win",
+    "kind": "tts",
+    "prompt": "Still standing.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "brisk engineer"
+  },
+  {
+    "key": "edith.loss",
+    "kind": "tts",
+    "prompt": "Check the foundations.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "brisk engineer"
+  },
+  {
+    "key": "edith.move",
+    "kind": "sfx",
+    "prompt": "iron girder strain and rivet ping",
+    "duration_seconds": 1.2,
+    "move": "Cold Case"
+  },
+  {
+    "key": "zorp.intro",
+    "kind": "tts",
+    "prompt": "Greg. Ordinary human. Two legs.",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "nervous alien"
+  },
+  {
+    "key": "zorp.specialA",
+    "kind": "tts",
+    "prompt": "Erase it!",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "nervous alien"
+  },
+  {
+    "key": "zorp.specialB",
+    "kind": "tts",
+    "prompt": "Calendar cleared.",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "nervous alien"
+  },
+  {
+    "key": "zorp.win",
+    "kind": "tts",
+    "prompt": "Very human of me.",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "nervous alien"
+  },
+  {
+    "key": "zorp.loss",
+    "kind": "tts",
+    "prompt": "My hat!",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "nervous alien"
+  },
+  {
+    "key": "zorp.move",
+    "kind": "sfx",
+    "prompt": "alien ray sliding down into static",
+    "duration_seconds": 1.2,
+    "move": "Delete Tuesday"
+  },
+  {
+    "key": "pam.intro",
+    "kind": "tts",
+    "prompt": "I've got one quarter left.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "confident arcade ace"
+  },
+  {
+    "key": "pam.specialA",
+    "kind": "tts",
+    "prompt": "Bonus round!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "confident arcade ace"
+  },
+  {
+    "key": "pam.specialB",
+    "kind": "tts",
+    "prompt": "Try this combo!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "confident arcade ace"
+  },
+  {
+    "key": "pam.win",
+    "kind": "tts",
+    "prompt": "Put my initials up.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "confident arcade ace"
+  },
+  {
+    "key": "pam.loss",
+    "kind": "tts",
+    "prompt": "Continue?",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "confident arcade ace"
+  },
+  {
+    "key": "pam.move",
+    "kind": "sfx",
+    "prompt": "retro arcade extra life arpeggio",
+    "duration_seconds": 1.2,
+    "move": "Extra Life"
+  },
+  {
+    "key": "gaius.intro",
+    "kind": "tts",
+    "prompt": "Long march. Bad roads.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "weary centurion"
+  },
+  {
+    "key": "gaius.specialA",
+    "kind": "tts",
+    "prompt": "Shields up!",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "weary centurion"
+  },
+  {
+    "key": "gaius.specialB",
+    "kind": "tts",
+    "prompt": "Close ranks!",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "weary centurion"
+  },
+  {
+    "key": "gaius.win",
+    "kind": "tts",
+    "prompt": "Rome holds.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "weary centurion"
+  },
+  {
+    "key": "gaius.loss",
+    "kind": "tts",
+    "prompt": "There goes the knee.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "weary centurion"
+  },
+  {
+    "key": "gaius.move",
+    "kind": "sfx",
+    "prompt": "bronze shields interlocking",
+    "duration_seconds": 1.2,
+    "move": "Shield Wall"
+  },
+  {
+    "key": "dolly.intro",
+    "kind": "tts",
+    "prompt": "Is that seat by the clock free?",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "playful lounge singer"
+  },
+  {
+    "key": "dolly.specialA",
+    "kind": "tts",
+    "prompt": "From the top!",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "playful lounge singer"
+  },
+  {
+    "key": "dolly.specialB",
+    "kind": "tts",
+    "prompt": "One more chorus!",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "playful lounge singer"
+  },
+  {
+    "key": "dolly.win",
+    "kind": "tts",
+    "prompt": "Keep the flowers.",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "playful lounge singer"
+  },
+  {
+    "key": "dolly.loss",
+    "kind": "tts",
+    "prompt": "Curtain, darling.",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "playful lounge singer"
+  },
+  {
+    "key": "dolly.move",
+    "kind": "sfx",
+    "prompt": "stage microphone tap and jazz brass stab",
+    "duration_seconds": 1.2,
+    "move": "Encore"
+  },
+  {
+    "key": "tut.intro",
+    "kind": "tts",
+    "prompt": "Mind the antlers, please.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "gentle giant king"
+  },
+  {
+    "key": "tut.specialA",
+    "kind": "tts",
+    "prompt": "Blot out the sun!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "gentle giant king"
+  },
+  {
+    "key": "tut.specialB",
+    "kind": "tts",
+    "prompt": "Make way!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "gentle giant king"
+  },
+  {
+    "key": "tut.win",
+    "kind": "tts",
+    "prompt": "A feast, then.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "gentle giant king"
+  },
+  {
+    "key": "tut.loss",
+    "kind": "tts",
+    "prompt": "Another narrow door.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "gentle giant king"
+  },
+  {
+    "key": "tut.move",
+    "kind": "sfx",
+    "prompt": "antlers scraping stone and deep bellow",
+    "duration_seconds": 1.2,
+    "move": "Antler Eclipse"
+  },
+  {
+    "key": "hootsworth.intro",
+    "kind": "tts",
+    "prompt": "Take your time. I never blink.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "dry detective"
+  },
+  {
+    "key": "hootsworth.specialA",
+    "kind": "tts",
+    "prompt": "Caught you.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "dry detective"
+  },
+  {
+    "key": "hootsworth.specialB",
+    "kind": "tts",
+    "prompt": "Behind you.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "dry detective"
+  },
+  {
+    "key": "hootsworth.win",
+    "kind": "tts",
+    "prompt": "Case closed.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "dry detective"
+  },
+  {
+    "key": "hootsworth.loss",
+    "kind": "tts",
+    "prompt": "I missed a detail.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "dry detective"
+  },
+  {
+    "key": "hootsworth.move",
+    "kind": "sfx",
+    "prompt": "owl wing buffet and sharp hoot",
+    "duration_seconds": 1.2,
+    "move": "Night Watch"
+  },
+  {
+    "key": "bjorn.intro",
+    "kind": "tts",
+    "prompt": "Am I late for supper?",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "wry northman"
+  },
+  {
+    "key": "bjorn.specialA",
+    "kind": "tts",
+    "prompt": "Break the ice!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "wry northman"
+  },
+  {
+    "key": "bjorn.specialB",
+    "kind": "tts",
+    "prompt": "Into the frost!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "wry northman"
+  },
+  {
+    "key": "bjorn.win",
+    "kind": "tts",
+    "prompt": "Set another place.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "wry northman"
+  },
+  {
+    "key": "bjorn.loss",
+    "kind": "tts",
+    "prompt": "Third time, then.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "wry northman"
+  },
+  {
+    "key": "bjorn.move",
+    "kind": "sfx",
+    "prompt": "ice axe impact and frozen lake crack",
+    "duration_seconds": 1.2,
+    "move": "Frost Reaver"
+  },
+  {
+    "key": "stella.intro",
+    "kind": "tts",
+    "prompt": "Which switch says escape?",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "fearless space adventurer"
+  },
+  {
+    "key": "stella.specialA",
+    "kind": "tts",
+    "prompt": "Stars away!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "fearless space adventurer"
+  },
+  {
+    "key": "stella.specialB",
+    "kind": "tts",
+    "prompt": "Take us through!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "fearless space adventurer"
+  },
+  {
+    "key": "stella.win",
+    "kind": "tts",
+    "prompt": "See you next episode.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "fearless space adventurer"
+  },
+  {
+    "key": "stella.loss",
+    "kind": "tts",
+    "prompt": "To be continued.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "fearless space adventurer"
+  },
+  {
+    "key": "stella.move",
+    "kind": "sfx",
+    "prompt": "falling meteor whistle and rocket hiss",
+    "duration_seconds": 1.2,
+    "move": "Starfall"
+  },
+  {
+    "key": "raspawtin.intro",
+    "kind": "tts",
+    "prompt": "Save me a slice of that cake.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "sinister gourmand"
+  },
+  {
+    "key": "raspawtin.specialA",
+    "kind": "tts",
+    "prompt": "A bad sign.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "sinister gourmand"
+  },
+  {
+    "key": "raspawtin.specialB",
+    "kind": "tts",
+    "prompt": "Make a wish.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "sinister gourmand"
+  },
+  {
+    "key": "raspawtin.win",
+    "kind": "tts",
+    "prompt": "Seconds, please.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "sinister gourmand"
+  },
+  {
+    "key": "raspawtin.loss",
+    "kind": "tts",
+    "prompt": "Wake me for brunch.",
+    "voice": [
+      "Callum - Husky Trickster",
+      "N2lVS1w4EtoT3dr4eOWO"
+    ],
+    "direction": "sinister gourmand"
+  },
+  {
+    "key": "raspawtin.move",
+    "kind": "sfx",
+    "prompt": "low purr and warped clock bell",
+    "duration_seconds": 1.2,
+    "move": "Bad Omen"
+  },
+  {
+    "key": "gladius.intro",
+    "kind": "tts",
+    "prompt": "Can everyone see my good side?",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "vain arena fighter"
+  },
+  {
+    "key": "gladius.specialA",
+    "kind": "tts",
+    "prompt": "Hear them roar!",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "vain arena fighter"
+  },
+  {
+    "key": "gladius.specialB",
+    "kind": "tts",
+    "prompt": "For the crowd!",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "vain arena fighter"
+  },
+  {
+    "key": "gladius.win",
+    "kind": "tts",
+    "prompt": "Autographs outside.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "vain arena fighter"
+  },
+  {
+    "key": "gladius.loss",
+    "kind": "tts",
+    "prompt": "How's my mane?",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "vain arena fighter"
+  },
+  {
+    "key": "gladius.move",
+    "kind": "sfx",
+    "prompt": "arena crowd swelling with lion roar",
+    "duration_seconds": 1.2,
+    "move": "Arena Roar"
+  },
+  {
+    "key": "selene.intro",
+    "kind": "tts",
+    "prompt": "Lovely place. Which window opens?",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "velvet voiced thief"
+  },
+  {
+    "key": "selene.specialA",
+    "kind": "tts",
+    "prompt": "Moonrise.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "velvet voiced thief"
+  },
+  {
+    "key": "selene.specialB",
+    "kind": "tts",
+    "prompt": "Lights out.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "velvet voiced thief"
+  },
+  {
+    "key": "selene.win",
+    "kind": "tts",
+    "prompt": "Check your pockets.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "velvet voiced thief"
+  },
+  {
+    "key": "selene.loss",
+    "kind": "tts",
+    "prompt": "Lock that window.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "velvet voiced thief"
+  },
+  {
+    "key": "selene.move",
+    "kind": "sfx",
+    "prompt": "velvet swish and tiny lock click",
+    "duration_seconds": 1.2,
+    "move": "Moonrise"
+  },
+  {
+    "key": "doug.intro",
+    "kind": "tts",
+    "prompt": "Who approved these expenses?",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "bland accountant"
+  },
+  {
+    "key": "doug.specialA",
+    "kind": "tts",
+    "prompt": "Denied.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "bland accountant"
+  },
+  {
+    "key": "doug.specialB",
+    "kind": "tts",
+    "prompt": "Show me receipts.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "bland accountant"
+  },
+  {
+    "key": "doug.win",
+    "kind": "tts",
+    "prompt": "Books balance.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "bland accountant"
+  },
+  {
+    "key": "doug.loss",
+    "kind": "tts",
+    "prompt": "I'll appeal.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "bland accountant"
+  },
+  {
+    "key": "doug.move",
+    "kind": "sfx",
+    "prompt": "adding machine chatter and receipt tear",
+    "duration_seconds": 1.2,
+    "move": "Audit Trail"
+  },
+  {
+    "key": "beep.intro",
+    "kind": "tts",
+    "prompt": "Tea? Please ignore the smoke.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "polite household robot"
+  },
+  {
+    "key": "beep.specialA",
+    "kind": "tts",
+    "prompt": "Serving now.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "polite household robot"
+  },
+  {
+    "key": "beep.specialB",
+    "kind": "tts",
+    "prompt": "Mind the syrup.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "polite household robot"
+  },
+  {
+    "key": "beep.win",
+    "kind": "tts",
+    "prompt": "Splendid.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "polite household robot"
+  },
+  {
+    "key": "beep.loss",
+    "kind": "tts",
+    "prompt": "Still on fire.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "polite household robot"
+  },
+  {
+    "key": "beep.move",
+    "kind": "sfx",
+    "prompt": "robot servo and sticky honey pop",
+    "duration_seconds": 1.2,
+    "move": "Honey Trap"
+  },
+  {
+    "key": "rift0.intro",
+    "kind": "tts",
+    "prompt": "Need a hand with that planet?",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "assured orbital rescuer"
+  },
+  {
+    "key": "rift0.specialA",
+    "kind": "tts",
+    "prompt": "Down you go!",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "assured orbital rescuer"
+  },
+  {
+    "key": "rift0.specialB",
+    "kind": "tts",
+    "prompt": "Feel the pull!",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "assured orbital rescuer"
+  },
+  {
+    "key": "rift0.win",
+    "kind": "tts",
+    "prompt": "All accounted for.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "assured orbital rescuer"
+  },
+  {
+    "key": "rift0.loss",
+    "kind": "tts",
+    "prompt": "Lost my grip.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "assured orbital rescuer"
+  },
+  {
+    "key": "rift0.move",
+    "kind": "sfx",
+    "prompt": "heavy gravity pulse drawing metal inward",
+    "duration_seconds": 1.2,
+    "move": "Gravity Well"
+  },
+  {
+    "key": "rift1.intro",
+    "kind": "tts",
+    "prompt": "I heard how this ends.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "hushed insect oracle"
+  },
+  {
+    "key": "rift1.specialA",
+    "kind": "tts",
+    "prompt": "Listen closely.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "hushed insect oracle"
+  },
+  {
+    "key": "rift1.specialB",
+    "kind": "tts",
+    "prompt": "The second blade.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "hushed insect oracle"
+  },
+  {
+    "key": "rift1.win",
+    "kind": "tts",
+    "prompt": "Just as foretold.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "hushed insect oracle"
+  },
+  {
+    "key": "rift1.loss",
+    "kind": "tts",
+    "prompt": "A different ending.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "hushed insect oracle"
+  },
+  {
+    "key": "rift1.move",
+    "kind": "sfx",
+    "prompt": "twin chitin blade clicks and glass buzz",
+    "duration_seconds": 1.2,
+    "move": "Chitin Requiem"
+  },
+  {
+    "key": "rift2.intro",
+    "kind": "tts",
+    "prompt": "They gave me my bike back.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "cocky Mars racer"
+  },
+  {
+    "key": "rift2.specialA",
+    "kind": "tts",
+    "prompt": "Redline!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "cocky Mars racer"
+  },
+  {
+    "key": "rift2.specialB",
+    "kind": "tts",
+    "prompt": "Eat dust!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "cocky Mars racer"
+  },
+  {
+    "key": "rift2.win",
+    "kind": "tts",
+    "prompt": "New record!",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "cocky Mars racer"
+  },
+  {
+    "key": "rift2.loss",
+    "kind": "tts",
+    "prompt": "Impound lot again.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "cocky Mars racer"
+  },
+  {
+    "key": "rift2.move",
+    "kind": "sfx",
+    "prompt": "electric motorcycle burnout",
+    "duration_seconds": 1.2,
+    "move": "Burnout"
+  },
+  {
+    "key": "rift3.intro",
+    "kind": "tts",
+    "prompt": "Even my crown keeps its distance.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "hollow sovereign"
+  },
+  {
+    "key": "rift3.specialA",
+    "kind": "tts",
+    "prompt": "Fall inward.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "hollow sovereign"
+  },
+  {
+    "key": "rift3.specialB",
+    "kind": "tts",
+    "prompt": "No escape.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "hollow sovereign"
+  },
+  {
+    "key": "rift3.win",
+    "kind": "tts",
+    "prompt": "A quiet kingdom.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "hollow sovereign"
+  },
+  {
+    "key": "rift3.loss",
+    "kind": "tts",
+    "prompt": "The orbit breaks.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "hollow sovereign"
+  },
+  {
+    "key": "rift3.move",
+    "kind": "sfx",
+    "prompt": "deep implosion with spinning metal ring",
+    "duration_seconds": 1.2,
+    "move": "Event Horizon"
+  },
+  {
+    "key": "rift4.intro",
+    "kind": "tts",
+    "prompt": "I sailed off the last chart.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "weathered navigator"
+  },
+  {
+    "key": "rift4.specialA",
+    "kind": "tts",
+    "prompt": "Tide's turning!",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "weathered navigator"
+  },
+  {
+    "key": "rift4.specialB",
+    "kind": "tts",
+    "prompt": "Break on them!",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "weathered navigator"
+  },
+  {
+    "key": "rift4.win",
+    "kind": "tts",
+    "prompt": "Safe harbor.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "weathered navigator"
+  },
+  {
+    "key": "rift4.loss",
+    "kind": "tts",
+    "prompt": "Overboard.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "weathered navigator"
+  },
+  {
+    "key": "rift4.move",
+    "kind": "sfx",
+    "prompt": "breaking wave and taut rope snap",
+    "duration_seconds": 1.2,
+    "move": "Breaker’s Oath"
+  },
+  {
+    "key": "rift5.intro",
+    "kind": "tts",
+    "prompt": "Each beetle remembers a voice.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "reverent tomb keeper"
+  },
+  {
+    "key": "rift5.specialA",
+    "kind": "tts",
+    "prompt": "Sing for me.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "reverent tomb keeper"
+  },
+  {
+    "key": "rift5.specialB",
+    "kind": "tts",
+    "prompt": "Open the tomb.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "reverent tomb keeper"
+  },
+  {
+    "key": "rift5.win",
+    "kind": "tts",
+    "prompt": "The choir rests.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "reverent tomb keeper"
+  },
+  {
+    "key": "rift5.loss",
+    "kind": "tts",
+    "prompt": "One voice less.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "reverent tomb keeper"
+  },
+  {
+    "key": "rift5.move",
+    "kind": "sfx",
+    "prompt": "scarab wings humming in harmony",
+    "duration_seconds": 1.2,
+    "move": "Scarab Choir"
+  },
+  {
+    "key": "rift6.intro",
+    "kind": "tts",
+    "prompt": "How long was I asleep?",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "sleepy mammoth"
+  },
+  {
+    "key": "rift6.specialA",
+    "kind": "tts",
+    "prompt": "Deep freeze!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "sleepy mammoth"
+  },
+  {
+    "key": "rift6.specialB",
+    "kind": "tts",
+    "prompt": "Winter returns!",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "sleepy mammoth"
+  },
+  {
+    "key": "rift6.win",
+    "kind": "tts",
+    "prompt": "Five more minutes.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "sleepy mammoth"
+  },
+  {
+    "key": "rift6.loss",
+    "kind": "tts",
+    "prompt": "Back to sleep.",
+    "voice": [
+      "Harry - Fierce Warrior",
+      "SOYHLrjzK2X1ezoPC6cr"
+    ],
+    "direction": "sleepy mammoth"
+  },
+  {
+    "key": "rift6.move",
+    "kind": "sfx",
+    "prompt": "mammoth trumpet and glacial rumble",
+    "duration_seconds": 1.2,
+    "move": "Ice Age"
+  },
+  {
+    "key": "rift7.intro",
+    "kind": "tts",
+    "prompt": "I know a song for this.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "wistful outlaw musician"
+  },
+  {
+    "key": "rift7.specialA",
+    "kind": "tts",
+    "prompt": "Last salute!",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "wistful outlaw musician"
+  },
+  {
+    "key": "rift7.specialB",
+    "kind": "tts",
+    "prompt": "One final note.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "wistful outlaw musician"
+  },
+  {
+    "key": "rift7.win",
+    "kind": "tts",
+    "prompt": "Rest easy.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "wistful outlaw musician"
+  },
+  {
+    "key": "rift7.loss",
+    "kind": "tts",
+    "prompt": "Play it for me.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "wistful outlaw musician"
+  },
+  {
+    "key": "rift7.move",
+    "kind": "sfx",
+    "prompt": "nylon guitar flourish and empty shell fall",
+    "duration_seconds": 1.2,
+    "move": "Last Salute"
+  },
+  {
+    "key": "rift8.intro",
+    "kind": "tts",
+    "prompt": "Who do you see when I leave?",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "cool mirror double"
+  },
+  {
+    "key": "rift8.specialA",
+    "kind": "tts",
+    "prompt": "Look again.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "cool mirror double"
+  },
+  {
+    "key": "rift8.specialB",
+    "kind": "tts",
+    "prompt": "Every angle.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "cool mirror double"
+  },
+  {
+    "key": "rift8.win",
+    "kind": "tts",
+    "prompt": "All mine.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "cool mirror double"
+  },
+  {
+    "key": "rift8.loss",
+    "kind": "tts",
+    "prompt": "Seven years.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "cool mirror double"
+  },
+  {
+    "key": "rift8.move",
+    "kind": "sfx",
+    "prompt": "mirror splinters ringing in reverse",
+    "duration_seconds": 1.2,
+    "move": "Mirror Massacre"
+  },
+  {
+    "key": "rift9.intro",
+    "kind": "tts",
+    "prompt": "I have a letter for someone.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "small earnest messenger"
+  },
+  {
+    "key": "rift9.specialA",
+    "kind": "tts",
+    "prompt": "Sharp edges!",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "small earnest messenger"
+  },
+  {
+    "key": "rift9.specialB",
+    "kind": "tts",
+    "prompt": "Unfold!",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "small earnest messenger"
+  },
+  {
+    "key": "rift9.win",
+    "kind": "tts",
+    "prompt": "One door closer.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "small earnest messenger"
+  },
+  {
+    "key": "rift9.loss",
+    "kind": "tts",
+    "prompt": "Wrong address.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "small earnest messenger"
+  },
+  {
+    "key": "rift9.move",
+    "kind": "sfx",
+    "prompt": "paper creases and rapid slicing flutter",
+    "duration_seconds": 1.2,
+    "move": "Thousand Cuts"
+  },
+  {
+    "key": "rift10.intro",
+    "kind": "tts",
+    "prompt": "The devil asked for earplugs.",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "swaggering trumpeter"
+  },
+  {
+    "key": "rift10.specialA",
+    "kind": "tts",
+    "prompt": "Hit it!",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "swaggering trumpeter"
+  },
+  {
+    "key": "rift10.specialB",
+    "kind": "tts",
+    "prompt": "High note!",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "swaggering trumpeter"
+  },
+  {
+    "key": "rift10.win",
+    "kind": "tts",
+    "prompt": "That's my solo.",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "swaggering trumpeter"
+  },
+  {
+    "key": "rift10.loss",
+    "kind": "tts",
+    "prompt": "Out of breath.",
+    "voice": [
+      "Liam - Energetic, Social Media Creator",
+      "TX3LPaxmHKxFdv7VOQHJ"
+    ],
+    "direction": "swaggering trumpeter"
+  },
+  {
+    "key": "rift10.move",
+    "kind": "sfx",
+    "prompt": "raspy trumpet scream with flame puff",
+    "duration_seconds": 1.2,
+    "move": "Hell’s Encore"
+  },
+  {
+    "key": "rift11.intro",
+    "kind": "tts",
+    "prompt": "My hat just picked up a signal!",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "excitable tiny explorer"
+  },
+  {
+    "key": "rift11.specialA",
+    "kind": "tts",
+    "prompt": "Big bang!",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "excitable tiny explorer"
+  },
+  {
+    "key": "rift11.specialB",
+    "kind": "tts",
+    "prompt": "Hello in there!",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "excitable tiny explorer"
+  },
+  {
+    "key": "rift11.win",
+    "kind": "tts",
+    "prompt": "They're cheering!",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "excitable tiny explorer"
+  },
+  {
+    "key": "rift11.loss",
+    "kind": "tts",
+    "prompt": "Lost the signal.",
+    "voice": [
+      "Jessica - Playful, Bright, Warm",
+      "cgSgspJ2msm6clMCkdW9"
+    ],
+    "direction": "excitable tiny explorer"
+  },
+  {
+    "key": "rift11.move",
+    "kind": "sfx",
+    "prompt": "radio tuning into cosmic twinkle",
+    "duration_seconds": 1.2,
+    "move": "Pocket Galaxy"
+  },
+  {
+    "key": "nyx-belladonna.intro",
+    "kind": "tts",
+    "prompt": "The ravens saved you a seat.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "quiet gothic hostess"
+  },
+  {
+    "key": "nyx-belladonna.specialA",
+    "kind": "tts",
+    "prompt": "Send the flock.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "quiet gothic hostess"
+  },
+  {
+    "key": "nyx-belladonna.specialB",
+    "kind": "tts",
+    "prompt": "Feast, my loves.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "quiet gothic hostess"
+  },
+  {
+    "key": "nyx-belladonna.win",
+    "kind": "tts",
+    "prompt": "Everyone came.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "quiet gothic hostess"
+  },
+  {
+    "key": "nyx-belladonna.loss",
+    "kind": "tts",
+    "prompt": "Send my regrets.",
+    "voice": [
+      "Matilda - Knowledgable, Professional",
+      "XrExE9yKIg1WjnnlVkGX"
+    ],
+    "direction": "quiet gothic hostess"
+  },
+  {
+    "key": "nyx-belladonna.move",
+    "kind": "sfx",
+    "prompt": "raven wings and distant caw",
+    "duration_seconds": 1.2,
+    "move": "Raven Requiem"
+  },
+  {
+    "key": "marshal-stardust.intro",
+    "kind": "tts",
+    "prompt": "Which moon has jurisdiction?",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "laconic lawman"
+  },
+  {
+    "key": "marshal-stardust.specialA",
+    "kind": "tts",
+    "prompt": "Draw.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "laconic lawman"
+  },
+  {
+    "key": "marshal-stardust.specialB",
+    "kind": "tts",
+    "prompt": "High noon.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "laconic lawman"
+  },
+  {
+    "key": "marshal-stardust.win",
+    "kind": "tts",
+    "prompt": "Law's the law.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "laconic lawman"
+  },
+  {
+    "key": "marshal-stardust.loss",
+    "kind": "tts",
+    "prompt": "Wrong moon.",
+    "voice": [
+      "Roger - Laid-Back, Casual, Resonant",
+      "CwhRBWXzGAHq8TQ4Fs17"
+    ],
+    "direction": "laconic lawman"
+  },
+  {
+    "key": "marshal-stardust.move",
+    "kind": "sfx",
+    "prompt": "revolver cylinder and laser crack",
+    "duration_seconds": 1.2,
+    "move": "High Noon in Orbit"
+  },
+  {
+    "key": "sir-crabbington.intro",
+    "kind": "tts",
+    "prompt": "A pleasure. I won't shake hands.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "pompous duke"
+  },
+  {
+    "key": "sir-crabbington.specialA",
+    "kind": "tts",
+    "prompt": "En garde!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "pompous duke"
+  },
+  {
+    "key": "sir-crabbington.specialB",
+    "kind": "tts",
+    "prompt": "By royal claw!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "pompous duke"
+  },
+  {
+    "key": "sir-crabbington.win",
+    "kind": "tts",
+    "prompt": "Most civil.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "pompous duke"
+  },
+  {
+    "key": "sir-crabbington.loss",
+    "kind": "tts",
+    "prompt": "Retreat sideways.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "pompous duke"
+  },
+  {
+    "key": "sir-crabbington.move",
+    "kind": "sfx",
+    "prompt": "ocean crash and short royal brass salute",
+    "duration_seconds": 1.2,
+    "move": "Claw of Nobility"
+  },
+  {
+    "key": "ninth-mouth.intro",
+    "kind": "tts",
+    "prompt": "Eight of us voted to speak.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "layered quiet dread"
+  },
+  {
+    "key": "ninth-mouth.specialA",
+    "kind": "tts",
+    "prompt": "Hush.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "layered quiet dread"
+  },
+  {
+    "key": "ninth-mouth.specialB",
+    "kind": "tts",
+    "prompt": "Swallow the sun.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "layered quiet dread"
+  },
+  {
+    "key": "ninth-mouth.win",
+    "kind": "tts",
+    "prompt": "We are still hungry.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "layered quiet dread"
+  },
+  {
+    "key": "ninth-mouth.loss",
+    "kind": "tts",
+    "prompt": "We taste ash.",
+    "voice": [
+      "Eric - Smooth, Trustworthy",
+      "cjVigY5qzO86Huf0OWal"
+    ],
+    "direction": "layered quiet dread"
+  },
+  {
+    "key": "ninth-mouth.move",
+    "kind": "sfx",
+    "prompt": "layered inhalation swallowing crystal chimes",
+    "duration_seconds": 1.2,
+    "move": "Silence the Sun"
+  },
+  {
+    "key": "duchess-hexa.intro",
+    "kind": "tts",
+    "prompt": "Pick a card. Ignore the warning.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "amused technomancer"
+  },
+  {
+    "key": "duchess-hexa.specialA",
+    "kind": "tts",
+    "prompt": "Access revoked.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "amused technomancer"
+  },
+  {
+    "key": "duchess-hexa.specialB",
+    "kind": "tts",
+    "prompt": "Fate corrupted.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "amused technomancer"
+  },
+  {
+    "key": "duchess-hexa.win",
+    "kind": "tts",
+    "prompt": "Called it.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "amused technomancer"
+  },
+  {
+    "key": "duchess-hexa.loss",
+    "kind": "tts",
+    "prompt": "Shuffle again.",
+    "voice": [
+      "Laura - Enthusiast, Quirky Attitude",
+      "FGY2WhTYpPnrIDTdsKH5"
+    ],
+    "direction": "amused technomancer"
+  },
+  {
+    "key": "duchess-hexa.move",
+    "kind": "sfx",
+    "prompt": "tarot shuffle and digital glitch",
+    "duration_seconds": 1.2,
+    "move": "Fatal Exception"
+  },
+  {
+    "key": "bao-unbothered.intro",
+    "kind": "tts",
+    "prompt": "Is that my lunch you're holding?",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "serene lunch guardian"
+  },
+  {
+    "key": "bao-unbothered.specialA",
+    "kind": "tts",
+    "prompt": "Put it down.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "serene lunch guardian"
+  },
+  {
+    "key": "bao-unbothered.specialB",
+    "kind": "tts",
+    "prompt": "Enough.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "serene lunch guardian"
+  },
+  {
+    "key": "bao-unbothered.win",
+    "kind": "tts",
+    "prompt": "Peace restored.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "serene lunch guardian"
+  },
+  {
+    "key": "bao-unbothered.loss",
+    "kind": "tts",
+    "prompt": "I need a snack.",
+    "voice": [
+      "Chris - Charming, Down-to-Earth",
+      "iP95p4xoKVk53GoZ742B"
+    ],
+    "direction": "serene lunch guardian"
+  },
+  {
+    "key": "bao-unbothered.move",
+    "kind": "sfx",
+    "prompt": "bamboo stalks tumbling and cracking",
+    "duration_seconds": 1.2,
+    "move": "Bamboo Avalanche"
+  },
+  {
+    "key": "asha-vane.intro",
+    "kind": "tts",
+    "prompt": "The storm wants her ship back.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "defiant pirate"
+  },
+  {
+    "key": "asha-vane.specialA",
+    "kind": "tts",
+    "prompt": "Give her thunder!",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "defiant pirate"
+  },
+  {
+    "key": "asha-vane.specialB",
+    "kind": "tts",
+    "prompt": "Loose the guns!",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "defiant pirate"
+  },
+  {
+    "key": "asha-vane.win",
+    "kind": "tts",
+    "prompt": "Still my ship.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "defiant pirate"
+  },
+  {
+    "key": "asha-vane.loss",
+    "kind": "tts",
+    "prompt": "Take the helm.",
+    "voice": [
+      "Sarah - Mature, Reassuring, Confident",
+      "EXAVITQu4vr4xnSDxMaL"
+    ],
+    "direction": "defiant pirate"
+  },
+  {
+    "key": "asha-vane.move",
+    "kind": "sfx",
+    "prompt": "rolling thunder and naval cannon",
+    "duration_seconds": 1.2,
+    "move": "Blackwater Broadside"
+  },
+  {
+    "key": "404-saint.intro",
+    "kind": "tts",
+    "prompt": "Your prayer is in the queue.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "gentle devotional android"
+  },
+  {
+    "key": "404-saint.specialA",
+    "kind": "tts",
+    "prompt": "Rebooting grace.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "gentle devotional android"
+  },
+  {
+    "key": "404-saint.specialB",
+    "kind": "tts",
+    "prompt": "Request granted.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "gentle devotional android"
+  },
+  {
+    "key": "404-saint.win",
+    "kind": "tts",
+    "prompt": "Blessings sent.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "gentle devotional android"
+  },
+  {
+    "key": "404-saint.loss",
+    "kind": "tts",
+    "prompt": "Signal lost.",
+    "voice": [
+      "River - Relaxed, Neutral, Informative",
+      "SAz9YHcvj6GT2YYXdXww"
+    ],
+    "direction": "gentle devotional android"
+  },
+  {
+    "key": "404-saint.move",
+    "kind": "sfx",
+    "prompt": "digital chime resolving into chapel bell",
+    "duration_seconds": 1.2,
+    "move": "Miracle Not Found"
+  },
+  {
+    "key": "archangel-malakai.intro",
+    "kind": "tts",
+    "prompt": "They can ask for the sword in person.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "proud fallen angel"
+  },
+  {
+    "key": "archangel-malakai.specialA",
+    "kind": "tts",
+    "prompt": "Face the dawn!",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "proud fallen angel"
+  },
+  {
+    "key": "archangel-malakai.specialB",
+    "kind": "tts",
+    "prompt": "Judgment falls!",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "proud fallen angel"
+  },
+  {
+    "key": "archangel-malakai.win",
+    "kind": "tts",
+    "prompt": "Let there be day.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "proud fallen angel"
+  },
+  {
+    "key": "archangel-malakai.loss",
+    "kind": "tts",
+    "prompt": "The sun sets.",
+    "voice": [
+      "Charlie - Deep, Confident, Energetic",
+      "IKne3meq5aSn9XLyUdCD"
+    ],
+    "direction": "proud fallen angel"
+  },
+  {
+    "key": "archangel-malakai.move",
+    "kind": "sfx",
+    "prompt": "large wing snap and cathedral bell",
+    "duration_seconds": 1.2,
+    "move": "Judgment of Dawn"
+  },
+  {
+    "key": "mothmother.intro",
+    "kind": "tts",
+    "prompt": "What a beautiful little lamp.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "soft forest queen"
+  },
+  {
+    "key": "mothmother.specialA",
+    "kind": "tts",
+    "prompt": "Sleep now.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "soft forest queen"
+  },
+  {
+    "key": "mothmother.specialB",
+    "kind": "tts",
+    "prompt": "Follow the light.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "soft forest queen"
+  },
+  {
+    "key": "mothmother.win",
+    "kind": "tts",
+    "prompt": "Sweet dreams.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "soft forest queen"
+  },
+  {
+    "key": "mothmother.loss",
+    "kind": "tts",
+    "prompt": "Leave a light on.",
+    "voice": [
+      "Alice - Clear, Engaging Educator",
+      "Xb7hH8MSUJpSbSDYk0k2"
+    ],
+    "direction": "soft forest queen"
+  },
+  {
+    "key": "mothmother.move",
+    "kind": "sfx",
+    "prompt": "moth wing tremolo with glass lantern resonance",
+    "duration_seconds": 1.2,
+    "move": "Lantern Lullaby"
+  },
+  {
+    "key": "ollie-oozeborn.intro",
+    "kind": "tts",
+    "prompt": "Try a sample. Use a spoon you hate.",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "bubbly travelling salesman"
+  },
+  {
+    "key": "ollie-oozeborn.specialA",
+    "kind": "tts",
+    "prompt": "Oops!",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "bubbly travelling salesman"
+  },
+  {
+    "key": "ollie-oozeborn.specialB",
+    "kind": "tts",
+    "prompt": "Stand back!",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "bubbly travelling salesman"
+  },
+  {
+    "key": "ollie-oozeborn.win",
+    "kind": "tts",
+    "prompt": "Works as advertised.",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "bubbly travelling salesman"
+  },
+  {
+    "key": "ollie-oozeborn.loss",
+    "kind": "tts",
+    "prompt": "No refunds.",
+    "voice": [
+      "Will - Relaxed Optimist",
+      "bIHbv24MWmeRgasZH58o"
+    ],
+    "direction": "bubbly travelling salesman"
+  },
+  {
+    "key": "ollie-oozeborn.move",
+    "kind": "sfx",
+    "prompt": "acid bubbles and liquid splat",
+    "duration_seconds": 1.2,
+    "move": "Oops, All Acid"
+  },
+  {
+    "key": "yuki-zero.intro",
+    "kind": "tts",
+    "prompt": "Hold still. This may become art.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "precise winter duelist"
+  },
+  {
+    "key": "yuki-zero.specialA",
+    "kind": "tts",
+    "prompt": "Zero.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "precise winter duelist"
+  },
+  {
+    "key": "yuki-zero.specialB",
+    "kind": "tts",
+    "prompt": "A single cut.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "precise winter duelist"
+  },
+  {
+    "key": "yuki-zero.win",
+    "kind": "tts",
+    "prompt": "A fine sculpture.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "precise winter duelist"
+  },
+  {
+    "key": "yuki-zero.loss",
+    "kind": "tts",
+    "prompt": "A hairline crack.",
+    "voice": [
+      "Bella - Professional, Bright, Warm",
+      "hpp4J3VqNfWAUOO0d1Us"
+    ],
+    "direction": "precise winter duelist"
+  },
+  {
+    "key": "yuki-zero.move",
+    "kind": "sfx",
+    "prompt": "katana whistle and ice crystal fracture",
+    "duration_seconds": 1.2,
+    "move": "Zero Meridian"
+  },
+  {
+    "key": "professor-timewell.intro",
+    "kind": "tts",
+    "prompt": "Welcome back to tomorrow's lecture.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "absent minded lecturer"
+  },
+  {
+    "key": "professor-timewell.specialA",
+    "kind": "tts",
+    "prompt": "Time's up!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "absent minded lecturer"
+  },
+  {
+    "key": "professor-timewell.specialB",
+    "kind": "tts",
+    "prompt": "Rewind!",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "absent minded lecturer"
+  },
+  {
+    "key": "professor-timewell.win",
+    "kind": "tts",
+    "prompt": "Right on schedule.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "absent minded lecturer"
+  },
+  {
+    "key": "professor-timewell.loss",
+    "kind": "tts",
+    "prompt": "I remember this.",
+    "voice": [
+      "George - Warm, Captivating Storyteller",
+      "JBFqnCBsd6RMkjVDRZzb"
+    ],
+    "direction": "absent minded lecturer"
+  },
+  {
+    "key": "professor-timewell.move",
+    "kind": "sfx",
+    "prompt": "clock gears running backward and cuckoo chirp",
+    "duration_seconds": 1.2,
+    "move": "Chrono Catastrophe"
+  },
+  {
+    "key": "summon.01",
+    "kind": "sfx",
+    "prompt": "stamp thock on leather and ink splash",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.02",
+    "kind": "sfx",
+    "prompt": "double paper tear and crystal chord",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.03",
+    "kind": "sfx",
+    "prompt": "single card corner flick",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.04",
+    "kind": "sfx",
+    "prompt": "three cards fanning out",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.05",
+    "kind": "sfx",
+    "prompt": "leather ledger opening",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.06",
+    "kind": "sfx",
+    "prompt": "quill scratching parchment",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.07",
+    "kind": "sfx",
+    "prompt": "wax seal cracking",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.08",
+    "kind": "sfx",
+    "prompt": "small ink droplet landing",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.09",
+    "kind": "sfx",
+    "prompt": "rotating brass ring ratchet",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.10",
+    "kind": "sfx",
+    "prompt": "soft foil sparkle",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.11",
+    "kind": "sfx",
+    "prompt": "emerald liquid trill",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.12",
+    "kind": "sfx",
+    "prompt": "blue glass portal fracture",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.13",
+    "kind": "sfx",
+    "prompt": "electric arc resolving to bell",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.14",
+    "kind": "sfx",
+    "prompt": "golden horn flourish",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.15",
+    "kind": "sfx",
+    "prompt": "warped spring and tiny cymbal",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.16",
+    "kind": "sfx",
+    "prompt": "inverted cosmic vacuum",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.17",
+    "kind": "sfx",
+    "prompt": "hero boots landing",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.18",
+    "kind": "sfx",
+    "prompt": "star dust settling",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.19",
+    "kind": "sfx",
+    "prompt": "page corner lifting",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.20",
+    "kind": "sfx",
+    "prompt": "portal collapse",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.21",
+    "kind": "sfx",
+    "prompt": "embossed nameplate click",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.22",
+    "kind": "sfx",
+    "prompt": "card sliding into sleeve",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.23",
+    "kind": "sfx",
+    "prompt": "five ascending stamp ticks",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.24",
+    "kind": "sfx",
+    "prompt": "collection complete bell cascade",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "summon.25",
+    "kind": "sfx",
+    "prompt": "replay reverse flick",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.01",
+    "kind": "sfx",
+    "prompt": "padded fist impact",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.02",
+    "kind": "sfx",
+    "prompt": "heavy shield parry",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.03",
+    "kind": "sfx",
+    "prompt": "fast card swap slap",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.04",
+    "kind": "sfx",
+    "prompt": "paired rising crystal pings",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.05",
+    "kind": "sfx",
+    "prompt": "stone crumbling knockout",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.06",
+    "kind": "sfx",
+    "prompt": "relic latch and tuning fork",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.07",
+    "kind": "sfx",
+    "prompt": "boss gate and chain drop",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.08",
+    "kind": "sfx",
+    "prompt": "muted cello descending into book close",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.09",
+    "kind": "sfx",
+    "prompt": "short victory drum roll",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.10",
+    "kind": "sfx",
+    "prompt": "chain mail guard release",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.11",
+    "kind": "sfx",
+    "prompt": "final heart double beat",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.12",
+    "kind": "sfx",
+    "prompt": "arena sand gust",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.13",
+    "kind": "sfx",
+    "prompt": "Roman aqueduct splash",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.14",
+    "kind": "sfx",
+    "prompt": "winged legion dive",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.15",
+    "kind": "sfx",
+    "prompt": "office file slam",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.16",
+    "kind": "sfx",
+    "prompt": "spare heart shatter",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.17",
+    "kind": "sfx",
+    "prompt": "Rift gate opening",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.18",
+    "kind": "sfx",
+    "prompt": "wooden training sword hit",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.19",
+    "kind": "sfx",
+    "prompt": "energy star spent",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "battle.20",
+    "kind": "sfx",
+    "prompt": "perfect block metallic ring",
+    "duration_seconds": 1.2
+  },
+  {
+    "key": "ui.01",
+    "kind": "sfx",
+    "prompt": "parchment page turn",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.02",
+    "kind": "sfx",
+    "prompt": "small wooden tab tap",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.03",
+    "kind": "sfx",
+    "prompt": "drawer sliding shut",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.04",
+    "kind": "sfx",
+    "prompt": "soft ceramic confirm",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.05",
+    "kind": "sfx",
+    "prompt": "muted lock rattle",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.06",
+    "kind": "sfx",
+    "prompt": "gold coins landing",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.07",
+    "kind": "sfx",
+    "prompt": "ink bottle refill",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.08",
+    "kind": "sfx",
+    "prompt": "contract stamp",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.09",
+    "kind": "sfx",
+    "prompt": "medal pin click",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.10",
+    "kind": "sfx",
+    "prompt": "gold edge engraving",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.11",
+    "kind": "sfx",
+    "prompt": "bronze badge tap",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.12",
+    "kind": "sfx",
+    "prompt": "silver badge ping",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.13",
+    "kind": "sfx",
+    "prompt": "favorite star pluck",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.14",
+    "kind": "sfx",
+    "prompt": "filter paper shuffle",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.15",
+    "kind": "sfx",
+    "prompt": "team portrait snap",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.16",
+    "kind": "sfx",
+    "prompt": "party ready chord",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.17",
+    "kind": "sfx",
+    "prompt": "invite envelope fold",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.18",
+    "kind": "sfx",
+    "prompt": "match found bell",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.19",
+    "kind": "sfx",
+    "prompt": "friendly message pop",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.20",
+    "kind": "sfx",
+    "prompt": "expedition map unroll",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.21",
+    "kind": "sfx",
+    "prompt": "compass needle tick",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.22",
+    "kind": "sfx",
+    "prompt": "story choice pen stroke",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.23",
+    "kind": "sfx",
+    "prompt": "ending book close",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.24",
+    "kind": "sfx",
+    "prompt": "season scroll unfurl",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.25",
+    "kind": "sfx",
+    "prompt": "banner fabric swish",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.26",
+    "kind": "sfx",
+    "prompt": "daily task check",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.27",
+    "kind": "sfx",
+    "prompt": "reward chest latch",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.28",
+    "kind": "sfx",
+    "prompt": "cosmetic fabric rustle",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.29",
+    "kind": "sfx",
+    "prompt": "radio dial detent",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "ui.30",
+    "kind": "sfx",
+    "prompt": "soft notification knock",
+    "duration_seconds": 0.65
+  },
+  {
+    "key": "home.The Night Shift",
+    "kind": "music",
+    "prompt": "Felt piano and pizzicato bass, bassoon answers muted celesta, mischievous rising three-note motif, minor middle eight, return with warm strings, 84 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "home.Feathers in the Inkwell",
+    "kind": "music",
+    "prompt": "Playful chamber waltz with plucked cello, muted cornet and fluttering flutes, quiet clockwork interlude, 96 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "vault.Gold Leaf",
+    "kind": "music",
+    "prompt": "Velvet brushed drums, upright bass, vibraphone and a lazy clarinet trading syncopated phrases, smoky jazz, 78 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "vault.Under the Glass",
+    "kind": "music",
+    "prompt": "Shimmering harp arpeggios over low strings, swelling handbells and a floating viola melody, wonder, 88 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "rift.Borrowed Time",
+    "kind": "music",
+    "prompt": "Driving frame drums and syncopated violas, tense ticking breaks into a bold horn melody with half time bridge, 132 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "rift.Redline Orbit",
+    "kind": "music",
+    "prompt": "Gritty synth bass and bright racing strings, breakbeats, low pulse breakdown into soaring analog lead, 144 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "boss.The River Remembers",
+    "kind": "music",
+    "prompt": "Dark brass and pounding low toms, surging contrabass, distant bronze bells, tidal crescendo with sudden hush, 108 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  },
+  {
+    "key": "boss.Final Review",
+    "kind": "music",
+    "prompt": "Typewriter percussion against angular orchestral strings, stern bassoon ostinato, huge brass answers, mock heroic climax, 126 BPM, instrumental only, develop the motif and resolve on a soft downbeat.",
+    "duration_seconds": 100,
+    "instrumental": true
+  }
+]
