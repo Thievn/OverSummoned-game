@@ -10,6 +10,8 @@ const run=s=>vm.runInContext(s,ctx),json=s=>JSON.parse(run('JSON.stringify('+s+'
 run('window=this');
 for(const file of ['public','cards','game','battle','keeper'])vm.runInContext(fs.readFileSync(path.join(root,'v2',file+'.js'),'utf8'),ctx,{filename:file});
 (async()=>{
+ // Full-game regression fixture: limits are covered in tests/trial.cjs.
+ run('accountOffline=true');
  assert.equal(run('playable.length'),50);assert.equal(run('H.length'),53);assert.equal(run('signatures.length'),53);assert.equal(run('traitKeys.length'),53);
  assert.equal(run('new Set(H.map(h=>h.id)).size'),53);assert.equal(run('new Set(convergenceCrews.flat()).size'),13);
  assert.equal(run("view='Convergence';heroes().match(/class=\"mastery\"/g).length"),13);

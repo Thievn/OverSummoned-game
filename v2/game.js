@@ -13,14 +13,27 @@ name=i=>H[i].name.split(/[, ]/)[0], now=()=>Date.now(),
 fresh=()=>({owned:[],team:[],ink:400,gold:0,wins:0,played:0,chapter:0,stamp:0,skin:0,skins:[0],job:null,bonus:'',daily:'',pulls:0,fav:[],xp:{}}),
 key='os_archive_v2',read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
 write=(k,val)=>{try{localStorage.setItem(k,JSON.stringify(val))}catch{toast('Device storage unavailable. Play will not persist.')}};
-let offlineRev=null;let S=read(key)||fresh(),screen='home',fight=null,mode='',timer,lock=false,view='All',online=null,install,session,owner=false,rev=0,cloud=false,paused=false,ready=false,dirty=false,saving=false,localKey=key,notice='',news=true;
+let offlineRev=null,accountOffline=false,trialImportPending=false;let S=read(key)||fresh(),screen='home',fight=null,mode='',timer,lock=false,view='All',online=null,install,session,owner=false,rev=0,cloud=false,paused=false,ready=false,dirty=false,saving=false,localKey=key,notice='',news=true;
 const client=window.supabase?.createClient(endpoint,publicKey);
 function toast(s){const el=$('#toast');(modal.open?modal:document.body).append(el);el.textContent=s;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3600)}
 function pop(html){document.body.append($('#toast'));modal.innerHTML=button('×','close','','close')+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function close(){modal.close()}
+// Guest limits are local UX gates; authenticated RPCs remain the authority for cloud saves and duels.
+const TRIAL_HEROES=5,TRIAL_WINS=5;
+const fullAccess=()=>cloud||accountOffline;
+const trialRooms=()=>Math.max(0,TRIAL_HEROES-collectionCount());
+const trialRewards=()=>fullAccess()||S.wins<TRIAL_WINS;
+const trialCleared=()=>Number(S.runBest)>=1||Number(S.runWins)>0;
+function unlock(reason='Save your collection and explore the full game.'){
+ pop('<div class="unlockMark">✦</div><div class="eyebrow">Open beta · Free to play</div><h2>Your adventure is just beginning.</h2><p>'+esc(reason)+'</p><p>Keep your trial heroes and progress on a new account in this browser. More summons, campaign chapters, full Rift Runs, jobs, cosmetics and friend duels are free to unlock.</p><div class="unlockActions">'+go('Create free account / sign in','account','primary')+button('Keep exploring','close')+'</div>')
+}
+function betaPass(){
+ if(fullAccess())return '<section class="betaPass betaMember"><div><b>✦ Open beta</b> · Free to play</div><small>New content and balance may change as the Archive grows.</small></section>';
+ return '<section class="betaPass"><div><div class="eyebrow">✦ Open beta · Free to play</div><h2>Your guest pass</h2><p>Try the battles, recruit five heroes and explore the first chapter. Create a free account to save online and unlock the rest.</p><div class="trialCounters"><span><b>'+Math.min(TRIAL_HEROES,collectionCount())+' / '+TRIAL_HEROES+'</b> trial heroes</span><span><b>'+Math.min(TRIAL_WINS,S.wins)+' / '+TRIAL_WINS+'</b> rewarded wins</span></div><small>Features may change during beta. Existing local progress is kept.</small></div>'+go('Unlock full game · Free','account','primary')+'</section>'
+}
 function bar(){
  $('#balance').innerHTML='<b>✦ '+S.ink+'</b> <span>● '+S.gold+'</span>';
- $('#account').textContent=session?(paused?'Paused':cloud?(saving?'Saving…':dirty?'Retry sync':'Account'):'Local'):'Guest';
+ $('#account').textContent=session?(paused?'Paused':cloud?(saving?'Saving…':dirty?'Retry sync':'Account'):'Local'):(accountOffline?'Offline account':'Guest trial');
  document.body.dataset.skin=S.skin;
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.arg===screen))
 }
@@ -32,7 +45,7 @@ async function rpc(op,p={},fn='archive_api'){
 async function sync(){
  if(saving||!dirty||!cloud||paused)return;
  saving=true;bar();
- try{while(dirty){dirty=false;let reply=await rpc('save',{rev,state:structuredClone(S)});rev=reply.revision;write(localKey+'-rev',rev);if(!dirty)localStorage.removeItem(localKey+'-pending')}}catch(e){dirty=true;toast('Saved locally. '+e.message)}finally{saving=false;bar()}
+ try{while(dirty){dirty=false;let reply=await rpc('save',{rev,state:structuredClone(S)});rev=reply.revision;write(localKey+'-rev',rev);if(trialImportPending){write(key+'-imported',session.user.id);trialImportPending=false}if(!dirty)localStorage.removeItem(localKey+'-pending')}}catch(e){dirty=true;toast('Saved locally. '+e.message)}finally{saving=false;bar()}
 }
 window.addEventListener('online',sync);
 function nav(to){
@@ -62,36 +75,38 @@ function dailyLedger(){
 }
 function contractEvent(k,n=1){const d=dailyLedger();d[k]=Math.min(3,(d[k]||0)+n);S.contracts=d}
 function claimContract(k){
+ if(!fullAccess())return false;
  const q=contracts.find(c=>c[0]===k),d=dailyLedger();
  if(!q||d.claimed.includes(k)||d[k]<q[2])return false;
  d.claimed.push(k);S.contracts=d;S.ink+=q[3];return true
 }
 function collectionCount(){return new Set(S.owned.filter(i=>playable.includes(i))).size}
 function claimMilestone(n){
+ if(!fullAccess())return false;
  const m=milestones.find(x=>x[0]===n),claimed=Array.isArray(S.milestones)?S.milestones:[];
  if(!m||claimed.includes(n)||collectionCount()<n)return false;
  S.milestones=[...claimed,n];S.ink+=m[1];return true
 }
 function collectionGoals(){
  const n=collectionCount(),claimed=Array.isArray(S.milestones)?S.milestones:[];
- return box('<div class="row spread"><h2>Collection milestones</h2><b>'+n+' / '+playable.length+'</b></div><div class="meter"><i style="width:'+100*n/playable.length+'%"></i></div><div class="goalGrid">'+milestones.map(([at,ink,label])=>'<article><b>'+label+'</b><small>'+at+' heroes · '+ink+' ink</small>'+(claimed.includes(at)?'<small>✓ Claimed</small>':n>=at?button('Claim','milestone',at,'primary'):'<small>'+Math.max(0,at-n)+' to go</small>')+'</article>').join('')+'</div>','goals')
+ return box('<div class="row spread"><h2>Collection milestones</h2><b>'+n+' / '+playable.length+'</b></div><div class="meter"><i style="width:'+100*n/playable.length+'%"></i></div><div class="goalGrid">'+milestones.map(([at,ink,label])=>'<article><b>'+label+'</b><small>'+at+' heroes · '+ink+' ink</small>'+(claimed.includes(at)?'<small>✓ Claimed</small>':n>=at?(fullAccess()?button('Claim','milestone',at,'primary'):go('Unlock','account','link')):'<small>'+Math.max(0,at-n)+' to go</small>')+'</article>').join('')+'</div>','goals')
 }
 function dailyContracts(){
  const d=dailyLedger();
- return box('<div class="row spread"><h2>Daily contracts</h2><small>Resets 00:00 UTC</small></div><p>Play at your own pace. Earn extra ink for things you already do.</p>'+contracts.map(([k,label,at,ink])=>'<div class="contract"><div><b>'+label+'</b><small>'+Math.min(at,d[k])+' / '+at+' · '+ink+' ink</small><div class="meter"><i style="width:'+Math.min(100,100*d[k]/at)+'%"></i></div></div>'+(d.claimed.includes(k)?'<small>✓ Claimed</small>':d[k]>=at?button('Claim','contract',k,'primary'):go('Go',k==='gates'?'expedition':'adventure','link'))+'</div>').join(''),'goals')
+ return box('<div class="row spread"><h2>Daily contracts</h2><small>Resets 00:00 UTC</small></div><p>'+(fullAccess()?'Play at your own pace. Earn extra ink for things you already do.':'Preview your contracts. Claim extra ink when you unlock a free account.')+'</p>'+contracts.map(([k,label,at,ink])=>'<div class="contract"><div><b>'+label+'</b><small>'+Math.min(at,d[k])+' / '+at+' · '+ink+' ink</small><div class="meter"><i style="width:'+Math.min(100,100*d[k]/at)+'%"></i></div></div>'+(d.claimed.includes(k)?'<small>✓ Claimed</small>':d[k]>=at?(fullAccess()?button('Claim','contract',k,'primary'):go('Unlock','account','link')):go('Go',k==='gates'?'expedition':'adventure','link'))+'</div>').join(''),'goals')
 }
 
 function home(){
  const n=S.owned.length,first=n===0;
  const team=n>=3?S.team:[36,39,28];
- const starter=first?button('Summon your first hero','pull'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
+ const starter=!fullAccess()&&!trialRooms()?go('Unlock full game · Free','account'):first?button('Summon your first hero','pull'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
  return '<section class="cover"><div class="duelArt"><img src="/v2/rift.webp" fetchpriority="high" alt="Veyra Voss and Null Regent clash over Pip Quasar"><i></i>'+button('▶ Watch special','showcase',36,'trailer')+'</div>'+
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
  '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- runLink()+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
+ betaPass()+runLink()+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
- '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
+ '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(!fullAccess()?go('Unlock daily ink','account','link'):S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
  '<div class="squad">'+team.map(i=>'<article>'+button(collectionCard(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>'+
  '<section class="playbook"><div><div class="eyebrow">How to play</div><h2>Two stars. One special.</h2><p>Attack, guard or tag in a teammate to gain a star. Spend two on a special. Each side picks a move, then both land together.</p>'+button('Battle rules','help')+'</div>'+
@@ -102,16 +117,17 @@ function home(){
 }
 function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null?button(pic(S.team[j])+'<small>'+name(S.team[j])+'</small>','inspect',S.team[j],'plain'):go('＋','summon')).join('')+'</div>'}
 function summon(){
- const ready=S.stamp>=5;
+ const ready=S.stamp>=5,limit=fullAccess()?playable.length:TRIAL_HEROES,available=Math.max(0,limit-collectionCount());
  return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / '+playable.length+' collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
- (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===playable.length?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,playable.length-S.owned.length)+' · '+100*Math.min(3,5-S.stamp,playable.length-S.owned.length)+' ink','pack'))+
- '<div class="meter"><i style="width:'+S.stamp*20+'%"></i></div><small>'+S.stamp+' / 5 stamps to Oversummon</small></div>'+
+ (!fullAccess()&&!available?go('Unlock all 50 heroes · Free','account','primary'):S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===playable.length?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,available)+' · '+100*Math.min(3,5-S.stamp,available)+' ink','pack'))+
+ '<div class="meter"><i style="width:'+S.stamp*20+'%"></i></div><small>'+S.stamp+' / 5 stamps to Oversummon</small>'+(!fullAccess()?'<p class="trialNote">Guest pass · '+Math.min(collectionCount(),TRIAL_HEROES)+' / '+TRIAL_HEROES+' heroes. Your collection transfers when you register.</p>':'')+'</div>'+
  box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
 function reveal(ids,heading){
- sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div><div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(collectionCard(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?go('Take them to battle','adventure','primary'):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes'))
+ sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div><div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(collectionCard(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?go('Take them to battle','adventure','primary'):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': ''))
 }
 function draw(n,over=false){
+ if(!fullAccess()){n=Math.min(n,trialRooms());if(n<=0)return unlock('You have reached your five-hero guest collection.')}
  let ids=[],starter=[0,2,3].filter(i=>!S.owned.includes(i));
  if(starter.length)ids=starter.slice(0,n);
  else{
@@ -202,15 +218,15 @@ function draftSelection(){
 }
 function draftResults(){
  const ids=playable.filter(i=>matchesHero(i,draftQuery));
- return '<p class="resultCount" aria-live="polite">'+ids.length+' heroes available</p><div class="draftRoster">'+ids.map(i=>{const selected=draftIds.includes(i),h=H[i];return '<button class="draftTile'+(selected?' selected':'')+'" data-op="draftPick" data-arg="'+i+'" aria-pressed="'+selected+'"'+(!selected&&draftIds.length===3?' disabled':'')+'><img loading="lazy" src="'+img(i)+'" alt=""><b>'+esc(h.name)+'</b><small>⚔ '+h.stats[0]+' &nbsp; ♥ '+h.stats[1]+'</small><small>'+esc(h.move)+'</small></button>'}).join('')+'</div>'+(ids.length?'':'<p>No matching heroes.</p>')
+ return '<p class="resultCount" aria-live="polite">'+ids.length+(ids.length===1?' hero available':' heroes available')+'</p><div class="draftRoster">'+ids.map(i=>{const selected=draftIds.includes(i),h=H[i];return '<button class="draftTile'+(selected?' selected':'')+'" data-op="draftPick" data-arg="'+i+'" aria-pressed="'+selected+'"'+(!selected&&draftIds.length===3?' disabled':'')+'><img loading="lazy" src="'+img(i)+'" alt=""><b>'+esc(h.name)+'</b><small>⚔ '+h.stats[0]+' &nbsp; ♥ '+h.stats[1]+'</small><small>'+esc(h.move)+'</small></button>'}).join('')+'</div>'+(ids.length?'':'<p>No matching heroes.</p>')
 }
 function updateDraft(){const sel=$('#draftSelection'),res=$('#draftResults');if(sel)sel.innerHTML=draftSelection();if(res)res.innerHTML=draftResults()}
-function draft(){return title('Free solo practice','Rift Lab')+'<p>Borrow any three of the fifty heroes for one battle. Choose your lead first, then two reserves. Win ordinary solo rewards and mastery without changing your owned party.</p><section class="draftWorkbench"><div id="draftSelection">'+draftSelection()+'</div></section><div class="collectionTools draftSearch"><label>Find a hero<input id="draftQuery" type="search" maxlength="80" autocomplete="off" placeholder="Name, ability, rarity…" value="'+esc(draftQuery)+'"></label></div><div id="draftResults">'+draftResults()+'</div>'+go('Battle hall','adventure')}
+function draft(){return title('Free solo practice','Rift Lab')+'<p>Borrow any three of the fifty heroes for one battle. Choose your lead first, then two reserves. '+(trialRewards()?'Win solo rewards and mastery without changing your owned party.':'Keep practicing for free. Unlock a free account to earn more rewards.')+'</p><section class="draftWorkbench"><div id="draftSelection">'+draftSelection()+'</div></section><div class="collectionTools draftSearch"><label>Find a hero<input id="draftQuery" type="search" maxlength="80" autocomplete="off" placeholder="Name, ability, rarity…" value="'+esc(draftQuery)+'"></label></div><div id="draftResults">'+draftResults()+'</div>'+go('Battle hall','adventure')}
 // Career titles and awards are derived from existing save data, never combat buffs.
 const recordSpecs=[
  ['Collector','Heroes recruited',()=>collectionCount(),[10,25,50],'heroes'],
  ['Arena veteran','Solo battles won',()=>S.wins,[5,25,100],'adventure'],
- ['Gilded legion','Heroes with a Silver trim',()=>playable.filter(i=>heroWins(i)>=3).length,[3,15,50],'heroes'],
+ ['Gilded legion','Heroes with Silver trim or better',()=>playable.filter(i=>heroWins(i)>=3).length,[3,15,50],'heroes'],
  ['Sunfire elite','Heroes with a Sunfire trim',()=>playable.filter(i=>heroWins(i)>=25).length,[1,5,15],'heroes'],
  ['Riftbreaker','Rift Runs completed',()=>S.runWins,[1,5,15],'expedition'],
  ['Boss hunter','Campaign chapters cleared',()=>S.chapter,[1,2,3],'adventure']
@@ -220,8 +236,8 @@ function career(){
  const earned=rows.reduce((n,r)=>n+r.level,0),names=['Initiate','Rift Wanderer','Archive Warden','Worldbreaker','Living Legend'];
  return {rows,earned,total:recordSpecs.length*3,title:names[earned>=18?4:earned>=12?3:earned>=6?2:earned>=2?1:0]}
 }
-function recordsTease(){const c=career();return '<section class="recordsTease"><div><div class="eyebrow">Career records</div><h2>'+c.title+'</h2><p>'+c.earned+' of '+c.total+' achievement medals earned</p></div>'+go('View records','records','primary')+'</section>'}
-function records(){const c=career();return title('Your career','Hall of Records')+'<section class="recordTitle"><div class="medallion" aria-hidden="true">✦</div><h2>'+c.title+'</h2><p>'+c.earned+' / '+c.total+' medals · Cosmetic titles only</p><div class="meter"><i style="width:'+100*c.earned/c.total+'%"></i></div></section><div class="recordGrid">'+c.rows.map(r=>'<article class="recordCard"><div class="row spread"><h2>'+r.label+'</h2><span class="medals" aria-label="'+r.level+' of 3 medals">'+[0,1,2].map(i=>'<i class="'+(i<r.level?'earned':'')+'" aria-hidden="true">✦</i>').join('')+'</span></div><p>'+r.desc+' · '+r.n+'</p><div class="meter"><i style="width:'+(r.next?100*Math.min(1,r.n/r.next):100)+'%"></i></div><small>'+(r.next?r.next-r.n+' to the next medal':'All medals earned')+'</small><small>Milestones: '+r.tiers.join(' / ')+'</small>'+go(r.to==='heroes'?'Hero binder':r.to==='expedition'?'Rift Run':'Battle hall',r.to,'link')+'</article>').join('')+'</div>'+go('Back to Archive','home')}
+function recordsTease(){const c=career();return '<section class="recordsTease"><div><div class="eyebrow">Career records</div><h2>'+(fullAccess()?c.title:'Career preview')+'</h2><p>'+c.earned+' of '+c.total+' achievement medals '+(fullAccess()?'earned':'within reach')+'</p></div>'+go('View records','records','primary')+'</section>'}
+function records(){const c=career();return title('Your career','Hall of Records')+'<section class="recordTitle"><div class="medallion" aria-hidden="true">✦</div><h2>'+(fullAccess()?c.title:'Achievement preview')+'</h2><p>'+c.earned+' / '+c.total+' medals · '+(fullAccess()?'Cosmetic titles only':'Unlock your medals with a free account')+'</p><div class="meter"><i style="width:'+100*c.earned/c.total+'%"></i></div></section><div class="recordGrid">'+c.rows.map(r=>'<article class="recordCard"><div class="row spread"><h2>'+r.label+'</h2><span class="medals" aria-label="'+r.level+' of 3 medals">'+[0,1,2].map(i=>'<i class="'+(i<r.level?'earned':'')+'" aria-hidden="true">✦</i>').join('')+'</span></div><p>'+r.desc+' · '+r.n+'</p><div class="meter"><i style="width:'+(r.next?100*Math.min(1,r.n/r.next):100)+'%"></i></div><small>'+(r.next?r.next-r.n+' to the next medal':'All medals earned')+'</small><small>Milestones: '+r.tiers.join(' / ')+'</small>'+go(r.to==='heroes'?'Hero binder':r.to==='expedition'?'Rift Run':'Battle hall',r.to,'link')+'</article>').join('')+'</div>'+(!fullAccess()?go('Unlock career records · Free','account','primary'):'')+go('Back to Archive','home')}
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
  pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Solo · '+traitText(i)+'</p>'+button('Turn over','inspect',i)):button(collectionCard(i),'flip',i,'plain fullcard'))+masteryMeter(i,true)+
@@ -230,6 +246,7 @@ function inspect(i,back=false){
 }
 const jobs=[['Roman Dock',1,45,15],['The Speakeasy',30,135,45],['The Outback',240,350,100]];
 function work(){
+ if(!fullAccess())return title('Guest preview','Field assignments')+'<p>Send Smudge on jobs while you’re away. Unlock free accounts to start assignments and collect gold and ink.</p><div class="tiles">'+jobs.map(([n,m,i,g])=>box('<h2>'+n+'</h2><p>'+m+' min · '+i+' ink · '+g+' gold</p>')).join('')+'</div>'+go('Unlock field jobs','account','primary');
  return title('Field assignments','Send Smudge to work')+'<p>Jobs run while you’re away. You can still use your team in battle.</p>'+strip()+
  (S.job?box('<h2>'+jobs[S.job.i][0]+'</h2><p data-job></p>'+button('Collect haul','collect','','primary')):'<div class="tiles">'+jobs.map(([n,m,i,g],k)=>box('<h2>'+n+'</h2><p>'+m+' min · '+i+' ink · '+g+' gold</p>'+button('Start job','job',k))).join('')+'</div>')
 }
@@ -237,4 +254,4 @@ function tick(){
  if(S.job){let t=Math.max(0,Math.ceil((S.job.end-now())/1000));document.querySelectorAll('[data-job]').forEach(el=>el.textContent=t?jobs[S.job.i][0]+' · '+Math.floor(t/60)+'m '+t%60+'s left':'Your haul is ready!')}
 }
 setInterval(tick,1000);
-function shop(){return title('Cosmetics only','Archive editions')+looks()+'<p>Earn gold through jobs and victories. All styles are permanent.</p><div class="tiles">'+['Midnight','Rose quartz','Jade tide','Royal violet',...(S.skins.includes(4)?['Riftbreaker']:[])].map((n,i)=>box('<div class="swatch" data-skin="'+i+'"></div><h2>'+n+'</h2>'+button(S.skin===i?'Equipped':S.skins.includes(i)?'Equip':'Unlock · '+i*75+' gold','skin',i))).join('')+'</div>'}
+function shop(){if(!fullAccess())return title('Guest preview','Archive editions')+looks()+'<p>Unlock cosmetics with earned gold after creating a free account. Any styles you already earned are kept.</p>'+go('Unlock cosmetics','account','primary');return title('Cosmetics only','Archive editions')+looks()+'<p>Earn gold through jobs and victories. All styles are permanent.</p><div class="tiles">'+['Midnight','Rose quartz','Jade tide','Royal violet',...(S.skins.includes(4)?['Riftbreaker']:[])].map((n,i)=>box('<div class="swatch" data-skin="'+i+'"></div><h2>'+n+'</h2>'+button(S.skin===i?'Equipped':S.skins.includes(i)?'Equip':'Unlock · '+i*75+' gold','skin',i))).join('')+'</div>'}

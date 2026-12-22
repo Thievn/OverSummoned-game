@@ -4,17 +4,18 @@ document.addEventListener('contextmenu',e=>{if(!canSelect(e.target))e.preventDef
 document.addEventListener('dragstart',e=>{if(!canSelect(e.target))e.preventDefault()});
 let roster,offset=0,query='',onlineRecord='',issue='';
 let incoming=new URL(location.href).searchParams.get('duel')||read('duelInvite');if(!/^[0-9a-f-]{36}$/.test(incoming||''))incoming=null;
-function account(){let cfg=sound.config();return title('Keeper profile','Your ledger')+
- (incoming?box('<h2>Friend invitation</h2>'+(session&&S.team.length===3?button('Join friend','join'):session?go('Get starter party','summon'):'Sign in on this device first.')):'')+
- '<div class="tiles">'+box('<h2>'+S.wins+' victories</h2><p>'+S.played+' solo matches · '+S.pulls+' heroes summoned</p><small>'+esc(onlineRecord)+'</small><p>'+career().title+' · '+career().earned+' medals</p>'+go('Hall of Records','records')+go('Archive styles','shop'))+
- box('<h2>'+(session?'Account':'Cloud save')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue|| (paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+button('Send feedback','feedback')+(owner?go('Owner dashboard','admin'):''):'<p>Guest progress stays in this browser. Cloud accounts are invite-only. Invited players can sign in by email. Open the link in this browser. An existing cloud game will load separately.</p><form id="login"><input required type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><label><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button class="primary">Email sign-in link</button></form>'+button('Continue with Google','google')+'<p><a href="/classic-login">Existing beta password</a></p>'))+
+function account(){let cfg=sound.config(),c=career();return title(session?'Keeper profile':'Open beta · Free to play',session?'Your ledger':'Unlock the Archive')+
+ (incoming?box('<h2>Friend invitation</h2>'+(session&&cloud&&S.team.length===3?button('Join friend','join'):session&&cloud?go('Get starter party','summon'):'Sign in on this device first.')):'')+
+ '<div class="tiles accountTiles">'+box('<h2>'+(session?'Account':'Keep your trial. Unlock everything.')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue||(paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+(!cloud?button('Reconnect','retryLoad','','primary'):'')+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+button('Send feedback','feedback')+(owner?go('Owner dashboard','admin'):''):
+ '<div class="accountPerks"><span>✦ Save across devices</span><span>✦ All 50 heroes to collect</span><span>✦ Full Rift Run &amp; campaign</span><span>✦ Cosmetics, jobs &amp; friend duels</span></div><p>No payment or invitation needed. A new account can import your unclaimed trial from this browser. Existing accounts load their own cloud saves.</p><form id="login"><label class="ageConfirm"><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button type="button" class="primary googleSign" data-op="google">Continue with Google</button><div class="loginDivider">or use email</div><input required type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><button class="primary">Send sign-in link</button></form><small>Open the sign-in link in this browser to keep your trial. Open beta: features and balance may change.</small><p><a href="/classic-login">Existing beta password</a></p>') ,'accountCard')+
+ box('<h2>'+(fullAccess()?'Your career':'Your trial progress')+'</h2><p>'+S.wins+' victories · '+collectionCount()+' heroes recruited</p><small>'+esc(onlineRecord)+'</small><p>'+(fullAccess()?c.title+' · '+c.earned+' medals':Math.min(TRIAL_HEROES,collectionCount())+' / '+TRIAL_HEROES+' trial heroes · '+Math.min(TRIAL_WINS,S.wins)+' / '+TRIAL_WINS+' rewarded wins')+'</p>'+go('Hall of Records','records')+go('Archive styles','shop')+(!session?go('Keep playing trial','home','link'):'') )+
  box('<h2>Sound & display</h2>'+['vol','mvol'].map(k=>'<label>'+(k==='vol'?'Effects':'Music')+' volume <input type="range" min="0" max="100" data-level="'+k+'" value="'+Math.round(100*cfg[k])+'"></label>').join('')+''+button('Effects · '+(cfg.sfx?'on':'off'),'audio','sfx')+button('Music · '+(cfg.music?'on':'off'),'audio','music')+button('Motion · '+(document.body.classList.contains('still')?'reduced':'normal'),'motion')+button('Install app','install'))+'</div>'}
 function installHelp(){if(install){install.prompt();install=null;return}
  pop('<h2>Play from your home screen</h2><p>In Android Chrome, open the ⋮ menu and choose Add to Home screen, then Install if offered. In Safari on iPhone, use Share → Add to Home Screen.</p><p>Sign in first to carry your collection between browsers. Open once online to load the offline artwork.</p>')}
 function looks(){return '<h2>Midnight Masquerade</h2><p>Alternate portraits · 100 gold each · Same battle stats</p><div class="binder">'+costumes.map((i,j)=>button('<img class="boss" src="/v2/h'+(28+j)+'.webp"><strong>'+H[i].name+'</strong><small>'+((S.looks||[]).includes(i)?'Equipped':(S.drawer||[]).includes(i)?'Owned':'Preview')+'</small>','try',i,'plain')).join('')+'</div>'}
 function tryOn(i){
  let old=S.looks;S.looks=[i];let html=card(i);S.looks=old;
- pop('<div class="eyebrow">Midnight Masquerade</div><div class="fullcard">'+html+'</div>'+(!S.owned.includes(i)?'<p>Find the base hero first.</p>':button(old?.includes(i)?'Restore original':S.drawer?.includes(i)?'Wear costume':'Unlock for 100 gold','wear',i,'primary')))
+ pop('<div class="eyebrow">Midnight Masquerade</div><div class="fullcard">'+html+'</div>'+(!fullAccess()?go('Unlock cosmetic styles','account','primary'):!S.owned.includes(i)?'<p>Find the base hero first.</p>':button(old?.includes(i)?'Restore original':S.drawer?.includes(i)?'Wear costume':'Unlock for 100 gold','wear',i,'primary')))
 }
 function admin(){
  if(!session||!owner)return title('Owner access','Sign in as owner')+go('Account','account','primary');
@@ -49,7 +50,7 @@ document.addEventListener('submit',async e=>{
  if(e.target.id==='find'){query=input;offset=0;return loadAdmin()}
  if(!client)return toast('Connect to the internet to sign in');
  e.target.querySelector('button').disabled=true;
- try{const {error}=await client.auth.signInWithOtp({email:input,options:{emailRedirectTo:location.origin+'/login'}});toast(error?error.message:'Check your inbox for a sign-in link.')}finally{e.target.querySelector('button').disabled=false}
+ try{const {error}=await client.auth.signInWithOtp({email:input,options:{emailRedirectTo:location.origin+'/login',shouldCreateUser:true}});toast(error?error.message:'Check your inbox for a sign-in link. Open it in this browser.')}catch(err){toast(err.message||'Unable to send sign-in link. Try Google or reconnect.')}finally{e.target.querySelector('button').disabled=false}
 });
 document.addEventListener('input',e=>{let key=e.target.dataset.level;if(['vol','mvol'].includes(key))sound.config({[key]:Number(e.target.value)/100});
  if(e.target.id==='binderQuery'){binderQuery=e.target.value;updateBinder()}
@@ -57,9 +58,11 @@ document.addEventListener('input',e=>{let key=e.target.dataset.level;if(['vol','
 });
 document.addEventListener('change',e=>{if(e.target.id==='binderSort'&&sortOptions.some(([k])=>k===e.target.value)){binderSort=e.target.value;updateBinder()}});
 document.addEventListener('click',async e=>{
- let b=e.target.closest('[data-op]');if(!b||lock)return;
+ let b=e.target.closest('[data-op]');if(!b||lock||!ready)return;
  const {op,arg:a}=b.dataset,i=+a;
  try{
+ if(!fullAccess()&&['contract','milestone','gift','job','collect','skin','wear','create','join','resume','feedback'].includes(op))return unlock('This feature is included in a free account.');
+ if(!fullAccess()&&['over','steady'].includes(op)&&!trialRooms())return unlock('Unlock more summons with a free account.');
  switch(op){
  case 'close':return close();
  case 'go':return nav(a);
@@ -114,6 +117,7 @@ document.addEventListener('click',async e=>{
  case 'account':return nav('account');
  case 'google':if(!client)throw Error('Offline');if(!e.target.closest('section').querySelector('[type=checkbox]').checked)throw Error('Please confirm the terms first');{let {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/login'}});if(error)throw error}return;
  case 'logout':if(saving||dirty)return toast('Sync your save first');await client.auth.signOut({scope:'local'});localStorage.removeItem('os-last-user');location.replace('/');return;
+ case 'retryLoad':return location.reload();
  case 'retry':return await sync();
  case 'create':case 'resume':case 'join':if(querying)return;await duel(op==='create'?'create':'join',{code:op==='resume'?read(localKey+'-match'):incoming});if(op==='join'){incoming=null;localStorage.removeItem('duelInvite');history.replaceState(null,'','/play')}return;
  case 'invite':return share(inviteUrl());
@@ -137,6 +141,7 @@ async function boot(){
  if(incoming&&/^[0-9a-f-]{36}$/.test(incoming))write('duelInvite',incoming);
  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
  if(!valid(S))S=fresh();
+ const guestSnapshot=structuredClone(S);
  try{
  if(client){
  let info=await client.auth.getSession();session=info.data.session;
@@ -144,16 +149,16 @@ async function boot(){
  if(session){
  localKey=key+session.user.id;write('os-last-user',localKey);offlineRev=read(localKey+'-rev');
  const cache=read(localKey),pending=read(localKey+'-pending');
- if(valid(cache))S=cache;
+ if(valid(cache)){S=cache;accountOffline=Number.isSafeInteger(offlineRev)&&offlineRev>=0}else{S=fresh();accountOffline=false}
  let r=await rpc('load');rev=r.revision;owner=r.admin;paused=r.paused;
  onlineRecord=r.won+' online wins in '+r.played+' duels';
  if(r.state&&!valid(r.state))throw Error('Cloud save needs review');
- S=pending===rev&&valid(cache)?cache:r.state||S;
+ if(pending===rev&&valid(cache))S=cache;else if(r.state)S=r.state;else if(!valid(cache)){const imported=read(key+'-imported');if(!imported||imported===session.user.id){S=guestSnapshot;trialImportPending=true}else S=fresh()}
  if(pending!=null&&pending!==rev&&cache){write(localKey+'-conflict',cache);toast('Loaded newer cloud game. A local recovery copy was kept.')}
- cloud=true;write(localKey+'-rev',rev);if(!paused&&(!r.state||pending===rev))save();else write(localKey,S)
+ cloud=true;accountOffline=true;write(localKey+'-rev',rev);if(!paused&&(!r.state||pending===rev))save();else write(localKey,S)
  }}
- }catch(e){issue=e.message;toast('Using local progress. '+issue)}
- if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');toast('Offline · Using your device copy')}}
+ }catch(e){issue=e.message;if(session&&!accountOffline){localKey=key;S=guestSnapshot;offlineRev=null;trialImportPending=false}toast('Using local progress. '+issue)}
+ if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');accountOffline=Number.isSafeInteger(offlineRev)&&offlineRev>=0;toast('Offline · Using your device copy')}}
  // Older saves without hero counters still have valid party and Rift progress.
  S.xp??={};ready=true;
  nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');

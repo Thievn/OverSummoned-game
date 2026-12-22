@@ -3,14 +3,14 @@ function dailyTeams(ms=now()){
 }
 function shuffled(ids){const list=ids.slice();for(let j=list.length-1;j;j--){const i=Math.floor(Math.random()*(j+1));[list[j],list[i]]=[list[i],list[j]]}return list}
 function dailyTease(){
- const [party,rivals]=dailyTeams(),claimed=S.daily===day();
- return '<section class="dailyTease"><div><div class="eyebrow">Daily draft · Free loaners</div><h2>Today’s collision</h2><p>'+(claimed?'Today’s bonus claimed. Keep training!':'First win today: +100 bonus ink. No account needed.')+'</p></div><div class="dailyLineup"><div>'+crewPic(party)+'<small>Your crew</small></div><b>VS</b><div>'+crewPic(rivals)+'<small>Rival crew</small></div></div>'+button(claimed?'Play again':'Fight today','start','daily','primary')+'</section>'
+ const [party,rivals]=dailyTeams(),claimed=S.daily===day(),reward=trialRewards();
+ return '<section class="dailyTease"><div><div class="eyebrow">Daily draft · Free loaners</div><h2>Today’s collision</h2><p>'+(!reward?'Practice today’s team for free. Unlock an account for more rewards.':claimed?'Today’s bonus claimed. Keep training!':'First win today: +100 bonus ink. No account needed.')+'</p></div><div class="dailyLineup"><div>'+crewPic(party)+'<small>Your crew</small></div><b>VS</b><div>'+crewPic(rivals)+'<small>Rival crew</small></div></div>'+button(claimed?'Play again':'Fight today','start','daily','primary')+'</section>'
 }
 function labTease(){return '<section class="labTease"><div><div class="eyebrow">Solo · Choose your crew</div><h2>Rift Lab</h2><p>Try any three heroes against a random rival. Find your favorite combinations.</p></div>'+go('Build a loaner team','draft','primary')+'</section>'}
 function adventure(){
  const common=runLink()+dailyTease()+labTease()+trials();
  if(S.team.length<3)return title('Pick your challenge','Battle hall')+common+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
- return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+common+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
+ return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+common+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(!fullAccess()&&k>0?go('Unlock chapter','account','link'):S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
  box('<h2>Practice table</h2><p>Fight a random rival party using your owned heroes.</p>'+button('Practice','start','practice'))+
  box('<h2>Friend duel</h2><p>Invite a friend to a private live match. Both players need accounts.</p>'+(session&&cloud&&news?button('Create invite','create')+(read(localKey+'-match')?button('Reopen table','resume'):''):session?'<small>Duels unavailable</small>':go('Sign in','account')))+'</div>'
 }
@@ -18,6 +18,7 @@ function info(){pop('<h2>Last party standing</h2><p>Moves resolve together. Atta
 function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energy:0}}
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
+ if(!fullAccess()&&[26,27].includes(+k))return unlock('Your trial includes the first campaign chapter.');
  const trial=String(k).startsWith('rift')||String(k).startsWith('convergence'),daily=dailyTeams(),drafted=k==='draft';
  if(drafted&&!validDraft(draftIds))return nav('draft');
  if(!drafted&&!trial&&k!=='daily'&&k!=='showcase'&&S.team.length<3)return nav('summon');
@@ -157,6 +158,7 @@ function getRun(){
 }
 function runLink(){
  const r=getRun();
+ if(!fullAccess()&&(trialCleared()||r?.step>0||r?.phase==='choose'||r?.week))return '<section class="runTease"><div><div class="eyebrow">Rift Run · Trial complete</div><h2>The other gates await.</h2><p>Your progress and relics are kept. Unlock all five gates with a free account.</p></div>'+go('Unlock Rift Run','account','primary')+'</section>';
  return '<section class="runTease"><div><div class="eyebrow">Solo · Rift Run</div><h2>'+(r?'Gate '+(r.step+1)+' · '+routes[r.step]:'Five fights. One life to spare.')+'</h2><p>'+(r?(r.phase==='choose'?'Choose your next relic.':'Your party is waiting. Progress saved.'):'Borrow a team, pick relics after wins and face Brenda’s final review.')+'</p></div>'+go(r?'Resume run':'Start a run','expedition','primary')+'</section>'
 }
 function crewPic(ids){return '<div class="crew">'+ids.map(pic).join('')+'</div>'}
@@ -196,7 +198,7 @@ function weeklyPanel(){
  const w=weekNumber(),{ids}=challengeFor(w),best=S.weekRecord?.week===w?S.weekRecord:null;
  return '<section class="weekly"><div><div class="eyebrow">Weekly challenge · '+w+'</div><h2>Race the Archive</h2><p>Everyone gets the same team and route. Relics you already chose drop out of the pool. Clear all five gates in the fewest turns. Retries count.</p>'+
  (best?'<b>Personal best · '+Number(best.turns)+' turns</b>':'<b>First clear this week · 150 bonus ink</b>')+
- '<small>New challenge every Monday at 00:00 UTC.</small></div><div>'+crewPic(ids)+'<small>'+ids.map(name).join(' · ')+'</small>'+button('Play weekly','crew',-2,'special')+button('Share challenge','shareWeekly')+'</div></section>'
+ '<small>New challenge every Monday at 00:00 UTC.</small></div><div>'+crewPic(ids)+'<small>'+ids.map(name).join(' · ')+'</small>'+(fullAccess()?button('Play weekly','crew',-2,'special'):go('Unlock weekly challenge','account','special'))+button('Share challenge','shareWeekly')+'</div></section>'
 }
 function weeklyResult(r){
  const turns=r.turns,w=r.week;
@@ -218,8 +220,8 @@ async function shareWeekly(){
  try{await navigator.share({title:'OverSummoned · Weekly '+w,text,url})}catch(e){if(e.name!=='AbortError')pop('<h2>Share this link</h2><label>Copy link<input class="copyable" type="url" readonly value="'+esc(url)+'"></label>')}
 }
 function expedition(){
- let r=getRun(),stats='<p>Best · '+(Number(S.runBest)||0)+' / 5 &nbsp; · &nbsp; Clears · '+(Number(S.runWins)||0)+'</p>';
- if(!r)return title('Solo challenge','Rift Run')+(new URL(location.href).searchParams.get('run')==='weekly'?weeklyPanel():'')+'<p>Win five fights with one party. Health resets after each fight. Pick a relic between gates and keep it for the rest of the run. One retry. Start with Mirror Court if you’re new.</p>'+stats+
+ let r=getRun();if(!fullAccess()&&(trialCleared()||r?.step>0||r?.phase==='choose'||r?.week))return title('Guest pass · Trial complete','Beyond the first gate')+'<p>Progress from your trial is safe in this browser. Create a free account to pick relics and finish all five gates.</p>'+go('Unlock Rift Run · Free','account','primary')+go('Battle hall','adventure');let stats='<p>Best · '+(Number(S.runBest)||0)+' / 5 &nbsp; · &nbsp; Clears · '+(Number(S.runWins)||0)+'</p>';
+ if(!r)return title(fullAccess()?'Solo challenge':'Guest pass · First gate','Rift Run')+(new URL(location.href).searchParams.get('run')==='weekly'?weeklyPanel():'')+'<p>'+(fullAccess()?'Win five fights with one party. Health resets after each fight. Pick a relic between gates and keep it for the rest of the run. One retry. Start with Mirror Court if you’re new.':'Try the first Rift gate with a free loaner team. Clear it to see your progress. The remaining four gates and relics unlock with a free account.')+'</p>'+stats+
  '<div class="crewGrid">'+(S.team.length===3?[S.team,...runCrews]:runCrews).map((ids,j)=>{
  let k=j-(S.team.length===3?1:0);
  return button(crewPic(ids)+'<b>'+['Your party','Coffee crew','Mirror Court ★','Void patrol','Moonlit blades','Midnight covenant','Celestial clock'][k+1]+'</b><small>'+ids.map(name).join(' · ')+'</small>','crew',k)
@@ -235,6 +237,7 @@ function expedition(){
  stats+go('Save & leave','home')+button('End run','abandon')
 }
 function createRun(k){
+ if(!fullAccess()&&(k===-2||trialCleared()))return unlock('The full Rift Run and weekly challenge are included in a free account.');
  if(getRun())return;
  const w=weekNumber(),challenge=k===-2?challengeFor(w):null;let ids=challenge?.ids||(k===-1?S.team:runCrews[k]);
  if(ids?.length!==3)return;
@@ -242,7 +245,7 @@ function createRun(k){
  track('run_start',{crew:k});sound?.play('summon');save();nav('expedition')
 }
 function enterGate(){
- const r=getRun();if(!r||r.phase==='choose')return;
+ const r=getRun();if(!fullAccess()&&(trialCleared()||r?.step>0||r?.week||r?.phase==='choose'))return unlock('Unlock the remaining Rift gates with a free account.');if(!r||r.phase==='choose')return;
  mode='gauntlet';
  if(r.phase==='fight')fight=structuredClone(r.match);
  else{
@@ -257,6 +260,7 @@ function checkpoint(){
  r.phase='fight';r.match=structuredClone(fight);save()
 }
 function takeRelic(k){
+ if(!fullAccess())return unlock('Relics and the remaining gates are included in the full free game.');
  const r=getRun();if(r?.phase!=='choose'||!optionsFor(r).includes(k))return;
  r.perks.push(k);r.step++;r.phase='ready';sound?.play('levelup');track('relic_pick',{gate:r.step,relic:k});save();nav('expedition')
 }
@@ -276,7 +280,7 @@ function finishGate(end){
 function runResult(){
  let r=getRun();
  return '<div class="desk">'+title('Rift Run · Gate '+fight.gate+' / 5',fight.clear?'Riftbreaker!':fight.end===1?'Gate cleared':r?'Second chance':'Run over')+crewPic(fight.sides[0].team.map(x=>x.i))+'<p>'+fight.pay+'</p>'+soloPrize()+
- (fight.record?'<h3>'+esc(fight.record)+'</h3>'+(fight.week===weekNumber()?button('Challenge a friend','shareWeekly'):''):'')+(fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary')+go('Home','home')+'</div>'
+ (fight.record?'<h3>'+esc(fight.record)+'</h3>'+(fight.week===weekNumber()?button('Challenge a friend','shareWeekly'):''):'')+(fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+(!fullAccess()&&fight.end===1?go('Unlock the next gate · Free','account','primary'):go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary'))+go('Home','home')+'</div>'
 }
 const rifts=['Orbit breakers','Lost kingdoms','Beyond the glass','Wild cards'];
 const convergence=['Midnight covenant','Cosmic lawbreakers','Titan court','Beyond the veil','Chrono circus'];
@@ -342,22 +346,22 @@ function fightNotes(f){
 }
 function arena(){return fight.end&&mode==='gauntlet'?runResult():fight.end?results(fight.end,fight.pay):battlefield(fight)+'<button class="traitLine" data-op="traits">'+traitText(current(fight.sides[0]).i)+' <u>Team info</u></button>'}
 function soloPrize(){
- return screen==='fight'&&fight?.end===1&&typeof victoryTrims==='function'?victoryTrims(fight.sides[0].team):''
+ return screen==='fight'&&fight?.end===1&&fight.rewarded!==false&&typeof victoryTrims==='function'?victoryTrims(fight.sides[0].team):''
 }
-function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+go('Battle hall','adventure','primary')+(screen==='fight'?button(mode==='draft'?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&mode==='draft'?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
+function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+(!fullAccess()&&!trialRewards()?'<div class="trialNote"><b>Guest reward limit reached.</b><p>Practice stays free. Create an account to keep earning.</p>'+go('Unlock more rewards · Free','account','primary')+'</div>':'')+go('Battle hall','adventure','primary')+(screen==='fight'?button(mode==='draft'?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&mode==='draft'?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
- track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;contractEvent('activity');let ink=0,gold=0;
- sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){contractEvent('wins');if(mode==='gauntlet')contractEvent('gates');S.wins++;ink=55;gold=25;
+ track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;const rewarded=trialRewards();let ink=0,gold=0;
+ if(rewarded){S.played++;contractEvent('activity')}
+ sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){
+ if(rewarded){contractEvent('wins');if(mode==='gauntlet')contractEvent('gates');S.wins++;ink=55;gold=25;
  if(mode==='daily'&&S.daily!==day()){ink+=100;S.daily=day()}
- if(+mode===25+S.chapter){S.chapter++;gold+=50;ink+=100}
- S.xp??={};
- fight.sides[0].team.forEach(({i})=>{
-  const wins=S.xp[i];
-  S.xp[i]=Number.isSafeInteger(wins)&&wins>0?Math.min(Number.MAX_SAFE_INTEGER,wins+1):1
- });sound?.play('win')}
- fight.pay=end===1?'+'+ink+' ink · +'+gold+' gold':'No recovery timer. Try a different lead.';
- S.ink+=ink;S.gold+=gold;if(mode==='gauntlet')finishGate(end);save();render();window.scrollTo(0,0)
+ S.xp??={};fight.sides[0].team.forEach(({i})=>{const wins=S.xp[i];S.xp[i]=Number.isSafeInteger(wins)&&wins>0?Math.min(Number.MAX_SAFE_INTEGER,wins+1):1});
+ }
+ if(+mode===25+S.chapter){S.chapter++;if(rewarded){gold+=50;ink+=100}}
+ sound?.play('win')}
+ fight.pay=end===1?(rewarded?'+'+ink+' ink · +'+gold+' gold':'Practice victory · Unlock a free account for more rewards.'):'No recovery timer. Try a different lead.';
+ fight.rewarded=rewarded;S.ink+=ink;S.gold+=gold;if(mode==='gauntlet')finishGate(end);save();render();window.scrollTo(0,0)
 }
 const waitBeat=ms=>new Promise(r=>setTimeout(r,ms));
 async function choreograph(stageEl,before,after,acts,demo=false,events=null){
