@@ -11,6 +11,14 @@ run('window=this');for(const f of ['public','cards','game','battle','stories','f
  run("nav('community');practiceCounter('hit')");assert.match(main.innerHTML,/Try Guard/);
  run("practiceCounter('guard');practiceCounter('tag');practiceCounter('hit')");assert.match(main.innerHTML,/Practice again/);assert.deepEqual(json('S'),guest);
  run("practiceCounter('again')");assert.match(main.innerHTML,/Static pursuit/);
+ run("bossRush('begin');bossRush('hit');bossRush('hit');bossRush('hit')");assert.match(main.innerHTML,/broke through/);
+ run("bossRush('begin');for(const m of ['guard','tag','hit','tag','guard','hit','hit','guard','tag'])bossRush(m)");assert.match(main.innerHTML,/Archive holds/);run("bossRush('exit')");assert.deepEqual(json('S'),guest);
+ run("draw(3)");assert.match(modal.innerHTML,/Skip reveal/);assert.equal((modal.innerHTML.match(/class="summonedCard"/g)||[]).length,3);
+ const pack=json('S');run("reveal([0],'Replay · Already collected');skipSeal()");assert.deepEqual(json('S'),pack);
+ run("write('quickReveal',true);reveal([0],'Replay')");assert(!modal.innerHTML.includes('Skip reveal'));assert.deepEqual(json('S'),pack);
+ run("write('quickReveal',false);S=fresh();accountOffline=true;draw(3);draw(3)");assert.equal(run('S.ink'),100);run("S.ink+=100;draw(2)");assert.equal(run('S.stamp'),5);run("S.stamp=0;draw(2,true)");assert.equal(run('new Set(S.owned).size'),10);assert.equal(run('S.ink'),0);assert.match(modal.innerHTML,/twin/);
+ run("saveConcept('aurora')");assert.equal(run("read('archiveConcept')"),'aurora');assert.match(run('showroom()'),/Archive medals/); 
+ run("S=fresh();accountOffline=false");
  run("nav('showroom')");assert.match(main.innerHTML,/example gallery/);run("archiveToggle(40);archiveSetting('theme','neon')");assert.deepEqual(json('S'),guest);
  run("nav('bonds');openBond('delivery');chooseBond(1)");assert.match(main.innerHTML,/thank-you note/);assert.deepEqual(json('S'),guest);
  run("sharedArchive=parseArchiveLink('#archive=1.40.42.48.0.0');nav('sharedArchive')");assert.match(main.innerHTML,/AI-controlled/);assert.deepEqual(json('sharedArchive.ids'),[40,42,48]);assert.equal(run("parseArchiveLink('#archive=1.40.40.48.0.0')"),null);assert.equal(run("parseArchiveLink('#archive=1.25.42.48.0.0')"),null);assert.equal(run("parseArchiveLink('#archive=1.40.42.48.99.0')"),null);
