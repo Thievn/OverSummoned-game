@@ -17,7 +17,10 @@ let offlineRev=null,accountOffline=false,trialImportPending=false;let S=read(key
 const client=window.supabase?.createClient(endpoint,publicKey);
 function toast(s){const el=$('#toast');(modal.open?modal:document.body).append(el);el.textContent=s;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3600)}
 function pop(html){document.body.append($('#toast'));modal.innerHTML=button('×','close','','close')+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function close(){modal.close()}
+function close(){
+ modal.close();
+ if(exitPending){exitPending=false;restoreAppEntry()}
+}
 // Guest limits are local UX gates; authenticated RPCs remain the authority for cloud saves and duels.
 const TRIAL_HEROES=5,TRIAL_WINS=5;
 const fullAccess=()=>cloud||accountOffline;
@@ -48,16 +51,74 @@ async function sync(){
  try{while(dirty){dirty=false;let reply=await rpc('save',{rev,state:structuredClone(S)});rev=reply.revision;write(localKey+'-rev',rev);if(trialImportPending){write(key+'-imported',session.user.id);trialImportPending=false}if(!dirty)localStorage.removeItem(localKey+'-pending')}}catch(e){dirty=true;toast('Saved locally. '+e.message)}finally{saving=false;bar()}
 }
 window.addEventListener('online',sync);
-function nav(to){
+// Same-document history is shared by browsers and installed PWAs. A single root
+// entry gives Back a useful in-app destination, not an endless history trap.
+const appScreens=['home','summon','heroes','adventure','expedition','work','draft','records','fight','live','account','admin','shop','stories','disaster'];
+let navEntry=null,exitPending=false;
+function routeState(s){return s?.osArchiveNav===1&&Number.isSafeInteger(s.depth)&&s.depth>=0&&appScreens.includes(s.screen)}
+function recordAppRoute(to,back=false){
+ if(typeof history==='undefined'||!history.pushState||!history.replaceState)return;
+ const current=history.state;
+ try{
+  if(!navEntry){
+   if(!routeState(current)){
+    history.replaceState({osArchiveNav:1,depth:0,screen:'home'},'');
+    navEntry={osArchiveNav:1,depth:1,screen:to};history.pushState(navEntry,'');
+   }else{
+    navEntry={osArchiveNav:1,depth:Math.max(1,current.depth),screen:to};
+    if(current.depth===0)history.pushState(navEntry,'');else history.replaceState(navEntry,'');
+   }
+  }else if(routeState(current)&&current.depth===0){
+   navEntry={osArchiveNav:1,depth:1,screen:to};history.pushState(navEntry,'');
+  }else if(back&&routeState(current)&&current.depth>0){
+   navEntry={...current,screen:to};history.replaceState(navEntry,'');
+  }else if(to!==navEntry.screen){
+   navEntry={osArchiveNav:1,depth:navEntry.depth+1,screen:to};history.pushState(navEntry,'');
+  }
+ }catch{navEntry=null}
+}
+function restoreAppEntry(){
+ if(!navEntry||typeof history==='undefined')return;
+ try{history.pushState(navEntry,'')}catch{navEntry=null}
+}
+function leaveArchive(){
+ if(!exitPending)return;
+ exitPending=false;modal.close();
+ // No previous document in many standalone installations. Leave using the OS;
+ // keep the root entry as-is so another Back is never forcibly intercepted.
+ history.back();
+ toast('Use your device controls to close the app if no previous page is available.');
+}
+function appBack(e){
+ if(!ready||!navEntry||!routeState(e.state))return;
+ const target=e.state;
+ if(exitPending){exitPending=false;modal.close()}
+ if(lock||modal.open){restoreAppEntry();if(modal.open)close();return}
+ if(target.depth===0&&screen==='home'){
+  exitPending=true;pop('<h2>Leave OverSummoned?</h2><p>Your saved progress stays in the Archive. You can also close the app using your device controls.</p><div class="unlockActions">'+button('Stay and play','close','','primary')+button('Leave game','leaveArchive')+'</div>');return
+ }
+ let to=target.screen;
+ // Never resurrect a completed battle or a stale online room from history.
+ if(to==='fight'||to==='live')to='adventure';
+ if(target.depth===0){restoreAppEntry();to='home'}
+ if(screen==='fight'&&fight&&!fight.end&&mode!=='gauntlet'&&to!=='fight'||screen==='live'&&online&&!online.finished&&online.sides.length===2&&to!=='live'){
+  if(target.depth>0)restoreAppEntry();
+  nav(to);return
+ }
+ nav(to,true)
+}
+window.addEventListener('popstate',appBack);
+modal.addEventListener?.('cancel',e=>{if(exitPending){e.preventDefault();close()}});
+function nav(to,back=false){
  if(screen==='fight'&&fight&&!fight.end&&mode==='gauntlet'&&to!=='fight'){checkpoint();fight=null;mode=''}
  if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
- close();screen=to;bar();window.scrollTo(0,0);if(!['admin','account'].includes(to))track('archive_screen',{screen:to});
+ close();recordAppRoute(to,back);screen=to;bar();window.scrollTo(0,0);if(!['admin','account'].includes(to))track('archive_screen',{screen:to});
  sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work','draft','records'].includes(to)?'vault':'home');render()
 }
 function render(){
  if(typeof stopCommandMap==='function')stopCommandMap();
  bar();main.className=screen;document.body.classList.toggle('commandMode',screen==='admin'&&!!owner&&!!session);document.body.classList.toggle('combat',screen==='fight'||screen==='live');
- main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop,stories:typeof storyJourney==='function'?storyJourney:home}[screen]||home)();
+ main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop,stories:typeof storyJourney==='function'?storyJourney:home,disaster:typeof disasterScene==='function'?disasterScene:home}[screen]||home)();
  tick();if(typeof mountCommandMap==='function')mountCommandMap()
 }
 function radio(){
@@ -144,7 +205,7 @@ function home(){
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
  '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- betaPass()+adventureGuide()+runLink()+(typeof storyTease==='function'?storyTease():'')+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
+ betaPass()+adventureGuide()+runLink()+(typeof disasterTease==='function'?disasterTease():'')+(typeof storyTease==='function'?storyTease():'')+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(!fullAccess()?go('Unlock daily ink','account','link'):S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
