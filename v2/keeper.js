@@ -99,6 +99,7 @@ document.addEventListener('click',async e=>{
  case 'bondList':if(typeof bondActive!=='undefined'){bondActive='';render()}return;
  case 'themePreview':return typeof previewTheme==='function'&&previewTheme(a);
  case 'themeEquip':return typeof archiveSetting==='function'&&archiveSetting('theme',a);
+ case 'practiceCounter':return practiceCounter(a);
  case 'raidLoad':return typeof refreshCommunity==='function'&&refreshCommunity();
  case 'raidChoose':return typeof chooseRaid==='function'&&chooseRaid(a);
  case 'raidSubmit':return typeof refreshCommunity==='function'&&refreshCommunity(true);
