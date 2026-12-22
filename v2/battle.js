@@ -8,7 +8,7 @@ function dailyTease(){
 }
 function labTease(){return '<section class="labTease"><div><div class="eyebrow">Solo · Choose your crew</div><h2>Rift Lab</h2><p>Try any three heroes against a practice or tactical rival. Find your favorite combinations.</p></div>'+go('Build a loaner team','draft','primary')+'</section>'}
 function adventure(){
- const common=runLink()+(typeof storyTease==='function'?storyTease():'')+dailyTease()+labTease()+trials();
+ const common=runLink()+dailyTease()+labTease()+trials()+(typeof featureHub==='function'?featureHub():'')+(typeof storyTease==='function'?storyTease():'');
  if(S.team.length<3)return title('Pick your challenge','Battle hall')+common+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
  return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+common+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(!fullAccess()&&k>0?go('Unlock chapter','account','link'):S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
  box('<h2>Practice table</h2><p>Fight a random rival party using your owned heroes.</p>'+button('Practice','start','practice'))+
@@ -18,6 +18,8 @@ function info(){pop('<h2>Last party standing</h2><p>Moves resolve together. Atta
 function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energy:0}}
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
+ if(k==='season'&&typeof startSeason==='function')return startSeason();
+ if(k==='echo'&&typeof startArchiveEcho==='function')return startArchiveEcho();
  if(!fullAccess()&&[26,27].includes(+k))return unlock('Your trial includes the first campaign chapter.');
  const trial=String(k).startsWith('rift')||String(k).startsWith('convergence'),daily=dailyTeams(),drafted=k==='draft'||k==='tactical';
  if(drafted&&!validDraft(draftIds))return nav('draft');
@@ -43,7 +45,7 @@ function tacticalIntent(sides,turn){
  return 'hit'
 }
 function plan(){
- let f=fight.sides[1];fight.ai=mode==='tactical'?tacticalIntent(fight.sides,fight.turn):f.energy===2?'special':fight.turn%4===0?'guard':'hit'
+ let f=fight.sides[1];fight.ai=['tactical','season','echo'].includes(mode)?tacticalIntent(fight.sides,fight.turn):f.energy===2?'special':fight.turn%4===0?'guard':'hit'
 }
 function incomingIntent(foe,f){
  if(tag(f.ai)){
@@ -355,7 +357,7 @@ function battlefield(f,net=false){
  let running=!net&&mode==='gauntlet',ability=net?effect(i):soloEffect(s),opponent=current(foe).i;
  let enter=!f.shown;f.shown=true;
  if(enter&&typeof Image!=='undefined')for(let unit of f.sides.flatMap(s=>s.team))new Image().src='/v2/actors'+Math.floor(portraitId(unit.i)/4)+'.webp';
- return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':!net&&mode==='tactical'?'Tactical · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2,draft:2,tactical:2})[mode]??0)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
+ return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':!net&&mode==='tactical'?'Tactical · ':!net&&mode==='season'?'Season · ':!net&&mode==='echo'?'Roster challenge · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2,draft:2,tactical:2,echo:2})[mode]??(mode==='season'&&typeof seasons!=='undefined'?seasons.find(s=>s.id===fight.season)?.venue??0:0))+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
  (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+incomingIntent(foe,f)+(foe.tide?' · Tide +1':'')+'</small>')+
  (f.locked?'<h2>Waiting for your rival…</h2>':'<div class="commands">'+button('⚔ Attack<br><small>Hit for '+(net?H[i].stats[0]:strikeValue(s,f.turn))+'</small>','move','hit','primary')+button('◈ Guard<br><small>Block '+(net?4:blockValue(s))+'</small>','move','guard')+(s.energy===2?button('✦ '+H[i].move+'<small>'+ability+'</small>','move','special','special'):'<span>✦ '+H[i].move+'<small>'+ability+'</small></span>')+'</div><div class="row center">'+s.team.map((x,j)=>x.hp&&j!==s.front?button('Tag '+name(x.i)+(net?'':' · '+((traitKeys[x.i]==='quick'?4:2)+(hasPerk(s,'relay')?2:0))),'move','tag'+j):'').join('')+'</div>')
 }
@@ -374,6 +376,7 @@ function soloPrize(){
 function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+(!fullAccess()&&!trialRewards()?'<div class="trialNote"><b>Guest reward limit reached.</b><p>Practice stays free. Create an account to keep earning.</p>'+go('Unlock more rewards · Free','account','primary')+'</div>':'')+go('Battle hall','adventure','primary')+(screen==='fight'?button((mode==='draft'||mode==='tactical')?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&(mode==='draft'||mode==='tactical')?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
+ if(mode==='echo'){fight.end=end;fight.rewarded=false;fight.pay='AI roster challenge · No progression rewards.';sound?.music('home');sound?.play(end===1?'win':end===2?'defeat':'guard');render();window.scrollTo(0,0);return}
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;const rewarded=trialRewards();let ink=0,gold=0;
  if(rewarded){S.played++;contractEvent('activity')}
  sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){
@@ -384,7 +387,7 @@ function finish(end){
  if(+mode===25+S.chapter){S.chapter++;if(rewarded){gold+=50;ink+=100}}
  sound?.play('win')}
  fight.pay=end===1?(rewarded?'+'+ink+' ink · +'+gold+' gold':'Practice victory · Unlock a free account for more rewards.'):'No recovery timer. Try a different lead.';
- fight.rewarded=rewarded;S.ink+=ink;S.gold+=gold;if(mode==='gauntlet')finishGate(end);save();render();window.scrollTo(0,0)
+ if(mode==='season'&&typeof seasonPrize==='function')fight.pay+=seasonPrize();fight.rewarded=rewarded;S.ink+=ink;S.gold+=gold;if(mode==='gauntlet')finishGate(end);save();render();window.scrollTo(0,0)
 }
 const waitBeat=ms=>new Promise(r=>setTimeout(r,ms));
 async function choreograph(stageEl,before,after,acts,demo=false,events=null){
