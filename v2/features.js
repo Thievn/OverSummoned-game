@@ -55,9 +55,13 @@ function archiveDisplay(p,shared=false){
  return '<section class="personalDisplay" style="--gallery:'+theme[2]+';--gallery-accent:'+theme[3]+'"><div class="eyebrow">'+(shared?'Shared collection snapshot':'Your featured collection')+'</div><h2>'+archiveTitles[p.title]+'</h2><p>'+esc(theme[1])+'</p><div class="showcaseCards">'+[0,1,2].map(j=>ids[j]==null?'<div class="showcaseEmpty"><span>✦</span><small>Choose hero '+(j+1)+'</small></div>':'<article><img src="'+baseHeroArt(ids[j])+'" alt="'+esc(H[ids[j]].name)+'"><b>'+esc(H[ids[j]].name)+'</b><small>⚔ '+H[ids[j]].stats[0]+' &nbsp; ♥ '+H[ids[j]].stats[1]+'</small></article>').join('')+'</div><small>'+(shared?'Player-curated snapshot · Not a verified account or live opponent':'Only the selected heroes, earned title and display theme are included when you share.')+'</small></section>'
 }
 function archiveTease(){return '<section class="featureTease"><div><div class="eyebrow">Collection · Your personal gallery</div><h2>Personal Archives</h2><p>Display favorite heroes, show off earned styles and send a playable roster to a friend.</p></div>'+go('Open my Archive','showroom','primary')+'</section>'}
+function archiveMedals(){
+ const medals=[['Founding crew',collectionCount(),3],['Fall of Rome',S.chapter,1],['Across the Rift',seasonClears().length,4],['Kindred spirits',Object.keys(bondLog()).length,bonds.length],['Archivist',Object.values(storyRecords()).flat().length,journeys.length*3],['Full house',collectionCount(),playable.length]];
+ return box('<h2>Archive medals</h2><div class="medalGrid">'+medals.map(([label,n,max])=>'<div class="'+(n>=max?'earned':'')+'"><b>'+(n>=max?'✦ ':'')+label+'</b><small>'+Math.min(n,max)+' / '+max+'</small><progress value="'+Math.min(n,max)+'" max="'+max+'"></progress></div>').join('')+'</div>')
+}
 function showroom(){
  const p=archiveProfile(),owned=playable.filter(i=>S.owned.includes(i)),sample={ids:[40,42,48],title:0,theme:'midnight'};
- return title('Your collection · Shareable snapshot','Personal Archive')+archiveDisplay(fullAccess()?p:sample)+(!fullAccess()?box('<h2>Make it yours</h2><p>Recruit your favorite heroes, choose a title, and save a personal display with a free account. This is an example gallery.</p>'+go('Create free account','account','primary')):box('<div class="row spread"><h2>Design your display</h2>'+button('Share gallery','archiveShare','','primary'+(p.ids.length===3?'':' disabledLook'))+'</div><p>Pick three owned heroes. Your shared link is a fixed snapshot anyone with the link can view; it does not contain your name, email, balances or account ID.</p><label>Title<select id="archiveTitle">'+archiveTitles.slice(0,archiveTitles.indexOf(career().title)+1).map((t,i)=>'<option value="'+i+'"'+(p.title===i?' selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Display theme<select id="archiveTheme">'+allowedThemes().map(([k,n])=>'<option value="'+k+'"'+(p.theme===k?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><h3>Featured heroes · '+p.ids.length+' / 3</h3><div class="featurePicker">'+owned.map(i=>'<button class="'+(p.ids.includes(i)?'selected':'')+'" aria-pressed="'+p.ids.includes(i)+'" data-op="archivePick" data-arg="'+i+'"><img src="'+baseHeroArt(i)+'" alt=""><b>'+esc(H[i].name)+'</b></button>').join('')+'</div>'+(owned.length<3?go('Recruit three heroes','summon','primary'):'')+go('Explore cosmetic themes','shop','link')))+go('Back to Archive','home','link')
+ return title('Your collection · Shareable snapshot','Personal Archive')+archiveDisplay(fullAccess()?p:sample)+(fullAccess()?archiveMedals():'')+(!fullAccess()?box('<h2>Make it yours</h2><p>Recruit your favorite heroes, choose a title, and save a personal display with a free account. This is an example gallery.</p>'+go('Create free account','account','primary')):box('<div class="row spread"><h2>Design your display</h2>'+button('Share gallery','archiveShare','','primary'+(p.ids.length===3?'':' disabledLook'))+'</div><p>Pick three owned heroes. Your shared link is a fixed snapshot anyone with the link can view; it does not contain your name, email, balances or account ID.</p><label>Title<select id="archiveTitle">'+archiveTitles.slice(0,archiveTitles.indexOf(career().title)+1).map((t,i)=>'<option value="'+i+'"'+(p.title===i?' selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Display theme<select id="archiveTheme">'+allowedThemes().map(([k,n])=>'<option value="'+k+'"'+(p.theme===k?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><h3>Featured heroes · '+p.ids.length+' / 3</h3><div class="featurePicker">'+owned.map(i=>'<button class="'+(p.ids.includes(i)?'selected':'')+'" aria-pressed="'+p.ids.includes(i)+'" data-op="archivePick" data-arg="'+i+'"><img src="'+baseHeroArt(i)+'" alt=""><b>'+esc(H[i].name)+'</b></button>').join('')+'</div>'+(owned.length<3?go('Recruit three heroes','summon','primary'):'')+go('Explore cosmetic themes','shop','link')))+go('Back to Archive','home','link')
 }
 function sharedShowroom(){
  if(!sharedArchive)return title('Collection snapshot','Gallery not found')+'<p>This link is invalid. Ask the collector for a new link.</p>'+go('Play OverSummoned','home','primary');
@@ -111,18 +115,29 @@ const seasons=[
  {id:'gods',name:'Gods Gone Wild',art:48,venue:0,loan:[48,16,45],rival:[14,5,20],text:'The divine council is holding its first talent show. Win three very unofficial divine auditions.'}
 ];
 const seasonWeek=()=>Math.floor((Date.parse(day()+'T00:00:00Z')-Date.UTC(2026,11,21))/604800000);
+const dispatches={
+ neon:['Last Credit','Pam finds a high score signed by someone who hasn’t been born yet.','The arcade prints a ticket for tomorrow. Pam pockets it.'],
+ mask:['The Thirteenth Guest','A spare mask asks Nyx for the last dance.','At dawn, one more face appears in the ballroom portrait.'],
+ star:['Message in a Bottle','Pip catches a distress signal from inside the last star.','The signal turns into a lullaby. A second star lights up.'],
+ gods:['Divine Auditions','Malakai draws the shortest straw. He has to perform after the emu.','The judges award the emu a restraining order.']
+};
 const activeSeason=()=>seasons[((seasonWeek()%4)+4)%4];
 function seasonScene(){
  const s=activeSeason(),earned=seasonClears();
- return title('Rotates every Monday · No paid pass','Seasonal Worlds')+'<section class="seasonHero" style="--season-art:url('+baseHeroArt(s.art)+')"><div class="eyebrow">This week’s event</div><h2>'+s.name+'</h2><p>'+s.text+'</p><div class="seasonTeams"><div>'+crewPic(s.loan)+'<small>Loaner crew</small></div><b>VS</b><div>'+crewPic(s.rival)+'<small>Rival crew</small></div></div><p>'+(earned.includes(s.id)?'✦ Theme already earned. Replay for practice.':fullAccess()?'Win to unlock this permanent display theme.':'Guest preview · Create a free account for permanent seasonal themes.')+'</p>'+button('Enter seasonal battle','start','season','primary')+'</section><div class="seasonRoster">'+seasons.map(x=>'<article><img src="'+baseHeroArt(x.art)+'" alt=""><div><b>'+x.name+'</b><small>'+(x.id===s.id?'Active this week':earned.includes(x.id)?'Theme earned':'Rotating event')+'</small></div></article>').join('')+'</div>'+go('View display themes','shop')+go('Back to Archive','home','link')
+ return title('Rotates every Monday · No paid pass','Seasonal Worlds')+'<section class="seasonHero" style="--season-art:url('+baseHeroArt(s.art)+')"><div class="eyebrow">This week’s event</div><h2>'+s.name+'</h2><p>'+s.text+'</p><h3>'+dispatches[s.id][0]+'</h3><p>'+dispatches[s.id][earned.includes(s.id)?2:1]+'</p><div class="seasonTeams"><div>'+crewPic(s.loan)+'<small>Loaner crew</small></div><b>VS</b><div>'+crewPic(s.rival)+'<small>Rival crew</small></div></div><p>'+(earned.includes(s.id)?'✦ Theme already earned. Replay for practice.':fullAccess()?'Win to unlock this permanent display theme.':'Guest preview · Create a free account for permanent seasonal themes.')+'</p>'+button('Enter seasonal battle','start','season','primary')+button('Share weekly event','shareSeason')+'</section><div class="seasonRoster">'+seasons.map(x=>'<article><img src="'+baseHeroArt(x.art)+'" alt=""><div><b>'+x.name+'</b><small>'+(x.id===s.id?'Active this week':earned.includes(x.id)?'Theme earned':'Rotating event')+'</small></div></article>').join('')+'</div>'+go('View display themes','shop')+go('Back to Archive','home','link')
 }
 function seasonTease(){const s=activeSeason();return '<section class="featureTease seasonTease" style="--season-art:url('+baseHeroArt(s.art)+')"><div><div class="eyebrow">Seasonal world · Changes weekly</div><h2>'+s.name+'</h2><p>Try a rotating loaner battle and earn a themed gallery finish.</p></div>'+go('Explore season','season','primary')+'</section>'}
 function startSeason(){const s=activeSeason();mode='season';fight={season:s.id,sides:[side(s.loan),side(s.rival)],turn:1,report:s.name+' · Win to discover its display theme.',end:0};plan();nav('fight')}
 function seasonPrize(){if(mode!=='season'||!fight||fight.end!==1||!fullAccess()||!seasons.some(s=>s.id===fight.season))return '';const old=seasonClears();if(old.includes(fight.season))return '';S.seasonClears=[...old,fight.season];return ' · New seasonal display theme!'}
 function themeGallery(){
- return '<section class="panel"><div class="eyebrow">Personal Archive · Cosmetic finishes</div><h2>Display theme collection</h2><p>Earn every theme through play. Each is decorative only; no battle advantages.</p><div class="themeGallery">'+archiveThemes.filter(x=>x[4]!=='premium').map(([k,n,b,a,unlock])=>{const ok=allowedThemes().some(x=>x[0]===k);return '<article style="--gallery:'+b+';--gallery-accent:'+a+'"><div class="themeSwatch"><span>✦</span></div><b>'+n+'</b><small>'+(ok?'Unlocked':typeof unlock==='number'?'Unlock the corresponding Archive style':'Win the '+seasons.find(s=>s.id===unlock)?.name+' event')+'</small>'+button('Preview','themePreview',k,'link')+(ok&&fullAccess()?button('Use in gallery','themeEquip',k):'')+'</article>'}).join('')+'</div><h2>Supporter style concepts</h2><p>Preview three optional cosmetic finishes. Purchases are not available during this beta test; all gameplay stays free.</p><div class="themeGallery">'+archiveThemes.filter(x=>x[4]==='premium').map(([k,n,b,a])=>'<article style="--gallery:'+b+';--gallery-accent:'+a+'"><div class="themeSwatch"><span>✦</span></div><b>'+esc(n)+'</b><small>Concept preview only</small>'+button('Preview','themePreview',k,'link')+'</article>').join('')+'</div></section>'
+ return '<section class="panel"><div class="eyebrow">Personal Archive · Cosmetic finishes</div><h2>Display theme collection</h2><p>Earn these nine themes through play. They change only the look of your Archive.</p><div class="themeGallery">'+archiveThemes.filter(x=>x[4]!=='premium').map(([k,n,b,a,unlock])=>{const ok=allowedThemes().some(x=>x[0]===k);return '<article style="--gallery:'+b+';--gallery-accent:'+a+'"><div class="themeSwatch"><span>✦</span></div><b>'+n+'</b><small>'+(ok?'Unlocked':typeof unlock==='number'?'Unlock the corresponding Archive style':'Win the '+seasons.find(s=>s.id===unlock)?.name+' event')+'</small>'+button('Preview','themePreview',k,'link')+(ok&&fullAccess()?button('Use in gallery','themeEquip',k):'')+'</article>'}).join('')+'</div><h2>Supporter style concepts</h2><p>Preview three optional cosmetic finishes. Purchases are not available during this beta test; all gameplay stays free.</p><div class="themeGallery">'+archiveThemes.filter(x=>x[4]==='premium').map(([k,n,b,a])=>'<article style="--gallery:'+b+';--gallery-accent:'+a+'"><div class="themeSwatch"><span>✦</span></div><b>'+esc(n)+'</b><small>Concept preview only</small>'+button('Preview','themePreview',k,'link')+'</article>').join('')+'</div></section>'
 }
-function previewTheme(k){if(!archiveThemes.some(x=>x[0]===k))return;pop(archiveDisplay({ids:fullAccess()&&archiveProfile().ids.length===3?archiveProfile().ids:[40,42,48],title:0,theme:k})+'<p>Display preview only · No battle effects.</p>'+button('Back','close'))}
+function saveConcept(k){
+ if(!archiveThemes.some(x=>x[0]===k&&x[4]==='premium'))return;
+ const saved=read('archiveConcept')===k?'':k;
+ write('archiveConcept',saved);if(saved)track('style_shortlist',{theme:k});previewTheme(k)
+}
+function previewTheme(k){if(!archiveThemes.some(x=>x[0]===k))return;pop(archiveDisplay({ids:fullAccess()&&archiveProfile().ids.length===3?archiveProfile().ids:[40,42,48],title:0,theme:k})+(archiveThemes.some(x=>x[0]===k&&x[4]==='premium')?button(read('archiveConcept')===k?'Remove from wishlist':'Save favorite on device','saveConcept',k):'')+'<p>Display preview only · No battle effects.</p>'+button('Back','close'))}
 function featureHub(){return '<section class="panel activityHub"><div class="eyebrow">Explore beyond the campaign</div><h2>More ways to play</h2><div class="activityGrid">'+[['season','Seasonal Worlds',activeSeason().name,'✦'],['community','Community Rift Breach','Three-move cooperative challenge','◈'],['match','Open Duel Table','Opt-in friendly live matchup','⚔'],['bonds','Hero Encounters','Discover character stories','☽'],['showroom','Personal Archive','Share your favorite cards','♜']].map(([to,label,desc,icon])=>go('<span aria-hidden="true">'+icon+'</span><b>'+esc(label)+'</b><small>'+esc(desc)+'</small>',to,'activityTile')).join('')+'</div></section>'}
 
 // Community breach: a server-scored three-move counter puzzle, independent of solo saves.
@@ -153,8 +168,37 @@ function chooseRaid(move){
 }
 // Practice is transient. Only the server can award a seal.
 let drill=[0,1,2],progressInDrill=0,drillFeedback='';
-function bossStage(step,feedback=''){
- return '<div class="breachStage phase'+step+'"><img alt="Brenda Blackwell" src="'+baseHeroArt(27)+'"><div><small>Brenda Blackwell</small><h2>'+['Hammerfall','Static pursuit','Exposed core','Breach closed'][step]+'</h2><strong role="status">'+feedback+'</strong></div></div>'
+function breachBoss(week=seasonWeek()){
+ const idx=((week%3)+3)%3;
+ return [[27,'Brenda’s final audit',['Hammerfall','Static pursuit','Exposed core']],[25,'The drowned forum',['Tidal hammer','Undertow','Exposed pearl']],[26,'The iron stampede',['Wing slam','Feather storm','Exposed crown']]][idx]
+}
+function bossStage(step,feedback='',boss=breachBoss()){
+ const [id,arena,moves]=boss;
+ return '<div class="breachStage phase'+step+'"><img alt="'+esc(H[id].name)+'" src="'+baseHeroArt(id)+'"><div><small>'+esc(H[id].name)+'</small><h2>'+(moves[step]||'Breach closed')+'</h2><strong role="status">'+feedback+'</strong></div></div>'
+}
+// Three practice stages. Never send practice counters or rewards to the server.
+let bossTrial=null;
+function bossRush(move){
+ if(screen!=='community')return;
+ if(move==='exit'){bossTrial=null;render();return}
+ if(move==='begin'){bossTrial={phase:0,turn:0,hearts:3,week:seasonWeek(),note:''};render();return}
+ const t=bossTrial;
+ if(!t||!t.hearts||t.phase>=3||!breachMoves.some(m=>m[0]===move))return;
+ const cue=rushCue(t);
+ if(move===breachTelegraphs[cue][0]){
+  t.turn++;t.note=['Blocked!','Evaded!','Direct hit!'][cue];sound?.play('hit');
+  if(t.turn===3){t.phase++;t.turn=0;t.note=t.phase===3?'All three seals restored.':'Seal restored!';sound?.play(t.phase===3?'win':'rare')}
+ }else{t.hearts--;t.note='Lost a heart. '+['Guard the blow.','Tag to escape.','Strike the core.'][cue];sound?.play('raid_claw')}
+ render()
+}
+function rushCue(t){return [[0,1,2],[1,0,2],[2,0,1]][t.phase][t.turn]}
+function rushScene(t){
+ const done=t.phase===3||!t.hearts;
+ return title('Three bosses · Practice only','Boss Rush')+bossStage(done?3:rushCue(t),t.note,breachBoss(t.week+Math.min(t.phase,2)))+
+ box('<div class="eyebrow">'+t.phase+' / 3 seals · '+t.hearts+' hearts</div>'+
+ (done?'<h2>'+(t.hearts?'The Archive holds!':'The Rift broke through')+'</h2>'+button('Try again','bossRush','begin','primary'):
+ '<p>Counter '+(t.turn+1)+' / 3 · '+esc(breachTelegraphs[rushCue(t)][1])+'</p><div class="raidButtons">'+breachMoves.map(([k,label])=>button(label,'bossRush',k)).join('')+'</div>')+
+ '<small>Practice only. No ink or weekly seals are spent or awarded.</small>')+button('Return to breach','bossRush','exit')
 }
 function practiceCounter(move){
  if(raidReady()||screen!=='community')return;
@@ -165,22 +209,23 @@ function practiceCounter(move){
  if(step===undefined||!breachMoves.some(m=>m[0]===move))return;
  if(breachTelegraphs[step][0]===move){
   progressInDrill++;drillFeedback=['Blocked!','Evaded!','Direct hit!'][step]
- }else drillFeedback=['Try Guard against the hammer','Tag in another hero','Strike the open core'][step];
+ }else drillFeedback=['Try Guard against the blow','Tag in another hero','Strike the open core'][step];
  render()
 }
 function practiceBreach(){
  const n=progressInDrill,step=drill[n];
  return bossStage(step??3,drillFeedback)+box('<div class="eyebrow">Practice · '+n+' / 3 counters</div>'+
- (n===3?'<h2>Brenda stamps your file “Surprisingly competent.”</h2>'+button('Practice again','practiceCounter','again'):
+ (n===3?'<h2>Practice complete! Smudge stamps your file “Surprisingly competent.”</h2>'+button('Practice again','practiceCounter','again'):
  '<p>'+esc(breachTelegraphs[step][1])+'</p><div class="raidButtons">'+breachMoves.map(([k,label])=>button(label,'practiceCounter',k)).join('')+'</div>')+
  '<p>Practice is free. Sign in and save your Archive to add one seal per day to the weekly goal.</p>'+go(session?'Open account':'Sign in to contribute','account','primary'))+go('Back to Archive','home','link')
 }
 function communityScene(){
- const titleHtml=title('A shared weekly objective','Community Rift Breach');
+ if(bossTrial)return rushScene(bossTrial);
+ const titleHtml=title('A shared weekly objective','Community Rift Breach')+button('Boss Rush · Practice all three','bossRush','begin','link');
  if(!raidReady())return titleHtml+practiceBreach();
  if(!raidState)return titleHtml+box('<h2>Checking the breach</h2><p>'+esc(raidError||'Load the real community score from the server.')+'</p>'+button(raidBusy?'Connecting…':'Load breach','raidLoad','','primary'));
- const r=raidState,total=Number(r.total)||0,goal=Number(r.goal)||14,current=raidChoices.length,step=r.pattern[Math.min(current,2)];
- return titleHtml+'<section class="seasonHero communityHero" style="--season-art:url('+baseHeroArt(27)+')"><div class="eyebrow">Week of '+esc(r.week)+' · UTC</div><h2>Brenda’s final audit</h2><p>Community seals · '+Math.min(total,goal)+' / '+goal+'</p><div class="meter"><i style="width:'+Math.min(100,100*total/goal)+'%"></i></div><small>'+Number(r.players||0)+' contributing accounts · '+Number(r.mine||0)+' of your seals this week</small><p>'+ (r.badge?'✦ Community Seal earned · Permanent cosmetic badge':total>=goal?'Breach sealed! Contributors earn the Community Seal.':'Seal the breach together. One successful sequence per account per day.')+'</p></section>'+
+ const r=raidState,total=Number(r.total)||0,goal=Number(r.goal)||5,current=raidChoices.length,step=r.pattern[Math.min(current,2)];
+ return titleHtml+'<section class="seasonHero communityHero" style="--season-art:url('+baseHeroArt(breachBoss()[0])+')"><div class="eyebrow">Week of '+esc(r.week)+' · UTC</div><h2>'+breachBoss()[1]+'</h2><p>Community seals · '+Math.min(total,goal)+' / '+goal+'</p><div class="meter"><i style="width:'+Math.min(100,100*total/goal)+'%"></i></div><small>'+Number(r.players||0)+' contributing accounts · '+Number(r.mine||0)+' of your seals this week</small><p>'+ (r.badge?'✦ Community Seal earned · Permanent cosmetic badge':total>=goal?'Breach sealed! Contributors earn the Community Seal.':'Seal the breach together. One successful sequence per account per day.')+'</p></section>'+
  (raidError?box('<p>'+esc(raidError)+'</p>'+button('Retry','raidLoad')):'')+
  (!r.done&&current<3?bossStage(step):'')+
  (r.done?box('<h2>Today’s seal recorded</h2><p>Come back after 00:00 UTC for a new pattern. Your contribution is recorded on the server.</p>'+button('Refresh score','raidLoad')):box('<h2>Counter the boss · '+Math.min(current+1,3)+' / 3</h2><div class="raidSteps">'+[0,1,2].map(i=>'<span class="'+(i<current?'selected':'')+'">'+(raidChoices[i]?esc(breachMoves.find(x=>x[0]===raidChoices[i])[1]):'✦')+'</span>').join('')+'</div>'+(current<3?'<p>'+esc(breachTelegraphs[step][1])+'</p><div class="raidButtons">'+breachMoves.map(([k,n])=>button(n,'raidChoose',k)).join('')+'</div>':'<p>Ready to submit all three counters for server verification.</p>'+button(raidBusy?'Checking…':'Seal the breach','raidSubmit','','primary'))+(current?button('Reset choices','raidReset'):'')+button('Refresh','raidLoad','', 'link')))+go('Back to Archive','home','link')
@@ -220,5 +265,5 @@ function matchScene(){
  return title('Friendly duels · Existing duel rules','Open Duel Table')+
  (!matchReady()?box('<h2>'+(!session?'Sign in to play live':!news||paused?'Live duels are unavailable':'Recruit and save your three starters')+'</h2><p>Private invitations and matchmaking both use standard moves and 120-second turns. No guest accounts, stakes, or added combat buffs.</p>'+go(!session?'Create free account':'Hero binder',!session?'account':'heroes','primary')):box('<h2>'+(queueState?.status==='waiting'?'Looking for a rival…':'Ready to duel?')+'</h2><p>'+ (queueState?.status==='waiting'?'You are in the opt-in queue. Keep this screen open. Your place expires automatically if you leave or disconnect.':'Pair your saved team with the next available player. Matches are casual, not ranked. If nobody is online, use the solo Rift Lab instead.')+'</p>'+ (queueError?'<p class="storyResult">'+esc(queueError)+'</p>':'')+
  (queueState?.status==='waiting'?button(queueBusy?'Checking…':'Cancel search','queueCancel','','primary'):button(queueBusy?'Connecting…':'Find a rival','queueFind','','primary'))+go('Practice solo','draft')))+
- box('<h2>Challenge a friend anytime</h2><p>Share a Personal Archive snapshot with a friend. They can fight the AI-controlled lineup at any time without needing you online.</p>'+go('Create a roster challenge','showroom')+go('Private friend duel','adventure'))+go('Back to Archive','home','link')
+ box('<h2>Challenge a friend anytime</h2><p>Share a Personal Archive snapshot with a friend. They can fight the AI-controlled lineup at any time without needing you online.</p>'+go('Create a roster challenge','showroom')+(matchReady()&&!queueBusy&&queueState?.status!=='waiting'?(read(localKey+'-match')?button('Reopen duel','resume'):button('Create private invite','create')):go('Private friend duel','adventure')))+go('Back to Archive','home','link')
 }
