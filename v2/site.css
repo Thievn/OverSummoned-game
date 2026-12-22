@@ -363,3 +363,12 @@ body.commandMode footer{padding-bottom:28px}
 /* Legacy owner article styling must not flatten the new metric-card padding. */
 main.admin .cmdMetric{padding:17px;border-bottom:1px solid #c1abed31}
 @media(max-width:520px){main.admin .cmdMetric{padding:11px}}
+
+/* Daily illustrated mystery: choice labels wrap only between words, never within. */
+.disasterTease{background:linear-gradient(90deg,#20142cee 32%,#1d182bcc 68%,#1c123a77),url(field1.webp) center 45%/cover}
+.disasterChoices{display:grid;gap:9px;margin:14px 0}
+.disasterChoices button{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:12px;text-align:left;padding:8px;min-height:64px;word-break:normal;overflow-wrap:normal;white-space:normal}
+.disasterChoices .portrait{width:60px;height:65px;object-fit:cover;border-radius:9px}
+.disasterChoices b,.disasterChoices small{display:block;line-height:1.35}
+.disasterChoices small{margin-top:4px;color:#ded1ec}
+@media(max-width:360px){.disasterChoices button{grid-template-columns:46px minmax(0,1fr);gap:8px}.disasterChoices .portrait{width:46px;height:55px}}
