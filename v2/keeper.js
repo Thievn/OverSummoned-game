@@ -90,6 +90,11 @@ document.addEventListener('click',async e=>{
  if(!fullAccess()&&['contract','milestone','gift','job','collect','skin','wear','create','join','resume','feedback'].includes(op))return unlock('This feature is included in a free account.');
  if(!fullAccess()&&['over','steady'].includes(op)&&!trialRooms())return unlock('Unlock more summons with a free account.');
  switch(op){
+ case 'shareSeason':return share(location.origin+'/play?season=1');
+ case 'saveConcept':return saveConcept(a);
+ case 'skipSeal':return skipSeal();
+ case 'quickReveal':write('quickReveal',read('quickReveal')!==true);render();return;
+ case 'replaySeal':if(S.owned.includes(i)&&playable.includes(i))reveal([i],'Replay · Already collected');return;
  case 'close':return close();
  case 'archivePick':return typeof archiveToggle==='function'&&archiveToggle(i);
  case 'archiveShare':return typeof shareArchive==='function'&&shareArchive();
@@ -99,6 +104,7 @@ document.addEventListener('click',async e=>{
  case 'bondList':if(typeof bondActive!=='undefined'){bondActive='';render()}return;
  case 'themePreview':return typeof previewTheme==='function'&&previewTheme(a);
  case 'themeEquip':return typeof archiveSetting==='function'&&archiveSetting('theme',a);
+ case 'bossRush':return bossRush(a);
  case 'practiceCounter':return practiceCounter(a);
  case 'raidLoad':return typeof refreshCommunity==='function'&&refreshCommunity();
  case 'raidChoose':return typeof chooseRaid==='function'&&chooseRaid(a);
