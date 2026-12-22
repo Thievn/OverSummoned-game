@@ -85,3 +85,63 @@ function storyJourney(){
  const scene=j.scenes[at],previous=history.at(-1);
  return title(esc(j.name)+' · Decision '+(at+1)+' of '+j.scenes.length,esc(scene.title))+'<section class="storyScene"><div class="storySceneArt"><img src="'+img(scene.art)+'" alt="'+esc(H[scene.art].name)+'"><div class="storyCrew">'+s.crew.map(i=>pic(i)).join('')+'</div></div><div>'+(previous?'<p class="storyResult">'+esc(previous.result)+'</p>':'')+'<p>'+esc(scene.text)+'</p><div class="storyDecisions">'+journeyOptions(j,at,s.crew).map(x=>button('<b>'+esc(x.label)+'</b>'+(x.id===3?'<small>✦ Crew solution</small>':''),'storyChoose',x.id,x.id===3?'storySpecial':'')).join('')+'</div></div></section><div class="storyFooter">'+go('Return to Archive','home','link')+button('Leave expedition','storyLeave')+'</div>'
 }
+
+// Smudge's Daily Disaster: seven self-contained illustrated absurdities.
+// All choices are legitimate solutions; one small member reward per UTC date.
+const disasters=[
+ {id:'printer',hero:23,title:'The printer has become a god',brief:'The Archive printer has achieved immortality. It demands one hundred offerings of toner and refuses to print Smudge’s grocery list.',choices:[
+  [23,'Audit its divine expense report','Doug discovers that immortality is not on the approved budget. The printer agrees to become a regular employee.'],
+  [24,'Install a firmware exorcism','B33-P resets the printer to factory settings. It now worships paperclips instead.'],
+  [48,'Challenge its divine authority','Malakai wins the theological debate. The printer issues him a receipt for one miracle.']]},
+ {id:'crab',hero:42,title:'The royal crab has declared Tuesday illegal',brief:'Sir Crabbington has outlawed the concept of Tuesday after losing a chess match to a calendar.',choices:[
+  [52,'Negotiate with the timeline','Professor Timewell creates a tiny honorary Tuesday just for the crab. The rest of the week survives.'],
+  [17,'Investigate the calendar','Hootsworth discovers the losing move was illegal. The calendar apologizes and retires from competitive chess.'],
+  [39,'Turn Tuesday into a holiday','Pip throws an interdimensional parade. Crabbington approves a new national holiday, Claw Day.']]},
+ {id:'ghost',hero:47,title:'The elevator is haunted by a password',brief:'Every elevator button asks for a cryptic password. A spectral receptionist swears the ground floor never existed.',choices:[
+  [13,'Debug the elevator','Pixel Pam fixes a typo in reality. The elevator now only asks whether passengers are enjoying their day.'],
+  [47,'Ask the ghost to clock out','The 404 Saint negotiates paid time off for the receptionist. The elevator quietly returns to work.'],
+  [1,'Ignore every instruction','Cleocatra sits on the control panel. The elevator surrenders all passwords and opens the doors.']]},
+ {id:'dragon',hero:34,title:'The ice dragon orders a hot latte',brief:'A frozen rift has turned the Archive café into an ice sculpture. Rimehorn insists the latte was only mildly warm.',choices:[
+  [34,'Let Rimehorn chill out','The dragon builds a magnificent ice café outside. Smudge names the signature drink the Absolute Zero.'],
+  [16,'Dig up an ancient recipe','Tutankhamoose provides a recipe for eternal hot chocolate. The café becomes the most popular stall in the Archive.'],
+  [30,'Deliver it at impossible speed','Roxy Redline arrives before the drink can cool. Rimehorn finally gives the café five stars.']]},
+ {id:'mirror',hero:40,title:'The mirror has a better social life',brief:'Smudge catches his reflection sneaking out to a midnight party. Worse, the reflection has been invited to three more parties than he has.',choices:[
+  [40,'Get an invitation from Nyx','Nyx opens a velvet portal to the party. Both Smudges arrive, and nobody can agree who invited whom.'],
+  [22,'Make a deal with the reflection','Selene persuades the reflection to share its guest list. Smudge is horrified to find the printer on it.'],
+  [37,'Fold the mirror sideways','Fold collapses the reflection into a tiny party hat. It still gets more invitations than Smudge.']]},
+ {id:'delivery',hero:19,title:'A package arrives from tomorrow',brief:'A parcel is addressed to Smudge, marked urgent yesterday. Something inside keeps asking for a signature in a language that does not exist yet.',choices:[
+  [19,'Return to sender at lightspeed','Stella Comet finds tomorrow’s delivery depot. Smudge receives a refund in a currency not yet invented.'],
+  [12,'Ask Zorp to translate','Zorp explains the box contains tomorrow’s lunch. Unfortunately, it is still alive and demands a menu.'],
+  [46,'Open it under captain’s orders','Asha Vane opens the parcel with naval precision. It contains a miniature ocean and an apology from next week.']]},
+ {id:'moon',hero:43,title:'Something ate the moon’s receipt',brief:'The Ninth Mouth has swallowed a valuable cosmic receipt. Smudge must retrieve proof of purchase before the stars can be returned.',choices:[
+  [43,'Ask the Ninth Mouth politely','The void returns the receipt, along with a missing sock and three centuries of paperwork.'],
+  [6,'Invent a receipt detector','Dr. Quackenstein’s device detects the receipt inside the space between two atoms. It also detects lunch.'],
+  [7,'Use a completely ordinary explanation','Florida Man claims he has seen worse. The void becomes so confused that it returns everything.']]}
+];
+let guestDisaster=null;
+function disasterFor(date=day()){
+ const n=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
+ return disasters[((n%disasters.length)+disasters.length)%disasters.length]
+}
+function disasterResult(){
+ const d=fullAccess()?S.disaster:guestDisaster, today=disasterFor();
+ return d?.day===day()&&d.id===today.id&&Number.isInteger(d.choice)&&today.choices[d.choice]?d:null
+}
+function chooseDisaster(choice,caseId=disasterFor().id,date=day()){
+ const d=disasterFor();if(caseId!==d.id||date!==day()){render();return toast("A new daily case has arrived.")}if(!Number.isInteger(choice)||!d.choices[choice]||disasterResult())return;
+ const outcome={day:day(),id:d.id,choice};
+ // Keep the earlier completion watermark in the event of a rolled-back clock.
+ if(fullAccess()){
+  if(typeof S.disaster?.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(S.disaster.day)&&S.disaster.day>=outcome.day)return toast('Today’s reward is already recorded.');
+  S.disaster=outcome;S.ink+=25;save()
+ }else guestDisaster=outcome;
+ sound?.play('rare');track('disaster_complete',{disaster:d.id,choice,member:fullAccess()});render()
+}
+function disasterTease(){
+ const d=disasterFor();
+ return '<section class="storyTease disasterTease"><div><div class="eyebrow">Daily · 30-second mystery</div><h2>Smudge’s Daily Disaster</h2><p>'+esc(d.title)+'. Pick a hero to fix it, then see what happens.</p><small>'+(disasterResult()?'Today’s case solved':fullAccess()?'25 ink for any solution · New case at 00:00 UTC':'Free preview · Account rewards')+'</small></div>'+go(disasterResult()?'Read outcome':'Investigate','disaster','primary')+'</section>'
+}
+function disasterScene(){
+ const d=disasterFor(),result=disasterResult(),solved=result&&d.choices[result.choice];
+ return title('Daily mystery · '+day()+' UTC','Smudge’s Daily Disaster')+'<section class="storyScene disasterScene"><div class="storySceneArt"><img src="'+img(solved?solved[0]:d.hero)+'" alt="'+esc(H[solved?solved[0]:d.hero].name)+'"></div><div><div class="eyebrow">'+(solved?'Case closed':'An entirely avoidable emergency')+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.brief)+'</p>'+(solved?'<p class="storyResult">'+esc(solved[2])+'</p><p>'+(fullAccess()?'✦ 25 ink earned · Your decision is saved. New case at 00:00 UTC.':'Guest preview complete. A free account keeps daily rewards and progress.')+'</p><div class="unlockActions">'+(!fullAccess()?go('Create free account','account','primary'):'')+button('Share today’s disaster','disasterShare')+'</div>':'<p>Who should handle this? Every solution has its own ending.</p><div class="disasterChoices">'+d.choices.map(([i,label],n)=>button(pic(i)+'<span><b>'+esc(H[i].name)+'</b><small>'+esc(label)+'</small></span>','disasterChoose',d.id+':'+day()+':'+n)).join('')+'</div><small>'+(fullAccess()?'Any solution earns 25 ink once per day.':'Try with loaner heroes. No permanent reward for guests.')+'</small>')+'</div></section>'+go('Back to Archive','home','link')
+}
