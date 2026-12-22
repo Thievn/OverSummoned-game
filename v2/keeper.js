@@ -6,7 +6,7 @@ let roster,offset=0,query='',onlineRecord='',issue='';
 let incoming=new URL(location.href).searchParams.get('duel')||read('duelInvite');if(!/^[0-9a-f-]{36}$/.test(incoming||''))incoming=null;
 function account(){let cfg=sound.config();return title('Keeper profile','Your ledger')+
  (incoming?box('<h2>Friend invitation</h2>'+(session&&S.team.length===3?button('Join friend','join'):session?go('Get starter party','summon'):'Sign in on this device first.')):'')+
- '<div class="tiles">'+box('<h2>'+S.wins+' victories</h2><p>'+S.played+' solo matches · '+S.pulls+' heroes summoned</p><small>'+esc(onlineRecord)+'</small>'+go('Archive styles','shop'))+
+ '<div class="tiles">'+box('<h2>'+S.wins+' victories</h2><p>'+S.played+' solo matches · '+S.pulls+' heroes summoned</p><small>'+esc(onlineRecord)+'</small><p>'+career().title+' · '+career().earned+' medals</p>'+go('Hall of Records','records')+go('Archive styles','shop'))+
  box('<h2>'+(session?'Account':'Cloud save')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue|| (paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+button('Send feedback','feedback')+(owner?go('Owner dashboard','admin'):''):'<p>Guest progress stays in this browser. Cloud accounts are invite-only. Invited players can sign in by email. Open the link in this browser. An existing cloud game will load separately.</p><form id="login"><input required type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><label><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button class="primary">Email sign-in link</button></form>'+button('Continue with Google','google')+'<p><a href="/classic-login">Existing beta password</a></p>'))+
  box('<h2>Sound & display</h2>'+['vol','mvol'].map(k=>'<label>'+(k==='vol'?'Effects':'Music')+' volume <input type="range" min="0" max="100" data-level="'+k+'" value="'+Math.round(100*cfg[k])+'"></label>').join('')+''+button('Effects · '+(cfg.sfx?'on':'off'),'audio','sfx')+button('Music · '+(cfg.music?'on':'off'),'audio','music')+button('Motion · '+(document.body.classList.contains('still')?'reduced':'normal'),'motion')+button('Install app','install'))+'</div>'}
 function installHelp(){if(install){install.prompt();install=null;return}
@@ -51,7 +51,11 @@ document.addEventListener('submit',async e=>{
  e.target.querySelector('button').disabled=true;
  try{const {error}=await client.auth.signInWithOtp({email:input,options:{emailRedirectTo:location.origin+'/login'}});toast(error?error.message:'Check your inbox for a sign-in link.')}finally{e.target.querySelector('button').disabled=false}
 });
-document.addEventListener('input',e=>{let key=e.target.dataset.level;if(['vol','mvol'].includes(key))sound.config({[key]:Number(e.target.value)/100})});
+document.addEventListener('input',e=>{let key=e.target.dataset.level;if(['vol','mvol'].includes(key))sound.config({[key]:Number(e.target.value)/100});
+ if(e.target.id==='binderQuery'){binderQuery=e.target.value;updateBinder()}
+ if(e.target.id==='draftQuery'){draftQuery=e.target.value;const el=$('#draftResults');if(el)el.innerHTML=draftResults()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='binderSort'&&sortOptions.some(([k])=>k===e.target.value)){binderSort=e.target.value;updateBinder()}});
 document.addEventListener('click',async e=>{
  let b=e.target.closest('[data-op]');if(!b||lock)return;
  const {op,arg:a}=b.dataset,i=+a;
@@ -65,6 +69,9 @@ document.addEventListener('click',async e=>{
  case 'pull':case 'starter':case 'pack':sound.play('stamp');return draw(op==='pull'?1:3);
  case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<playable.length){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
  case 'filter':view=a;return render();
+ case 'draftPick':if(!draftToggle(i))return toast('Choose only three heroes');sound.play('flip');return updateDraft();
+ case 'draftRandom':draftRandom();sound.play('flip');return updateDraft();
+ case 'draftClear':draftIds=[];return updateDraft();
  case 'inspect':case 'flip':sound.play('flip');return inspect(i,op==='flip');
  case 'detail':{
   // Resolve the tapped side, even when both teams field the same hero.
