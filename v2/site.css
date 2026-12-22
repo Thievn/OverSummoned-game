@@ -402,3 +402,13 @@ main.admin .cmdMetric{padding:17px;border-bottom:1px solid #c1abed31}
 
 .activityHub{text-align:left}.activityGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px}.activityTile{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:5px;text-align:left;white-space:normal;word-break:normal;overflow-wrap:normal;padding:13px;background:linear-gradient(135deg,#28233c,#1b2535)}.activityTile>span{font-size:20px;color:#87e1cd}.activityTile small{color:#c7bfd5;line-height:1.35}
 @media(max-width:390px){.activityGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.activityTile{padding:9px}.activityTile b{font-size:13px}.activityTile small{font-size:11px}}
+
+.breachStage{position:relative;isolation:isolate;display:flex;align-items:end;overflow:hidden;border:1px solid var(--pulse);border-radius:20px;min-height:clamp(160px,32vh,310px);background:radial-gradient(ellipse at 70% 60%,var(--pulse),#101024 65%);margin:16px 0;--pulse:#faa664}
+.breachStage.phase1{--pulse:#ad90ff}.breachStage.phase2{--pulse:#57e9d7}.breachStage.phase3{--pulse:#ffe7a5}
+.breachStage img{position:absolute;z-index:-2;right:0;top:0;width:70%;height:100%;object-fit:cover;object-position:50% 27%;mask-image:linear-gradient(90deg,transparent,#000 38%);animation:breachEntry .48s ease-out}
+.breachStage:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(15deg,#08081b 6%,transparent 82%)}
+.breachStage:after{content:"";position:absolute;right:7%;top:10%;width:49%;aspect-ratio:1;border:2px solid var(--pulse);border-radius:50%;box-shadow:0 0 22px var(--pulse),inset 0 0 15px var(--pulse);pointer-events:none;animation:breachFlash .85s ease-out both}
+.breachStage>div{padding:18px;text-shadow:0 2px 7px #000}.breachStage h2{margin:.2em 0}.breachStage strong{display:block;min-height:1.5em;color:var(--pulse)}
+@keyframes breachFlash{from{transform:scale(.32);opacity:.9}to{transform:scale(1.55);opacity:0}}
+@keyframes breachEntry{from{transform:translateY(-8%) scale(1.2);filter:brightness(1.6)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.breachStage img,.breachStage:after{animation:none}.breachStage:after{display:none}}
