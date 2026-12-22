@@ -96,9 +96,9 @@ document.addEventListener('click',async e=>{
  case 'dropRun':delete S.expedition;save();return nav('expedition');
  case 'start':return start(a);
  case 'radio':{
-  const playing=sound.current()===a&&sound.config().music;
-  sound.music(a);sound.config({music:!playing});b.closest('.player').outerHTML=radio();return
+  sound.choose(a);b.closest('.player').outerHTML=radio();return
  }
+ case 'radioNext':sound.next();b.closest('.player').outerHTML=radio();return;
  case 'showcase':return await previewMove(i,true);
  case 'preview':return await previewMove(i);
  case 'speed':write('fastDuel',!read('fastDuel'));b.textContent=read('fastDuel')?'2×':'1×';return;

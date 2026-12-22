@@ -48,7 +48,7 @@ function render(){
 }
 function radio(){
  let on=sound.config().music,nowPlaying=sound.current?.();
- return '<div class="player"><div><div class="eyebrow">Rift Radio</div><b>'+(!on?'Music off':sound.names?.[nowPlaying]||'Pick a theme')+'</b></div><div class="tracks">'+Object.entries(sound.names||{}).map(([id,label])=>button((nowPlaying===id&&on?'Ⅱ ':'▶ ')+label,'radio',id,nowPlaying===id&&on?'current':'')).join('')+'</div>'
+ return '<div class="player"><div><div class="eyebrow">Rift Radio · Auto rotation</div><b>'+(!on?'Music off':sound.names?.[nowPlaying]||'Pick a theme')+'</b></div><div class="tracks">'+button('⏭ Next track','radioNext','','nextTrack')+Object.entries(sound.names||{}).map(([id,label])=>button((nowPlaying===id&&on?'Ⅱ ':'▶ ')+label,'radio',id,nowPlaying===id&&on?'current':'')).join('')+'</div>'
 }
 
 // Phase II: additive optional fields, so pre-Convergence saves require no reset.
