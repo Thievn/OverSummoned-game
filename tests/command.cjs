@@ -14,13 +14,13 @@ run('window=this');for(const f of ['public','cards','game','battle','stories','c
  assert.deepEqual(json('S'),guest);run('chooseJourney(0)');assert.deepEqual(json('S'),guest);
  run("guestJourney=null;accountOffline=true;S=fresh();S.team=[0,2,3];S.owned=[0,2,3]");
  const before=json('S');
- for(const id of ['moon','mask','station']){
+ for(const id of ['moon','mask','station','post']){
   run(`beginJourney('${id}')`);assert.equal(run('journeyOptions(storyOf(getJourney().id),0,getJourney().crew).length'),3);
   run("chooseJourney(0);chooseJourney(0);chooseJourney(0)");assert.equal(run('endingFor(getJourney())'),'mercy');assert.equal(run("storyRecords()['"+id+"'].length"),1);assert(run('valid(S)'));
   run('setJourney(null)');run(`beginJourney('${id}');chooseJourney(1);chooseJourney(1);chooseJourney(1)`);assert.equal(run('endingFor(getJourney())'),'cunning');assert.equal(run("storyRecords()['"+id+"'].length"),2);run('setJourney(null)');
   run(`beginJourney('${id}');chooseJourney(2);chooseJourney(2);chooseJourney(2)`);assert.equal(run("storyRecords()['"+id+"'].length"),3);run('setJourney(null)');
  }
- assert.equal(run('S.ink'),before.ink+150);for(const k of ['owned','team','gold','wins','played','xp','chapter'])assert.deepEqual(json('S.'+k),before[k]);
+ assert.equal(run('S.ink'),before.ink+200);for(const k of ['owned','team','gold','wins','played','xp','chapter'])assert.deepEqual(json('S.'+k),before[k]);
  run("beginJourney('moon');chooseJourney(1);S=JSON.parse(JSON.stringify(S))");assert.equal(run('getJourney().choices.length'),1);
  run("S.storyJourney={id:'moon',crew:[0,2,3],choices:[3]}");assert.equal(run('getJourney()'),null);assert(run('valid(S)'));run('setJourney(null)');
  run("owner=false;session={user:{id:'qa'}}");assert.match(run('commandCenter()'),/Sign in as owner/);
@@ -30,7 +30,7 @@ run('window=this');for(const f of ['public','cards','game','battle','stories','c
  run("write(roadKey(),{moon:{note:'<script>bad</script>'},ideas:[{title:'<script>idea</script>',text:'&<> hi'}]})");assert(!run('roadView()').includes('<script>idea'));
  run("commandTab='traffic';commandGA={status:'not_configured'}");assert.match(run('commandCenter()'),/service account/);assert.match(run('commandCenter()'),/World signal/);
  run("commandStats=null;commandGeo=null;commandErrors={traffic:true,geo:true};commandTab='traffic'");assert.match(run('commandCenter()'),/unavailable/);
- console.log('PASS: guest trial, all 9 expedition endings, hero options, one-time ink, old-save validity, checkpoints, no combat mutation; owner access, seven admin tabs, zero/error data, escaped local roadmap');
+ console.log('PASS: guest trial, all 12 expedition endings, hero options, one-time ink, old-save validity, checkpoints, no combat mutation; owner access, seven admin tabs, zero/error data, escaped local roadmap');
  // API handler: check unauthorized and regular-user denial BEFORE Google or credentials, then synthetic round trip.
  const handler=require('../api/archive-ga.js'),oldFetch=global.fetch;
  const all=['GA_PROPERTY_ID','GA_SERVICE_ACCOUNT_JSON','GA4_SERVICE_ACCOUNT_JSON','GA4_PROPERTY_ID','GA4_CLIENT_EMAIL','GA4_PRIVATE_KEY'],env=Object.fromEntries(all.map(k=>[k,process.env[k]]));
