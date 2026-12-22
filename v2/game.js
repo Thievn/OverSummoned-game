@@ -223,12 +223,36 @@ function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null
 function summon(){
  const ready=S.stamp>=5,limit=fullAccess()?playable.length:TRIAL_HEROES,available=Math.max(0,limit-collectionCount());
  return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / '+playable.length+' collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
- (!fullAccess()&&!available?go('Unlock all 50 heroes · Free','account','primary'):S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===playable.length?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,available)+' · '+100*Math.min(3,5-S.stamp,available)+' ink','pack'))+
+ (!fullAccess()&&!available?go('Unlock all 50 heroes · Free','account','primary'):S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button(S.owned.length>=playable.length?'Collect 150 ink + 100 gold':'⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===playable.length?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+(Math.min(3,5-S.stamp,available)>1?button('Open '+Math.min(3,5-S.stamp,available)+' · '+100*Math.min(3,5-S.stamp,available)+' ink','pack'):''))+
  '<div class="meter"><i style="width:'+S.stamp*20+'%"></i></div><small>'+S.stamp+' / 5 stamps to Oversummon</small>'+(!fullAccess()?'<p class="trialNote">Guest pass · '+Math.min(collectionCount(),TRIAL_HEROES)+' / '+TRIAL_HEROES+' heroes. Your collection transfers when you register.</p>':'')+'</div>'+
- box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
+ button(read('quickReveal')===true?'Reveals: instant':'Reveals: cinematic','quickReveal','','link')+
+ box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Five ink stamps let you choose up to two remaining heroes at random or take 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
 function reveal(ids,heading){
- sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div>'+(heading==='Founding party'&&S.team.length===3&&!S.chapter?'<h2>Your first crew</h2><p>Strike or guard to earn stars. Spend two to unleash your special.</p>':'')+'<div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(collectionCard(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?(heading==='Founding party'&&!S.chapter?button('Fight in Rome','start',25,'primary'):go('Take them to battle','adventure','primary')):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': ''))
+ const burst=heading.startsWith('Overflow'),fast=read('quickReveal')===true||document.body.classList.contains('still')||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const grade=['common','uncommon','rare','epic','legendary','absurd','unhinged'];
+ const lead=ids.reduce((a,b)=>grade.indexOf(H[b].rarity)>grade.indexOf(H[a].rarity)?b:a);
+ const tint=tones[H[lead].rarity],royal=grade.indexOf(H[lead].rarity)>=4;
+ const cards=ids.map((i,j)=>'<div class="summonedCard" style="--shine:'+tones[H[i].rarity]+';--beat:'+(burst?920:610+j*220)+'ms">'+button(collectionCard(i,ids.length>1),'inspect',i,'plain')+'<i aria-hidden="true"></i></div>').join('');
+ const intro='<div class="sealScene" aria-hidden="true"><div class="sealOrbit"></div><div class="sealMark">✦</div>'+range(12).map(n=>'<i style="--ray:'+n*30+'deg"></i>').join('')+'</div>';
+ const wrap='<section style="--foil:'+tint+'" class="ritual '+(fast?'instant':'opening')+(royal?' gilded':'')+(burst?' twin':'')+'">';
+ pop(wrap+(fast?'':intro+button('Skip reveal','skipSeal','','skipSeal'))+'<div class="eyebrow">'+heading+'</div>'+(heading==='Founding party'&&S.team.length===3&&!S.chapter?'<h2>Your first crew</h2><p>Strike or guard to earn stars. Spend two to unleash your special.</p>':'')+'<div class="sealCards '+(ids.length>1?'many':'')+'">'+cards+'</div><div class="sealResult"><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?(heading==='Founding party'&&!S.chapter?button('Fight in Rome','start',25,'primary'):go('Take them to battle','adventure','primary')):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': '')+'</div></section>');
+ if(!fast){
+  sound?.play('summon');
+  const root=modal.querySelector?.('.ritual');
+  if(!root)return;
+  root.addEventListener('animationstart',e=>{
+   if(!root.isConnected||!modal.open||!root.classList.contains('opening'))return;
+   if(e.animationName==='sealTurn')sound?.play('flip');
+   if(e.animationName==='sealSweep'&&e.target===root.querySelector('.summonedCard:last-child i'))sound?.play(royal||burst?'rare':'coin')
+  });
+  root.addEventListener('animationend',e=>{if(e.animationName==='sealFinish'&&root.isConnected)skipSeal()})
+ }
+}
+function skipSeal(){
+ const el=modal.querySelector?.('.ritual');
+ if(el){el.classList.remove('opening');el.classList.add('instant');el.querySelector('.skipSeal')?.remove()}
+
 }
 function draw(n,over=false){
  if(!fullAccess()){n=Math.min(n,trialRooms());if(n<=0)return unlock('You have reached your five-hero guest collection.')}
@@ -346,7 +370,7 @@ function records(){const c=career();return title('Your career','Hall of Records'
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
  pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Solo · '+traitText(i)+'</p>'+button('Turn over','inspect',i)):button(collectionCard(i),'flip',i,'plain fullcard'))+masteryMeter(i,true)+
- button('▶ Watch '+h.move,'preview',i,'special')+'<div class="row center">'+button(back?'Art':'Story',''+(back?'inspect':'flip'),i)+button(S.fav.includes(i)?'★ Saved':'☆ Favorite','fav',i)+button('Share','share',i)+'</div>'+
+ button('▶ Watch '+h.move,'preview',i,'special')+(S.owned.includes(i)?button('Replay summon','replaySeal',i,'link'):'')+'<div class="row center">'+button(back?'Art':'Story',''+(back?'inspect':'flip'),i)+button(S.fav.includes(i)?'★ Saved':'☆ Favorite','fav',i)+button('Share','share',i)+'</div>'+
  (S.owned.includes(i)?on?(S.team[0]===i?'<small>Party leader</small>':button('Make leader','lead',i,'primary')):'<p>Replace a party member</p>'+S.team.map((j,k)=>button(name(j),'swap',i+','+k)).join(''):go('Visit summoning desk','summon','primary')))
 }
 const jobs=[['Roman Dock',1,45,15],['The Speakeasy',30,135,45],['The Outback',240,350,100]];
