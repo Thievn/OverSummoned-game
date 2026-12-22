@@ -6,7 +6,7 @@ function dailyTease(){
  const [party,rivals]=dailyTeams(),claimed=S.daily===day(),reward=trialRewards();
  return '<section class="dailyTease"><div><div class="eyebrow">Daily draft · Free loaners</div><h2>Today’s collision</h2><p>'+(!reward?'Practice today’s team for free. Unlock an account for more rewards.':claimed?'Today’s bonus claimed. Keep training!':'First win today: +100 bonus ink. No account needed.')+'</p></div><div class="dailyLineup"><div>'+crewPic(party)+'<small>Your crew</small></div><b>VS</b><div>'+crewPic(rivals)+'<small>Rival crew</small></div></div>'+button(claimed?'Play again':'Fight today','start','daily','primary')+'</section>'
 }
-function labTease(){return '<section class="labTease"><div><div class="eyebrow">Solo · Choose your crew</div><h2>Rift Lab</h2><p>Try any three heroes against a random rival. Find your favorite combinations.</p></div>'+go('Build a loaner team','draft','primary')+'</section>'}
+function labTease(){return '<section class="labTease"><div><div class="eyebrow">Solo · Choose your crew</div><h2>Rift Lab</h2><p>Try any three heroes against a practice or tactical rival. Find your favorite combinations.</p></div>'+go('Build a loaner team','draft','primary')+'</section>'}
 function adventure(){
  const common=runLink()+dailyTease()+labTease()+trials();
  if(S.team.length<3)return title('Pick your challenge','Battle hall')+common+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
@@ -19,15 +19,38 @@ function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energ
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
  if(!fullAccess()&&[26,27].includes(+k))return unlock('Your trial includes the first campaign chapter.');
- const trial=String(k).startsWith('rift')||String(k).startsWith('convergence'),daily=dailyTeams(),drafted=k==='draft';
+ const trial=String(k).startsWith('rift')||String(k).startsWith('convergence'),daily=dailyTeams(),drafted=k==='draft'||k==='tactical';
  if(drafted&&!validDraft(draftIds))return nav('draft');
  if(!drafted&&!trial&&k!=='daily'&&k!=='showcase'&&S.team.length<3)return nav('summon');
  const player=k==='showcase'?[36,39,28]:trial?riftTeam(k):k==='daily'?daily[0]:drafted?draftIds.slice():S.team;
  const rival=k==='showcase'?[31,37,38]:trial?riftTeam(k.slice(0,-1)+((+k.slice(-1)+1)%(k.startsWith('rift')?4:convergence.length))):k==='daily'?daily[1]:drafted?shuffled(playable.filter(i=>!player.includes(i))).slice(0,3):k==='practice'?shuffled(playable).slice(0,3):[+k];
  track('battle_start',{mode:k});mode=k;fight={sides:[side(player),side(rival)],turn:1,report:'Strike or tag to charge your special.',end:0};if(k==='showcase'){fight.sides[0].energy=2;fight.report='Free opening special · Try Mirror Massacre!'}plan();nav('fight')
 }
+// Optional solo training opponent. The intention is chosen before the player
+// selects an action, is visible in the UI, and uses the same legal move rules.
+function tacticalIntent(sides,turn){
+ const [player,rival]=sides,front=current(rival);
+ if(rival.energy===2)return 'special';
+ const threat=player.energy===2?H[current(player).i].stats[2]+(current(player).brew||0):strikeValue(player,turn);
+ const reserves=rival.team.map((x,j)=>({x,j})).filter(({x,j})=>j!==rival.front&&x.hp>0).sort((a,b)=>b.x.hp-a.x.hp||a.j-b.j);
+ const healthy=reserves[0];
+ // Retreat a vulnerable lead only when the reserve can better weather the blow.
+ // Turn cadence prevents endless tag loops. Normal practice keeps its old AI.
+ if(healthy&&turn%3!==1&&front.hp<=Math.max(3,threat-1)&&healthy.x.hp>=front.hp+3&&healthy.x.hp>=threat)return 'tag'+healthy.j;
+ const block=blockValue(rival);
+ if(player.energy===2&&threat>0&&front.hp+block>threat&&(front.hp<=threat||traitKeys[front.i]==='mirror'||traitKeys[front.i]==='shell'))return 'guard';
+ if(turn%4===0&&front.hp<=H[front.i].stats[1]/2)return 'guard';
+ return 'hit'
+}
 function plan(){
- let f=fight.sides[1];fight.ai=f.energy===2?'special':fight.turn%4===0?'guard':'hit'
+ let f=fight.sides[1];fight.ai=mode==='tactical'?tacticalIntent(fight.sides,fight.turn):f.energy===2?'special':fight.turn%4===0?'guard':'hit'
+}
+function incomingIntent(foe,f){
+ if(tag(f.ai)){
+  const i=foe.team[+f.ai[3]].i;
+  return 'Tag '+H[i].name+' · '+((traitKeys[i]==='quick'?4:2)+(hasPerk(foe,'relay')?2:0))+' damage · Block 1'
+ }
+ return {hit:'Attack for '+strikeValue(foe,f.turn),guard:'Guard '+blockValue(foe),special:H[current(foe).i].move+' — '+soloEffect(foe)}[f.ai]||'Unknown move'
 }
 // Solo traits. Keep friend matches on the authoritative archive_duel ruleset.
 const traits={
@@ -332,8 +355,8 @@ function battlefield(f,net=false){
  let running=!net&&mode==='gauntlet',ability=net?effect(i):soloEffect(s),opponent=current(foe).i;
  let enter=!f.shown;f.shown=true;
  if(enter&&typeof Image!=='undefined')for(let unit of f.sides.flatMap(s=>s.team))new Image().src='/v2/actors'+Math.floor(portraitId(unit.i)/4)+'.webp';
- return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2,draft:2})[mode]??0)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
- (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+({hit:'Attack for '+strikeValue(foe,f.turn),guard:'Guard '+blockValue(foe),special:H[opponent].move+' — '+soloEffect(foe)})[f.ai]+(foe.tide?' · Tide +1':'')+'</small>')+
+ return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':!net&&mode==='tactical'?'Tactical · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2,draft:2,tactical:2})[mode]??0)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
+ (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+incomingIntent(foe,f)+(foe.tide?' · Tide +1':'')+'</small>')+
  (f.locked?'<h2>Waiting for your rival…</h2>':'<div class="commands">'+button('⚔ Attack<br><small>Hit for '+(net?H[i].stats[0]:strikeValue(s,f.turn))+'</small>','move','hit','primary')+button('◈ Guard<br><small>Block '+(net?4:blockValue(s))+'</small>','move','guard')+(s.energy===2?button('✦ '+H[i].move+'<small>'+ability+'</small>','move','special','special'):'<span>✦ '+H[i].move+'<small>'+ability+'</small></span>')+'</div><div class="row center">'+s.team.map((x,j)=>x.hp&&j!==s.front?button('Tag '+name(x.i)+(net?'':' · '+((traitKeys[x.i]==='quick'?4:2)+(hasPerk(s,'relay')?2:0))),'move','tag'+j):'').join('')+'</div>')
 }
 function soloEffect(s){
@@ -348,7 +371,7 @@ function arena(){return fight.end&&mode==='gauntlet'?runResult():fight.end?resul
 function soloPrize(){
  return screen==='fight'&&fight?.end===1&&fight.rewarded!==false&&typeof victoryTrims==='function'?victoryTrims(fight.sides[0].team):''
 }
-function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+(!fullAccess()&&!trialRewards()?'<div class="trialNote"><b>Guest reward limit reached.</b><p>Practice stays free. Create an account to keep earning.</p>'+go('Unlock more rewards · Free','account','primary')+'</div>':'')+go('Battle hall','adventure','primary')+(screen==='fight'?button(mode==='draft'?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&mode==='draft'?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
+function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+(!fullAccess()&&!trialRewards()?'<div class="trialNote"><b>Guest reward limit reached.</b><p>Practice stays free. Create an account to keep earning.</p>'+go('Unlock more rewards · Free','account','primary')+'</div>':'')+go('Battle hall','adventure','primary')+(screen==='fight'?button((mode==='draft'||mode==='tactical')?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&(mode==='draft'||mode==='tactical')?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;const rewarded=trialRewards();let ink=0,gold=0;
