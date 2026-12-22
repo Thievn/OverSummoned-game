@@ -27,7 +27,8 @@ const google=()=>{const b={dataset:{op:'google',arg:''},closest:s=>s==='form'?fo
  problem=null;await google();assert.equal(calls.at(-1)[0],'google');assert.equal(calls.at(-1)[1].provider,'google');assert.equal(calls.at(-1)[1].options.redirectTo,'https://oversummoned.com/login');assert.match(form.status.textContent,/Opening Google/);
  console.log('PASS signup: checkbox never used as email, email and Google terms gates, request shape, single-flight and errors');
  const empty=json('S');assert.match(run('adventureGuide()'),/Assemble your first crew/);assert.deepEqual(json('S'),empty);
- run('draw(3)');assert.match(run('adventureGuide()'),/Enter first battle/);run("start('showcase');finish(1)");assert.match(run('adventureGuide()'),/Challenge Chapter I/);
+ assert.match(run('home()'),/Open free starter pack/);assert.match(run('home()'),/Meet the starters/);
+ run('draw(3)');assert.match(run('modal.innerHTML'),/data-op="start" data-arg="25"/);assert.deepEqual(json('S.team'),[0,2,3]);assert.equal(run('S.ink'),empty.ink);assert.match(run('home()'),/Keep your crew/);assert.match(run('adventureGuide()'),/Enter first battle/);run("start('showcase');finish(1)");assert.match(run('adventureGuide()'),/Challenge Chapter I/);
  run("start('25');finish(1)");assert.match(run('adventureGuide()'),/Explore the Rift/);run('createRun(1);enterGate();finish(1)');assert.match(run('adventureGuide()'),/Make the Archive yours/);assert.match(run('adventureGuide()'),/4 \/ 4/);
  let guest=json('S');run('accountOffline=true');assert.match(run('adventureGuide()'),/Contract ready/);assert.deepEqual(json('S'),guest);
  run("S.contracts.claimed=['wins','gates','activity']");assert.match(run('adventureGuide()'),/Today’s free ink/);run('S.bonus=day()');assert.match(run('adventureGuide()'),/Continue your Rift Run/);run('S.job={i:0,end:now()-1}');assert.match(run('adventureGuide()'),/Smudge has returned/);
