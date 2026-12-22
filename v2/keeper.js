@@ -91,6 +91,9 @@ document.addEventListener('click',async e=>{
  if(!fullAccess()&&['over','steady'].includes(op)&&!trialRooms())return unlock('Unlock more summons with a free account.');
  switch(op){
  case 'close':return close();
+ case 'leaveArchive':return leaveArchive();
+ case 'disasterChoose':{const [id,date,n]=a.split(':');return typeof chooseDisaster==='function'&&chooseDisaster(+n,id,date)}
+ case 'disasterShare':return share(location.origin+'/play?disaster=1');
  case 'go':return nav(a);
  case 'cmdTab':if(!owner||!session||typeof commandTabs==='undefined'||!commandTabs.some(([k])=>k===a))return;commandTab=a;return render();
  case 'cmdGA':if(owner&&session&&typeof commandGoogle==='function')return commandGoogle();return;
@@ -153,7 +156,7 @@ document.addEventListener('click',async e=>{
  case 'logout':if(saving||dirty)return toast('Sync your save first');await client.auth.signOut({scope:'local'});localStorage.removeItem('os-last-user');location.replace('/');return;
  case 'retryLoad':return location.reload();
  case 'retry':return await sync();
- case 'create':case 'resume':case 'join':if(querying)return;await duel(op==='create'?'create':'join',{code:op==='resume'?read(localKey+'-match'):incoming});if(op==='join'){incoming=null;localStorage.removeItem('duelInvite');history.replaceState(null,'','/play')}return;
+ case 'create':case 'resume':case 'join':if(querying)return;await duel(op==='create'?'create':'join',{code:op==='resume'?read(localKey+'-match'):incoming});if(op==='join'){incoming=null;localStorage.removeItem('duelInvite');history.replaceState(history.state,'','/play')}return;
  case 'invite':return share(inviteUrl());
  case 'leave':if(confirm('Leave and close this table?')){await duel('leave');nav('adventure')}return;
  case 'feedback':return supportForm();
@@ -195,7 +198,7 @@ async function boot(){
  if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');accountOffline=Number.isSafeInteger(offlineRev)&&offlineRev>=0;toast('Offline · Using your device copy')}}
  // Older saves without hero counters still have valid party and Rift progress.
  S.xp??={};ready=true;
- nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('stories')?'stories':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');
+ nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('disaster')?'disaster':new URL(location.href).searchParams.has('stories')?'stories':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');
  if(typeof archiveVisit==='function')archiveVisit();
  if(incoming&&session&&S.team.length===3)toast('Tap Join friend to enter the duel');
  setTimeout(()=>document.querySelector('#intro')?.remove(),850)
