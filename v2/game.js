@@ -172,7 +172,7 @@ function adventureGuide(){
   heading='Assemble your first crew';detail='Kevin, Marco and Maya are free. Open the starter pack and take them into battle.';
   action=button('Open free starter pack','starter','','primary')
  }else if(S.wins<1){
-  heading='Win your first battle';detail='Start with the showcase. Your loaner crew has an opening special ready.';
+  heading='Win your first battle';detail='Try your own team in Rome or borrow a crew with a special ready.';
   action=button('Enter first battle','start','showcase','primary')
  }else if(!chapter){
   heading='Challenge Chapter I';detail='Take your own crew to Rome and defeat the first campaign boss.';
@@ -199,23 +199,25 @@ function adventureGuide(){
  (done<4||!member?'<ol class="guideSteps" aria-label="First adventure checklist">'+steps.map(([label,complete],i)=>'<li class="'+(complete?'complete':'')+'"><span aria-hidden="true">'+(complete?'✓':i+1)+'</span><b>'+label+'</b></li>').join('')+'</ol>':'')+'</section>'
 }
 function home(){
- const n=S.owned.length,first=n===0;
- const team=n>=3?S.team:[36,39,28];
- const starter=!fullAccess()&&!trialRooms()?go('Unlock full game · Free','account'):first?button('Open free starter pack','starter'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
- return '<section class="cover"><div class="duelArt"><img src="/v2/rift.webp" fetchpriority="high" alt="Veyra Voss and Null Regent clash over Pip Quasar"><i></i>'+button('▶ Watch special','showcase',36,'trailer')+'</div>'+
- '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
- '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
- '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- betaPass()+adventureGuide()+runLink()+(typeof disasterTease==='function'?disasterTease():'')+(typeof storyTease==='function'?storyTease():'')+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+(typeof archiveTease==='function'?archiveTease()+seasonTease():'')+
- (notice?box('✦ &nbsp; '+esc(notice)):'')+
- '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(!fullAccess()?go('Unlock daily ink','account','link'):S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
- '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
- '<div class="squad">'+team.map(i=>'<article>'+button(collectionCard(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>'+
- '<section class="playbook"><div><div class="eyebrow">How to play</div><h2>Two stars. One special.</h2><p>Attack, guard or tag in a teammate to gain a star. Spend two on a special. Each side picks a move, then both land together.</p>'+button('Battle rules','help')+'</div>'+
- '<div><div class="eyebrow">Featured battle</div>'+stage([side([36]),side([31])],false)+button('Play Veyra vs. Null Regent','start','showcase','link')+'</div></section>'+
- '<div class="row spread"><h2>Campaign bosses</h2>'+go('Campaign →','adventure','link')+'</div><div class="wanted">'+[25,26,27].map((i,j)=>button('<img loading="lazy" alt="" src="'+img(i)+'"><span><small>Chapter 0'+(j+1)+' · Preview</small><b>'+H[i].name+'</b>▶ '+H[i].move+'</span>','showcase',i)).join('')+'</div>'+
- radio()+
- '<div class="tiles">'+box('<div class="eyebrow">While you’re away</div><h2>Field work</h2><p data-job>Send your party out for gold and ink.</p>'+go('Open jobs','work'))+box('<div class="eyebrow">Earned cosmetics</div><h2>Ink & gilding</h2><p>Give your heroes a new look.</p>'+go('Midnight Masquerade','shop'))+box('<div class="eyebrow">Play anywhere</div><h2>Keep the Archive</h2><p>Install the game on your home screen.</p>'+button('Install app','install'))+'</div>'
+ const n=collectionCount(),first=n===0,ready=S.team.length===3,pendingRun=getRun();
+ const run=pendingRun&&(fullAccess()||(!trialCleared()&&!pendingRun.week&&!pendingRun.step&&pendingRun.phase!=='choose'))?pendingRun:null;
+ const crew=ready?S.team:[0,2,3];
+ const action=run?go('Resume Rift Run','expedition','primary'):first?button('Open free starter pack','starter','','primary'):!ready?(n<3?button('Complete your team','starter','','primary'):go('Choose your team','heroes','primary')):!S.chapter?button('Fight in Rome','start',25,'primary'):go('Battle hall','adventure','primary');
+ const headline=run?'Rift <i>Run</i>':first?'Worlds <i>collide.</i>':!S.chapter?'Rome <i>awaits.</i>':'Your <i>Archive</i>';
+ const intro=run?'Gate '+(run.step+1)+' of 5 · Your progress is saved.':first?'Recruit a courier, a medic and an office worker. Then take on a god beneath Rome.':!S.chapter?'Take your team into Chapter I. Charge two stars to unleash a special.':n+' of 50 heroes recruited · '+S.wins+' victories';
+ const cardRow='<div class="squad dawnCrew">'+crew.map(i=>'<article>'+button(collectionCard(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>';
+ return '<section class="cover dawnCover"><div class="duelArt"><img src="/v2/rift.webp" fetchpriority="high" alt="Veyra Voss and Null Regent clash over Pip Quasar"><i></i>'+button('▶ Watch special','showcase',36,'trailer')+'</div>'+
+ '<div class="pitch"><div class="eyebrow">'+(first?'50 heroes · 3 worlds':run?'Expedition in progress':'OverSummoned · Convergence')+'</div><h1>'+headline+'</h1><p>'+intro+'</p><div class="actions">'+action+(first?button('Try a battle','start','showcase','link'):go('My heroes','heroes','link'))+'</div><small>'+(first?'Three free heroes · No sign-in needed':fullAccess()?'Open beta · Free to play':'Guest trial · Saved on this device')+'</small></div></section>'+
+ (notice?box('<p>'+esc(notice)+'</p>'):'')+
+ (!first?adventureGuide():'')+
+ '<div class="row spread"><h2>'+(ready?'Your party':'Meet the starters')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+cardRow+
+ (!fullAccess()&&n>=3?box('<h2>Keep your crew</h2><p>Your '+n+' heroes and '+S.wins+' victories are on this device. Save online to play across devices and unlock all 50 heroes.</p>'+go('Save my Archive · Free','account','primary')):'')+
+ (typeof communityTease==='function'?communityTease():'')+
+ (!first?dailyContracts():'')+
+ '<details class="dawnMore"><summary>More adventures</summary>'+runLink()+dailyTease()+(typeof disasterTease==='function'?disasterTease():'')+(typeof storyTease==='function'?storyTease():'')+(typeof seasonTease==='function'?seasonTease():'')+go('See all battles','adventure')+'</details>'+
+ '<details class="dawnMore"><summary>Collection, records &amp; rewards</summary>'+recordsTease()+(typeof archiveTease==='function'?archiveTease():'')+(first?dailyContracts():'')+(fullAccess()&&S.bonus!==day()?button('Claim 100 ink','gift','','primary'):'')+go('Card styles','shop')+go('Field work','work')+'</details>'+
+ '<details class="dawnMore"><summary>How to play &amp; beta access</summary><p>Strike, guard or switch heroes to earn stars. Spend two stars on your hero’s special. Both players move together.</p><div class="wanted">'+[25,26,27].map((i,j)=>button('<img loading="lazy" alt="" src="'+img(i)+'"><span><small>Chapter 0'+(j+1)+' · Preview</small><b>'+H[i].name+'</b>▶ '+H[i].move+'</span>','showcase',i)).join('')+'</div>'+betaPass()+button('Battle rules','help')+button('Install app','install')+'</details>'+radio()
+
 }
 function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null?button(pic(S.team[j])+'<small>'+name(S.team[j])+'</small>','inspect',S.team[j],'plain'):go('＋','summon')).join('')+'</div>'}
 function summon(){
@@ -226,7 +228,7 @@ function summon(){
  box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
 function reveal(ids,heading){
- sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div><div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(collectionCard(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?go('Take them to battle','adventure','primary'):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': ''))
+ sound?.play('summon');pop('<div class="eyebrow">'+heading+'</div>'+(heading==='Founding party'&&S.team.length===3&&!S.chapter?'<h2>Your first crew</h2><p>Strike or guard to earn stars. Spend two to unleash your special.</p>':'')+'<div class="reveal '+(ids.length>1?'multi':'')+'">'+ids.map(i=>button(collectionCard(i,ids.length>1),'inspect',i,'plain')).join('')+'</div><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?(heading==='Founding party'&&!S.chapter?button('Fight in Rome','start',25,'primary'):go('Take them to battle','adventure','primary')):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': ''))
 }
 function draw(n,over=false){
  if(!fullAccess()){n=Math.min(n,trialRooms());if(n<=0)return unlock('You have reached your five-hero guest collection.')}
@@ -242,6 +244,7 @@ function draw(n,over=false){
  if(!over){S.ink-=100*n;S.stamp+=n}
  }
  S.owned.push(...ids);contractEvent('activity',3);track('summon',{count:ids.length,edition:over?'overflow':'regular'});S.pulls+=ids.length;for(let i of ids)if(S.team.length<3)S.team.push(i);
+ if(starter.length&&S.team.length===3)track('starter_crew_ready');
  save();render();reveal(ids,over?'Overflow • A tear in time':starter.length?'Founding party':'New arrival')
 }
 // All rewards are derived from solo wins. No separate unlock flags or combat modifiers.
