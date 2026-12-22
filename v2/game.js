@@ -238,13 +238,17 @@ function reveal(ids,heading){
  const wrap='<section style="--foil:'+tint+'" class="ritual '+(fast?'instant':'opening')+(royal?' gilded':'')+(burst?' twin':'')+'">';
  pop(wrap+(fast?'':intro+button('Skip reveal','skipSeal','','skipSeal'))+'<div class="eyebrow">'+heading+'</div>'+(heading==='Founding party'&&S.team.length===3&&!S.chapter?'<h2>Your first crew</h2><p>Strike or guard to earn stars. Spend two to unleash your special.</p>':'')+'<div class="sealCards '+(ids.length>1?'many':'')+'">'+cards+'</div><div class="sealResult"><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?(heading==='Founding party'&&!S.chapter?button('Fight in Rome','start',25,'primary'):go('Take them to battle','adventure','primary')):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': '')+'</div></section>');
  if(!fast){
-  sound?.play('summon');
+  sound?.play('summon',{vol:.55});
   const root=modal.querySelector?.('.ritual');
   if(!root)return;
   root.addEventListener('animationstart',e=>{
    if(!root.isConnected||!modal.open||!root.classList.contains('opening'))return;
+   if(e.animationName==='sealRay'&&e.target===root.querySelector('.sealScene i'))sound?.play(burst?'overflow':'seal');
    if(e.animationName==='sealTurn')sound?.play('flip');
-   if(e.animationName==='sealSweep'&&e.target===root.querySelector('.summonedCard:last-child i'))sound?.play(royal||burst?'rare':'coin')
+   if(e.animationName==='sealSweep'&&e.target===root.querySelector('.summonedCard:last-child i')){
+    const hero=H[lead];
+    sound?.play(sound.signature?.(hero)||(royal?'legend':hero.rarity==='epic'?'epic':hero.rarity==='rare'?'rare':'coin'))
+   }
   });
   root.addEventListener('animationend',e=>{if(e.animationName==='sealFinish'&&root.isConnected)skipSeal()})
  }

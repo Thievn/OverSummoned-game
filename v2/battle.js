@@ -287,7 +287,7 @@ function checkpoint(){
 function takeRelic(k){
  if(!fullAccess())return unlock('Relics and the remaining gates are included in the full free game.');
  const r=getRun();if(r?.phase!=='choose'||!optionsFor(r).includes(k))return;
- r.perks.push(k);r.step++;r.phase='ready';sound?.play('levelup');track('relic_pick',{gate:r.step,relic:k});save();nav('expedition')
+ r.perks.push(k);r.step++;r.phase='ready';sound?.play('relic');track('relic_pick',{gate:r.step,relic:k});save();nav('expedition')
 }
 function finishGate(end){
  const r=getRun();if(!r)return;
@@ -406,7 +406,7 @@ async function choreograph(stageEl,before,after,acts,demo=false,events=null){
  if(entrance)await Promise.race([entrance.finished.catch(()=>{}),waitBeat(710)])
  }
  if(acts.some(tag)){
- sound?.play('flip');acts.forEach((a,j)=>{if(tag(a))replace(ids[j],j)});await waitBeat(690)
+ sound?.play('tag');acts.forEach((a,j)=>{if(tag(a))replace(ids[j],j)});await waitBeat(690)
  }
  if(!stageEl.isConnected)return;
  for(let j=0;j<2;j++){
@@ -440,7 +440,7 @@ async function choreograph(stageEl,before,after,acts,demo=false,events=null){
  const pose=(x,y,r)=>'translate('+dir*x+'%,'+y+'%) rotate('+dir*r+'deg)';
  play(el,[{transform:'none'},{offset:.28,transform:pose(-9,3,-9)},{offset:.63,transform:pose(dist*.5,-jump,-3)},{offset:.94,transform:pose(dist,-3,4)},{transform:pose(dist,0,4)}],impact);
  if(ult){
- sound?.play(cue);
+ sound?.play(sound.signature?.(H[i])||cue);
  if(i===25){
  const tide=fx('flood',50,100,color);
  play(tide,[{transform:'translateY(60%)'},{transform:'translateY(-28%)'},{opacity:0,transform:'translateY(35%)'}],900)
@@ -500,7 +500,7 @@ async function choreograph(stageEl,before,after,acts,demo=false,events=null){
  });
  await wait(170);
  stageEl.querySelectorAll('.inkHero').forEach(e=>e.style.backgroundPositionY='0%');
- if(ko)sound?.play('raid_ko');
+ if(ko)sound?.play('ko');
  await wait(ko?480:special?400:260);
  if(ko&&stageEl.isConnected){
  let swap=false;

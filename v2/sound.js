@@ -2,6 +2,7 @@
 (function(){
  const bank=
 {"hit": [0.0, 0.599], "guard": [0.699, 0.999], "summon": [1.798, 1.759], "rare": [3.657, 1.359], "stamp": [5.116, 0.599], "flip": [5.815, 0.479], "raid_ram": [6.394, 0.999], "raid_roar": [7.493, 1.679], "raid_claw": [9.272, 0.999], "splash": [10.371, 0.999], "win": [11.47, 2.559], "coin": [14.129, 0.799]} ;
+ const seals={"seal": [0.0, 0.67], "overflow": [0.77, 1.5], "kevin": [2.37, 1], "nyx": [3.47, 1.55], "crab": [5.12, 1.6], "mouth": [6.82, 1.6], "angel": [8.52, 1.5], "legend": [10.12, 1.55], "epic": [11.77, 1.1], "tag": [12.97, 0.65], "ready": [13.72, 0.85], "ko": [14.67, 0.95], "page": [15.72, 0.5], "relic": [16.32, 1.35], "boss": [17.77, 1.9], "defeat": [19.77, 1.5]};
  const cues={click:[780,1040],tab:[520,780,1040],back:[680,450],confirm:[660,988],haul:[520,780,1040,1318],lock:[220,160],dig:[100,65],levelup:[440,660,880,1108,1320],toast:[740,988],deny:[230,174],raid_rise:[220,330,494,659,988],raid_ko:[196,147,98,65],raid_volley:[990,740,494],raid_bossdie:[165,98,82,55],defeat:[330,294,247,196],ready:[660,988,1320]};
  const layers={crate:['coin',.8],raid_ko:['hit',.64],raid_rise:['summon',1.36],raid_volley:['raid_claw',1.48],raid_bossdie:['raid_roar',.64],haul:['coin',1.14],levelup:['rare',1.18],defeat:['splash',.76]};
  const names={home:'The Great Misprint',vault:'Midnight Market',rift:'Break the Rift',boss:'Crown of Ash',moonlit:'Moonlit Archive',voyager:'The Voyager’s Map',storm:'Storm of Worlds'};
@@ -22,7 +23,7 @@
    mix=ctx.createGain();mix.gain.value=options.mvol;mix.connect(compressor);
   }
   if(ctx.state!=='running'&&!document.hidden)ctx.resume().catch(()=>{});
-  if(options.sfx)load('foley');
+  if(options.sfx){load('foley');load('seals')}
   // A radio tap explicitly chooses its own track in the click handler.
   if(!playing&&!pending&&options.music&&!event?.target?.closest?.('[data-op="radio"],[data-op="radioNext"]'))startTrack(selected||playlists[want][0]);
  }
@@ -38,17 +39,18 @@
   if(!ctx||!options.sfx||document.hidden)return;
   let time=ctx.currentTime;if(time-(last[key]??-1)<(bank[key]?.12:.04))return;last[key]=time;
   const gain=opt.vol??1,rate=opt.rate||1;
-  if(cues[key])notes(cues[key],rate,gain,cues[key].length>3);
-  let [file,speed]=layers[key]||[key,1];if(!bank[file])return;
+  if(!seals[key]&&cues[key])notes(cues[key],rate,gain,cues[key].length>3);
+  const special=seals[key];
+  let [file,speed]=(!special&&layers[key])||[key,1];if(!special&&!bank[file])return;
   if(['summon','raid_ram','win','defeat','raid_roar'].includes(key)){
    mix.gain.cancelScheduledValues(time);mix.gain.setTargetAtTime(options.mvol*.46,time,.035);mix.gain.setTargetAtTime(options.mvol,time+.42,.26)
   }
-  load('foley').then(buf=>{
+  load(special?'seals':'foley').then(buf=>{
    if(!buf||!options.sfx||document.hidden||ctx.currentTime-time>.65)return;
-   let [at,length]=bank[file],src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buf;
+   let [at,length]=special||bank[file],src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buf;
    const pitch=rate*speed*(['hit','stamp','flip','raid_claw'].includes(file)?.94+Math.random()*.12:1);
    src.playbackRate.value=pitch;const now=ctx.currentTime;
-   g.gain.value=(layers[key]?.4:file==='win'?.78:.63)*gain;
+   g.gain.value=(special?.56:layers[key]?.4:file==='win'?.78:.63)*gain;
    g.gain.setValueAtTime(g.gain.value,now+Math.max(0,length/pitch-.045));g.gain.linearRampToValueAtTime(0,now+length/pitch);
    src.connect(g);g.connect(fx);src.start(now,at,length)
   })
@@ -81,7 +83,7 @@
   },wait*1000);
  }
  function trimCache(keep){
-  for(const id of Object.keys(cache))if(id!=='foley'&&!keep.includes(id))delete cache[id];
+  for(const id of Object.keys(cache))if(id!=='foley'&&id!=='seals'&&!keep.includes(id))delete cache[id];
  }
  function startTrack(id,tried=new Set()){
   if(!ctx||!options.music||!names[id])return;
@@ -122,6 +124,7 @@
   if(!playlists[track])track=/^b_|raid/.test(track||'')?'boss':/^d_|battle/.test(track||'')?'rift':'vault';
   const changed=want!==track;want=track;
   if(changed)selected=null;
+  if(changed&&track==='boss')play('boss');
   if(!ctx||!options.music)return;
   // Same screen family or a shared recording: don't restart playback.
   if(!changed&&(playing||pending))return;
@@ -165,6 +168,9 @@
   let op=b.dataset.op;if(['gift','pull','starter','pack','inspect','flip','collect','move','audio','radio','radioNext'].includes(op))return;
   play(b.dataset.snd||({go:'tab',close:'back',start:'raid_rise',filter:'tab',swap:'confirm',lead:'confirm',wear:'levelup'}[op]||'click'))
  },true);
- const api={play,music,choose,next,config,unlock,names,current:()=>playing?.track||null};
+ function signature(hero){
+  return ({kevin:'kevin','nyx-belladonna':'nyx','sir-crabbington':'crab','ninth-mouth':'mouth','archangel-malakai':'angel'})[hero?.id]
+ }
+ const api={signature,play,music,choose,next,config,unlock,names,current:()=>playing?.track||null};
  window.OSSound=api;(typeof OS!=='undefined'?OS:(window.OS=window.OS||{})).Sound=api;
 })();

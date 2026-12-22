@@ -133,7 +133,7 @@ document.addEventListener('click',async e=>{
  case 'draftPick':if(!draftToggle(i))return toast('Choose only three heroes');sound.play('flip');return updateDraft();
  case 'draftRandom':draftRandom();sound.play('flip');return updateDraft();
  case 'draftClear':draftIds=[];return updateDraft();
- case 'inspect':case 'flip':sound.play('flip');return inspect(i,op==='flip');
+ case 'inspect':case 'flip':sound.play(op==='flip'?'page':'flip');return inspect(i,op==='flip');
  case 'detail':{
   // Resolve the tapped side, even when both teams field the same hero.
   const side=screen==='fight'&&!fight.end&&!b.closest('dialog')?fight.sides[b.closest('.d1')?1:0]:null;
