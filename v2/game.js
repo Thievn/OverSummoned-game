@@ -93,18 +93,57 @@ function collectionGoals(){
 }
 function dailyContracts(){
  const d=dailyLedger();
- return box('<div class="row spread"><h2>Daily contracts</h2><small>Resets 00:00 UTC</small></div><p>'+(fullAccess()?'Play at your own pace. Earn extra ink for things you already do.':'Preview your contracts. Claim extra ink when you unlock a free account.')+'</p>'+contracts.map(([k,label,at,ink])=>'<div class="contract"><div><b>'+label+'</b><small>'+Math.min(at,d[k])+' / '+at+' · '+ink+' ink</small><div class="meter"><i style="width:'+Math.min(100,100*d[k]/at)+'%"></i></div></div>'+(d.claimed.includes(k)?'<small>✓ Claimed</small>':d[k]>=at?(fullAccess()?button('Claim','contract',k,'primary'):go('Unlock','account','link')):go('Go',k==='gates'?'expedition':'adventure','link'))+'</div>').join(''),'goals')
+ return box('<div class="row spread" id="dailyContracts"><h2>Daily contracts</h2><small>Resets 00:00 UTC</small></div><p>'+(fullAccess()?'Play at your own pace. Earn extra ink for things you already do.':'Preview your contracts. Claim extra ink when you unlock a free account.')+'</p>'+contracts.map(([k,label,at,ink])=>'<div class="contract"><div><b>'+label+'</b><small>'+Math.min(at,d[k])+' / '+at+' · '+ink+' ink</small><div class="meter"><i style="width:'+Math.min(100,100*d[k]/at)+'%"></i></div></div>'+(d.claimed.includes(k)?'<small>✓ Claimed</small>':d[k]>=at?(fullAccess()?button('Claim','contract',k,'primary'):go('Unlock','account','link')):go('Go',k==='gates'?'expedition':'adventure','link'))+'</div>').join(''),'goals')
 }
 
+// Derived onboarding: never mint currency, create new unlock flags, or reset old saves.
+function adventureGuide(){
+ const n=collectionCount(),member=fullAccess(),gate=trialCleared(),chapter=S.chapter>=1;
+ const steps=[
+  ['Recruit a crew',n>=3],['Win a battle',S.wins>=1],
+  ['Beat Chapter I',chapter],['Clear a Rift gate',gate]
+ ];
+ const done=steps.filter(([,complete])=>complete).length;
+ let heading,detail,action;
+ if(n<3){
+  heading='Assemble your first crew';detail='Kevin, Marco and Maya are free. Open the starter pack and take them into battle.';
+  action=button('Open free starter pack','starter','','primary')
+ }else if(S.wins<1){
+  heading='Win your first battle';detail='Start with the showcase. Your loaner crew has an opening special ready.';
+  action=button('Enter first battle','start','showcase','primary')
+ }else if(!chapter){
+  heading='Challenge Chapter I';detail='Take your own crew to Rome and defeat the first campaign boss.';
+  action=go('Campaign','adventure','primary')
+ }else if(!gate){
+  heading='Explore the Rift';detail='Borrow a crew, clear the first gate and discover the Rift Run.';
+  action=go('Enter the Rift','expedition','primary')
+ }else if(!member){
+  heading='Make the Archive yours';detail='Your first adventure is complete. Keep your heroes and open every gate with a free account.';
+  action=go('Unlock full game · Free','account','primary')
+ }else{
+  const d=dailyLedger(),claimed=Array.isArray(S.milestones)?S.milestones:[];
+  if(S.job&&now()>=S.job.end){heading='Smudge has returned';detail='Collect your field assignment haul.';action=go('Collect your haul','work','primary')}
+  else if(contracts.some(([k,,at])=>d[k]>=at&&!d.claimed.includes(k))){heading='Contract ready';detail='Claim extra ink for completed daily contracts.';action=button('See contracts','scrollContracts','','primary')}
+  else if(milestones.some(([at])=>n>=at&&!claimed.includes(at))){heading='Milestone reached';detail='Your growing collection has earned a reward.';action=go('Open hero binder','heroes','primary')}
+  else if(S.bonus!==day()){heading='Today’s free ink';detail='Pick up 100 ink and choose your next challenge.';action=button('Claim 100 ink','gift','','primary')}
+  else if(getRun()){heading='Continue your Rift Run';detail='Your current expedition is waiting for you.';action=go('Resume run','expedition','primary')}
+  else if(S.chapter<3){heading='Challenge the next boss';detail='Clear the remaining campaign chapters with your own crew.';action=go('Campaign','adventure','primary')}
+  else if(S.daily!==day()){heading='Today’s collision';detail='Win with today’s loaner team for bonus ink.';action=button('Fight today','start','daily','primary')}
+  else if(n<playable.length&&(S.ink>=100||S.stamp>=5)){heading='A new arrival awaits';detail='Add a hero to your collection at the summoning desk.';action=go('Summon','summon','primary')}
+  else {heading='Try a new Rift team';detail='Experiment with all 50 heroes in the free loaner lab.';action=go('Rift Lab','draft','primary')}
+ }
+ return '<section class="adventureGuide"><div><div class="eyebrow">'+(done===4&&member?'Next adventure':'First adventure · '+done+' / 4')+'</div><h2>'+heading+'</h2><p>'+detail+'</p></div>'+action+
+ (done<4||!member?'<ol class="guideSteps" aria-label="First adventure checklist">'+steps.map(([label,complete],i)=>'<li class="'+(complete?'complete':'')+'"><span aria-hidden="true">'+(complete?'✓':i+1)+'</span><b>'+label+'</b></li>').join('')+'</ol>':'')+'</section>'
+}
 function home(){
  const n=S.owned.length,first=n===0;
  const team=n>=3?S.team:[36,39,28];
- const starter=!fullAccess()&&!trialRooms()?go('Unlock full game · Free','account'):first?button('Summon your first hero','pull'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
+ const starter=!fullAccess()&&!trialRooms()?go('Unlock full game · Free','account'):first?button('Open free starter pack','starter'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
  return '<section class="cover"><div class="duelArt"><img src="/v2/rift.webp" fetchpriority="high" alt="Veyra Voss and Null Regent clash over Pip Quasar"><i></i>'+button('▶ Watch special','showcase',36,'trailer')+'</div>'+
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
  '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- betaPass()+runLink()+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
+ betaPass()+adventureGuide()+runLink()+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(!fullAccess()?go('Unlock daily ink','account','link'):S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
