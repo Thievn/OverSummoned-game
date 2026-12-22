@@ -8,7 +8,7 @@ function account(){let cfg=sound.config(),c=career();return title(session?'Keepe
  (incoming?box('<h2>Friend invitation</h2>'+(session&&cloud&&S.team.length===3?button('Join friend','join'):session&&cloud?go('Get starter party','summon'):'Sign in on this device first.')):'')+
  '<div class="tiles accountTiles">'+box('<h2>'+(session?'Account':'Keep your trial. Unlock everything.')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue||(paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+(!cloud?button('Reconnect','retryLoad','','primary'):'')+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+button('Send feedback','feedback')+(owner?go('Owner dashboard','admin'):''):
  '<div class="accountPerks"><span>✦ Save across devices</span><span>✦ All 50 heroes to collect</span><span>✦ Full Rift Run &amp; campaign</span><span>✦ Cosmetics, jobs &amp; friend duels</span></div><p>No payment or invitation needed. A new account can import your unclaimed trial from this browser. Existing accounts load their own cloud saves.</p><form id="login"><label class="ageConfirm"><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button type="button" class="primary googleSign" data-op="google">Continue with Google</button><div class="loginDivider">or use email</div><input required type="email" name="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><button type="submit" class="primary">Send sign-in link</button><p class="authStatus" role="status" aria-live="polite" hidden></p></form><small>Open the sign-in link in this browser to keep your trial. Open beta: features and balance may change.</small><p><a href="/classic-login">Existing beta password</a></p>') ,'accountCard')+
- box('<h2>'+(fullAccess()?'Your career':'Your trial progress')+'</h2><p>'+S.wins+' victories · '+collectionCount()+' heroes recruited</p><small>'+esc(onlineRecord)+'</small><p>'+(fullAccess()?c.title+' · '+c.earned+' medals':Math.min(TRIAL_HEROES,collectionCount())+' / '+TRIAL_HEROES+' trial heroes · '+Math.min(TRIAL_WINS,S.wins)+' / '+TRIAL_WINS+' rewarded wins')+'</p>'+go('Hall of Records','records')+go('Archive styles','shop')+(!session?go('Keep playing trial','home','link'):'') )+
+ box('<h2>'+(fullAccess()?'Your career':'Your trial progress')+'</h2><p>'+S.wins+' victories · '+collectionCount()+' heroes recruited</p><small>'+esc(onlineRecord)+'</small><p>'+(fullAccess()?c.title+' · '+c.earned+' medals':Math.min(TRIAL_HEROES,collectionCount())+' / '+TRIAL_HEROES+' trial heroes · '+Math.min(TRIAL_WINS,S.wins)+' / '+TRIAL_WINS+' rewarded wins')+'</p>'+go('Hall of Records','records')+go('Archive styles','shop')+(typeof showroom==='function'?go('Personal Archive','showroom'):'')+(!session?go('Keep playing trial','home','link'):'') )+
  box('<h2>Sound & display</h2>'+['vol','mvol'].map(k=>'<label>'+(k==='vol'?'Effects':'Music')+' volume <input type="range" min="0" max="100" data-level="'+k+'" value="'+Math.round(100*cfg[k])+'"></label>').join('')+''+button('Effects · '+(cfg.sfx?'on':'off'),'audio','sfx')+button('Music · '+(cfg.music?'on':'off'),'audio','music')+button('Motion · '+(document.body.classList.contains('still')?'reduced':'normal'),'motion')+button('Install app','install'))+'</div>'}
 function installHelp(){if(install){install.prompt();install=null;return}
  pop('<h2>Play from your home screen</h2><p>In Android Chrome, open the ⋮ menu and choose Add to Home screen, then Install if offered. In Safari on iPhone, use Share → Add to Home Screen.</p><p>Sign in first to carry your collection between browsers. Open once online to load the offline artwork.</p>')}
@@ -82,7 +82,7 @@ document.addEventListener('input',e=>{let key=e.target.dataset.level;if(['vol','
  if(e.target.id==='binderQuery'){binderQuery=e.target.value;updateBinder()}
  if(e.target.id==='draftQuery'){draftQuery=e.target.value;const el=$('#draftResults');if(el)el.innerHTML=draftResults()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='binderSort'&&sortOptions.some(([k])=>k===e.target.value)){binderSort=e.target.value;updateBinder()}});
+document.addEventListener('change',e=>{if(e.target.id==='archiveTitle'&&typeof archiveSetting==='function')archiveSetting('title',e.target.value);if(e.target.id==='archiveTheme'&&typeof archiveSetting==='function')archiveSetting('theme',e.target.value);if(e.target.id==='binderSort'&&sortOptions.some(([k])=>k===e.target.value)){binderSort=e.target.value;updateBinder()}});
 document.addEventListener('click',async e=>{
  let b=e.target.closest('[data-op]');if(!b||lock||!ready)return;
  const {op,arg:a}=b.dataset,i=+a;
@@ -91,6 +91,20 @@ document.addEventListener('click',async e=>{
  if(!fullAccess()&&['over','steady'].includes(op)&&!trialRooms())return unlock('Unlock more summons with a free account.');
  switch(op){
  case 'close':return close();
+ case 'archivePick':return typeof archiveToggle==='function'&&archiveToggle(i);
+ case 'archiveShare':return typeof shareArchive==='function'&&shareArchive();
+ case 'archiveEcho':return typeof startArchiveEcho==='function'&&startArchiveEcho();
+ case 'bondOpen':return typeof openBond==='function'&&openBond(a);
+ case 'bondChoose':return typeof chooseBond==='function'&&chooseBond(i);
+ case 'bondList':if(typeof bondActive!=='undefined'){bondActive='';render()}return;
+ case 'themePreview':return typeof previewTheme==='function'&&previewTheme(a);
+ case 'themeEquip':return typeof archiveSetting==='function'&&archiveSetting('theme',a);
+ case 'raidLoad':return typeof refreshCommunity==='function'&&refreshCommunity();
+ case 'raidChoose':return typeof chooseRaid==='function'&&chooseRaid(a);
+ case 'raidSubmit':return typeof refreshCommunity==='function'&&refreshCommunity(true);
+ case 'raidReset':if(typeof raidChoices!=='undefined'){raidChoices=[];render()}return;
+ case 'queueFind':if(typeof matchReady==='function'&&matchReady())return queueRequest('find');return;
+ case 'queueCancel':return typeof queueRequest==='function'&&queueRequest('cancel');
  case 'leaveArchive':return leaveArchive();
  case 'disasterChoose':{const [id,date,n]=a.split(':');return typeof chooseDisaster==='function'&&chooseDisaster(+n,id,date)}
  case 'disasterShare':return share(location.origin+'/play?disaster=1');
@@ -198,7 +212,8 @@ async function boot(){
  if(!client&&!navigator.onLine){const last=read('os-last-user');if(last&&valid(read(last))){localKey=last;S=read(last);offlineRev=read(last+'-rev');accountOffline=Number.isSafeInteger(offlineRev)&&offlineRev>=0;toast('Offline · Using your device copy')}}
  // Older saves without hero counters still have valid party and Rift progress.
  S.xp??={};ready=true;
- nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':new URL(location.href).searchParams.has('disaster')?'disaster':new URL(location.href).searchParams.has('stories')?'stories':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');
+ if(typeof parseArchiveLink==='function')sharedArchive=parseArchiveLink(location.hash);
+ nav(location.pathname.startsWith('/admin')?'admin':incoming||location.pathname.startsWith('/login')?'account':typeof sharedArchive!=='undefined'&&location.hash.startsWith('#archive=')?'sharedArchive':new URL(location.href).searchParams.has('season')?'season':new URL(location.href).searchParams.has('bonds')?'bonds':new URL(location.href).searchParams.has('showroom')?'showroom':new URL(location.href).searchParams.has('community')?'community':new URL(location.href).searchParams.has('match')?'match':new URL(location.href).searchParams.has('disaster')?'disaster':new URL(location.href).searchParams.has('stories')?'stories':new URL(location.href).searchParams.has('run')?'expedition':new URL(location.href).searchParams.has('rift')?'adventure':'home');
  if(typeof archiveVisit==='function')archiveVisit();
  if(incoming&&session&&S.team.length===3)toast('Tap Join friend to enter the duel');
  setTimeout(()=>document.querySelector('#intro')?.remove(),850)
