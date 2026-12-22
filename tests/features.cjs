@@ -8,6 +8,9 @@ run('window=this');for(const f of ['public','cards','game','battle','stories','f
 (async()=>{
  await new Promise(r=>setImmediate(r));assert(run('ready'));
  const guest=json('S');
+ run("nav('community');practiceCounter('hit')");assert.match(main.innerHTML,/Try Guard/);
+ run("practiceCounter('guard');practiceCounter('tag');practiceCounter('hit')");assert.match(main.innerHTML,/Practice again/);assert.deepEqual(json('S'),guest);
+ run("practiceCounter('again')");assert.match(main.innerHTML,/Static pursuit/);
  run("nav('showroom')");assert.match(main.innerHTML,/example gallery/);run("archiveToggle(40);archiveSetting('theme','neon')");assert.deepEqual(json('S'),guest);
  run("nav('bonds');openBond('delivery');chooseBond(1)");assert.match(main.innerHTML,/thank-you note/);assert.deepEqual(json('S'),guest);
  run("sharedArchive=parseArchiveLink('#archive=1.40.42.48.0.0');nav('sharedArchive')");assert.match(main.innerHTML,/AI-controlled/);assert.deepEqual(json('sharedArchive.ids'),[40,42,48]);assert.equal(run("parseArchiveLink('#archive=1.40.40.48.0.0')"),null);assert.equal(run("parseArchiveLink('#archive=1.25.42.48.0.0')"),null);assert.equal(run("parseArchiveLink('#archive=1.40.42.48.99.0')"),null);
