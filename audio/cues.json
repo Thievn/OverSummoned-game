@@ -2,7 +2,7 @@
   {
     "key": "smudge.01.legendary",
     "kind": "tts",
-    "prompt": "Oh, wonderful. Another one with a prophecy.",
+    "prompt": "I was halfway through forging your signature.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -12,7 +12,7 @@
   {
     "key": "smudge.02.absurd",
     "kind": "tts",
-    "prompt": "That wasn't even in the book.",
+    "prompt": "Oh, good. You can talk. Could you explain you?",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -22,7 +22,7 @@
   {
     "key": "smudge.03.loss",
     "kind": "tts",
-    "prompt": "I'll leave that part out of the official record.",
+    "prompt": "Give me a minute. I wrote the victory speech on both sides.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -32,7 +32,7 @@
   {
     "key": "smudge.04.win",
     "kind": "tts",
-    "prompt": "I'm almost comfortable taking credit for that.",
+    "prompt": "You won? Hang on. I've got a speech to shorten.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -42,7 +42,7 @@
   {
     "key": "smudge.05.boss",
     "kind": "tts",
-    "prompt": "I distinctly remember locking that door.",
+    "prompt": "He can smell fear. And, apparently, tuna. That's on me.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -52,7 +52,7 @@
   {
     "key": "smudge.06.replay",
     "kind": "tts",
-    "prompt": "You two have met.",
+    "prompt": "Could you look surprised? He practiced the entrance.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -62,7 +62,7 @@
   {
     "key": "smudge.07.return",
     "kind": "tts",
-    "prompt": "Good. You're back. Something's leaking.",
+    "prompt": "I told them you were in a meeting. You're in charge of that meeting now.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -72,7 +72,7 @@
   {
     "key": "smudge.08.starter",
     "kind": "tts",
-    "prompt": "Three signatures, please. Paw prints are fine.",
+    "prompt": "One of you can read a map, I hope. I've been holding it for effect.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -82,7 +82,7 @@
   {
     "key": "smudge.09.starter",
     "kind": "tts",
-    "prompt": "Keep the medic. Trust me.",
+    "prompt": "The medic took one look at us and sent for another medic.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -92,7 +92,7 @@
   {
     "key": "smudge.10.starter",
     "kind": "tts",
-    "prompt": "Is the coffee part of his uniform?",
+    "prompt": "Kevin, you can put the mug down. Kevin?",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -102,7 +102,7 @@
   {
     "key": "smudge.11.firstSummon",
     "kind": "tts",
-    "prompt": "Press firmly. The last one came through sideways.",
+    "prompt": "If they ask who summoned them, point at the book.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -112,7 +112,7 @@
   {
     "key": "smudge.12.firstSummon",
     "kind": "tts",
-    "prompt": "I'll hold the book. You do the dangerous bit.",
+    "prompt": "A little ink goes a long way. Last time it reached Rome.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -122,7 +122,7 @@
   {
     "key": "smudge.13.overflow",
     "kind": "tts",
-    "prompt": "Two names. One chair.",
+    "prompt": "If anyone asks, the second one was already here.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -132,7 +132,7 @@
   {
     "key": "smudge.14.overflow",
     "kind": "tts",
-    "prompt": "And there goes the binding.",
+    "prompt": "I can fix this. How attached are you to the year twelve fourteen?",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -142,7 +142,7 @@
   {
     "key": "smudge.15.overflow",
     "kind": "tts",
-    "prompt": "I warned you about the fifth stamp.",
+    "prompt": "Nobody move. I'm trying to work out which one of you is the receipt.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -152,7 +152,7 @@
   {
     "key": "smudge.16.legendary",
     "kind": "tts",
-    "prompt": "I'll get the good ink.",
+    "prompt": "I've got your autograph. You left it on a declaration of war.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -162,7 +162,7 @@
   {
     "key": "smudge.17.legendary",
     "kind": "tts",
-    "prompt": "That seal hasn't moved in centuries.",
+    "prompt": "You were much smaller in the footnotes.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -172,7 +172,7 @@
   {
     "key": "smudge.18.absurd",
     "kind": "tts",
-    "prompt": "I need a wider form.",
+    "prompt": "I've put you down as visiting faculty.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -182,7 +182,7 @@
   {
     "key": "smudge.19.absurd",
     "kind": "tts",
-    "prompt": "Does that count as one person?",
+    "prompt": "Would you mind drawing yourself? I'm struggling with the middle.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -192,7 +192,7 @@
   {
     "key": "smudge.20.unhinged",
     "kind": "tts",
-    "prompt": "Close the book. Slowly.",
+    "prompt": "Keep smiling. I've nearly got the lid on.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -202,7 +202,7 @@
   {
     "key": "smudge.21.unhinged",
     "kind": "tts",
-    "prompt": "The index just resigned.",
+    "prompt": "It knows my name. I don't wear a badge.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -212,7 +212,7 @@
   {
     "key": "smudge.22.epic",
     "kind": "tts",
-    "prompt": "Somebody clear the landing area.",
+    "prompt": "You can keep the sword. I'll take the door off its hinges.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -222,7 +222,7 @@
   {
     "key": "smudge.23.rare",
     "kind": "tts",
-    "prompt": "I've only seen that seal in the margins.",
+    "prompt": "I owe the guy who wrote this book an apology.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -232,7 +232,7 @@
   {
     "key": "smudge.24.collection",
     "kind": "tts",
-    "prompt": "Fifty names. I can finally alphabetize them.",
+    "prompt": "You're all here. Oh, that's going to be a terrible group photo.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -242,7 +242,7 @@
   {
     "key": "smudge.25.mastery",
     "kind": "tts",
-    "prompt": "You earned the gold trim. I did the stitching.",
+    "prompt": "I had your name engraved. Please tell me that's how you spell it.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -252,7 +252,7 @@
   {
     "key": "smudge.26.mastery",
     "kind": "tts",
-    "prompt": "That one's getting a proper frame.",
+    "prompt": "Wear it somewhere obvious. I need them to ask who made it.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -262,7 +262,7 @@
   {
     "key": "smudge.27.runStart",
     "kind": "tts",
-    "prompt": "Borrow anyone you like. Bring them back.",
+    "prompt": "Bring them back by six. They're in a wedding.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -272,7 +272,7 @@
   {
     "key": "smudge.28.relic",
     "kind": "tts",
-    "prompt": "It came with instructions. Past tense.",
+    "prompt": "It grants one wish. I asked for the instructions.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -282,7 +282,7 @@
   {
     "key": "smudge.29.relic",
     "kind": "tts",
-    "prompt": "Keep that away from the ink.",
+    "prompt": "That's the original. The museum has a very convincing potato.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -292,7 +292,7 @@
   {
     "key": "smudge.30.lastHeart",
     "kind": "tts",
-    "prompt": "One heart left. I'll stop talking.",
+    "prompt": "Stay close. I've only got the one little umbrella.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -302,7 +302,7 @@
   {
     "key": "smudge.31.boss",
     "kind": "tts",
-    "prompt": "The furniture's bolted down for a reason.",
+    "prompt": "He's been standing there all morning waiting for the music.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -312,7 +312,7 @@
   {
     "key": "smudge.32.brenda",
     "kind": "tts",
-    "prompt": "Straighten your collar. It's Brenda.",
+    "prompt": "She knows what I did. I was hoping you'd know which thing.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -322,7 +322,7 @@
   {
     "key": "smudge.33.win",
     "kind": "tts",
-    "prompt": "I had the apology written and everything.",
+    "prompt": "I bet on you. Very quietly, but I did.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -332,7 +332,7 @@
   {
     "key": "smudge.34.loss",
     "kind": "tts",
-    "prompt": "We'll file that under research.",
+    "prompt": "I can get us a rematch. Can you get us a different referee?",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -342,7 +342,7 @@
   {
     "key": "smudge.35.runClear",
     "kind": "tts",
-    "prompt": "Five fights. Only minor structural damage.",
+    "prompt": "You made it! I'll go untie the rescue party.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -352,7 +352,7 @@
   {
     "key": "smudge.36.chapter",
     "kind": "tts",
-    "prompt": "Rome used to be much drier.",
+    "prompt": "The Romans built all these roads and somehow we took the canal.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -362,7 +362,7 @@
   {
     "key": "smudge.37.story",
     "kind": "tts",
-    "prompt": "I know how this ends. I won't spoil it.",
+    "prompt": "Skip this page. That's my first draft of an apology.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -372,7 +372,7 @@
   {
     "key": "smudge.38.daily",
     "kind": "tts",
-    "prompt": "Someone's left a job on your desk.",
+    "prompt": "I found you a job. You start yesterday. Take the blue door.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -382,7 +382,7 @@
   {
     "key": "smudge.39.return",
     "kind": "tts",
-    "prompt": "The Archive was suspiciously quiet.",
+    "prompt": "I kept your seat warm. You'll want to give it a minute.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
@@ -392,7 +392,7 @@
   {
     "key": "smudge.40.return",
     "kind": "tts",
-    "prompt": "You haven't seen a loose crown, have you?",
+    "prompt": "Oh, thank goodness. They want an adult.",
     "voice": [
       "Callum - Husky Trickster",
       "N2lVS1w4EtoT3dr4eOWO"
