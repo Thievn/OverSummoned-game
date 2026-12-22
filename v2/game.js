@@ -53,7 +53,7 @@ async function sync(){
 window.addEventListener('online',sync);
 // Same-document history is shared by browsers and installed PWAs. A single root
 // entry gives Back a useful in-app destination, not an endless history trap.
-const appScreens=['home','summon','heroes','adventure','expedition','work','draft','records','fight','live','account','admin','shop','stories','disaster'];
+const appScreens=['home','summon','heroes','adventure','expedition','work','draft','records','fight','live','account','admin','shop','stories','disaster','showroom','sharedArchive','bonds','season','community','match'];
 let navEntry=null,exitPending=false;
 function routeState(s){return s?.osArchiveNav===1&&Number.isSafeInteger(s.depth)&&s.depth>=0&&appScreens.includes(s.screen)}
 function recordAppRoute(to,back=false){
@@ -111,14 +111,15 @@ window.addEventListener('popstate',appBack);
 modal.addEventListener?.('cancel',e=>{if(exitPending){e.preventDefault();close()}});
 function nav(to,back=false){
  if(screen==='fight'&&fight&&!fight.end&&mode==='gauntlet'&&to!=='fight'){checkpoint();fight=null;mode=''}
- if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
+ if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>'+(mode==='echo'?'This roster challenge has no progression rewards.':'This will count as a loss.')+'</p>'+button(mode==='echo'?'Leave challenge':'Concede','concede',to,'primary')+button('Keep fighting','close'));return}
+ if(screen==='match'&&to!=='match'&&typeof leaveQueue==='function')leaveQueue();
  close();recordAppRoute(to,back);screen=to;bar();window.scrollTo(0,0);if(!['admin','account'].includes(to))track('archive_screen',{screen:to});
  sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work','draft','records'].includes(to)?'vault':'home');render()
 }
 function render(){
  if(typeof stopCommandMap==='function')stopCommandMap();
  bar();main.className=screen;document.body.classList.toggle('commandMode',screen==='admin'&&!!owner&&!!session);document.body.classList.toggle('combat',screen==='fight'||screen==='live');
- main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop,stories:typeof storyJourney==='function'?storyJourney:home,disaster:typeof disasterScene==='function'?disasterScene:home}[screen]||home)();
+ main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop,stories:typeof storyJourney==='function'?storyJourney:home,disaster:typeof disasterScene==='function'?disasterScene:home,showroom:typeof showroom==='function'?showroom:home,sharedArchive:typeof sharedShowroom==='function'?sharedShowroom:home,bonds:typeof bondsScene==='function'?bondsScene:home,season:typeof seasonScene==='function'?seasonScene:home,community:typeof communityScene==='function'?communityScene:home,match:typeof matchScene==='function'?matchScene:home}[screen]||home)();
  tick();if(typeof mountCommandMap==='function')mountCommandMap()
 }
 function radio(){
@@ -205,7 +206,7 @@ function home(){
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
  '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- betaPass()+adventureGuide()+runLink()+(typeof disasterTease==='function'?disasterTease():'')+(typeof storyTease==='function'?storyTease():'')+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
+ betaPass()+adventureGuide()+runLink()+(typeof disasterTease==='function'?disasterTease():'')+(typeof storyTease==='function'?storyTease():'')+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+(typeof archiveTease==='function'?archiveTease()+seasonTease():'')+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(!fullAccess()?go('Unlock daily ink','account','link'):S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
@@ -300,7 +301,7 @@ function binderResults(){
 function heroes(){
  const filters=['All','Convergence','Rift','Founders','Owned','Missing','Favorites','Mastery'];
  const hint=view==='Mastery'?'Closest to a new trim first in edition order. Borrowed heroes earn wins too.':'Tap a card to see its story or change your party.';
- return title('Three editions  /  '+collectionCount()+' of '+playable.length,'Hero binder')+strip()+collectionGoals()+
+ return title('Three editions  /  '+collectionCount()+' of '+playable.length,'Hero binder')+strip()+collectionGoals()+(typeof showroom==='function'?'<div class="featureLinks">'+go('Personal Archive','showroom')+go('Hero Encounters','bonds')+'</div>':'')+
  '<div class="masteryHint"><strong>Solo mastery</strong> · Earn cosmetic trims at 3, 10 and 25 wins per hero.<small>'+hint+'</small></div>'+
  '<div class="row binderFilters">'+filters.map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div>'+
  '<div class="collectionTools"><label>Find a hero<input id="binderQuery" type="search" autocomplete="off" maxlength="80" placeholder="Name, ability, rarity…" value="'+esc(binderQuery)+'"></label><label>Sort by<select id="binderSort">'+sortOptions.map(([k,label])=>'<option value="'+k+'"'+(binderSort===k?' selected':'')+'>'+label+'</option>').join('')+'</select></label></div><div id="binderResults">'+binderResults()+'</div>'
@@ -355,4 +356,4 @@ function tick(){
  if(S.job){let t=Math.max(0,Math.ceil((S.job.end-now())/1000));document.querySelectorAll('[data-job]').forEach(el=>el.textContent=t?jobs[S.job.i][0]+' · '+Math.floor(t/60)+'m '+t%60+'s left':'Your haul is ready!')}
 }
 setInterval(tick,1000);
-function shop(){if(!fullAccess())return title('Guest preview','Archive editions')+looks()+'<p>Unlock cosmetics with earned gold after creating a free account. Any styles you already earned are kept.</p>'+go('Unlock cosmetics','account','primary');return title('Cosmetics only','Archive editions')+looks()+'<p>Earn gold through jobs and victories. All styles are permanent.</p><div class="tiles">'+['Midnight','Rose quartz','Jade tide','Royal violet',...(S.skins.includes(4)?['Riftbreaker']:[])].map((n,i)=>box('<div class="swatch" data-skin="'+i+'"></div><h2>'+n+'</h2>'+button(S.skin===i?'Equipped':S.skins.includes(i)?'Equip':'Unlock · '+i*75+' gold','skin',i))).join('')+'</div>'}
+function shop(){if(!fullAccess())return title('Guest preview','Archive editions')+(typeof themeGallery==='function'?themeGallery():'')+looks()+'<p>Unlock cosmetics with earned gold after creating a free account. Any styles you already earned are kept.</p>'+go('Unlock cosmetics','account','primary');return title('Cosmetics only','Archive editions')+(typeof themeGallery==='function'?themeGallery():'')+looks()+'<p>Earn gold through jobs and victories. All styles are permanent.</p><div class="tiles">'+['Midnight','Rose quartz','Jade tide','Royal violet',...(S.skins.includes(4)?['Riftbreaker']:[])].map((n,i)=>box('<div class="swatch" data-skin="'+i+'"></div><h2>'+n+'</h2>'+button(S.skin===i?'Equipped':S.skins.includes(i)?'Equip':'Unlock · '+i*75+' gold','skin',i))).join('')+'</div>'}
