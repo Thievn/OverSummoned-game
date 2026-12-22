@@ -1,12 +1,13 @@
 // Owner command center. No sample data is substituted for failed or empty live requests.
 const commandTabs=[['overview','Overview'],['traffic','Traffic & world map'],['players','Players'],['progress','Game analytics'],['ideas','Roadmap & ideas'],['operations','Operations'],['catalog','Hero catalog']];
 const releasePlan=[
+ ['seal','Summoning ceremony','Live','Animated stamp, card turn and foil sweep. Instant mode and owned-card replay are free.','Review starter completion, summons and first battle starts.'],
  ['polish','Beta foundation','Live','50 heroes, Rift Run, mobile/PWA, capped guest trial, free accounts and private duels.','Measure first battle, signup and retention before adding more complexity.'],
- ['expeditions','Rift Expeditions','Live','Short illustrated adventures: crew choices, branching stories and one-time discoveries.','Check completion rate, favorite stories and account conversion.'],
+ ['expeditions','Rift Expeditions','Live','Four illustrated adventures with 12 endings and one-time discoveries.','Check completion rate, favorite stories and account conversion.'],
  ['smudge','Smudge’s Daily Disaster','Live','Seven rotating illustrated mysteries with hero choices and a small member-only daily reward.','Track daily completions and account conversion.'],
  ['showcase','Personal Archives','Live','Opt-in shareable three-card snapshots with earned titles and themes.','Track shares and account conversion; no account IDs in links.'],
  ['relationships','Hero relationships','Live','12 illustrated conversations unlocked by collecting both heroes, with two endings each.','Track encounter discoveries and favorite pairings.'],
- ['raid','Community boss raids','Live','Weekly shared Rift Breach with a server-verified daily three-counter sequence, cap and cosmetic badge.','Verify participation and learn which encounters players return for.'],
+ ['raid','Community boss raids','Live','Three rotating bosses in the shared Rift Breach with a server-verified daily three-counter sequence, cap and cosmetic badge.','Verify participation and learn which encounters players return for.'],
  ['match','Matchmaking','Live','Opt-in casual matchmaking using the existing server duel engine, plus AI-controlled shareable roster challenges.','No public identities, ratings or wagers; private tables and pause controls stay intact.'],
  ['seasons','Seasonal worlds','Live','Four weekly rotating loaner battles: Neon Apocalypse, Midnight Masquerade, The Last Star, Gods Gone Wild.','Each world unlocks a permanent decorative gallery theme.'],
  ['cosmetics','Cosmetic monetization','Testing','Nine display themes earned in play, plus three supporter-only concept previews (Aurora Observatory, Obsidian & Gold, Crimson Eclipse). Future direct cosmetic bundles: $2.99 single gallery theme, $5.99 three-theme set, $9.99 optional founder cosmetic pack (proposed only).','No checkout until verified payment provider, tax/refund terms, entitlement delivery and test purchase; existing payments unchanged.'],
