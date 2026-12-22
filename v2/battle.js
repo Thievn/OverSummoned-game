@@ -8,7 +8,7 @@ function dailyTease(){
 }
 function labTease(){return '<section class="labTease"><div><div class="eyebrow">Solo · Choose your crew</div><h2>Rift Lab</h2><p>Try any three heroes against a practice or tactical rival. Find your favorite combinations.</p></div>'+go('Build a loaner team','draft','primary')+'</section>'}
 function adventure(){
- const common=runLink()+dailyTease()+labTease()+trials();
+ const common=runLink()+(typeof storyTease==='function'?storyTease():'')+dailyTease()+labTease()+trials();
  if(S.team.length<3)return title('Pick your challenge','Battle hall')+common+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
  return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+common+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(!fullAccess()&&k>0?go('Unlock chapter','account','link'):S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
  box('<h2>Practice table</h2><p>Fight a random rival party using your owned heroes.</p>'+button('Practice','start','practice'))+
