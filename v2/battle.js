@@ -1,16 +1,29 @@
+function dailyTeams(ms=now()){
+ const seed=Math.floor(ms/86400000),ids=range(6).map(i=>playable[(seed+7*i)%playable.length]);return [ids.slice(0,3),ids.slice(3)]
+}
+function shuffled(ids){const list=ids.slice();for(let j=list.length-1;j;j--){const i=Math.floor(Math.random()*(j+1));[list[j],list[i]]=[list[i],list[j]]}return list}
+function dailyTease(){
+ const [party,rivals]=dailyTeams(),claimed=S.daily===day();
+ return '<section class="dailyTease"><div><div class="eyebrow">Daily draft · Free loaners</div><h2>Today’s collision</h2><p>'+(claimed?'Today’s bonus claimed. Keep training!':'First win today: +100 bonus ink. No account needed.')+'</p></div><div class="dailyLineup"><div>'+crewPic(party)+'<small>Your crew</small></div><b>VS</b><div>'+crewPic(rivals)+'<small>Rival crew</small></div></div>'+button(claimed?'Play again':'Fight today','start','daily','primary')+'</section>'
+}
+function labTease(){return '<section class="labTease"><div><div class="eyebrow">Solo · Choose your crew</div><h2>Rift Lab</h2><p>Try any three heroes against a random rival. Find your favorite combinations.</p></div>'+go('Build a loaner team','draft','primary')+'</section>'}
 function adventure(){
- if(S.team.length<3)return runLink()+trials()+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
- return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+runLink()+trials()+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
- box('<h2>Daily draft</h2><p>Borrow three heroes in a daily matchup. First win pays a bonus 100 ink.</p>'+button(S.daily===day()?'Play again':'Play today','start','daily'))+
- box('<h2>Practice table</h2><p>Fight a random rival party. Test your favorite combinations.</p>'+button('Practice','start','practice'))+
+ const common=runLink()+dailyTease()+labTease()+trials();
+ if(S.team.length<3)return title('Pick your challenge','Battle hall')+common+title('Or start the campaign','Assemble three heroes')+strip()+button('Recruit the starters','starter','','primary');
+ return title('Pick your challenge','Battle hall')+strip()+'<div class="row center">'+go('Edit party','heroes')+button('How to play','help')+'</div>'+common+'<div class="tiles">'+[25,26,27].map((i,k)=>box('<img class="boss" src="'+img(i)+'"><div class="eyebrow">Chapter 0'+(k+1)+'</div><h2>'+H[i].name+'</h2><p>'+['A drowned god rises beneath Rome.','The outback has declared war.','She’s back. And she saw your timesheet.'][k]+'</p>'+(S.chapter>=k?button(S.chapter>k?'Replay':'Fight','start',i,'primary'):'<small>Win chapter '+k+' to unlock</small>'))).join('')+
+ box('<h2>Practice table</h2><p>Fight a random rival party using your owned heroes.</p>'+button('Practice','start','practice'))+
  box('<h2>Friend duel</h2><p>Invite a friend to a private live match. Both players need accounts.</p>'+(session&&cloud&&news?button('Create invite','create')+(read(localKey+'-match')?button('Reopen table','resume'):''):session?'<small>Duels unavailable</small>':go('Sign in','account')))+'</div>'
 }
 function info(){pop('<h2>Last party standing</h2><p>Moves resolve together. Attack deals the crossed swords value. Guard blocks 4. Tag switches heroes before damage, blocks 1 and strikes for 2.</p><p>Each normal action charges one star. At two, unleash the active card’s ability. Healing happens before damage.</p><p>Solo traits are active in solo play only. Tap a fighter’s card to see their trait. Friend duels use base stats and standard moves.</p><p>Zero health brings the next hero in. After 18 rounds, highest total health wins. Online turns last 120 seconds.</p>'+button('Got it','close','','primary'))}
 function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energy:0}}
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
- let seed=Math.floor(now()/86400000),ids=range(6).map(i=>playable[(seed+7*i)%playable.length]),shuffle=playable.slice(),trial=String(k).startsWith('rift')||String(k).startsWith('convergence');if(k==='practice')for(let j=shuffle.length-1;j;j--){let i=Math.floor(Math.random()*(j+1));[shuffle[j],shuffle[i]]=[shuffle[i],shuffle[j]]}
- track('battle_start',{mode:k});mode=k;fight={sides:[side(k==='showcase'?[36,39,28]:trial?riftTeam(k):k==='daily'?ids.slice(0,3):S.team),side(k==='showcase'?[31,37,38]:trial?riftTeam(k.slice(0,-1)+((+k.slice(-1)+1)%(k.startsWith('rift')?4:convergence.length))):k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Strike or tag to charge your special.',end:0};if(k==='showcase'){fight.sides[0].energy=2;fight.report='Free opening special · Try Mirror Massacre!'}plan();nav('fight')
+ const trial=String(k).startsWith('rift')||String(k).startsWith('convergence'),daily=dailyTeams(),drafted=k==='draft';
+ if(drafted&&!validDraft(draftIds))return nav('draft');
+ if(!drafted&&!trial&&k!=='daily'&&k!=='showcase'&&S.team.length<3)return nav('summon');
+ const player=k==='showcase'?[36,39,28]:trial?riftTeam(k):k==='daily'?daily[0]:drafted?draftIds.slice():S.team;
+ const rival=k==='showcase'?[31,37,38]:trial?riftTeam(k.slice(0,-1)+((+k.slice(-1)+1)%(k.startsWith('rift')?4:convergence.length))):k==='daily'?daily[1]:drafted?shuffled(playable.filter(i=>!player.includes(i))).slice(0,3):k==='practice'?shuffled(playable).slice(0,3):[+k];
+ track('battle_start',{mode:k});mode=k;fight={sides:[side(player),side(rival)],turn:1,report:'Strike or tag to charge your special.',end:0};if(k==='showcase'){fight.sides[0].energy=2;fight.report='Free opening special · Try Mirror Massacre!'}plan();nav('fight')
 }
 function plan(){
  let f=fight.sides[1];fight.ai=f.energy===2?'special':fight.turn%4===0?'guard':'hit'
@@ -315,7 +328,7 @@ function battlefield(f,net=false){
  let running=!net&&mode==='gauntlet',ability=net?effect(i):soloEffect(s),opponent=current(foe).i;
  let enter=!f.shown;f.shown=true;
  if(enter&&typeof Image!=='undefined')for(let unit of f.sides.flatMap(s=>s.team))new Image().src='/v2/actors'+Math.floor(portraitId(unit.i)/4)+'.webp';
- return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2})[mode]??0)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
+ return '<div class="row spread">'+button('Rules','help')+button(read('fastDuel')?'2×':'1×','speed')+'<strong>'+(running?'G'+(getRun().step+1)+' · ':'')+'Round '+Math.min(18,f.turn)+' / 18</strong>'+(running?button('Pause','pauseRun'):button(net?'Forfeit':'Leave',net?'leave':'go','adventure'))+'</div><div class="gauges">'+battler(s,'You')+battler(foe,net?'Rival':'Opponent')+'</div>'+stage(f.sides,enter,net?2:running?[0,1,2,-1,3][getRun().step]:({25:1,26:-1,27:3,showcase:0,daily:2,draft:2})[mode]??0)+'<p class="report" aria-live="polite">'+esc(f.report||'Choose your move.')+'</p>'+
  (net?'<small>'+f.left+'s left</small>':'<small>Incoming · '+({hit:'Attack for '+strikeValue(foe,f.turn),guard:'Guard '+blockValue(foe),special:H[opponent].move+' — '+soloEffect(foe)})[f.ai]+(foe.tide?' · Tide +1':'')+'</small>')+
  (f.locked?'<h2>Waiting for your rival…</h2>':'<div class="commands">'+button('⚔ Attack<br><small>Hit for '+(net?H[i].stats[0]:strikeValue(s,f.turn))+'</small>','move','hit','primary')+button('◈ Guard<br><small>Block '+(net?4:blockValue(s))+'</small>','move','guard')+(s.energy===2?button('✦ '+H[i].move+'<small>'+ability+'</small>','move','special','special'):'<span>✦ '+H[i].move+'<small>'+ability+'</small></span>')+'</div><div class="row center">'+s.team.map((x,j)=>x.hp&&j!==s.front?button('Tag '+name(x.i)+(net?'':' · '+((traitKeys[x.i]==='quick'?4:2)+(hasPerk(s,'relay')?2:0))),'move','tag'+j):'').join('')+'</div>')
 }
@@ -331,7 +344,7 @@ function arena(){return fight.end&&mode==='gauntlet'?runResult():fight.end?resul
 function soloPrize(){
  return screen==='fight'&&fight?.end===1&&typeof victoryTrims==='function'?victoryTrims(fight.sides[0].team):''
 }
-function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
+function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+go('Battle hall','adventure','primary')+(screen==='fight'?button(mode==='draft'?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&mode==='draft'?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;contractEvent('activity');let ink=0,gold=0;
