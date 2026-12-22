@@ -33,8 +33,10 @@
 .lore{font:italic 18px/1.5 Georgia,serif}
 .numbers b{font-size:15px;color:#a4eaff}
 .numbers b+b{color:#ffacb7}
-.links{flex-wrap:wrap;margin-top:16px}
-.links button,.links .cta{margin:0;padding:12px 16px}
+.links{flex-wrap:wrap;margin-top:16px;align-items:stretch}
+.links button,.links .cta{margin:0;padding:12px 16px;max-width:100%;flex:0 0 auto;overflow-wrap:normal;word-break:normal;hyphens:none}
+.links button{white-space:nowrap}
+.links .cta{text-wrap:balance;display:grid;place-items:center}
 #shared:not(:empty){display:block;color:var(--a);margin-top:14px;user-select:all}
 .browse{margin-top:22px;padding-top:12px}
 .turn a{padding:10px 0}
@@ -58,9 +60,14 @@
  .folio .eyebrow{text-shadow:0 2px 4px black}
  .reading,.entryCard>span{font-size:13px}
  .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
- .links button{flex:1}
+ /* Never squeeze three labels onto one narrow row. Keep sharing controls together. */
+ .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+ .links .cta{grid-column:1/-1;width:100%;white-space:normal;min-height:48px}
+ .links button{width:100%;min-width:0;padding:12px 8px;min-height:44px;font-size:14px}
+ .links #send[hidden]+#copy{grid-column:1/-1}
  header .cta{white-space:nowrap;padding:10px 12px;font-size:14px;width:auto}
  header .brand{font-size:clamp(17px,5.1vw,23px)}
 }
 
 .sets{flex-wrap:wrap}.sets button{min-width:max-content}
+@media(max-width:280px){.links{grid-template-columns:minmax(0,1fr)}}
