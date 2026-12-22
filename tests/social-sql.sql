@@ -25,6 +25,7 @@ begin
  perform set_config('request.jwt.claim.sub',a,true);
  begin perform public.archive_social_report();raise exception 'Nonowner bypass';exception when others then if sqlerrm='Nonowner bypass' then raise;end if;end;
  r:=public.archive_community('status','{}');before_total:=(r->>'total')::int;
+ if (r->>'goal')::integer<>5 then raise exception 'Wrong weekly goal';end if;
  if (r->>'done')::boolean then raise exception 'Unexpected fixture seal';end if;
  choices:=jsonb_build_array(counters[(r->'pattern'->>0)::int+1],counters[(r->'pattern'->>1)::int+1],counters[(r->'pattern'->>2)::int+1]);
  s:=public.archive_community('solve',jsonb_build_object('day','2000-01-01','choices',choices));
@@ -56,12 +57,12 @@ begin
  if (m->>'turn')::int<>2 or (m->>'finished')::int<>0 then raise exception 'Existing duel engine did not resolve';end if;
 end $$;
 reset role;
--- Historical 14-seal completion grants a durable cosmetic badge.
+-- Historical five-seal completion grants a durable cosmetic badge.
 insert into archive_social_v1.breach_seals(uid,day,week)
 select uid::uuid,w::date+n,w::date from
 (values ('81d96000-0000-4000-8000-000000000001'),('81d96000-0000-4000-8000-000000000002')) as fixture(uid),
 (select date_trunc('week',(now() at time zone 'UTC')::date::timestamp)::date-7 as w) as prev,
-generate_series(0,6) as n;
+generate_series(0,2) as n where n<2 or uid='81d96000-0000-4000-8000-000000000001';
 set local role authenticated;
 do $$ declare r jsonb;begin
  perform set_config('request.jwt.claim.sub','81d96000-0000-4000-8000-000000000001',true);
