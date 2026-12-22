@@ -19,9 +19,19 @@ async function accessToken(email,key){
  if(!r.ok)throw Error('Token request failed');
  const j=await r.json();if(typeof j.access_token!=='string')throw Error('No token');return j.access_token
 }
+function credentials(){
+ const raw=process.env.GA4_SERVICE_ACCOUNT_JSON||process.env.GA_SERVICE_ACCOUNT_JSON;
+ const property=(process.env.GA4_PROPERTY_ID||process.env.GA_PROPERTY_ID||'').trim().replace(/^properties\//,'');
+ if(!raw)return {property,email:process.env.GA4_CLIENT_EMAIL,key:process.env.GA4_PRIVATE_KEY};
+ try{
+  const parsed=JSON.parse(raw.trim().startsWith('{')?raw:Buffer.from(raw,'base64').toString('utf8'));
+  if(parsed.type==='service_account'&&typeof parsed.client_email==='string'&&typeof parsed.private_key==='string')return {property,email:parsed.client_email,key:parsed.private_key}
+ }catch{}
+ return {}
+}
 function queries(){
  const dateRanges=[{startDate:'29daysAgo',endDate:'today'}];
- const make=(dimensions,metrics,limit='100')=>({dateRanges,dimensions:dimensions.map(name=>({name})),metrics:metrics.map(name=>({name})),limit});
+ const make=(dimensions,metrics,limit='100')=>({dateRanges,dimensionFilter:{filter:{fieldName:'hostName',inListFilter:{values:['oversummoned.com','www.oversummoned.com'],caseSensitive:false}}},dimensions:dimensions.map(name=>({name})),metrics:metrics.map(name=>({name})),limit});
  return [
   make([],['activeUsers','sessions','screenPageViews','engagedSessions'],'1'),
   {...make(['date'],['sessions','screenPageViews'],'30'),orderBys:[{dimension:{dimensionName:'date'}}]},
@@ -47,7 +57,7 @@ async function handler(req,res){
   const check=await fetch(endpoint+'/rest/v1/rpc/os2_is_admin',{method:'POST',headers:{apikey,Authorization:token,'Content-Type':'application/json'},body:'{}',signal:timeout()});
   if(!check.ok||await check.json()!==true)return res.status(403).json({status:'forbidden'});
  }catch{return res.status(503).json({status:'unavailable'})}
- const {GA4_PROPERTY_ID:property,GA4_CLIENT_EMAIL:email,GA4_PRIVATE_KEY:key}=process.env;
+ const {property,email,key}=credentials();
  if(!digits(property)||!email||!key)return res.status(200).json({status:'not_configured'});
  try{
   if(cached&&Date.now()-cached.time<60000)return res.status(200).json(cached.data);
