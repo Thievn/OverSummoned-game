@@ -7,7 +7,7 @@ let incoming=new URL(location.href).searchParams.get('duel')||read('duelInvite')
 function account(){let cfg=sound.config(),c=career();return title(session?'Keeper profile':'Open beta · Free to play',session?'Your ledger':'Unlock the Archive')+
  (incoming?box('<h2>Friend invitation</h2>'+(session&&cloud&&S.team.length===3?button('Join friend','join'):session&&cloud?go('Get starter party','summon'):'Sign in on this device first.')):'')+
  '<div class="tiles accountTiles">'+box('<h2>'+(session?'Account':'Keep your trial. Unlock everything.')+'</h2>'+(session?'<p>'+esc(session.user.email)+'</p><p>'+esc(issue||(paused?'Online play paused':cloud?'Cloud revision '+rev:'Playing locally'))+'</p>'+(!cloud?button('Reconnect','retryLoad','','primary'):'')+button('Sign out','logout')+(dirty?button('Retry sync','retry'):'')+button('Send feedback','feedback')+(owner?go('Owner dashboard','admin'):''):
- '<div class="accountPerks"><span>✦ Save across devices</span><span>✦ All 50 heroes to collect</span><span>✦ Full Rift Run &amp; campaign</span><span>✦ Cosmetics, jobs &amp; friend duels</span></div><p>No payment or invitation needed. A new account can import your unclaimed trial from this browser. Existing accounts load their own cloud saves.</p><form id="login"><label class="ageConfirm"><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button type="button" class="primary googleSign" data-op="google">Continue with Google</button><div class="loginDivider">or use email</div><input required type="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><button class="primary">Send sign-in link</button></form><small>Open the sign-in link in this browser to keep your trial. Open beta: features and balance may change.</small><p><a href="/classic-login">Existing beta password</a></p>') ,'accountCard')+
+ '<div class="accountPerks"><span>✦ Save across devices</span><span>✦ All 50 heroes to collect</span><span>✦ Full Rift Run &amp; campaign</span><span>✦ Cosmetics, jobs &amp; friend duels</span></div><p>No payment or invitation needed. A new account can import your unclaimed trial from this browser. Existing accounts load their own cloud saves.</p><form id="login"><label class="ageConfirm"><input type="checkbox" required> I’m 13 or older and agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>. Under 18? Get a parent’s permission.</label><button type="button" class="primary googleSign" data-op="google">Continue with Google</button><div class="loginDivider">or use email</div><input required type="email" name="email" aria-label="Email" autocomplete="email" placeholder="you@example.com"><button type="submit" class="primary">Send sign-in link</button><p class="authStatus" role="status" aria-live="polite" hidden></p></form><small>Open the sign-in link in this browser to keep your trial. Open beta: features and balance may change.</small><p><a href="/classic-login">Existing beta password</a></p>') ,'accountCard')+
  box('<h2>'+(fullAccess()?'Your career':'Your trial progress')+'</h2><p>'+S.wins+' victories · '+collectionCount()+' heroes recruited</p><small>'+esc(onlineRecord)+'</small><p>'+(fullAccess()?c.title+' · '+c.earned+' medals':Math.min(TRIAL_HEROES,collectionCount())+' / '+TRIAL_HEROES+' trial heroes · '+Math.min(TRIAL_WINS,S.wins)+' / '+TRIAL_WINS+' rewarded wins')+'</p>'+go('Hall of Records','records')+go('Archive styles','shop')+(!session?go('Keep playing trial','home','link'):'') )+
  box('<h2>Sound & display</h2>'+['vol','mvol'].map(k=>'<label>'+(k==='vol'?'Effects':'Music')+' volume <input type="range" min="0" max="100" data-level="'+k+'" value="'+Math.round(100*cfg[k])+'"></label>').join('')+''+button('Effects · '+(cfg.sfx?'on':'off'),'audio','sfx')+button('Music · '+(cfg.music?'on':'off'),'audio','music')+button('Motion · '+(document.body.classList.contains('still')?'reduced':'normal'),'motion')+button('Install app','install'))+'</div>'}
 function installHelp(){if(install){install.prompt();install=null;return}
@@ -41,16 +41,50 @@ window.addEventListener('os-track',()=>{
  }
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});
+// The terms checkbox is not the email input. Keep both sign-in methods single-flight.
+let authBusy=false;
+function authMessage(form,message){
+ const el=form.querySelector('.authStatus');if(el){el.textContent=message;el.hidden=false}
+ toast(message)
+}
+function authControls(form,busy){
+ authBusy=busy;
+ form.querySelectorAll('button').forEach(b=>b.disabled=busy)
+}
+async function sendLoginLink(form){
+ if(authBusy)return;
+ const email=form.querySelector('input[type=email]'),terms=form.querySelector('input[type=checkbox]');
+ if(!client)return authMessage(form,'Connect to the internet to sign in.');
+ if(!terms?.checked)return authMessage(form,'Please confirm the terms first.');
+ const address=email?.value.trim();
+ if(!address||email.validity?.valid===false)return authMessage(form,'Enter a valid email address.');
+ authControls(form,true);
+ try{
+  const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:location.origin+'/login',shouldCreateUser:true}});
+  authMessage(form,error?error.message:'Check your inbox for a sign-in link. Open it in this browser.')
+ }catch(err){authMessage(form,err.message||'Unable to send sign-in link. Try Google or reconnect.')}
+ finally{authControls(form,false)}
+}
+async function googleLogin(form){
+ if(!form||authBusy)return;
+ if(!client)return authMessage(form,'Connect to the internet to sign in.');
+ if(!form.querySelector('input[type=checkbox]')?.checked)return authMessage(form,'Please confirm the terms first.');
+ authControls(form,true);
+ try{
+  const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/login'}});
+  if(error)throw error;
+  authMessage(form,'Opening Google sign-in…')
+ }catch(err){authMessage(form,err.message||'Unable to open Google sign-in. Try email or reconnect.')}
+ finally{authControls(form,false)}
+}
 document.addEventListener('submit',async e=>{
+ if(!['support','find','login'].includes(e.target.id))return;
  e.preventDefault();
  if(e.target.id==='support'){
  try{await rpc('submit',{category:e.target.querySelector('select').value,note:e.target.querySelector('textarea').value},'archive_support');close();toast('Your note reached the Archive.')}catch(err){toast(err.message)}
  return}
- let input=e.target.querySelector('input').value.trim();
- if(e.target.id==='find'){query=input;offset=0;return loadAdmin()}
- if(!client)return toast('Connect to the internet to sign in');
- e.target.querySelector('button').disabled=true;
- try{const {error}=await client.auth.signInWithOtp({email:input,options:{emailRedirectTo:location.origin+'/login',shouldCreateUser:true}});toast(error?error.message:'Check your inbox for a sign-in link. Open it in this browser.')}catch(err){toast(err.message||'Unable to send sign-in link. Try Google or reconnect.')}finally{e.target.querySelector('button').disabled=false}
+ if(e.target.id==='find'){query=e.target.querySelector('input').value.trim();offset=0;return loadAdmin()}
+ return sendLoginLink(e.target)
 });
 document.addEventListener('input',e=>{let key=e.target.dataset.level;if(['vol','mvol'].includes(key))sound.config({[key]:Number(e.target.value)/100});
  if(e.target.id==='binderQuery'){binderQuery=e.target.value;updateBinder()}
@@ -66,6 +100,7 @@ document.addEventListener('click',async e=>{
  switch(op){
  case 'close':return close();
  case 'go':return nav(a);
+ case 'scrollContracts':$('#dailyContracts')?.scrollIntoView({block:'center',behavior:'instant'});return;
  case 'contract':if(!claimContract(a))return;sound.play('coin');toast('Contract rewarded');break;
  case 'milestone':if(!claimMilestone(i))return;sound.play('rare');toast('Collection milestone rewarded');break;
  case 'gift':if(S.bonus===day())return;S.bonus=day();S.ink+=100;sound.play('coin');toast('+100 ink');break;
@@ -115,7 +150,7 @@ document.addEventListener('click',async e=>{
  case 'move':return await move(a);
  case 'install':return installHelp();
  case 'account':return nav('account');
- case 'google':if(!client)throw Error('Offline');if(!e.target.closest('section').querySelector('[type=checkbox]').checked)throw Error('Please confirm the terms first');{let {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/login'}});if(error)throw error}return;
+ case 'google':return googleLogin(b.closest('form'));
  case 'logout':if(saving||dirty)return toast('Sync your save first');await client.auth.signOut({scope:'local'});localStorage.removeItem('os-last-user');location.replace('/');return;
  case 'retryLoad':return location.reload();
  case 'retry':return await sync();
