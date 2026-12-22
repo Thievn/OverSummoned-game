@@ -43,7 +43,7 @@ function setup({blocked=[],settings={}}={}){
  // Decode failure must fall back to the next available recording, without looping errors.
  t=setup({blocked:['home']});a=t.api;a.music('home');a.unlock();await t.settle();assert(a.current()&&a.current()!=='home');
  // All unavailable tracks: no recursive runaway.
- t=setup({blocked:['home','vault','moonlit','voyager','storm','rift','boss']});a=t.api;a.music('home');a.unlock();await t.settle();assert.equal(a.current(),null);assert(t.fetched.length<10);
+ t=setup({blocked:['home','vault','moonlit','voyager','storm','rift','boss',...["score415", "score416", "score417", "score418", "score419", "score420", "score421", "score422"]]});a=t.api;a.music('home');a.unlock();await t.settle();assert.equal(a.current(),null);assert(t.fetched.length<10);
  for(const id of ['moonlit','voyager','storm'])assert(fs.existsSync(path.resolve(__dirname,'../v2/'+id+'.mp3')));
  console.log('PASS: gesture, contextual rotation, crossfade, no track restart, manual skip & mute, stored preferences, background resume, offline fallback and bounded retries.')
 })().catch(e=>{console.error(e);process.exitCode=1});

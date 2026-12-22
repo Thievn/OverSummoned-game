@@ -21,7 +21,7 @@ function setup({blocked=[],settings={}}={}){
  const t=setup({settings:{music:false}}), a=t.api;
  a.unlock();await t.settle();
  const names=["seal","overflow","kevin","nyx","crab","mouth","angel","legend","epic","tag","ready","ko","page","relic","boss","defeat"];
- for(const key of names)a.play(key);
+ for(const key of names)a.play(key,{raw:true});
  await t.settle();
  assert.equal(t.sources.filter(s=>s.buffer.file==='seals').length,16);
  assert.equal(t.fetched.filter(s=>s==='seals').length,1);

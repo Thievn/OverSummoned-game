@@ -16,8 +16,9 @@ write=(k,val)=>{try{localStorage.setItem(k,JSON.stringify(val))}catch{toast('Dev
 let offlineRev=null,accountOffline=false,trialImportPending=false;let S=read(key)||fresh(),screen='home',fight=null,mode='',timer,lock=false,view='All',online=null,install,session,owner=false,rev=0,cloud=false,paused=false,ready=false,dirty=false,saving=false,localKey=key,notice='',news=true;
 const client=window.supabase?.createClient(endpoint,publicKey);
 function toast(s){const el=$('#toast');(modal.open?modal:document.body).append(el);el.textContent=s;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3600)}
-function pop(html){document.body.append($('#toast'));modal.innerHTML=button('×','close','','close')+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function pop(html){sound?.stopSpeech?.();document.body.append($('#toast'));modal.innerHTML=button('×','close','','close')+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function close(){
+ sound?.stopSpeech?.();
  modal.close();
  if(exitPending){exitPending=false;restoreAppEntry()}
 }
@@ -114,6 +115,7 @@ function nav(to,back=false){
  if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>'+(mode==='echo'?'This roster challenge has no progression rewards.':'This will count as a loss.')+'</p>'+button(mode==='echo'?'Leave challenge':'Concede','concede',to,'primary')+button('Keep fighting','close'));return}
  if(screen==='match'&&to!=='match'&&typeof leaveQueue==='function')leaveQueue();
  close();recordAppRoute(to,back);screen=to;bar();window.scrollTo(0,0);if(!['admin','account'].includes(to))track('archive_screen',{screen:to});
+ if(to==='fight'&&[25,26,27].includes(+mode))sound?.say?.(null,null,+mode===27?'smudge.32.brenda':'smudge.31.boss');
  sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work','draft','records'].includes(to)?'vault':'home');render()
 }
 function render(){
@@ -238,16 +240,25 @@ function reveal(ids,heading){
  const wrap='<section style="--foil:'+tint+'" class="ritual '+(fast?'instant':'opening')+(royal?' gilded':'')+(burst?' twin':'')+'">';
  pop(wrap+(fast?'':intro+button('Skip reveal','skipSeal','','skipSeal'))+'<div class="eyebrow">'+heading+'</div>'+(heading==='Founding party'&&S.team.length===3&&!S.chapter?'<h2>Your first crew</h2><p>Strike or guard to earn stars. Spend two to unleash your special.</p>':'')+'<div class="sealCards '+(ids.length>1?'many':'')+'">'+cards+'</div><div class="sealResult"><p>'+ids.map(i=>H[i].name).join(' · ')+'</p>'+(S.team.length===3?(heading==='Founding party'&&!S.chapter?button('Fight in Rome','start',25,'primary'):go('Take them to battle','adventure','primary')):button('Meet Marco & Maya','starter','','primary'))+go('My heroes','heroes')+(!fullAccess()&&!trialRooms()?'<div class="trialNote"><b>Guest collection complete!</b><p>Keep every hero when you make a free account.</p>'+go('Unlock all 50 heroes','account','primary')+'</div>': '')+'</div></section>');
  if(!fast){
-  sound?.play('summon',{vol:.55});
+  if(sound?.sample&&heading.startsWith('Replay'))sound.sample('summon.25',false,.6,'summon');
+  else sound?.play('summon',{vol:.55});
   const root=modal.querySelector?.('.ritual');
   if(!root)return;
   root.addEventListener('animationstart',e=>{
    if(!root.isConnected||!modal.open||!root.classList.contains('opening'))return;
    if(e.animationName==='sealRay'&&e.target===root.querySelector('.sealScene i'))sound?.play(burst?'overflow':'seal');
-   if(e.animationName==='sealTurn')sound?.play('flip');
+   if(e.animationName==='sealTurn'){
+    if(ids.length>1&&sound?.sample&&e.target===root.querySelector('.summonedCard'))sound.sample('summon.04',false,.8,'flip');
+    else sound?.play('flip')
+   }
    if(e.animationName==='sealSweep'&&e.target===root.querySelector('.summonedCard:last-child i')){
     const hero=H[lead];
-    sound?.play(sound.signature?.(hero)||(royal?'legend':hero.rarity==='epic'?'epic':hero.rarity==='rare'?'rare':'coin'))
+    const aside=heading.startsWith('Replay')?null:burst?'smudge.13.overflow':heading==='Founding party'?'smudge.09.starter':collectionCount()===50?'smudge.24.collection':hero.rarity==='legendary'?'smudge.17.legendary':hero.rarity==='unhinged'?'smudge.21.unhinged':null;
+    sound?.say?.(hero.id,'intro',aside);
+    const finish=sound?.signature?.(hero);
+    const gradeCue={common:'summon.10',uncommon:'summon.11',rare:'summon.12',epic:'summon.13',legendary:'summon.14',absurd:'summon.15',unhinged:'summon.16'}[hero.rarity];
+    if(finish||!sound?.sample)sound?.play(finish||'coin');
+    else sound.sample(gradeCue,false,.8,royal?'rare':'coin')
    }
   });
   root.addEventListener('animationend',e=>{if(e.animationName==='sealFinish'&&root.isConnected)skipSeal()})

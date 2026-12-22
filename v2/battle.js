@@ -376,6 +376,7 @@ function soloPrize(){
 function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+(!fullAccess()&&!trialRewards()?'<div class="trialNote"><b>Guest reward limit reached.</b><p>Practice stays free. Create an account to keep earning.</p>'+go('Unlock more rewards · Free','account','primary')+'</div>':'')+go('Battle hall','adventure','primary')+(screen==='fight'?button((mode==='draft'||mode==='tactical')?'Another rival':'Rematch','start',mode):'')+(screen==='fight'&&(mode==='draft'||mode==='tactical')?go('Change loaners','draft'):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
+ if(end===1||end===2)sound?.say?.(H[current(fight.sides[0]).i]?.id,end===1?'win':'loss',end===2?'smudge.34.loss':null);
  if(mode==='echo'){fight.end=end;fight.rewarded=false;fight.pay='AI roster challenge · No progression rewards.';sound?.music('home');sound?.play(end===1?'win':end===2?'defeat':'guard');render();window.scrollTo(0,0);return}
  track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;const rewarded=trialRewards();let ink=0,gold=0;
  if(rewarded){S.played++;contractEvent('activity')}
@@ -440,7 +441,9 @@ async function choreograph(stageEl,before,after,acts,demo=false,events=null){
  const pose=(x,y,r)=>'translate('+dir*x+'%,'+y+'%) rotate('+dir*r+'deg)';
  play(el,[{transform:'none'},{offset:.28,transform:pose(-9,3,-9)},{offset:.63,transform:pose(dist*.5,-jump,-3)},{offset:.94,transform:pose(dist,-3,4)},{transform:pose(dist,0,4)}],impact);
  if(ult){
- sound?.play(sound.signature?.(H[i])||cue);
+ if(!demo&&j===0)sound?.say?.(H[i].id,Math.random()<.5?'specialA':'specialB');
+ if(sound?.sample)sound.sample(({25:'battle.13',26:'battle.14',27:'battle.15'})[i]||H[i].id+'.move',false,.85,sound.signature(H[i])||cue);
+ else sound?.play(sound?.signature?.(H[i])||cue);
  if(i===25){
  const tide=fx('flood',50,100,color);
  play(tide,[{transform:'translateY(60%)'},{transform:'translateY(-28%)'},{opacity:0,transform:'translateY(35%)'}],900)
