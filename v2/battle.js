@@ -200,7 +200,7 @@ async function shareWeekly(){
  const best=S.weekRecord?.week===w?S.weekRecord:null;
  const text=best?'I cleared five gates in '+Number(best.turns)+' turns in OverSummoned. Can you beat my run?':'Same team. Same five gates. How few turns do you need?';
  if(!navigator.share)return share(url);
- try{await navigator.share({title:'OverSummoned · Weekly '+w,text,url})}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}
+ try{await navigator.share({title:'OverSummoned · Weekly '+w,text,url})}catch(e){if(e.name!=='AbortError')pop('<h2>Share this link</h2><label>Copy link<input class="copyable" type="url" readonly value="'+esc(url)+'"></label>')}
 }
 function expedition(){
  let r=getRun(),stats='<p>Best · '+(Number(S.runBest)||0)+' / 5 &nbsp; · &nbsp; Clears · '+(Number(S.runWins)||0)+'</p>';

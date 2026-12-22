@@ -1,5 +1,10 @@
 'use strict';
 (() => {
+// Suppress native image/link menus on the game surface, without blocking copy or edit controls.
+const canSelect=target=>target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.copyable,#shared');
+document.addEventListener('contextmenu',e=>{if(!canSelect(e.target))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(!canSelect(e.target))e.preventDefault()});
+
  const el=id=>document.getElementById(id);
  const query=el('query');
  if(query){

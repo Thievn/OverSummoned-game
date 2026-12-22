@@ -1,3 +1,7 @@
+// Suppress native image/link menus on the game surface, without blocking copy or edit controls.
+const canSelect=target=>target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.copyable,#shared');
+document.addEventListener('contextmenu',e=>{if(!canSelect(e.target))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(!canSelect(e.target))e.preventDefault()});
 let roster,offset=0,query='',onlineRecord='',issue='';
 let incoming=new URL(location.href).searchParams.get('duel')||read('duelInvite');if(!/^[0-9a-f-]{36}$/.test(incoming||''))incoming=null;
 function account(){let cfg=sound.config();return title('Keeper profile','Your ledger')+
@@ -23,7 +27,7 @@ function admin(){
 }
 async function loadAdmin(){try{[roster,report]=await Promise.all([rpc('players',{offset,q:query}),rpc('report',{},'archive_support')]);if(screen==='admin')render()}catch(e){if(screen==='admin')main.textContent=e.message}}
 function userInfo(i){let u=roster.accounts[i],s=u.state||{};pop('<h2>'+esc(u.username||u.email)+'</h2><div class="left">'+Object.entries({Email:u.email,ID:u.id,Created:u.created_at,Verified:u.email_confirmed_at,'Last login':u.last_sign_in_at,'Last save':u.updated,Revision:u.revision,Founder:u.founder,'Beta heroes':u.legacy_heroes,'Beta summons':u.legacy_summons,'Hero count':s.owned?.length,'PvE wins':s.wins,'PvE battles':s.played,'Best Rift gate':s.runBest||0,'Rift clears':s.runWins||0,'Weekly best':s.weekRecord?.turns?s.weekRecord.turns+' turns · Week '+s.weekRecord.week:'None','Active Rift':s.expedition?'Gate '+(Number(s.expedition.step)+1)+' · '+s.expedition.phase:'None','Duel wins':u.won,Duels:u.played,Gold:s.gold,Ink:s.ink,Chapters:s.chapter,Party:(Array.isArray(s.team)?s.team:[]).map(j=>H[j]?.name).join(', ')}).map(([k,v])=>'<p><strong>'+k+'</strong> '+esc(v??'—')+'</p>').join('')+'</div>'+button(u.paused?'Resume cloud & duels':'Pause cloud & duels','pause',i))}
-async function share(url){try{if(navigator.share)return await navigator.share({title:'OverSummoned',url});await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){if(e.name!=='AbortError')pop('<p>'+esc(url)+'</p>')}}
+async function share(url){try{if(navigator.share)return await navigator.share({title:'OverSummoned',url});await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){if(e.name!=='AbortError')pop('<h2>Share this link</h2><label>Copy link<input class="copyable" type="url" readonly value="'+esc(url)+'"></label>')}}
 window.addEventListener('os-track',()=>{
  const player=document.querySelector('.player');
  if(!player)return;

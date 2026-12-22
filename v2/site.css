@@ -276,3 +276,33 @@ dialog .trimGuide{margin:8px auto 14px;font-size:12px}
 .trimPrize .portrait{width:36px;height:36px;object-fit:cover;border:0}
 .trimPrize b{margin-left:auto;white-space:nowrap}
 @media(max-width:370px){.rankLine{font-size:11px}.trimPrize button{font-size:12px}}
+
+
+/* Treat illustrated art as part of the game UI. The parent button/link still receives taps. */
+img{
+ -webkit-user-drag:none;
+ -webkit-touch-callout:none;
+ -webkit-user-select:none;
+ user-select:none;
+ pointer-events:none;
+}
+button,.frame,.binder,.squad,.theatre,.entryCard{
+ -webkit-touch-callout:none;
+ -webkit-user-select:none;
+ user-select:none;
+}
+@media (pointer:coarse){
+ body{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+ }
+ a,button,[data-op],input,textarea,select{
+  -webkit-tap-highlight-color:transparent;
+ }
+}
+input,textarea,[contenteditable]:not([contenteditable="false"]),.copyable,#shared{
+ -webkit-touch-callout:default;
+ -webkit-user-select:text;
+ user-select:text;
+}
