@@ -50,17 +50,48 @@ function radio(){
  let on=sound.config().music,nowPlaying=sound.current?.();
  return '<div class="player"><div><div class="eyebrow">Rift Radio</div><b>'+(!on?'Music off':sound.names?.[nowPlaying]||'Pick a theme')+'</b></div><div class="tracks">'+Object.entries(sound.names||{}).map(([id,label])=>button((nowPlaying===id&&on?'Ⅱ ':'▶ ')+label,'radio',id,nowPlaying===id&&on?'current':'')).join('')+'</div>'
 }
+
+// Phase II: additive optional fields, so pre-Convergence saves require no reset.
+const contracts=[['wins','Win two solo battles',2,100],['gates','Clear one Rift gate',1,75],['activity','Recruit a hero or finish three solo battles',3,50]];
+const milestones=[[10,100,'Curator'],[25,200,'Archivist'],[37,250,'Rift Historian'],[50,500,'Grand Curator']];
+function dailyLedger(){
+ const d=S.contracts;
+ if(!d||d.day!==day())return {day:day(),wins:0,gates:0,activity:0,claimed:[]};
+ const n=k=>Number.isSafeInteger(d[k])?Math.max(0,Math.min(3,d[k])):0;
+ return {day:day(),wins:n('wins'),gates:n('gates'),activity:n('activity'),claimed:Array.isArray(d.claimed)?d.claimed.filter(k=>contracts.some(c=>c[0]===k)):[]}
+}
+function contractEvent(k,n=1){const d=dailyLedger();d[k]=Math.min(3,(d[k]||0)+n);S.contracts=d}
+function claimContract(k){
+ const q=contracts.find(c=>c[0]===k),d=dailyLedger();
+ if(!q||d.claimed.includes(k)||d[k]<q[2])return false;
+ d.claimed.push(k);S.contracts=d;S.ink+=q[3];return true
+}
+function collectionCount(){return new Set(S.owned.filter(i=>playable.includes(i))).size}
+function claimMilestone(n){
+ const m=milestones.find(x=>x[0]===n),claimed=Array.isArray(S.milestones)?S.milestones:[];
+ if(!m||claimed.includes(n)||collectionCount()<n)return false;
+ S.milestones=[...claimed,n];S.ink+=m[1];return true
+}
+function collectionGoals(){
+ const n=collectionCount(),claimed=Array.isArray(S.milestones)?S.milestones:[];
+ return box('<div class="row spread"><h2>Collection milestones</h2><b>'+n+' / '+playable.length+'</b></div><div class="meter"><i style="width:'+100*n/playable.length+'%"></i></div><div class="goalGrid">'+milestones.map(([at,ink,label])=>'<article><b>'+label+'</b><small>'+at+' heroes · '+ink+' ink</small>'+(claimed.includes(at)?'<small>✓ Claimed</small>':n>=at?button('Claim','milestone',at,'primary'):'<small>'+Math.max(0,at-n)+' to go</small>')+'</article>').join('')+'</div>','goals')
+}
+function dailyContracts(){
+ const d=dailyLedger();
+ return box('<div class="row spread"><h2>Daily contracts</h2><small>Resets 00:00 UTC</small></div><p>Play at your own pace. Earn extra ink for things you already do.</p>'+contracts.map(([k,label,at,ink])=>'<div class="contract"><div><b>'+label+'</b><small>'+Math.min(at,d[k])+' / '+at+' · '+ink+' ink</small><div class="meter"><i style="width:'+Math.min(100,100*d[k]/at)+'%"></i></div></div>'+(d.claimed.includes(k)?'<small>✓ Claimed</small>':d[k]>=at?button('Claim','contract',k,'primary'):go('Go',k==='gates'?'expedition':'adventure','link'))+'</div>').join(''),'goals')
+}
+
 function home(){
  const n=S.owned.length,first=n===0;
  const team=n>=3?S.team:[36,39,28];
  const starter=first?button('Summon your first hero','pull'):n<3?button('Complete your team','starter'):go('Battle hall','adventure');
  return '<section class="cover"><div class="duelArt"><img src="/v2/rift.webp" fetchpriority="high" alt="Veyra Voss and Null Regent clash over Pip Quasar"><i></i>'+button('▶ Watch special','showcase',36,'trailer')+'</div>'+
- '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set II</div><h1>Break the <i>Rift.</i></h1>'+
- '<p>Send a mirror queen, an axolotl wizard and a star pilot up against a living black hole.</p>'+
+ '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
+ '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- runLink()+
+ runLink()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
- '<section class="dispatch"><div><b>'+(first?'37 heroes to collect':n+' / 37 heroes')+'</b><span>'+(first?'Two sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
+ '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
  '<div class="squad">'+team.map(i=>'<article>'+button(collectionCard(i,true),'inspect',i,'plain')+button('▶ '+H[i].move,'preview',i,'link')+'</article>').join('')+'</div>'+
  '<section class="playbook"><div><div class="eyebrow">How to play</div><h2>Two stars. One special.</h2><p>Attack, guard or tag in a teammate to gain a star. Spend two on a special. Each side picks a move, then both land together.</p>'+button('Battle rules','help')+'</div>'+
@@ -72,8 +103,8 @@ function home(){
 function strip(){return '<div class="row party">'+[0,1,2].map(j=>S.team[j]!=null?button(pic(S.team[j])+'<small>'+name(S.team[j])+'</small>','inspect',S.team[j],'plain'):go('＋','summon')).join('')+'</div>'}
 function summon(){
  const ready=S.stamp>=5;
- return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / 37 collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
- (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===37?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,37-S.owned.length)+' · '+100*Math.min(3,5-S.stamp,37-S.owned.length)+' ink','pack'))+
+ return title('The summoning desk','Call a hero')+'<div class="desk"><div class="ring"><img src="/v2/otter512.png" alt="Smudge"></div><h2>'+(ready?'The ledger is shaking…':'“One more couldn’t hurt.”')+'</h2><p>'+S.owned.length+' / '+playable.length+' collected &nbsp; · &nbsp; '+S.ink+' ink</p>'+
+ (S.owned.length<3?button('Open starter pack','starter','','primary'):ready?button('⚡ Oversummon','over','','primary')+button('Stabilize · 150 ink','steady'):S.owned.length===playable.length?go('Collection complete · Battle','adventure','primary'):button('Summon · 100 ink','pull','','primary')+button('Open '+Math.min(3,5-S.stamp,playable.length-S.owned.length)+' · '+100*Math.min(3,5-S.stamp,playable.length-S.owned.length)+' ink','pack'))+
  '<div class="meter"><i style="width:'+S.stamp*20+'%"></i></div><small>'+S.stamp+' / 5 stamps to Oversummon</small></div>'+
  box('<h3>How the ledger works</h3><p>Kevin, Marco and Maya are free. Normal draws cost 100 ink and pick equally from the remaining heroes. No duplicates. Rarity is a card finish. Every fifth draw unlocks a free surprise or 150 ink.</p>'+go('Earn ink','work')+go('Fight for ink','adventure'))
 }
@@ -92,7 +123,7 @@ function draw(n,over=false){
  while(ids.length<n)ids.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
  if(!over){S.ink-=100*n;S.stamp+=n}
  }
- S.owned.push(...ids);track('summon',{count:ids.length,edition:over?'overflow':'regular'});S.pulls+=ids.length;for(let i of ids)if(S.team.length<3)S.team.push(i);
+ S.owned.push(...ids);contractEvent('activity',3);track('summon',{count:ids.length,edition:over?'overflow':'regular'});S.pulls+=ids.length;for(let i of ids)if(S.team.length<3)S.team.push(i);
  save();render();reveal(ids,over?'Overflow • A tear in time':starter.length?'Founding party':'New arrival')
 }
 // All rewards are derived from solo wins. No separate unlock flags or combat modifiers.
@@ -130,11 +161,11 @@ function victoryTrims(team){
 function heroes(){
  const trained=playable.filter(i=>heroWins(i)>0);
  const list=view==='Mastery'?trained.sort((a,b)=>mastery(a).left-mastery(b).left||heroWins(b)-heroWins(a)):
- playable.filter(i=>view==='Rift'?i>=28:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
- const filters=['All','Rift','Owned','Missing','Favorites','Mastery'];
+ playable.filter(i=>view==='Rift'?i>=28&&i<40:view==='Convergence'?i>=40:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
+ const filters=['All','Convergence','Rift','Owned','Missing','Favorites','Mastery'];
  const hint=view==='Mastery'?'Closest to a new trim first. Borrowed heroes earn wins too.':'Tap a card to see its story or change your party.';
  const empty=view==='Mastery'?'<p>Win a solo fight to start your collection of trims.</p>'+go('Borrow a team','adventure','primary'):'<p>No cards here yet. Open any card to mark it as a favorite.</p>';
- return title('Two editions  /  '+S.owned.length+' of 37','Hero binder')+strip()+
+ return title('Three editions  /  '+S.owned.length+' of '+playable.length,'Hero binder')+strip()+collectionGoals()+
  '<div class="masteryHint"><strong>Solo mastery</strong> · Earn cosmetic trims at 3, 10 and 25 wins per hero.<small>'+hint+'</small></div>'+
  '<div class="row">'+filters.map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div>'+
  '<div class="binder">'+list.map(i=>button(collectionCard(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':heroWins(i)?'Borrowed':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>'+masteryMeter(i),'inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':empty)

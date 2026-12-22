@@ -9,8 +9,8 @@ function info(){pop('<h2>Last party standing</h2><p>Moves resolve together. Atta
 function side(ids){return {team:ids.map(i=>({i,hp:H[i].stats[1]})),front:0,energy:0}}
 const current=s=>s.team[s.front],sum=s=>s.team.reduce((n,x)=>n+x.hp,0),tag=a=>a.startsWith('tag');
 function start(k){
- let seed=Math.floor(now()/86400000),ids=range(6).map(i=>playable[(seed+7*i)%playable.length]),shuffle=playable.slice(),trial=String(k).startsWith('rift');if(k==='practice')for(let j=shuffle.length-1;j;j--){let i=Math.floor(Math.random()*(j+1));[shuffle[j],shuffle[i]]=[shuffle[i],shuffle[j]]}
- track('battle_start',{mode:k});mode=k;fight={sides:[side(k==='showcase'?[36,39,28]:trial?riftTeam(k):k==='daily'?ids.slice(0,3):S.team),side(k==='showcase'?[31,37,38]:trial?riftTeam('rift'+((+k.slice(-1)+1)%4)):k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Strike or tag to charge your special.',end:0};if(k==='showcase'){fight.sides[0].energy=2;fight.report='Free opening special · Try Mirror Massacre!'}plan();nav('fight')
+ let seed=Math.floor(now()/86400000),ids=range(6).map(i=>playable[(seed+7*i)%playable.length]),shuffle=playable.slice(),trial=String(k).startsWith('rift')||String(k).startsWith('convergence');if(k==='practice')for(let j=shuffle.length-1;j;j--){let i=Math.floor(Math.random()*(j+1));[shuffle[j],shuffle[i]]=[shuffle[i],shuffle[j]]}
+ track('battle_start',{mode:k});mode=k;fight={sides:[side(k==='showcase'?[36,39,28]:trial?riftTeam(k):k==='daily'?ids.slice(0,3):S.team),side(k==='showcase'?[31,37,38]:trial?riftTeam(k.slice(0,-1)+((+k.slice(-1)+1)%(k.startsWith('rift')?4:convergence.length))):k==='daily'?ids.slice(3):k==='practice'?shuffle.slice(0,3):[+k])],turn:1,report:'Strike or tag to charge your special.',end:0};if(k==='showcase'){fight.sides[0].energy=2;fight.report='Free opening special · Try Mirror Massacre!'}plan();nav('fight')
 }
 function plan(){
  let f=fight.sides[1];fight.ai=f.energy===2?'special':fight.turn%4===0?'guard':'hit'
@@ -37,7 +37,7 @@ const traits={
  portal:['Pocket portal','Once per fight, Pip rescues a teammate from a lethal hit at 1 HP if he is alive on the bench.'],
  echo:['Mirror Massacre','Your special also reflects up to 2 damage back at the attacker.']
 };
-const traitKeys='brew steal quick medic blast dive surge reckless cut mirror blast freeze steal revive shell encore shell surge revive dive leech cut leech mirror medic tide dive review freeze cut quick steal shell medic shell dive echo quick encore portal'.split(' ');
+const traitKeys='brew steal quick medic blast dive surge reckless cut mirror blast freeze steal revive shell encore shell surge revive dive leech cut leech mirror medic tide dive review freeze cut quick steal shell medic shell dive echo quick encore portal leech quick shell steal surge shell blast medic dive freeze revive cut encore'.split(' ');
 function traitText(i){
  const [label,tip]=traits[traitKeys[i]];
  return '<b>'+label+'</b> · '+tip
@@ -122,9 +122,11 @@ const relics={
  spark:['Lodestar','Start every encounter with a star.','★']
 };
 const routes=['Gatecrash','Flooded forum','Night train','Iron legion','Final review'];
-const runCrews = [[0,2,3],[36,39,28],[31,37,38],[22,8,11]];
+const runCrews = [[0,2,3],[36,39,28],[31,37,38],[22,8,11],[40,42,47],[48,49,52]];
 function routeFor(seed){
- const group=(off,n)=>range(n).map(j=>playable[(seed+off+j*11)%playable.length]);
+ // Pin original 37 opponents to preserve existing checkpoints and weekly routes.
+ const pool=playable.filter(i=>i<40);
+ const group=(off,n)=>range(n).map(j=>pool[(seed+off+j*11)%pool.length]);
  return [group(0,2),[25,...group(3,1)],group(4,3),[26,...group(9,1)],[27,...group(6,1)]]
 }
 function safeCheckpoint(r){
@@ -207,7 +209,7 @@ function expedition(){
  if(!r)return title('Solo challenge','Rift Run')+(new URL(location.href).searchParams.get('run')==='weekly'?weeklyPanel():'')+'<p>Win five fights with one party. Health resets after each fight. Pick a relic between gates and keep it for the rest of the run. One retry. Start with Mirror Court if you’re new.</p>'+stats+
  '<div class="crewGrid">'+(S.team.length===3?[S.team,...runCrews]:runCrews).map((ids,j)=>{
  let k=j-(S.team.length===3?1:0);
- return button(crewPic(ids)+'<b>'+['Your party','Coffee crew','Mirror Court ★','Void patrol','Moonlit blades'][k+1]+'</b><small>'+ids.map(name).join(' · ')+'</small>','crew',k)
+ return button(crewPic(ids)+'<b>'+['Your party','Coffee crew','Mirror Court ★','Void patrol','Moonlit blades','Midnight covenant','Celestial clock'][k+1]+'</b><small>'+ids.map(name).join(' · ')+'</small>','crew',k)
  }).join('')+'</div><p>Clear all five for 250 bonus ink, 100 bonus gold and the Riftbreaker theme.</p>'+(new URL(location.href).searchParams.get('run')==='weekly'?'':weeklyPanel())+go('Battle hall','adventure');
  const route=routeFor(r.seed),pick=r.phase==='choose',enemies=route[r.step];
  return title((r.week?'Weekly '+Number(r.week)+' · '+((Number(r.turns)||0)+(r.phase==='fight'?r.match.turn-1:0))+' turns · ':'Rift Run · ')+'Gate '+(r.step+1)+' / 5',pick?'Choose a relic':routes[r.step])+routeMap(r)+
@@ -264,9 +266,11 @@ function runResult(){
  (fight.record?'<h3>'+esc(fight.record)+'</h3>'+(fight.week===weekNumber()?button('Challenge a friend','shareWeekly'):''):'')+(fight.clear?button(S.skin===4?'Riftbreaker equipped':'Equip Riftbreaker','skin',4,'primary'):'')+go(r?r.phase==='choose'?'Choose relic':'Retry gate':'New run','expedition','primary')+go('Home','home')+'</div>'
 }
 const rifts=['Orbit breakers','Lost kingdoms','Beyond the glass','Wild cards'];
-function riftTeam(k){return range(3).map(j=>28+(+k.slice(-1)+4*j)%12)}
+const convergence=['Midnight covenant','Cosmic lawbreakers','Titan court','Beyond the veil','Chrono circus'];
+const convergenceCrews=[[40,44,51],[41,46,47],[42,45,48],[43,49,50],[52,42,44]];
+function riftTeam(k){return k.startsWith('convergence')?convergenceCrews[+k.slice(-1)].slice():range(3).map(j=>28+(+k.slice(-1)+4*j)%12)}
 function trials(){
- return '<section class="panel trials"><div class="eyebrow">New · Rift trials</div><h2>Borrow a team</h2><p>Try 12 new heroes for free. Pick a trio to fight. Two moves charge your special.</p><div class="trialList">'+rifts.map((t,i)=>button('<span>'+riftTeam('rift'+i).map(pic).join('')+'</span>'+t,'start','rift'+i)).join('')+'</div></section>'
+ return '<section class="panel trials"><div class="eyebrow">Rift trials</div><h2>Borrow a team</h2><p>Try 12 heroes for free. Pick a trio to fight. Two moves charge your special.</p><div class="trialList">'+rifts.map((t,i)=>button('<span>'+riftTeam('rift'+i).map(pic).join('')+'</span>'+t,'start','rift'+i)).join('')+'</div></section><section class="panel trials"><div class="eyebrow">Set III · Convergence</div><h2>Across the multiverse</h2><p>Five loaner squads. All 13 new heroes are yours to try.</p><div class="trialList">'+convergence.map((t,i)=>button('<span>'+riftTeam('convergence'+i).map(pic).join('')+'</span>'+t,'start','convergence'+i)).join('')+'</div></section>'
 }
 // Projectile color, insignia, path, sound, and jump height by fighter.
 const signatures=[
@@ -279,7 +283,20 @@ const signatures=[
  'ffbd34 ⬡ spin raid_volley 23','49eaff ≋ wave splash 9','ff633e ◢ dive raid_ram 30','ff6c55 ! ray stamp 3',
  'ca94ff ◉ void raid_rise 20','68ffd2 ✧ cut raid_claw 24','ff4747 ⛓ spin raid_ram 12','ffa655 ◉ void raid_roar 6',
  '43dcff ≋ wave splash 11','ffcf43 ✦ rain raid_volley 15','a4f7ff ❄ dive raid_ram 18','57ffe3 ✧ ray raid_volley 10',
- 'ff76f1 ♦ rain rare 16','fff0d9 ◭ cut raid_claw 28','ffb635 ♫ pulse raid_rise 7','d48aff ✦ spin rare 22'
+ 'ff76f1 ♦ rain rare 16','fff0d9 ◭ cut raid_claw 28','ffb635 ♫ pulse raid_rise 7','d48aff ✦ spin rare 22',
+ 'bd73ff ☾ rain raid_roar 19',
+ 'ffb05c ✷ ray raid_volley 14',
+ 'fcb15b ♜ spin raid_ram 9',
+ 'c28bff ◉ void raid_rise 14',
+ 'ff65dc ♦ rain rare 19',
+ 'a4f2be ⬟ wave splash 7',
+ '58dfff ≋ arc raid_volley 17',
+ 'b8faff ✚ ray levelup 6',
+ 'ffd57a ☀ dive raid_ram 23',
+ 'c3b0ff ✦ pulse rare 19',
+ '8afc5c ● spin splash 11',
+ 'a4e9ff ❄ cut raid_claw 25',
+ 'f8b96e ◷ void stamp 15'
 ].map(s=>s.split(' '));
 function battler(s,who){
  let {i,hp}=current(s),max=H[i].stats[1];
@@ -317,8 +334,8 @@ function soloPrize(){
 function results(end,pay){return '<div class="desk">'+title('The ledger records',''+['','Victory!','Defeat','Draw'][end])+'<p>'+pay+'</p>'+soloPrize()+go('Battle hall','adventure','primary')+(screen==='fight'?button('Rematch','start',mode):'')+go('Summon','summon')+'</div>'}
 function finish(end){
  if(fight.end)return;
- track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;let ink=0,gold=0;
- sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){S.wins++;ink=55;gold=25;
+ track('battle_end',{mode,result:end,rounds:fight.turn-1});fight.end=end;S.played++;contractEvent('activity');let ink=0,gold=0;
+ sound?.music('home');if(end===2)sound?.play('defeat');if(end===1){contractEvent('wins');if(mode==='gauntlet')contractEvent('gates');S.wins++;ink=55;gold=25;
  if(mode==='daily'&&S.daily!==day()){ink+=100;S.daily=day()}
  if(+mode===25+S.chapter){S.chapter++;gold+=50;ink+=100}
  S.xp??={};

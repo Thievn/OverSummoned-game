@@ -306,3 +306,6 @@ input,textarea,[contenteditable]:not([contenteditable="false"]),.copyable,#share
  -webkit-user-select:text;
  user-select:text;
 }
+
+/* Convergence retention panels */
+.goals{text-align:left;margin:20px 0}.goals h2{margin:0;font-size:24px}.goals p{margin:10px 0}.contract{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}.contract>div{flex:1;min-width:0}.contract .meter{height:5px}.contract button{flex-shrink:0}.goalGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:12px}.goalGrid article{background:#ffffff09;border:1px solid var(--line);padding:10px;border-radius:12px}.goalGrid b{font-size:14px}.goalGrid button{margin:0;padding:7px 12px}.goals small{margin:4px 0}.goals .row{gap:8px}

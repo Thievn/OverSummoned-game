@@ -59,9 +59,11 @@ document.addEventListener('click',async e=>{
  switch(op){
  case 'close':return close();
  case 'go':return nav(a);
+ case 'contract':if(!claimContract(a))return;sound.play('coin');toast('Contract rewarded');break;
+ case 'milestone':if(!claimMilestone(i))return;sound.play('rare');toast('Collection milestone rewarded');break;
  case 'gift':if(S.bonus===day())return;S.bonus=day();S.ink+=100;sound.play('coin');toast('+100 ink');break;
  case 'pull':case 'starter':case 'pack':sound.play('stamp');return draw(op==='pull'?1:3);
- case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<37){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
+ case 'over':case 'steady':if(S.stamp<5)return;S.stamp=0;if(op==='over'&&S.owned.length<playable.length){sound.play('rare');return draw(2,true)}S.ink+=150;S.gold+=op==='over'?100:0;toast('Stabilized · +150 ink');break;
  case 'filter':view=a;return render();
  case 'inspect':case 'flip':sound.play('flip');return inspect(i,op==='flip');
  case 'detail':{

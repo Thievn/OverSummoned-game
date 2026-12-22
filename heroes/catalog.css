@@ -62,3 +62,5 @@
  header .cta{white-space:nowrap;padding:10px 12px;font-size:14px;width:auto}
  header .brand{font-size:clamp(17px,5.1vw,23px)}
 }
+
+.sets{flex-wrap:wrap}.sets button{min-width:max-content}

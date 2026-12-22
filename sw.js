@@ -1,8 +1,8 @@
-const VERSION='os-archive-2-09';
+const VERSION='os-archive-2-10';
 const shell=['/','/play','/site.webmanifest','/v2/gates.webp','/v2/rift.webp','/v2/archive.webp','/v2/arena.webp','/v2/site.css','/v2/cards.css','/v2/otter192.png','/v2/otter512.png',...['public','sound','cards','game','battle','keeper'].map(x=>'/v2/'+x+'.js')];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  let c=await caches.open(VERSION);await c.addAll(shell);
- await Promise.allSettled([...Array.from({length:4},(_,i)=>'/v2/field'+i+'.webp'),...Array.from({length:44},(_,i)=>'/v2/h'+i+'.webp'),...Array.from({length:11},(_,i)=>'/v2/actors'+i+'.webp'),...['home','vault','rift','boss','foley'].map(x=>'/v2/'+x+'.mp3')].map(x=>c.add(x)));await self.skipWaiting()
+ await Promise.allSettled([...Array.from({length:4},(_,i)=>'/v2/field'+i+'.webp'),...Array.from({length:57},(_,i)=>'/v2/h'+i+'.webp'),...Array.from({length:15},(_,i)=>'/v2/actors'+i+'.webp'),...['home','vault','rift','boss','foley'].map(x=>'/v2/'+x+'.mp3')].map(x=>c.add(x)));await self.skipWaiting()
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==VERSION&&/^os[-_]|^oversummoned/i.test(k))await caches.delete(k);await clients.claim()})()));
 self.addEventListener('fetch',e=>{
