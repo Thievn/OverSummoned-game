@@ -39,11 +39,11 @@ function nav(to){
  if(screen==='fight'&&fight&&!fight.end&&mode==='gauntlet'&&to!=='fight'){checkpoint();fight=null;mode=''}
  if(screen==='live'&&online&&!online.finished&&to!=='live'&&online.sides.length===2){toast('Finish or forfeit this duel before leaving.');return}if(screen==='fight'&&fight&&!fight.end&&to!=='fight'){pop('<h2>Leave battle?</h2><p>This will count as a loss.</p>'+button('Concede','concede',to,'primary')+button('Keep fighting','close'));return}
  close();screen=to;bar();window.scrollTo(0,0);
- sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work'].includes(to)?'vault':'home');render()
+ sound?.music(to==='fight'&&([25,26,27].includes(+mode)||mode==='gauntlet'&&fight.sides[1].team.some(x=>H[x.i].rarity==='boss'))?'boss':['fight','live'].includes(to)?'rift':['heroes','summon','shop','work','draft','records'].includes(to)?'vault':'home');render()
 }
 function render(){
  bar();main.className=screen;document.body.classList.toggle('combat',screen==='fight'||screen==='live');
- main.innerHTML=({home,summon,heroes,adventure,expedition,work,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
+ main.innerHTML=({home,summon,heroes,adventure,expedition,work,draft,records,fight:arena,live:liveRoom,account,admin,shop}[screen]||home)();
  tick()
 }
 function radio(){
@@ -89,7 +89,7 @@ function home(){
  '<div class="pitch"><div class="eyebrow">✦ &nbsp; OverSummoned &nbsp; / &nbsp; Set III · Convergence</div><h1>Worlds <i>collide.</i></h1>'+
  '<p>From an ancient kingdom to a dying star. Fifty heroes, one impossible Archive.</p>'+
  '<div class="actions">'+button('⚔ &nbsp; Fight now','start','showcase','primary')+starter+'</div><small>Free loaner team &nbsp; · &nbsp; No sign-in needed</small></div></section>'+
- runLink()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+
+ runLink()+dailyTease()+box('<div class="row spread"><h2>Convergence</h2>'+go('All new heroes →','heroes','link')+'</div><div class="squad">'+[40,42,48].map(i=>button(collectionCard(i,true),'inspect',i,'plain')).join('')+'</div>'+button('Try a new loaner crew','start','convergence0','primary'))+dailyContracts()+recordsTease()+
  (notice?box('✦ &nbsp; '+esc(notice)):'')+
  '<section class="dispatch"><div><b>'+(first?playable.length+' heroes to collect':n+' / '+playable.length+' heroes')+'</b><span>'+(first?'Three sets · Three bosses':S.wins+' wins · Chapter '+Math.min(3,S.chapter+1))+'</span></div><div>'+go('Explore trials','adventure','link')+(S.bonus===day()?'<small>Daily ink claimed</small>':button('Claim 100 ink','gift'))+'</div></section>'+
  '<div class="row spread"><h2>'+(n>=3?'Your party':'Meet your loaners')+'</h2>'+go('All heroes →','heroes','link')+'</div>'+
@@ -158,18 +158,70 @@ function victoryTrims(team){
  return button(pic(i)+'<span>'+esc(H[i].name)+'</span><b data-trim="'+rank+'">✦ '+current.label+' ›</b>','inspect',i)
  }).join('')+'</section>'
 }
-function heroes(){
- const trained=playable.filter(i=>heroWins(i)>0);
- const list=view==='Mastery'?trained.sort((a,b)=>mastery(a).left-mastery(b).left||heroWins(b)-heroWins(a)):
- playable.filter(i=>view==='Rift'?i>=28&&i<40:view==='Convergence'?i>=40:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)));
- const filters=['All','Convergence','Rift','Owned','Missing','Favorites','Mastery'];
- const hint=view==='Mastery'?'Closest to a new trim first. Borrowed heroes earn wins too.':'Tap a card to see its story or change your party.';
- const empty=view==='Mastery'?'<p>Win a solo fight to start your collection of trims.</p>'+go('Borrow a team','adventure','primary'):'<p>No cards here yet. Open any card to mark it as a favorite.</p>';
- return title('Three editions  /  '+S.owned.length+' of '+playable.length,'Hero binder')+strip()+collectionGoals()+
- '<div class="masteryHint"><strong>Solo mastery</strong> · Earn cosmetic trims at 3, 10 and 25 wins per hero.<small>'+hint+'</small></div>'+
- '<div class="row">'+filters.map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div>'+
- '<div class="binder">'+list.map(i=>button(collectionCard(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':heroWins(i)?'Borrowed':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>'+masteryMeter(i),'inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':empty)
+// Filters are presentation-only. Do not write a save every time a player searches.
+let binderQuery='',binderSort='edition',draftQuery='',draftIds=[];
+const sortOptions=[['edition','Edition order'],['name','Name A–Z'],['attack','Highest attack'],['health','Highest health'],['wins','Most solo wins']];
+function matchesHero(i,q){
+ const h=H[i],needle=q.trim().toLowerCase();
+ return !needle||needle.split(/\s+/).every(word=>[h.name,h.move,h.rarity,traits[traitKeys[i]][0]].join(' ').toLowerCase().includes(word))
 }
+function binderIds(){
+ const trained=playable.filter(i=>heroWins(i)>0);
+ let list=(view==='Mastery'?trained.sort((a,b)=>mastery(a).left-mastery(b).left||heroWins(b)-heroWins(a)):
+ playable.filter(i=>view==='Rift'?i>=28&&i<40:view==='Convergence'?i>=40:view==='Founders'?i<25:view==='All'||(view==='Owned'?S.owned.includes(i):view==='Missing'?!S.owned.includes(i):S.fav.includes(i)))).filter(i=>matchesHero(i,binderQuery));
+ if(binderSort==='name')list.sort((a,b)=>H[a].name.localeCompare(H[b].name));
+ if(binderSort==='attack')list.sort((a,b)=>H[b].stats[0]-H[a].stats[0]||a-b);
+ if(binderSort==='health')list.sort((a,b)=>H[b].stats[1]-H[a].stats[1]||a-b);
+ if(binderSort==='wins')list.sort((a,b)=>heroWins(b)-heroWins(a)||a-b);
+ return list
+}
+function binderResults(){
+ const list=binderIds();
+ const empty=binderQuery.trim()?'<p>No matching heroes. Try another name or ability.</p>':view==='Mastery'?'<p>Win a solo fight to start your collection of trims.</p>'+go('Borrow a team','adventure','primary'):view==='Favorites'?'<p>No favorites yet. Open a card to save it.</p>':view==='Missing'?'<p>Your collection is complete!</p>':'<p>No cards in this filter yet.</p>';
+ return '<p class="resultCount" aria-live="polite">'+list.length+' '+(list.length===1?'hero':'heroes')+' shown</p><div class="binder">'+list.map(i=>button(collectionCard(i,true)+'<small>'+(S.team.includes(i)?'Party '+(S.team.indexOf(i)+1):S.owned.includes(i)?'Owned':heroWins(i)?'Borrowed':'Undiscovered')+(S.fav.includes(i)?' ★':'')+'</small>'+masteryMeter(i),'inspect',i,'plain '+(S.owned.includes(i)?'':'missing'))).join('')+'</div>'+(list.length?'':empty)
+}
+function heroes(){
+ const filters=['All','Convergence','Rift','Founders','Owned','Missing','Favorites','Mastery'];
+ const hint=view==='Mastery'?'Closest to a new trim first in edition order. Borrowed heroes earn wins too.':'Tap a card to see its story or change your party.';
+ return title('Three editions  /  '+collectionCount()+' of '+playable.length,'Hero binder')+strip()+collectionGoals()+
+ '<div class="masteryHint"><strong>Solo mastery</strong> · Earn cosmetic trims at 3, 10 and 25 wins per hero.<small>'+hint+'</small></div>'+
+ '<div class="row binderFilters">'+filters.map(x=>button(x,'filter',x,view===x?'current':'')).join('')+'</div>'+
+ '<div class="collectionTools"><label>Find a hero<input id="binderQuery" type="search" autocomplete="off" maxlength="80" placeholder="Name, ability, rarity…" value="'+esc(binderQuery)+'"></label><label>Sort by<select id="binderSort">'+sortOptions.map(([k,label])=>'<option value="'+k+'"'+(binderSort===k?' selected':'')+'>'+label+'</option>').join('')+'</select></label></div><div id="binderResults">'+binderResults()+'</div>'
+}
+function updateBinder(){const el=$('#binderResults');if(el)el.innerHTML=binderResults()}
+function validDraft(ids){return Array.isArray(ids)&&ids.length===3&&new Set(ids).size===3&&ids.every(i=>playable.includes(i))}
+function draftToggle(i){
+ if(!playable.includes(i))return false;
+ if(draftIds.includes(i))draftIds=draftIds.filter(x=>x!==i);
+ else if(draftIds.length<3)draftIds.push(i);else return false;
+ return true
+}
+function draftRandom(){draftIds=shuffled(playable).slice(0,3)}
+function draftSelection(){
+ return '<div class="draftSlots">'+[0,1,2].map((_,j)=>draftIds[j]==null?'<div class="draftEmpty"><b>＋</b><small>'+(j===0?'Lead':'Reserve '+j)+'</small></div>':button(pic(draftIds[j])+'<b>'+esc(H[draftIds[j]].name)+'</b><small>'+(j===0?'Lead':'Reserve '+j)+' · Remove</small>','draftPick',draftIds[j],'draftSlot')).join('')+'</div><div class="row center draftActions">'+button('Surprise me','draftRandom')+button('Clear','draftClear')+(validDraft(draftIds)?button('Enter the arena','start','draft','primary'):'<span class="draftPrompt">Pick '+(3-draftIds.length)+' more</span>')+'</div>'
+}
+function draftResults(){
+ const ids=playable.filter(i=>matchesHero(i,draftQuery));
+ return '<p class="resultCount" aria-live="polite">'+ids.length+' heroes available</p><div class="draftRoster">'+ids.map(i=>{const selected=draftIds.includes(i),h=H[i];return '<button class="draftTile'+(selected?' selected':'')+'" data-op="draftPick" data-arg="'+i+'" aria-pressed="'+selected+'"'+(!selected&&draftIds.length===3?' disabled':'')+'><img loading="lazy" src="'+img(i)+'" alt=""><b>'+esc(h.name)+'</b><small>⚔ '+h.stats[0]+' &nbsp; ♥ '+h.stats[1]+'</small><small>'+esc(h.move)+'</small></button>'}).join('')+'</div>'+(ids.length?'':'<p>No matching heroes.</p>')
+}
+function updateDraft(){const sel=$('#draftSelection'),res=$('#draftResults');if(sel)sel.innerHTML=draftSelection();if(res)res.innerHTML=draftResults()}
+function draft(){return title('Free solo practice','Rift Lab')+'<p>Borrow any three of the fifty heroes for one battle. Choose your lead first, then two reserves. Win ordinary solo rewards and mastery without changing your owned party.</p><section class="draftWorkbench"><div id="draftSelection">'+draftSelection()+'</div></section><div class="collectionTools draftSearch"><label>Find a hero<input id="draftQuery" type="search" maxlength="80" autocomplete="off" placeholder="Name, ability, rarity…" value="'+esc(draftQuery)+'"></label></div><div id="draftResults">'+draftResults()+'</div>'+go('Battle hall','adventure')}
+// Career titles and awards are derived from existing save data, never combat buffs.
+const recordSpecs=[
+ ['Collector','Heroes recruited',()=>collectionCount(),[10,25,50],'heroes'],
+ ['Arena veteran','Solo battles won',()=>S.wins,[5,25,100],'adventure'],
+ ['Gilded legion','Heroes with a Silver trim',()=>playable.filter(i=>heroWins(i)>=3).length,[3,15,50],'heroes'],
+ ['Sunfire elite','Heroes with a Sunfire trim',()=>playable.filter(i=>heroWins(i)>=25).length,[1,5,15],'heroes'],
+ ['Riftbreaker','Rift Runs completed',()=>S.runWins,[1,5,15],'expedition'],
+ ['Boss hunter','Campaign chapters cleared',()=>S.chapter,[1,2,3],'adventure']
+];
+function career(){
+ const rows=recordSpecs.map(([label,desc,read,tiers,to])=>{const v=read(),n=Number.isSafeInteger(v)&&v>=0?v:0,level=tiers.filter(x=>n>=x).length;return {label,desc,n,level,next:tiers[level],tiers,to}});
+ const earned=rows.reduce((n,r)=>n+r.level,0),names=['Initiate','Rift Wanderer','Archive Warden','Worldbreaker','Living Legend'];
+ return {rows,earned,total:recordSpecs.length*3,title:names[earned>=18?4:earned>=12?3:earned>=6?2:earned>=2?1:0]}
+}
+function recordsTease(){const c=career();return '<section class="recordsTease"><div><div class="eyebrow">Career records</div><h2>'+c.title+'</h2><p>'+c.earned+' of '+c.total+' achievement medals earned</p></div>'+go('View records','records','primary')+'</section>'}
+function records(){const c=career();return title('Your career','Hall of Records')+'<section class="recordTitle"><div class="medallion" aria-hidden="true">✦</div><h2>'+c.title+'</h2><p>'+c.earned+' / '+c.total+' medals · Cosmetic titles only</p><div class="meter"><i style="width:'+100*c.earned/c.total+'%"></i></div></section><div class="recordGrid">'+c.rows.map(r=>'<article class="recordCard"><div class="row spread"><h2>'+r.label+'</h2><span class="medals" aria-label="'+r.level+' of 3 medals">'+[0,1,2].map(i=>'<i class="'+(i<r.level?'earned':'')+'" aria-hidden="true">✦</i>').join('')+'</span></div><p>'+r.desc+' · '+r.n+'</p><div class="meter"><i style="width:'+(r.next?100*Math.min(1,r.n/r.next):100)+'%"></i></div><small>'+(r.next?r.next-r.n+' to the next medal':'All medals earned')+'</small><small>Milestones: '+r.tiers.join(' / ')+'</small>'+go(r.to==='heroes'?'Hero binder':r.to==='expedition'?'Rift Run':'Battle hall',r.to,'link')+'</article>').join('')+'</div>'+go('Back to Archive','home')}
 function inspect(i,back=false){
  const h=H[i],on=S.team.includes(i);
  pop((back?box('<h2>'+h.name+'</h2><p>'+esc(h.bio)+'</p><h3>'+h.move+'</h3><p>'+effect(i)+' Charge with two ordinary actions.</p><p>Solo · '+traitText(i)+'</p>'+button('Turn over','inspect',i)):button(collectionCard(i),'flip',i,'plain fullcard'))+masteryMeter(i,true)+
