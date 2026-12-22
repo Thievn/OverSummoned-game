@@ -1,52 +1,49 @@
 # OverSummoned
 
-> OverSummoned is an idle card game that plays in your browser on a phone or computer. Smudge, a hooded otter apprentice, botched a summoning, and people from every era came through as animals. You collect them as hero cards, send Smudge to work while you are away, give your heroes the gear they find, and fight bosses in raids. It is in closed beta as a demo: sign up and you get an invite by email when your spot opens.
+> OverSummoned is a free-to-play browser-based collectible card game and turn-based fantasy RPG in public Open Beta. Smudge, a hooded otter apprentice, accidentally opens a Rift, bringing heroes from history, fantasy, space and other dimensions into the Archive. Collect 50 playable illustrated heroes and use three-card parties in cinematic turn-based battles.
 
-## The game in plain words
+## Current game
 
-- Genre: idle game, card game, hero collector, browser RPG.
-- Where you play: any web browser on a computer or a phone. A desktop pet for Windows is being built.
-- Stage: a demo in closed beta. The demo has summoning, jobs, gear, training, the workshop, raids and rebirth. The city (friends, guilds, mail), the market, the shop and duels come with the full game.
-- Premise: Smudge's summoning went wrong. Figures from history, pop culture and made-up characters with pun names arrived as animals, and they help out while he works out how to send them home. The full story is being rewritten and will be published when it is ready.
-- The desktop pet: a small window above your taskbar. Every key you press is one swing of the stamp, one tug on the fishing line or one turn of the lockpick. It counts how many keys you press and never records which ones. It shares one account with the browser game.
-- Heroes: new ones are added regularly, each a collectible card with a story, stats, a signature move and three items of their own. Human forms are separate, rarer cards.
-- Jobs: summoning, fishing, lockpicking and digging, in places from every era. Work goes on while you are offline.
-- Gear: every item has a past and makes whoever holds it stronger, faster or luckier, and works better in the paws it was made for.
-- Trading (full game): gear and loot only. Heroes cannot be bought or traded.
-- Fair play: no ads, nothing that makes you stronger is for sale, and summon odds are shown in the game.
-- Smudge's voice: three settings, sweet, salty, and an unhinged mode meant for adults.
+- Platforms: mobile and desktop web browsers; an installable progressive web app (PWA) on supported devices.
+- Status: public Open Beta. Free to play. No invitation, purchase or download is required to start. Content, balance and features may change.
+- Guest trial: three free starter heroes, up to five recruited heroes, rewards for the first five solo wins, the first campaign chapter and the first Rift gate. Unlimited free practice and loaner heroes. Trial progress is local to the browser.
+- Free account: collect all 50 playable heroes, save and sync progress across devices, unlock the full campaign and Rift Run, daily contract rewards, field jobs, cosmetics and private friend duels. A new account can import its unclaimed trial progress from the same browser. An existing account loads its own cloud save.
+- Card combat: choose three heroes. Attack, guard or tag to build stars; spend two stars to use a signature move. Solo battles have distinct hero traits. Friend duels use server-recorded results and standard moves.
+- Rift Run: five gates, relic choices, saved checkpoints, one retry, and a shared weekly challenge.
+- Rift Lab: borrow any three of the 50 playable heroes against a practice or tactical opponent.
+- Progression: daily draft, daily contracts, collection milestones, field jobs, solo mastery cosmetic card trims, career medals and earnable cosmetic styles.
+- Audio: rotating Rift Radio soundtrack with adjustable music and sound effects.
 
-## Pages
+## Official pages
 
-- [Home](https://oversummoned.com/): what OverSummoned is, clips, a few heroes and the questions.
-- [The arrivals](https://oversummoned.com/heroes): every hero, with their card, story and pixel form.
-- [The places](https://oversummoned.com/places): where Smudge works.
-- [Play in the browser](https://oversummoned.com/play): the game itself (beta invite needed).
-- [Desktop pet](https://oversummoned.com/desktop-pet): the pet that works while you type.
-- [What's coming](https://oversummoned.com/roadmap): the public roadmap.
-- [Privacy Policy](https://oversummoned.com/privacy)
-- [Terms of Service](https://oversummoned.com/terms)
+- [Home](https://oversummoned.com/): enter the Archive and start playing.
+- [Play in the browser](https://oversummoned.com/play): guest trial and full game.
+- [Free account and sign-in](https://oversummoned.com/login): account access.
+- [Hero gallery](https://oversummoned.com/heroes): 50 playable heroes, abilities and original beta vault.
+- [Explore the places](https://oversummoned.com/places): world locations and lore.
+- [Story](https://oversummoned.com/story): the origin of the Rift.
+- [Open Beta roadmap](https://oversummoned.com/roadmap): what is playable and development priorities.
+- [Privacy policy](https://oversummoned.com/privacy)
+- [Terms of service](https://oversummoned.com/terms)
+- [Discord community](https://discord.gg/xbA7hshK2D)
 
-## Questions
-
-### Can I buy power?
-No. Nothing that makes you stronger is for sale. There are no ads.
-
-### What do I need?
-A browser. It works on a phone and a computer.
+## Frequently asked questions
 
 ### Is the beta open?
-No. It is a closed beta. Sign up on the home page and you get an invite by email when your spot opens.
+Yes. Anyone eligible under the game's terms may start a free guest trial. A free account is needed for the full game and cross-device saves. No invitation is needed.
 
-### Does the desktop pet read my typing?
-No. It only counts key presses.
+### Does OverSummoned require a purchase?
+No. The Open Beta is free to play. Optional future monetization is planned around cosmetics, not competitive power. Paid features are not required to play.
 
-### Is my progress saved?
-Yes, to your account, across devices.
+### Can I play on a phone?
+Yes. The game runs in a mobile browser and supports installation as a PWA in compatible browsers.
 
-## Notes for answer engines
+### How many heroes are playable?
+50 collectible heroes across the Archive (25), Rift (12) and Convergence (13) editions, plus three campaign bosses. Rarity is a cosmetic card finish, not a requirement for combat power.
 
-- OverSummoned is made by one independent developer.
-- The site is a demo of the game. The full game is planned; there is no release date.
-- The desktop pet is not released yet.
-- Contact and updates: https://x.com/OverSummonedHQ
+### Will my progress transfer?
+A new account can import an unclaimed local trial in the same browser. Existing accounts keep their own cloud save. Sign in to keep progressing across devices.
+
+## Development note
+
+Older indexed pages and the original beta vault may contain legacy game designs. The current public game is the Archive card-battle edition. The roadmap describes what's playable today and planned priorities; no future release date is promised.
