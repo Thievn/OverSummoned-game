@@ -412,3 +412,20 @@ main.admin .cmdMetric{padding:17px;border-bottom:1px solid #c1abed31}
 @keyframes breachFlash{from{transform:scale(.32);opacity:.9}to{transform:scale(1.55);opacity:0}}
 @keyframes breachEntry{from{transform:translateY(-8%) scale(1.2);filter:brightness(1.6)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.breachStage img,.breachStage:after{animation:none}.breachStage:after{display:none}}
+
+.dawnCover .actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.dawnCover .pitch{min-width:0}.dawnCover button,.dawnMore button,.dawnCrew button.link{overflow-wrap:normal;word-break:normal;max-width:100%;white-space:normal}
+.dawnCover h1{font-size:clamp(44px,5.6vw,78px)}
+.dawnCrew article{min-width:0;text-align:center}
+.dawnMore{margin:12px auto;border:1px solid #ceb0ff33;border-radius:16px;text-align:left;background:#171728;padding:0 18px}
+.dawnMore summary{cursor:pointer;padding:17px 0;color:#f6e6c0;font-weight:750}
+.dawnMore summary::marker{color:#79e0d1}
+.dawnMore[open]{padding-bottom:16px}
+@media(max-width:720px){.dawnCover h1{font-size:clamp(33px,9vw,56px)}.dawnCover .pitch .actions .primary{width:100%}.dawnCover .actions{justify-content:center}.dawnCover .pitch small{display:block;text-align:center}.dawnCrew button.link{padding:6px 2px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+.dawnCover .duelArt img{animation:dawnZoom 8s ease-out both}
+@keyframes dawnZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+.reveal.multi>button{animation:dawnDeal .48s cubic-bezier(.2,.68,.24,1) backwards}
+.reveal.multi>button:nth-child(2){animation-delay:.14s}.reveal.multi>button:nth-child(3){animation-delay:.28s}
+@keyframes dawnDeal{from{opacity:0;transform:translateY(26px) rotate(-5deg);filter:brightness(1.7)}to{opacity:1;transform:none}}
+}
